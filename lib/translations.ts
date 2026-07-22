@@ -58,6 +58,8 @@ export const translations: Record<string, any> = {
         "To make it easier for my clients and future collaborators to install DSpace, I created an Ansible scripts repository that installs DSpace 9.1 on Linux servers.",
       angularDescription:
         "dspace-angular 9.1 with improved translation scripts, simple citation export interface, and WCAG plugin.",
+      mcpDescription:
+        "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
     },
     about: {
       title: "About Me",
@@ -147,6 +149,8 @@ export const translations: Record<string, any> = {
         "Aby ułatwić moim Klientom i przyszłym współpracownikom instalację DSpace, stworzyłem repozytorium skryptów Ansible instalujące DSpace 9.1 na serwerach Linux.",
       angularDescription:
         "dspace-angular 9.1 z ulepszonymi skryptami tłumaczącymi, interfejsem do prostego eksportu cytowań i pluginem WCAG.",
+      mcpDescription:
+        "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
     },
     about: {
       title: "O mnie",
@@ -158,7 +162,7 @@ export const translations: Record<string, any> = {
       repositoryExperience: "Repozytoria instytucjonalne",
       repositoryYears: "20+ lat pracy z repozytoriami instytucjonalnymi",
       dspaceExperience: "Doświadczenie z DSpace",
-      dspaceYears: "5+ lat specializowanego rozwoju DSpace",
+      dspaceYears: "5+ lat specjalizowanego rozwoju DSpace",
     },
     preparation: {
       title: "Zanim się skontaktujesz",
@@ -195,7 +199,7 @@ export const translations: Record<string, any> = {
       translation: {
         title: "Übersetzungen",
         description:
-          "Lokalizieren Sie Ihre DSpace-Oberfläche in jede Sprache und gewährleisten Sie weltweite Zugänglichkeit für Ihre Benutzer.",
+          "Lokalisieren Sie Ihre DSpace-Oberfläche in jede Sprache und gewährleisten Sie weltweite Zugänglichkeit für Ihre Benutzer.",
       },
       customization: {
         title: "UI-Anpassung",
@@ -238,6 +242,8 @@ export const translations: Record<string, any> = {
         "Um meinen Kunden und zukünftigen Mitarbeitern die Installation von DSpace zu erleichtern, habe ich ein Ansible-Skript-Repository erstellt, das DSpace 9.1 auf Linux-Servern installiert.",
       angularDescription:
         "dspace-angular 9.1 mit verbesserten Übersetzungsskripten, einfacher Zitierexport-Schnittstelle und WCAG-Plugin.",
+      mcpDescription:
+        "dspace-mcp — ein MCP-Server, mit dem KI-Assistenten jedes DSpace-7+-Repository in natürlicher Sprache abfragen können: Items suchen, Sammlungen durchstöbern, Statistiken zählen und PDF-Texte lesen. Konstruktionsbedingt schreibgeschützt: keine Zugangsdaten, ausschließlich GET-Anfragen.",
     },
     about: {
       title: "Über mich",
@@ -328,7 +334,9 @@ export const translations: Record<string, any> = {
       description:
         "Pour faciliter l'installation de DSpace pour mes clients et futurs collaborateurs, j'ai créé un référentiel de scripts Ansible qui installe DSpace 9.1 sur les serveurs Linux.",
       angularDescription:
-        "dspace-angular 9.1 avec scripts de traduction améliorés, interfaz de exportación de citas simple y plugin WCAG.",
+        "dspace-angular 9.1 avec scripts de traduction améliorés, interface simple d'export de citations et plugin WCAG.",
+      mcpDescription:
+        "dspace-mcp — un serveur MCP qui permet aux assistants IA d'interroger n'importe quel dépôt DSpace 7+ en langage naturel : recherche d'items, parcours des collections, statistiques et lecture du texte des PDF. En lecture seule par conception : aucun identifiant stocké, uniquement des requêtes GET.",
     },
     about: {
       title: "À propos de moi",
@@ -395,7 +403,7 @@ export const translations: Record<string, any> = {
       },
       more: {
         title: "A mnoho dalšího",
-        description: "Vlastní vývoj, problémové řešení, školenie a průběžná podpora pro všechny vaše potřeby DSpace.",
+        description: "Vlastní vývoj, řešení problémů, školení a průběžná podpora pro všechny vaše potřeby DSpace.",
       },
     },
     contact: {
@@ -404,7 +412,7 @@ export const translations: Record<string, any> = {
       email: "Email",
       phone: "Telefon",
       languages: "Jazyky",
-      languagesList: "Angličtina, Poľština",
+      languagesList: "Angličtina, Polština",
       bookMeeting: "Rezervovat schůzku",
       bookMeetingDescription: "Naplánujte si bezplatnou konzultaci k diskusi o vašich potřebách DSpace.",
       scheduleConsultation: "Naplánovat konzultaci",
@@ -413,36 +421,38 @@ export const translations: Record<string, any> = {
       rights: "Všechna práva vyhrazena.",
     },
     experience: {
-      title: "Sdílenie mých zkušeností",
+      title: "Sdílení mých zkušeností",
       description:
         "Abych usnadnil svým klientům a budoucím spolupracovníkům instalaci DSpace, vytvořil jsem repozitář skriptů Ansible, které instalují DSpace 9.1 na servery Linux.",
       angularDescription:
         "dspace-angular 9.1 s vylepšenými překladovými skripty, jednoduchým rozhraním pro export citací a pluginem WCAG.",
+      mcpDescription:
+        "dspace-mcp — MCP server, který umožňuje AI asistentům dotazovat se na libovolný repozitář DSpace 7+ běžným jazykem: vyhledávání záznamů, procházení kolekcí, statistiky a čtení textu PDF. Pouze pro čtení už ze své podstaty: neuchovává žádné přihlašovací údaje a posílá výhradně požadavky GET.",
     },
     about: {
       title: "O mně",
       subtitle: "Zkušený IT profesionál specializující se na digitální repozitáře a DSpace",
       description:
-        "S desetiletími zkušenostmi v informačních technologiích a hlubokou specializací na institucionální repozitáře pomáhám organizáciám veitovat, udržovat a optimalizovat jejich systémy digitálnej archivácie.",
+        "S desetiletími zkušeností v informačních technologiích a hlubokou specializací na institucionální repozitáře pomáhám organizacím budovat, udržovat a optimalizovat jejich systémy digitální archivace.",
       itExperience: "IT zkušenosti",
       itYears: "35+ let profesionálních IT zkušeností",
       repositoryExperience: "Institucionální repozitáře",
-      repositoryYears: "20+ let práce s institucionálními repozitármi",
+      repositoryYears: "20+ let práce s institucionálními repozitáři",
       dspaceExperience: "DSpace expertíza",
       dspaceYears: "5+ let specializovaného vývoje DSpace",
     },
     preparation: {
       title: "Než mě kontaktujete",
-      subtitle: "Prosím zvážte tyto otázky, aby nám pomohly vést produktivnejší rozhovor o vašich potrebách DSpace",
+      subtitle: "Zvažte prosím tyto otázky, aby nám pomohly vést produktivnější rozhovor o vašich potřebách DSpace",
       questions: [
-        "Jakou verziu DSpace aktuálně používate?",
-        "Jaký operačný systém používate? (Windows - ktorá verzia? Linux - ktorá distribúcia a verzia?)",
-        "Jakú verziu databázy používate? (Oracle alebo PostgreSQL - ktorá verzia?)",
-        "Potrebujete nejaké integrácie? (prihlásenie ORCID, registrácia DOI, LDAP, Shibboleth, OAuth, atď.)",
-        "Aký je váš časový harmonogram pre inštaláciu alebo upgrade?",
-        "Máte k dispozícii testovacie/staging prostredie pre testovanie pred nasadením do produkcie? Chceli by ste ho mať?",
+        "Jakou verzi DSpace aktuálně používáte?",
+        "Jaký operační systém používáte? (Windows - která verze? Linux - která distribuce a verze?)",
+        "Jakou verzi databáze používáte? (Oracle nebo PostgreSQL - která verze?)",
+        "Potřebujete nějaké integrace? (přihlášení ORCID, registrace DOI, LDAP, Shibboleth, OAuth, atd.)",
+        "Jaký je váš časový harmonogram pro instalaci nebo upgrade?",
+        "Máte k dispozici testovací/staging prostředí pro testování před nasazením do produkce? Chtěli byste ho mít?",
       ],
-      note: "Tyto otázky sú úplne voliteľné - som pripravený vám pomôcť bez ohľadu na to! Nie sú potrebné žiadne predchádzajúce IT znalosti. Mať pripravené odpovede na tieto otázky mi pomôže poskytnúť vám presnejšie odhady a odporúčania pre váš projekt DSpace.",
+      note: "Tyto otázky jsou zcela nepovinné - jsem připraven vám pomoci bez ohledu na to! Nejsou potřeba žádné předchozí IT znalosti. Mít připravené odpovědi na tyto otázky mi pomůže poskytnout vám přesnější odhady a doporučení pro váš projekt DSpace.",
     },
   },
   sk: {
@@ -475,7 +485,7 @@ export const translations: Record<string, any> = {
       plugins: {
         title: "Inštalácia pluginov",
         description:
-          "Nainštalujte a nakonfigurujte ďalšie pluginy ako nástroje pre citácie, statistiky a vlastné pracovné postupy.",
+          "Nainštalujte a nakonfigurujte ďalšie pluginy ako nástroje pre citácie, štatistiky a vlastné pracovné postupy.",
       },
       optimization: {
         title: "Optimalizácia servera",
@@ -506,6 +516,8 @@ export const translations: Record<string, any> = {
         "Aby som uľahčil svojim klientom a budúcim spolupracovníkom inštaláciu DSpace, vytvoril som repozitár skriptov Ansible, ktoré inštalujú DSpace 9.1 na servery Linux.",
       angularDescription:
         "dspace-angular 9.1 s vylepšenými prekladovými skriptami, jednoduchým rozhraním pre export citácií a pluginom WCAG.",
+      mcpDescription:
+        "dspace-mcp — MCP server, ktorý umožňuje AI asistentom dopytovať sa na ľubovoľný repozitár DSpace 7+ bežným jazykom: vyhľadávanie záznamov, prehliadanie kolekcií, štatistiky a čítanie textu PDF. Iba na čítanie už zo svojej podstaty: neuchováva žiadne prihlasovacie údaje a posiela výhradne požiadavky GET.",
     },
     about: {
       title: "O mne",
@@ -593,9 +605,11 @@ export const translations: Record<string, any> = {
     experience: {
       title: "Ділюся своїм досвідом",
       description:
-        "Щоб полегшити встановлення DSpace для моїх клієнтів та майбутніх співробітникам, я створив репозиторій скриптів Ansible, які встановлюють DSpace 9.1 на серверах Linux.",
+        "Щоб полегшити встановлення DSpace для моїх клієнтів та майбутніх співробітників, я створив репозиторій скриптів Ansible, які встановлюють DSpace 9.1 на серверах Linux.",
       angularDescription:
         "dspace-angular 9.1 з покращеними скриптами перекладу, простим інтерфейсом експорту цитувань та плагіном WCAG.",
+      mcpDescription:
+        "dspace-mcp — MCP-сервер, який дозволяє ШІ-асистентам звертатися до будь-якого репозитарію DSpace 7+ звичайною мовою: пошук записів, перегляд колекцій, статистика та читання тексту PDF. Лише для читання за самою будовою: не зберігає жодних облікових даних і надсилає виключно GET-запити.",
     },
     about: {
       title: "Про мене",
@@ -686,6 +700,8 @@ export const translations: Record<string, any> = {
         "Lai atvieglotu saviem klientiem un nākotnes sadarbības partneriem DSpace instalēšanu, es izveidoju Ansible skriptu repozitoriju, kas instalē DSpace 9.1 uz Linux serveriem.",
       angularDescription:
         "dspace-angular 9.1 ar uzlabotiem tulkošanas skriptiem, vienkāršu citātu eksporta saskarni un WCAG spraudni.",
+      mcpDescription:
+        "dspace-mcp — MCP serveris, kas ļauj MI asistentiem vaicāt jebkuram DSpace 7+ repozitorijam ikdienas valodā: meklēt vienumus, pārlūkot kolekcijas, iegūt statistiku un lasīt PDF tekstu. Pēc uzbūves tikai lasāms: neglabā nekādus piekļuves datus un sūta tikai GET pieprasījumus.",
     },
     about: {
       title: "Par mani",
@@ -774,9 +790,11 @@ export const translations: Record<string, any> = {
     experience: {
       title: "Compartiendo mi experiencia",
       description:
-        "Para facilitar a instalação do DSpace para meus clientes e futuros colaboradores, criei um repositório de scripts Ansible que instala o DSpace 9.1 em servidores Linux.",
+        "Para facilitar la instalación de DSpace a mis clientes y futuros colaboradores, creé un repositorio de scripts Ansible que instala DSpace 9.1 en servidores Linux.",
       angularDescription:
         "dspace-angular 9.1 con scripts de traducción mejorados, interfaz de exportación de citas simple y plugin WCAG.",
+      mcpDescription:
+        "dspace-mcp — un servidor MCP que permite a los asistentes de IA consultar cualquier repositorio DSpace 7+ en lenguaje natural: buscar ítems, explorar colecciones, obtener estadísticas y leer el texto de los PDF. Solo lectura por diseño: no guarda credenciales y únicamente emite peticiones GET.",
     },
     about: {
       title: "Sobre mí",
@@ -867,6 +885,8 @@ export const translations: Record<string, any> = {
         "Para facilitar a instalação do DSpace para meus clientes e futuros colaboradores, criei um repositório de scripts Ansible que instala o DSpace 9.1 em servidores Linux.",
       angularDescription:
         "dspace-angular 9.1 com scripts de tradução aprimorados, interface de exportação de citações simples e plugin WCAG.",
+      mcpDescription:
+        "dspace-mcp — um servidor MCP que permite a assistentes de IA consultar qualquer repositório DSpace 7+ em linguagem natural: pesquisar itens, navegar por coleções, obter estatísticas e ler o texto dos PDF. Somente leitura por concepção: não guarda credenciais e emite apenas pedidos GET.",
     },
     about: {
       title: "Sobre mim",

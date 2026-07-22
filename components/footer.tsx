@@ -47,6 +47,14 @@ export function Footer() {
             >
               DSpace Angular
             </a>
+            <a
+              href="https://pypi.org/project/dspace-mcp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              DSpace MCP
+            </a>
           </div>
         </div>
       </div>
