@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
-import { ArrowUpCircle, Languages, Palette, Puzzle, Server, Wrench } from "lucide-react"
+import { ArrowUpCircle, Languages, Palette, Puzzle, Server, Sparkles } from "lucide-react"
 import { ScrollAnimation } from "./scroll-animation"
 
 export function ServicesSection() {
@@ -46,11 +46,11 @@ export function ServicesSection() {
       iconColor: "text-indigo-600",
     },
     {
-      icon: Wrench,
-      title: t.services.more.title,
-      description: t.services.more.description,
-      color: "from-amber-500/10 to-yellow-500/10",
-      iconColor: "text-amber-600",
+      icon: Sparkles,
+      title: t.services.ai.title,
+      description: t.services.ai.description,
+      color: "from-emerald-500/10 to-teal-500/10",
+      iconColor: "text-emerald-600",
     },
   ]
 

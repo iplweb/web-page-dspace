@@ -33,10 +33,38 @@ export const translations: Record<string, any> = {
         title: "Server Optimization",
         description: "Optimize your server infrastructure for better performance, reliability, and scalability.",
       },
-      more: {
-        title: "And Much More",
-        description: "Custom development, troubleshooting, training, and ongoing support for all your DSpace needs.",
+      ai: {
+        title: "AI Connection",
+        description:
+          "I let AI assistants talk to your repository — I set up a connection between a language model and the DSpace API through an MCP server.",
       },
+    },
+    aiConnection: {
+      title: "Connecting Your Repository to AI",
+      intro:
+        "Your DSpace repository holds a wealth of knowledge, and modern language models can talk to it. Using an MCP server I connect AI — Claude, ChatGPT and others — directly to the DSpace API, securely and read-only. Your repository becomes a conversation partner that can search, summarise and analyse its own contents. Here's what that gives you in practice:",
+      items: [
+        {
+          title: "Search in plain language",
+          description: "Ask 'find works about…' and the assistant searches your entire repository.",
+        },
+        {
+          title: "Talk to the content of PDFs",
+          description: "The assistant reads and summarises the full text of deposited publications.",
+        },
+        {
+          title: "Statistics on demand",
+          description: "'How many items were added this year?', 'which collections are growing fastest?'",
+        },
+        {
+          title: "Runs on your own infrastructure",
+          description: "The MCP server runs on-premise; your data never leaves your environment.",
+        },
+        {
+          title: "Citation and bibliography export",
+          description: "Generate publication lists in the format you need.",
+        },
+      ],
     },
     contact: {
       title: "Get in Touch",
@@ -123,11 +151,38 @@ export const translations: Record<string, any> = {
         title: "Optymalizacja Serwera",
         description: "Zoptymalizuj infrastrukturę serwera dla lepszej wydajności, niezawodności i skalowalności.",
       },
-      more: {
-        title: "I Wiele Więcej",
+      ai: {
+        title: "Połączenie ze Sztuczną Inteligencją",
         description:
-          "Niestandardowy rozwój, rozwiązywanie problemów, szkolenia i bieżące wsparcie dla wszystkich potrzeb DSpace.",
+          "Umożliwiam asystentom AI rozmowę z Twoim repozytorium — konfiguruję połączenie modelu językowego z API DSpace przez serwer MCP.",
       },
+    },
+    aiConnection: {
+      title: "Podłączenie repozytorium do sztucznej inteligencji",
+      intro:
+        "Twoje repozytorium DSpace kryje ogromną wiedzę, a nowoczesne modele językowe potrafią z nią rozmawiać. Dzięki serwerowi MCP podłączam sztuczną inteligencję — Claude, ChatGPT i inne — bezpośrednio do API DSpace, bezpiecznie i tylko do odczytu. Twoje repozytorium zamienia się w rozmówcę, który wyszuka, streści i przeanalizuje swoją zawartość. Oto co to daje w praktyce:",
+      items: [
+        {
+          title: "Wyszukiwanie zwykłym językiem",
+          description: "Pytasz «znajdź prace o…», a asystent przeszukuje całe repozytorium.",
+        },
+        {
+          title: "Rozmowa z treścią plików PDF",
+          description: "Asystent czyta i streszcza pełny tekst zdeponowanych publikacji.",
+        },
+        {
+          title: "Statystyki na żądanie",
+          description: "«Ile pozycji dodano w tym roku?», «które kolekcje rosną najszybciej?».",
+        },
+        {
+          title: "Praca na Twojej infrastrukturze",
+          description: "Serwer MCP działa on-premise — Twoje dane nie opuszczają Twojego środowiska.",
+        },
+        {
+          title: "Eksport cytowań i bibliografii",
+          description: "Generowanie list publikacji w wybranym formacie.",
+        },
+      ],
     },
     contact: {
       title: "Skontaktuj się",
@@ -216,11 +271,38 @@ export const translations: Record<string, any> = {
         description:
           "Optimieren Sie Ihre Server-Infrastruktur für bessere Leistung, Zuverlässigkeit und Skalierbarkeit.",
       },
-      more: {
-        title: "Und vieles mehr",
+      ai: {
+        title: "Anbindung an Künstliche Intelligenz",
         description:
-          "Benutzerdefinierte Entwicklung, Fehlerbehebung, Schulung und laufende Unterstützung für alle Ihre DSpace-Bedürfnisse.",
+          "Ich ermögliche KI-Assistenten das Gespräch mit Ihrem Repository — ich richte die Verbindung eines Sprachmodells mit der DSpace-API über einen MCP-Server ein.",
       },
+    },
+    aiConnection: {
+      title: "Ihr Repository mit künstlicher Intelligenz verbinden",
+      intro:
+        "Ihr DSpace-Repository birgt enormes Wissen, und moderne Sprachmodelle können damit sprechen. Über einen MCP-Server verbinde ich künstliche Intelligenz — Claude, ChatGPT und andere — direkt mit der DSpace-API, sicher und ausschließlich lesend. Ihr Repository wird zum Gesprächspartner, der seine eigenen Inhalte durchsuchen, zusammenfassen und analysieren kann. Das bringt Ihnen in der Praxis:",
+      items: [
+        {
+          title: "Suche in natürlicher Sprache",
+          description: "Sie fragen «finde Arbeiten über…», und der Assistent durchsucht Ihr gesamtes Repository.",
+        },
+        {
+          title: "Gespräch mit dem Inhalt der PDFs",
+          description: "Der Assistent liest den Volltext hinterlegter Publikationen und fasst ihn zusammen.",
+        },
+        {
+          title: "Statistiken auf Abruf",
+          description: "«Wie viele Objekte wurden dieses Jahr hinzugefügt?», «welche Sammlungen wachsen am schnellsten?»",
+        },
+        {
+          title: "Läuft auf Ihrer eigenen Infrastruktur",
+          description: "Der MCP-Server läuft on-premise — Ihre Daten verlassen Ihre Umgebung nicht.",
+        },
+        {
+          title: "Export von Zitaten und Bibliografien",
+          description: "Erstellung von Publikationslisten im gewünschten Format.",
+        },
+      ],
     },
     contact: {
       title: "Kontakt aufnehmen",
@@ -309,11 +391,38 @@ export const translations: Record<string, any> = {
         description:
           "Optimisez votre infrastructure serveur pour de meilleures performances, fiabilité et évolutivité.",
       },
-      more: {
-        title: "Et bien plus encore",
+      ai: {
+        title: "Connexion à l'Intelligence Artificielle",
         description:
-          "Développement personnalisé, dépannage, formation et support continu pour tous vos besoins DSpace.",
+          "Je permets aux assistants IA de dialoguer avec votre dépôt — je configure la connexion d'un modèle de langage à l'API DSpace via un serveur MCP.",
       },
+    },
+    aiConnection: {
+      title: "Connecter votre dépôt à l'intelligence artificielle",
+      intro:
+        "Votre dépôt DSpace recèle une richesse de connaissances, et les modèles de langage modernes peuvent dialoguer avec elles. Grâce à un serveur MCP, je connecte l'intelligence artificielle — Claude, ChatGPT et d'autres — directement à l'API DSpace, en toute sécurité et en lecture seule. Votre dépôt devient un interlocuteur capable de rechercher, résumer et analyser son propre contenu. Voici ce que cela apporte en pratique :",
+      items: [
+        {
+          title: "Recherche en langage naturel",
+          description: "Vous demandez « trouve les travaux sur… » et l'assistant parcourt tout votre dépôt.",
+        },
+        {
+          title: "Dialogue avec le contenu des PDF",
+          description: "L'assistant lit et résume le texte intégral des publications déposées.",
+        },
+        {
+          title: "Statistiques à la demande",
+          description: "« Combien d'éléments ajoutés cette année ? », « quelles collections croissent le plus vite ? »",
+        },
+        {
+          title: "Fonctionne sur votre propre infrastructure",
+          description: "Le serveur MCP s'exécute sur site — vos données ne quittent pas votre environnement.",
+        },
+        {
+          title: "Export de citations et de bibliographies",
+          description: "Génération de listes de publications au format souhaité.",
+        },
+      ],
     },
     contact: {
       title: "Nous contacter",
@@ -401,10 +510,38 @@ export const translations: Record<string, any> = {
         title: "Optimalizace serveru",
         description: "Optimalizujte svou serverovou infrastrukturu pro lepší výkon, spolehlivost a škálovatelnost.",
       },
-      more: {
-        title: "A mnoho dalšího",
-        description: "Vlastní vývoj, řešení problémů, školení a průběžná podpora pro všechny vaše potřeby DSpace.",
+      ai: {
+        title: "Propojení s umělou inteligencí",
+        description:
+          "Umožňuji asistentům AI komunikovat s vaším repozitářem — nastavím propojení jazykového modelu s API DSpace přes server MCP.",
       },
+    },
+    aiConnection: {
+      title: "Propojení repozitáře s umělou inteligencí",
+      intro:
+        "Váš repozitář DSpace ukrývá obrovské množství znalostí a moderní jazykové modely s nimi dokážou komunikovat. Pomocí serveru MCP propojuji umělou inteligenci — Claude, ChatGPT a další — přímo s API DSpace, bezpečně a pouze pro čtení. Váš repozitář se stává partnerem pro rozhovor, který dokáže prohledávat, shrnovat a analyzovat vlastní obsah. Co vám to přináší v praxi:",
+      items: [
+        {
+          title: "Vyhledávání běžným jazykem",
+          description: "Zeptáte se «najdi práce o…» a asistent prohledá celý váš repozitář.",
+        },
+        {
+          title: "Konverzace s obsahem PDF",
+          description: "Asistent čte a shrnuje plný text uložených publikací.",
+        },
+        {
+          title: "Statistiky na vyžádání",
+          description: "«Kolik záznamů přibylo letos?», «které sbírky rostou nejrychleji?».",
+        },
+        {
+          title: "Běží na vaší vlastní infrastruktuře",
+          description: "Server MCP běží on-premise — vaše data neopouštějí vaše prostředí.",
+        },
+        {
+          title: "Export citací a bibliografií",
+          description: "Generování seznamů publikací v požadovaném formátu.",
+        },
+      ],
     },
     contact: {
       title: "Kontaktujte nás",
@@ -491,10 +628,38 @@ export const translations: Record<string, any> = {
         title: "Optimalizácia servera",
         description: "Optimalizujte svoju serverovú infraštruktúru pre lepší výkon, spoľahlivosť a škálovateľnosť.",
       },
-      more: {
-        title: "A mnoho ďalšieho",
-        description: "Vlastný vývoj, riešenie problémov, školenia a priebežná podpora pre všetky vaše potreby DSpace.",
+      ai: {
+        title: "Prepojenie s umelou inteligenciou",
+        description:
+          "Umožňujem asistentom AI komunikovať s vaším repozitárom — nastavím prepojenie jazykového modelu s API DSpace cez server MCP.",
       },
+    },
+    aiConnection: {
+      title: "Prepojenie repozitára s umelou inteligenciou",
+      intro:
+        "Váš repozitár DSpace ukrýva obrovské množstvo znalostí a moderné jazykové modely s nimi dokážu komunikovať. Pomocou servera MCP prepájam umelú inteligenciu — Claude, ChatGPT a ďalšie — priamo s API DSpace, bezpečne a iba na čítanie. Váš repozitár sa stáva partnerom na rozhovor, ktorý dokáže prehľadávať, zhŕňať a analyzovať vlastný obsah. Čo vám to prináša v praxi:",
+      items: [
+        {
+          title: "Vyhľadávanie bežným jazykom",
+          description: "Spýtate sa «nájdi práce o…» a asistent prehľadá celý váš repozitár.",
+        },
+        {
+          title: "Konverzácia s obsahom PDF",
+          description: "Asistent číta a zhŕňa plný text uložených publikácií.",
+        },
+        {
+          title: "Štatistiky na vyžiadanie",
+          description: "«Koľko záznamov pribudlo tento rok?», «ktoré zbierky rastú najrýchlejšie?».",
+        },
+        {
+          title: "Beží na vašej vlastnej infraštruktúre",
+          description: "Server MCP beží on-premise — vaše dáta neopúšťajú vaše prostredie.",
+        },
+        {
+          title: "Export citácií a bibliografií",
+          description: "Generovanie zoznamov publikácií v požadovanom formáte.",
+        },
+      ],
     },
     contact: {
       title: "Kontaktujte nás",
@@ -582,11 +747,38 @@ export const translations: Record<string, any> = {
         description:
           "Оптимізуйте вашу серверну інфраструктуру для кращої продуктивності, надійності та масштабованості.",
       },
-      more: {
-        title: "І багато іншого",
+      ai: {
+        title: "З'єднання зі штучним інтелектом",
         description:
-          "Власна розробка, усунення несправностей, навчання та постійна підтримка для всіх ваших потреб DSpace.",
+          "Даю змогу асистентам ШІ спілкуватися з вашим репозиторієм — налаштовую з'єднання мовної моделі з API DSpace через сервер MCP.",
       },
+    },
+    aiConnection: {
+      title: "Підключення репозиторію до штучного інтелекту",
+      intro:
+        "Ваш репозиторій DSpace зберігає величезні знання, і сучасні мовні моделі здатні з ними спілкуватися. За допомогою сервера MCP я підключаю штучний інтелект — Claude, ChatGPT та інші — безпосередньо до API DSpace, безпечно й лише для читання. Ваш репозиторій стає співрозмовником, який може шукати, узагальнювати та аналізувати власний вміст. Ось що це дає на практиці:",
+      items: [
+        {
+          title: "Пошук звичайною мовою",
+          description: "Ви запитуєте «знайди праці про…», а асистент шукає в усьому репозиторії.",
+        },
+        {
+          title: "Розмова зі змістом PDF",
+          description: "Асистент читає й узагальнює повний текст розміщених публікацій.",
+        },
+        {
+          title: "Статистика на вимогу",
+          description: "«Скільки позицій додано цього року?», «які колекції зростають найшвидше?».",
+        },
+        {
+          title: "Працює на вашій власній інфраструктурі",
+          description: "Сервер MCP працює локально — ваші дані не залишають вашого середовища.",
+        },
+        {
+          title: "Експорт цитувань і бібліографії",
+          description: "Генерування списків публікацій у потрібному форматі.",
+        },
+      ],
     },
     contact: {
       title: "Зв'язатися",
@@ -674,11 +866,38 @@ export const translations: Record<string, any> = {
         title: "Servera optimizācija",
         description: "Optimizējiet savu servera infrastruktūru labākai veiktspējai, uzticamībai un mērogojamībai.",
       },
-      more: {
-        title: "Un daudz kas cits",
+      ai: {
+        title: "Savienojums ar mākslīgo intelektu",
         description:
-          "Pielāgota izstrāde, problēmu novēršana, apmācība un pastāvīga atbalsts visām jūsu DSpace vajadzībām.",
+          "Es ļauju MI asistentiem sarunāties ar jūsu krātuvi — iestatu valodas modeļa savienojumu ar DSpace API caur MCP serveri.",
       },
+    },
+    aiConnection: {
+      title: "Krātuves savienošana ar mākslīgo intelektu",
+      intro:
+        "Jūsu DSpace krātuve glabā milzīgas zināšanas, un mūsdienu valodas modeļi spēj ar tām sarunāties. Ar MCP servera palīdzību es savienoju mākslīgo intelektu — Claude, ChatGPT un citus — tieši ar DSpace API, droši un tikai lasīšanas režīmā. Jūsu krātuve kļūst par sarunu biedru, kas var meklēt, apkopot un analizēt savu saturu. Lūk, ko tas sniedz praksē:",
+      items: [
+        {
+          title: "Meklēšana ikdienas valodā",
+          description: "Jūs jautājat «atrodi darbus par…», un asistents pārmeklē visu krātuvi.",
+        },
+        {
+          title: "Saruna ar PDF saturu",
+          description: "Asistents lasa un apkopo deponēto publikāciju pilno tekstu.",
+        },
+        {
+          title: "Statistika pēc pieprasījuma",
+          description: "«Cik vienību pievienots šogad?», «kuras kolekcijas aug visātrāk?».",
+        },
+        {
+          title: "Darbojas jūsu pašu infrastruktūrā",
+          description: "MCP serveris darbojas uz vietas — jūsu dati neatstāj jūsu vidi.",
+        },
+        {
+          title: "Citātu un bibliogrāfiju eksports",
+          description: "Publikāciju sarakstu ģenerēšana vēlamajā formātā.",
+        },
+      ],
     },
     contact: {
       title: "Sazināties",
@@ -767,11 +986,38 @@ export const translations: Record<string, any> = {
         description:
           "Optimice su infraestructura de servidor para un mejor rendimiento, confiabilidad y escalabilidad.",
       },
-      more: {
-        title: "Y mucho más",
+      ai: {
+        title: "Conexión con la Inteligencia Artificial",
         description:
-          "Desarrollo personalizado, solución de problemas, capacitación y soporte continuo para todas sus necesidades de DSpace.",
+          "Permito que los asistentes de IA conversen con su repositorio — configuro la conexión de un modelo de lenguaje con la API de DSpace a través de un servidor MCP.",
       },
+    },
+    aiConnection: {
+      title: "Conectar su repositorio con la inteligencia artificial",
+      intro:
+        "Su repositorio DSpace guarda un enorme conocimiento, y los modelos de lenguaje modernos pueden conversar con él. Mediante un servidor MCP conecto la inteligencia artificial — Claude, ChatGPT y otros — directamente con la API de DSpace, de forma segura y solo de lectura. Su repositorio se convierte en un interlocutor capaz de buscar, resumir y analizar su propio contenido. Esto es lo que aporta en la práctica:",
+      items: [
+        {
+          title: "Búsqueda en lenguaje natural",
+          description: "Pregunta «encuentra trabajos sobre…» y el asistente busca en todo su repositorio.",
+        },
+        {
+          title: "Conversación con el contenido de los PDF",
+          description: "El asistente lee y resume el texto completo de las publicaciones depositadas.",
+        },
+        {
+          title: "Estadísticas a demanda",
+          description: "«¿Cuántos ítems se añadieron este año?», «¿qué colecciones crecen más rápido?»",
+        },
+        {
+          title: "Funciona en su propia infraestructura",
+          description: "El servidor MCP se ejecuta on-premise — sus datos no salen de su entorno.",
+        },
+        {
+          title: "Exportación de citas y bibliografías",
+          description: "Generación de listas de publicaciones en el formato que necesite.",
+        },
+      ],
     },
     contact: {
       title: "Contactar",
@@ -859,11 +1105,38 @@ export const translations: Record<string, any> = {
         title: "Otimização do servidor",
         description: "Otimize sua infraestrutura de servidor para melhor desempenho, confiabilidade e escalabilidade.",
       },
-      more: {
-        title: "E muito mais",
+      ai: {
+        title: "Ligação à Inteligência Artificial",
         description:
-          "Desenvolvimento personalizado, solução de problemas, treinamento e suporte contínuo para todas as suas necessidades DSpace.",
+          "Permito que os assistentes de IA conversem com o seu repositório — configuro a ligação de um modelo de linguagem à API do DSpace através de um servidor MCP.",
       },
+    },
+    aiConnection: {
+      title: "Ligar o seu repositório à inteligência artificial",
+      intro:
+        "O seu repositório DSpace guarda um enorme conhecimento, e os modelos de linguagem modernos conseguem conversar com ele. Através de um servidor MCP, ligo a inteligência artificial — Claude, ChatGPT e outros — diretamente à API do DSpace, de forma segura e apenas para leitura. O seu repositório torna-se um interlocutor capaz de pesquisar, resumir e analisar o seu próprio conteúdo. Eis o que isso traz na prática:",
+      items: [
+        {
+          title: "Pesquisa em linguagem natural",
+          description: "Pergunta «encontra trabalhos sobre…» e o assistente pesquisa em todo o seu repositório.",
+        },
+        {
+          title: "Conversa com o conteúdo dos PDF",
+          description: "O assistente lê e resume o texto integral das publicações depositadas.",
+        },
+        {
+          title: "Estatísticas a pedido",
+          description: "«Quantos itens foram adicionados este ano?», «que coleções crescem mais depressa?»",
+        },
+        {
+          title: "Funciona na sua própria infraestrutura",
+          description: "O servidor MCP é executado on-premise — os seus dados não saem do seu ambiente.",
+        },
+        {
+          title: "Exportação de citações e bibliografias",
+          description: "Geração de listas de publicações no formato pretendido.",
+        },
+      ],
     },
     contact: {
       title: "Entre em contato",
