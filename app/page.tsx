@@ -2,6 +2,7 @@ import { LanguageSwitcher } from "@/components/language-switcher"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
 import { AiConnectionSection } from "@/components/ai-connection-section"
+import { DataCompletionSection } from "@/components/data-completion-section"
 import { ExperienceSection } from "@/components/experience-section"
 import { AboutSection } from "@/components/about-section"
 import { PreparationSection } from "@/components/preparation-section"
@@ -22,6 +23,7 @@ export default function Home() {
       <HeroSection />
       <ServicesSection />
       <AiConnectionSection />
+      <DataCompletionSection />
       <ExperienceSection />
       <AboutSection />
       <PreparationSection />

@@ -39,6 +39,17 @@ export const translations: Record<string, any> = {
           "I let AI assistants talk to your repository — I set up a connection between a language model and the DSpace API through an MCP server.",
       },
     },
+    dataCompletion: {
+      title: "Filling Missing Data with AI",
+      intro:
+        "AI can do more than search your repository — it can enrich it with data that is missing. Working from full texts and existing metadata, I can help with:",
+      items: [
+        { title: "Summaries from full texts", description: "Language models draft abstracts based on the full text of deposited publications." },
+        { title: "Verifying summaries and completeness", description: "An LLM checks the accuracy of summaries and the completeness of record data." },
+        { title: "Cross-cutting repository reports", description: "Overviews and cross-cutting analyses covering your entire repository." },
+        { title: "Researcher profiles", description: "A researcher's profile built automatically from their body of work." },
+      ],
+    },
     aiConnection: {
       title: "Connecting Your Repository to AI",
       intro:
@@ -65,6 +76,10 @@ export const translations: Record<string, any> = {
           description: "Generate publication lists in the format you need.",
         },
       ],
+      reportTitle: "See it in action: an automated report",
+      reportText: "From a single prompt, the assistant queried a DSpace repository and produced this multi-page analytical report. The data has been anonymised.",
+      promptLabel: "Example prompt",
+      promptText: "Using the DSpace MCP server, prepare an interesting report about this repository as a PDF.",
     },
     contact: {
       title: "Get in Touch",
@@ -157,6 +172,17 @@ export const translations: Record<string, any> = {
           "Umożliwiam asystentom AI rozmowę z Twoim repozytorium — konfiguruję połączenie modelu językowego z API DSpace przez serwer MCP.",
       },
     },
+    dataCompletion: {
+      title: "Uzupełnianie brakujących danych przez AI",
+      intro:
+        "Sztuczna inteligencja potrafi nie tylko przeszukiwać repozytorium, ale też wzbogacać je o brakujące dane. Na bazie pełnych tekstów i istniejących metadanych pomagam w:",
+      items: [
+        { title: "Streszczenia z pełnych tekstów", description: "Modele językowe sporządzają streszczenia na podstawie pełnych tekstów zdeponowanych publikacji." },
+        { title: "Weryfikacja streszczeń i kompletności", description: "LLM weryfikuje poprawność streszczeń oraz kompletność danych w rekordach." },
+        { title: "Raporty przekrojowe", description: "Zestawienia i analizy przekrojowe na temat całego repozytorium." },
+        { title: "Sylwetka naukowca", description: "Profil badacza budowany automatycznie na podstawie jego dorobku." },
+      ],
+    },
     aiConnection: {
       title: "Podłączenie repozytorium do sztucznej inteligencji",
       intro:
@@ -183,6 +209,10 @@ export const translations: Record<string, any> = {
           description: "Generowanie list publikacji w wybranym formacie.",
         },
       ],
+      reportTitle: "Zobacz to w praktyce: automatyczny raport",
+      reportText: "Z jednego polecenia asystent odpytał repozytorium DSpace i przygotował ten wielostronicowy raport analityczny. Dane zostały zanonimizowane.",
+      promptLabel: "Przykładowy prompt",
+      promptText: "Korzystając z serwera MCP do DSpace, przygotuj interesujący raport o tym repozytorium w formie pliku PDF.",
     },
     contact: {
       title: "Skontaktuj się",
@@ -277,6 +307,17 @@ export const translations: Record<string, any> = {
           "Ich ermögliche KI-Assistenten das Gespräch mit Ihrem Repository — ich richte die Verbindung eines Sprachmodells mit der DSpace-API über einen MCP-Server ein.",
       },
     },
+    dataCompletion: {
+      title: "Fehlende Daten mit KI ergänzen",
+      intro:
+        "KI kann Ihr Repository nicht nur durchsuchen, sondern es auch um fehlende Daten anreichern. Auf Basis von Volltexten und vorhandenen Metadaten helfe ich bei:",
+      items: [
+        { title: "Zusammenfassungen aus Volltexten", description: "Sprachmodelle erstellen Abstracts auf Basis der Volltexte hinterlegter Publikationen." },
+        { title: "Prüfung von Zusammenfassungen und Vollständigkeit", description: "Ein LLM prüft die Richtigkeit der Zusammenfassungen und die Vollständigkeit der Datensätze." },
+        { title: "Übergreifende Repository-Berichte", description: "Übersichten und übergreifende Analysen über Ihr gesamtes Repository." },
+        { title: "Forscherprofile", description: "Ein Forscherprofil, das automatisch aus dem Werk der Person erstellt wird." },
+      ],
+    },
     aiConnection: {
       title: "Ihr Repository mit künstlicher Intelligenz verbinden",
       intro:
@@ -303,6 +344,10 @@ export const translations: Record<string, any> = {
           description: "Erstellung von Publikationslisten im gewünschten Format.",
         },
       ],
+      reportTitle: "So sieht es in der Praxis aus: ein automatischer Bericht",
+      reportText: "Aus einer einzigen Anweisung hat der Assistent ein DSpace-Repository abgefragt und diesen mehrseitigen Analysebericht erstellt. Die Daten wurden anonymisiert.",
+      promptLabel: "Beispiel-Prompt",
+      promptText: "Erstelle mit dem DSpace-MCP-Server einen interessanten Bericht über dieses Repository als PDF.",
     },
     contact: {
       title: "Kontakt aufnehmen",
@@ -397,6 +442,17 @@ export const translations: Record<string, any> = {
           "Je permets aux assistants IA de dialoguer avec votre dépôt — je configure la connexion d'un modèle de langage à l'API DSpace via un serveur MCP.",
       },
     },
+    dataCompletion: {
+      title: "Compléter les données manquantes grâce à l'IA",
+      intro:
+        "L'IA peut faire plus que rechercher dans votre dépôt : elle peut l'enrichir avec les données manquantes. À partir des textes intégraux et des métadonnées existantes, je vous aide à :",
+      items: [
+        { title: "Résumés à partir des textes intégraux", description: "Les modèles de langage rédigent des résumés à partir du texte intégral des publications déposées." },
+        { title: "Vérification des résumés et de la complétude", description: "Un LLM contrôle l'exactitude des résumés et la complétude des données des notices." },
+        { title: "Rapports transversaux sur les dépôts", description: "Synthèses et analyses transversales sur l'ensemble de votre dépôt." },
+        { title: "Profils de chercheurs", description: "Le profil d'un chercheur construit automatiquement à partir de ses travaux." },
+      ],
+    },
     aiConnection: {
       title: "Connecter votre dépôt à l'intelligence artificielle",
       intro:
@@ -423,6 +479,10 @@ export const translations: Record<string, any> = {
           description: "Génération de listes de publications au format souhaité.",
         },
       ],
+      reportTitle: "En pratique : un rapport automatisé",
+      reportText: "À partir d'une seule instruction, l'assistant a interrogé un dépôt DSpace et produit ce rapport analytique de plusieurs pages. Les données ont été anonymisées.",
+      promptLabel: "Exemple d'invite",
+      promptText: "À l'aide du serveur MCP pour DSpace, préparez un rapport intéressant sur ce dépôt au format PDF.",
     },
     contact: {
       title: "Nous contacter",
@@ -516,6 +576,17 @@ export const translations: Record<string, any> = {
           "Umožňuji asistentům AI komunikovat s vaším repozitářem — nastavím propojení jazykového modelu s API DSpace přes server MCP.",
       },
     },
+    dataCompletion: {
+      title: "Doplňování chybějících dat pomocí AI",
+      intro:
+        "AI dokáže váš repozitář nejen prohledávat, ale také jej obohatit o chybějící data. Na základě plných textů a stávajících metadat pomáhám s:",
+      items: [
+        { title: "Souhrny z plných textů", description: "Jazykové modely vytvářejí abstrakty na základě plných textů uložených publikací." },
+        { title: "Ověření souhrnů a úplnosti", description: "LLM kontroluje správnost souhrnů a úplnost dat v záznamech." },
+        { title: "Přehledové reporty o repozitáři", description: "Přehledy a průřezové analýzy celého vašeho repozitáře." },
+        { title: "Profil vědce", description: "Profil vědce sestavený automaticky na základě jeho díla." },
+      ],
+    },
     aiConnection: {
       title: "Propojení repozitáře s umělou inteligencí",
       intro:
@@ -542,6 +613,10 @@ export const translations: Record<string, any> = {
           description: "Generování seznamů publikací v požadovaném formátu.",
         },
       ],
+      reportTitle: "Podívejte se v praxi: automatický report",
+      reportText: "Z jediného pokynu asistent dotázal repozitář DSpace a vytvořil tento vícestránkový analytický report. Data byla anonymizována.",
+      promptLabel: "Ukázkový prompt",
+      promptText: "Pomocí serveru MCP pro DSpace připrav zajímavý report o tomto repozitáři ve formátu PDF.",
     },
     contact: {
       title: "Kontaktujte nás",
@@ -634,6 +709,17 @@ export const translations: Record<string, any> = {
           "Umožňujem asistentom AI komunikovať s vaším repozitárom — nastavím prepojenie jazykového modelu s API DSpace cez server MCP.",
       },
     },
+    dataCompletion: {
+      title: "Dopĺňanie chýbajúcich dát pomocou AI",
+      intro:
+        "AI dokáže váš repozitár nielen prehľadávať, ale aj obohatiť o chýbajúce dáta. Na základe plných textov a existujúcich metadát pomáham s:",
+      items: [
+        { title: "Súhrny z plných textov", description: "Jazykové modely vytvárajú abstrakty na základe plných textov uložených publikácií." },
+        { title: "Overenie súhrnov a úplnosti", description: "LLM kontroluje správnosť súhrnov a úplnosť dát v záznamoch." },
+        { title: "Prehľadové reporty o repozitári", description: "Prehľady a prierezové analýzy celého vášho repozitára." },
+        { title: "Profil vedca", description: "Profil vedca zostavený automaticky na základe jeho diela." },
+      ],
+    },
     aiConnection: {
       title: "Prepojenie repozitára s umelou inteligenciou",
       intro:
@@ -660,6 +746,10 @@ export const translations: Record<string, any> = {
           description: "Generovanie zoznamov publikácií v požadovanom formáte.",
         },
       ],
+      reportTitle: "Pozrite sa v praxi: automatický report",
+      reportText: "Z jediného pokynu asistent dopytal repozitár DSpace a vytvoril tento viacstranový analytický report. Údaje boli anonymizované.",
+      promptLabel: "Ukážkový prompt",
+      promptText: "Pomocou servera MCP pre DSpace priprav zaujímavý report o tomto repozitári vo formáte PDF.",
     },
     contact: {
       title: "Kontaktujte nás",
@@ -753,6 +843,17 @@ export const translations: Record<string, any> = {
           "Даю змогу асистентам ШІ спілкуватися з вашим репозиторієм — налаштовую з'єднання мовної моделі з API DSpace через сервер MCP.",
       },
     },
+    dataCompletion: {
+      title: "Доповнення відсутніх даних за допомогою ШІ",
+      intro:
+        "ШІ може не лише шукати у вашому репозиторії, а й збагачувати його відсутніми даними. На основі повних текстів та наявних метаданих я допомагаю з:",
+      items: [
+        { title: "Анотації на основі повних текстів", description: "Мовні моделі створюють анотації на основі повних текстів розміщених публікацій." },
+        { title: "Перевірка анотацій і повноти", description: "LLM перевіряє правильність анотацій та повноту даних у записах." },
+        { title: "Оглядові звіти про репозиторій", description: "Огляди та наскрізні аналізи всього вашого репозиторію." },
+        { title: "Профіль науковця", description: "Профіль науковця, побудований автоматично на основі його доробку." },
+      ],
+    },
     aiConnection: {
       title: "Підключення репозиторію до штучного інтелекту",
       intro:
@@ -779,6 +880,10 @@ export const translations: Record<string, any> = {
           description: "Генерування списків публікацій у потрібному форматі.",
         },
       ],
+      reportTitle: "Подивіться на практиці: автоматичний звіт",
+      reportText: "З одного запиту асистент звернувся до репозитарію DSpace і підготував цей багатосторінковий аналітичний звіт. Дані анонімізовано.",
+      promptLabel: "Приклад запиту",
+      promptText: "За допомогою сервера MCP для DSpace підготуй цікавий звіт про цей репозитарій у форматі PDF.",
     },
     contact: {
       title: "Зв'язатися",
@@ -872,6 +977,17 @@ export const translations: Record<string, any> = {
           "Es ļauju MI asistentiem sarunāties ar jūsu krātuvi — iestatu valodas modeļa savienojumu ar DSpace API caur MCP serveri.",
       },
     },
+    dataCompletion: {
+      title: "Trūkstošo datu papildināšana ar MI",
+      intro:
+        "MI var ne tikai pārmeklēt jūsu krātuvi, bet arī papildināt to ar trūkstošajiem datiem. Pamatojoties uz pilnajiem tekstiem un esošajiem metadatiem, es palīdzu ar:",
+      items: [
+        { title: "Kopsavilkumi no pilnajiem tekstiem", description: "Valodas modeļi veido kopsavilkumus, pamatojoties uz deponēto publikāciju pilnajiem tekstiem." },
+        { title: "Kopsavilkumu un pilnīguma pārbaude", description: "LLM pārbauda kopsavilkumu precizitāti un ierakstu datu pilnīgumu." },
+        { title: "Pārskati par visu krātuvi", description: "Pārskati un šķērsgriezuma analīzes par visu jūsu krātuvi." },
+        { title: "Zinātnieka profils", description: "Zinātnieka profils, kas automātiski izveidots no viņa veikuma." },
+      ],
+    },
     aiConnection: {
       title: "Krātuves savienošana ar mākslīgo intelektu",
       intro:
@@ -898,6 +1014,10 @@ export const translations: Record<string, any> = {
           description: "Publikāciju sarakstu ģenerēšana vēlamajā formātā.",
         },
       ],
+      reportTitle: "Skaties darbībā: automātisks pārskats",
+      reportText: "No viena norādījuma asistents vaicāja DSpace repozitoriju un sagatavoja šo daudzlapu analītisko pārskatu. Dati ir anonimizēti.",
+      promptLabel: "Piemēra uzvedne",
+      promptText: "Izmantojot DSpace MCP serveri, sagatavo interesantu pārskatu par šo repozitoriju PDF formātā.",
     },
     contact: {
       title: "Sazināties",
@@ -992,6 +1112,17 @@ export const translations: Record<string, any> = {
           "Permito que los asistentes de IA conversen con su repositorio — configuro la conexión de un modelo de lenguaje con la API de DSpace a través de un servidor MCP.",
       },
     },
+    dataCompletion: {
+      title: "Completar datos faltantes con IA",
+      intro:
+        "La IA puede hacer más que buscar en su repositorio: puede enriquecerlo con los datos que faltan. A partir de los textos completos y los metadatos existentes, le ayudo con:",
+      items: [
+        { title: "Resúmenes a partir de textos completos", description: "Los modelos de lenguaje redactan resúmenes a partir del texto completo de las publicaciones depositadas." },
+        { title: "Verificación de resúmenes y completitud", description: "Un LLM comprueba la exactitud de los resúmenes y la completitud de los datos de los registros." },
+        { title: "Informes transversales sobre el repositorio", description: "Panorámicas y análisis transversales de todo su repositorio." },
+        { title: "Perfiles de investigador", description: "El perfil de un investigador construido automáticamente a partir de su producción." },
+      ],
+    },
     aiConnection: {
       title: "Conectar su repositorio con la inteligencia artificial",
       intro:
@@ -1018,6 +1149,10 @@ export const translations: Record<string, any> = {
           description: "Generación de listas de publicaciones en el formato que necesite.",
         },
       ],
+      reportTitle: "Míralo en acción: un informe automatizado",
+      reportText: "A partir de una sola instrucción, el asistente consultó un repositorio DSpace y generó este informe analítico de varias páginas. Los datos han sido anonimizados.",
+      promptLabel: "Ejemplo de prompt",
+      promptText: "Con el servidor MCP para DSpace, prepara un informe interesante sobre este repositorio en formato PDF.",
     },
     contact: {
       title: "Contactar",
@@ -1111,6 +1246,17 @@ export const translations: Record<string, any> = {
           "Permito que os assistentes de IA conversem com o seu repositório — configuro a ligação de um modelo de linguagem à API do DSpace através de um servidor MCP.",
       },
     },
+    dataCompletion: {
+      title: "Preencher dados em falta com IA",
+      intro:
+        "A IA pode fazer mais do que pesquisar no seu repositório: pode enriquecê-lo com os dados em falta. A partir dos textos integrais e dos metadados existentes, ajudo-o com:",
+      items: [
+        { title: "Resumos a partir de textos integrais", description: "Os modelos de linguagem elaboram resumos a partir do texto integral das publicações depositadas." },
+        { title: "Verificação de resumos e completude", description: "Um LLM verifica a exatidão dos resumos e a completude dos dados dos registos." },
+        { title: "Relatórios transversais sobre o repositório", description: "Panorâmicas e análises transversais de todo o seu repositório." },
+        { title: "Perfis de investigador", description: "O perfil de um investigador construído automaticamente a partir da sua produção." },
+      ],
+    },
     aiConnection: {
       title: "Ligar o seu repositório à inteligência artificial",
       intro:
@@ -1137,6 +1283,10 @@ export const translations: Record<string, any> = {
           description: "Geração de listas de publicações no formato pretendido.",
         },
       ],
+      reportTitle: "Veja em ação: um relatório automatizado",
+      reportText: "A partir de uma única instrução, o assistente consultou um repositório DSpace e gerou este relatório analítico de várias páginas. Os dados foram anonimizados.",
+      promptLabel: "Exemplo de prompt",
+      promptText: "Usando o servidor MCP para DSpace, prepara um relatório interessante sobre este repositório em formato PDF.",
     },
     contact: {
       title: "Entre em contato",
