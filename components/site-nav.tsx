@@ -13,8 +13,8 @@ import { smoothScrollTo } from "@/lib/scroll-utils"
 const NAV_ITEMS: { key: string; ids: string[] }[] = [
   { key: "services", ids: ["services"] },
   { key: "connectAi", ids: ["ai-connection"] },
+  { key: "reports", ids: ["reports", "researcher-profile"] },
   { key: "dataCompletion", ids: ["data-completion"] },
-  { key: "reports", ids: ["researcher-profile", "reports"] },
   { key: "experience", ids: ["experience"] },
   { key: "about", ids: ["about"] },
   { key: "contact", ids: ["contact"] },
