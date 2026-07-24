@@ -23,9 +23,9 @@ export default function Home() {
       <HeroSection />
       <ServicesSection />
       <AiConnectionSection />
+      <ReportsSection />
       <DataCompletionSection />
       <ResearcherProfileSection />
-      <ReportsSection />
       <ExperienceSection />
       <AboutSection />
       <PreparationSection />
