@@ -138,6 +138,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 with improved translation scripts, simple citation export interface, and WCAG plugin.",
       mcpDescription:
         "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
+      mcpWriteDescription:
+        "dspace-mcp-write — the write-capable counterpart of dspace-mcp: an authenticated MCP server that lets an AI assistant deposit new items, upload files, edit metadata and create collections in a DSpace 7+ repository. Deposits are draft-first — nothing becomes public without an explicit submission step — and writing can be confined to selected collections.",
       bppDescription:
         "bpp-mcp & bpp-skill — an MCP server plus a companion Claude skill for the BPP API (a Polish scholarly-bibliography system). They expose BPP's read-only, anonymous API as typed tools, so Claude and other MCP clients can query any BPP instance in plain language.",
     },
@@ -308,6 +310,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 z ulepszonymi skryptami tłumaczącymi, interfejsem do prostego eksportu cytowań i pluginem WCAG.",
       mcpDescription:
         "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
+      mcpWriteDescription:
+        "dspace-mcp-write — piszący odpowiednik dspace-mcp: uwierzytelniony serwer MCP, dzięki któremu asystent AI deponuje nowe pozycje, wgrywa pliki, edytuje metadane i zakłada kolekcje w repozytorium DSpace 7+. Deponowanie zaczyna się od wersji roboczej — nic nie trafia do publicznego obiegu bez jawnego kroku zgłoszenia — a zapis można ograniczyć do wybranych kolekcji.",
       bppDescription:
         "bpp-mcp i bpp-skill — serwer MCP wraz ze skillem dla Claude do API BPP (Bibliografia Publikacji Pracowników). Udostępniają read-only, anonimowe API BPP jako typowane narzędzia, dzięki czemu Claude i inne klienty MCP odpytują dowolną instancję BPP w języku naturalnym.",
     },
@@ -480,6 +484,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 mit verbesserten Übersetzungsskripten, einfacher Zitierexport-Schnittstelle und WCAG-Plugin.",
       mcpDescription:
         "dspace-mcp — ein MCP-Server, mit dem KI-Assistenten jedes DSpace-7+-Repository in natürlicher Sprache abfragen können: Items suchen, Sammlungen durchstöbern, Statistiken zählen und PDF-Texte lesen. Konstruktionsbedingt schreibgeschützt: keine Zugangsdaten, ausschließlich GET-Anfragen.",
+      mcpWriteDescription:
+        "dspace-mcp-write — das schreibfähige Gegenstück zu dspace-mcp: ein authentifizierter MCP-Server, mit dem ein KI-Assistent neue Items einstellt, Dateien hochlädt, Metadaten bearbeitet und Sammlungen anlegt — in einem DSpace-7+-Repository. Einreichungen beginnen als Entwurf — nichts wird ohne einen ausdrücklichen Einreichungsschritt öffentlich — und Schreibzugriffe lassen sich auf ausgewählte Sammlungen beschränken.",
       bppDescription:
         "bpp-mcp und bpp-skill — ein MCP-Server samt begleitendem Claude-Skill für die BPP-API (ein polnisches System für wissenschaftliche Publikationsbibliografien). Sie stellen die schreibgeschützte, anonyme BPP-API als typisierte Werkzeuge bereit, sodass Claude und andere MCP-Clients jede BPP-Instanz in natürlicher Sprache abfragen können.",
     },
@@ -652,6 +658,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 avec scripts de traduction améliorés, interface simple d'export de citations et plugin WCAG.",
       mcpDescription:
         "dspace-mcp — un serveur MCP qui permet aux assistants IA d'interroger n'importe quel dépôt DSpace 7+ en langage naturel : recherche d'items, parcours des collections, statistiques et lecture du texte des PDF. En lecture seule par conception : aucun identifiant stocké, uniquement des requêtes GET.",
+      mcpWriteDescription:
+        "dspace-mcp-write — le pendant en écriture de dspace-mcp : un serveur MCP authentifié qui permet à un assistant IA de déposer de nouveaux items, téléverser des fichiers, modifier les métadonnées et créer des collections dans un dépôt DSpace 7+. Les dépôts commencent à l'état de brouillon — rien n'est publié sans une étape de soumission explicite — et l'écriture peut être limitée à certaines collections.",
       bppDescription:
         "bpp-mcp et bpp-skill — un serveur MCP accompagné d'un skill Claude pour l'API BPP (un système polonais de bibliographie scientifique). Ils exposent l'API BPP en lecture seule et anonyme sous forme d'outils typés, permettant à Claude et à d'autres clients MCP d'interroger n'importe quelle instance BPP en langage naturel.",
     },
@@ -823,6 +831,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 s vylepšenými překladovými skripty, jednoduchým rozhraním pro export citací a pluginem WCAG.",
       mcpDescription:
         "dspace-mcp — MCP server, který umožňuje AI asistentům dotazovat se na libovolný repozitář DSpace 7+ běžným jazykem: vyhledávání záznamů, procházení kolekcí, statistiky a čtení textu PDF. Pouze pro čtení už ze své podstaty: neuchovává žádné přihlašovací údaje a posílá výhradně požadavky GET.",
+      mcpWriteDescription:
+        "dspace-mcp-write — zapisující protějšek dspace-mcp: ověřený MCP server, s nímž AI asistent vkládá nové záznamy, nahrává soubory, upravuje metadata a zakládá kolekce v repozitáři DSpace 7+. Vklad začíná jako koncept — nic se nezveřejní bez výslovného kroku odeslání — a zápis lze omezit na vybrané kolekce.",
       bppDescription:
         "bpp-mcp a bpp-skill — MCP server spolu se skillem pro Claude k API BPP (polský systém bibliografie vědeckých publikací). Zpřístupňují read-only, anonymní API BPP jako typované nástroje, takže Claude i další MCP klienti dotazují libovolnou instanci BPP přirozeným jazykem.",
     },
@@ -993,6 +1003,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 s vylepšenými prekladovými skriptami, jednoduchým rozhraním pre export citácií a pluginom WCAG.",
       mcpDescription:
         "dspace-mcp — MCP server, ktorý umožňuje AI asistentom dopytovať sa na ľubovoľný repozitár DSpace 7+ bežným jazykom: vyhľadávanie záznamov, prehliadanie kolekcií, štatistiky a čítanie textu PDF. Iba na čítanie už zo svojej podstaty: neuchováva žiadne prihlasovacie údaje a posiela výhradne požiadavky GET.",
+      mcpWriteDescription:
+        "dspace-mcp-write — zapisujúci náprotivok dspace-mcp: overený MCP server, s ktorým AI asistent vkladá nové záznamy, nahráva súbory, upravuje metadáta a zakladá kolekcie v repozitári DSpace 7+. Vklad začína ako koncept — nič sa nezverejní bez výslovného kroku odoslania — a zápis možno obmedziť na vybrané kolekcie.",
       bppDescription:
         "bpp-mcp a bpp-skill — MCP server spolu so skillom pre Claude k API BPP (poľský systém bibliografie vedeckých publikácií). Sprístupňujú read-only, anonymné API BPP ako typované nástroje, takže Claude aj ďalší MCP klienti dopytujú ľubovoľnú inštanciu BPP prirodzeným jazykom.",
     },
@@ -1164,6 +1176,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 з покращеними скриптами перекладу, простим інтерфейсом експорту цитувань та плагіном WCAG.",
       mcpDescription:
         "dspace-mcp — MCP-сервер, який дозволяє ШІ-асистентам звертатися до будь-якого репозитарію DSpace 7+ звичайною мовою: пошук записів, перегляд колекцій, статистика та читання тексту PDF. Лише для читання за самою будовою: не зберігає жодних облікових даних і надсилає виключно GET-запити.",
+      mcpWriteDescription:
+        "dspace-mcp-write — записувальний відповідник dspace-mcp: автентифікований MCP-сервер, за допомогою якого ШІ-асистент депонує нові записи, завантажує файли, редагує метадані та створює колекції в репозитарії DSpace 7+. Депонування починається з чернетки — ніщо не стає публічним без явного кроку подання — а запис можна обмежити вибраними колекціями.",
       bppDescription:
         "bpp-mcp і bpp-skill — MCP-сервер разом зі скілом для Claude до API BPP (польська система бібліографії наукових публікацій). Вони надають read-only, анонімне API BPP як типізовані інструменти, тож Claude та інші MCP-клієнти звертаються до будь-якого екземпляра BPP природною мовою.",
     },
@@ -1335,6 +1349,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 ar uzlabotiem tulkošanas skriptiem, vienkāršu citātu eksporta saskarni un WCAG spraudni.",
       mcpDescription:
         "dspace-mcp — MCP serveris, kas ļauj MI asistentiem vaicāt jebkuram DSpace 7+ repozitorijam ikdienas valodā: meklēt vienumus, pārlūkot kolekcijas, iegūt statistiku un lasīt PDF tekstu. Pēc uzbūves tikai lasāms: neglabā nekādus piekļuves datus un sūta tikai GET pieprasījumus.",
+      mcpWriteDescription:
+        "dspace-mcp-write — dspace-mcp rakstīšanas papildinājums: autentificēts MCP serveris, ar kuru MI asistents var deponēt jaunus vienumus, augšupielādēt failus, rediģēt metadatus un veidot kolekcijas DSpace 7+ repozitorijā. Deponēšana sākas ar melnrakstu — nekas nekļūst publisks bez skaidra iesniegšanas soļa — un rakstīšanu var ierobežot līdz izvēlētām kolekcijām.",
       bppDescription:
         "bpp-mcp un bpp-skill — MCP serveris kopā ar Claude prasmi (skill) BPP API (poļu zinātnisko publikāciju bibliogrāfijas sistēma). Tie atklāj tikai lasāmo, anonīmo BPP API kā tipizētus rīkus, tāpēc Claude un citi MCP klienti var vaicāt jebkuru BPP instanci dabiskā valodā.",
     },
@@ -1507,6 +1523,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 con scripts de traducción mejorados, interfaz de exportación de citas simple y plugin WCAG.",
       mcpDescription:
         "dspace-mcp — un servidor MCP que permite a los asistentes de IA consultar cualquier repositorio DSpace 7+ en lenguaje natural: buscar ítems, explorar colecciones, obtener estadísticas y leer el texto de los PDF. Solo lectura por diseño: no guarda credenciales y únicamente emite peticiones GET.",
+      mcpWriteDescription:
+        "dspace-mcp-write — la contraparte de escritura de dspace-mcp: un servidor MCP autenticado que permite a un asistente de IA depositar nuevos ítems, subir archivos, editar metadatos y crear colecciones en un repositorio DSpace 7+. Los depósitos empiezan como borrador —nada se publica sin un paso de envío explícito— y la escritura puede limitarse a colecciones concretas.",
       bppDescription:
         "bpp-mcp y bpp-skill — un servidor MCP junto con un skill para Claude para la API de BPP (un sistema polaco de bibliografía científica). Exponen la API de BPP, de solo lectura y anónima, como herramientas tipadas, de modo que Claude y otros clientes MCP pueden consultar cualquier instancia de BPP en lenguaje natural.",
     },
@@ -1678,6 +1696,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 com scripts de tradução aprimorados, interface de exportação de citações simples e plugin WCAG.",
       mcpDescription:
         "dspace-mcp — um servidor MCP que permite a assistentes de IA consultar qualquer repositório DSpace 7+ em linguagem natural: pesquisar itens, navegar por coleções, obter estatísticas e ler o texto dos PDF. Somente leitura por concepção: não guarda credenciais e emite apenas pedidos GET.",
+      mcpWriteDescription:
+        "dspace-mcp-write — a contraparte de escrita do dspace-mcp: um servidor MCP autenticado que permite a um assistente de IA depositar novos itens, carregar ficheiros, editar metadados e criar coleções num repositório DSpace 7+. Os depósitos começam como rascunho — nada é publicado sem um passo de submissão explícito — e a escrita pode ser limitada a coleções específicas.",
       bppDescription:
         "bpp-mcp e bpp-skill — um servidor MCP juntamente com um skill para o Claude para a API do BPP (um sistema polaco de bibliografia científica). Expõem a API do BPP, apenas de leitura e anónima, como ferramentas tipadas, permitindo que o Claude e outros clientes MCP consultem qualquer instância do BPP em linguagem natural.",
     },

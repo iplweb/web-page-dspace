@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
-import { Github, ExternalLink, Package, Library } from "lucide-react"
+import { Github, ExternalLink, Package, Library, Upload } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { ScrollAnimation } from "./scroll-animation"
 
@@ -61,8 +61,47 @@ export function ExperienceSection() {
             </Card>
           </ScrollAnimation>
 
-          {/* Second repository - Ansible installer */}
+          {/* Second repository - MCP write server */}
           <ScrollAnimation animation="slide-right" delay={200}>
+            <Card className="border-2 hover:border-rose-500 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover-lift group overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-rose-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <CardContent className="p-8 relative">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 mt-1">
+                    <Upload className="w-8 h-8 text-rose-600 group-hover:animate-pulse" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-lg leading-relaxed mb-6 group-hover:text-foreground/90 transition-colors">{t.mcpWriteDescription}</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="https://pypi.org/project/dspace-mcp-write/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-rose-700 to-rose-900 text-white rounded-lg hover:from-rose-800 hover:to-black transition-all duration-500 shadow-lg hover:shadow-2xl hover:scale-105 group/btn"
+                      >
+                        <Package className="w-5 h-5 group-hover/btn:rotate-12 transition-transform" />
+                        <span className="font-medium">pypi.org/project/dspace-mcp-write</span>
+                        <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                      </a>
+                      <a
+                        href="https://github.com/mpasternak/dspace-mcp-write"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-lg hover:from-gray-900 hover:to-black transition-all duration-500 shadow-lg hover:shadow-2xl hover:scale-105 group/btn2"
+                      >
+                        <Github className="w-5 h-5 group-hover/btn2:rotate-12 transition-transform" />
+                        <span className="font-medium">github.com/mpasternak/dspace-mcp-write</span>
+                        <ExternalLink className="w-4 h-4 group-hover/btn2:translate-x-1 group-hover/btn2:-translate-y-1 transition-transform" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </ScrollAnimation>
+
+          {/* Third repository - Ansible installer */}
+          <ScrollAnimation animation="slide-left" delay={300}>
             <Card className="border-2 hover:border-blue-500 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover-lift group overflow-hidden relative">
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <CardContent className="p-8 relative">
@@ -88,8 +127,8 @@ export function ExperienceSection() {
             </Card>
           </ScrollAnimation>
 
-          {/* Third repository - dspace-angular */}
-          <ScrollAnimation animation="slide-left" delay={300}>
+          {/* Fourth repository - dspace-angular */}
+          <ScrollAnimation animation="slide-right" delay={400}>
             <Card className="border-2 hover:border-purple-500 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover-lift group overflow-hidden relative">
               <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <CardContent className="p-8 relative">
@@ -115,8 +154,8 @@ export function ExperienceSection() {
             </Card>
           </ScrollAnimation>
 
-          {/* Fourth resource - BPP (bpp-mcp + bpp-skill) */}
-          <ScrollAnimation animation="slide-right" delay={400}>
+          {/* Fifth resource - BPP (bpp-mcp + bpp-skill) */}
+          <ScrollAnimation animation="slide-left" delay={500}>
             <Card className="border-2 hover:border-amber-500 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover-lift group overflow-hidden relative">
               <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <CardContent className="p-8 relative">
