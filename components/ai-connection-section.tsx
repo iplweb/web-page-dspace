@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
-import { Sparkles, Search, FileText, BarChart3, Server, FileDown, Terminal } from "lucide-react"
+import { Sparkles, Search, FileText, BarChart3, Server, FileDown, Terminal, ExternalLink } from "lucide-react"
 import { ScrollAnimation } from "./scroll-animation"
 
 // Icons matched positionally to aiConnection.items in /lib/translations.ts
@@ -68,7 +68,7 @@ export function AiConnectionSection() {
             </div>
 
             <a
-              href="/ai-report-en.pdf"
+              href="/ai-report-demo.html"
               target="_blank"
               rel="noopener noreferrer"
               className="block group"
@@ -85,10 +85,18 @@ export function AiConnectionSection() {
 
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               <a
-                href="/ai-report-pl.pdf"
+                href="/ai-report-demo.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-medium hover:bg-emerald-700 transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" /> {t.reportHtml}
+              </a>
+              <a
+                href="/ai-report-pl.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-500/40 text-emerald-700 font-medium hover:bg-emerald-500/10 transition-colors"
               >
                 <FileDown className="w-4 h-4" /> PDF · PL
               </a>

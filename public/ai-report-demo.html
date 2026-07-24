@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repozytorium Instytucjonalne Uniwersytetu Przykładowego — przegląd zasobu</title>
+
+<style>
+  :root {
+    color-scheme: light;
+    --plane: #f1f2f5;
+    --surface: #fbfbfd;
+    --surface-2: #f5f6f9;
+    --ink: #0f1318;
+    --ink-2: #4c535e;
+    --ink-3: #848b96;
+    --rule: #e1e4ea;
+    --rule-strong: #c9ced8;
+    --accent: #2a78d6;
+    --track: #e7e9ee;
+    --neutral-fill: #c1c7d2;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --o1: #86b6ef;
+    --o2: #5598e7;
+    --o3: #2a78d6;
+    --o4: #184f95;
+    --tip-bg: #14181e;
+    --tip-ink: #f4f6f9;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Hoefler Text", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --plane: #0b0d11;
+      --surface: #15181d;
+      --surface-2: #1b1f26;
+      --ink: #f2f4f8;
+      --ink-2: #b3bac5;
+      --ink-3: #7f8792;
+      --rule: #252a32;
+      --rule-strong: #343b46;
+      --accent: #3987e5;
+      --track: #22262e;
+      --neutral-fill: #3c434e;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --o1: #b7d3f6;
+      --o2: #6da7ec;
+      --o3: #2a78d6;
+      --o4: #184f95;
+      --tip-bg: #eceef2;
+      --tip-ink: #14181e;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --plane: #0b0d11;
+    --surface: #15181d;
+    --surface-2: #1b1f26;
+    --ink: #f2f4f8;
+    --ink-2: #b3bac5;
+    --ink-3: #7f8792;
+    --rule: #252a32;
+    --rule-strong: #343b46;
+    --accent: #3987e5;
+    --track: #22262e;
+    --neutral-fill: #3c434e;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --o1: #b7d3f6;
+    --o2: #6da7ec;
+    --o3: #2a78d6;
+    --o4: #184f95;
+    --tip-bg: #eceef2;
+    --tip-ink: #14181e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--plane);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 4rem) clamp(1.1rem, 4vw, 2.5rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5.2vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .standfirst {
+    font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+    color: var(--ink-2);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  .colophon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+
+  .colophon b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- sections ---------- */
+
+  section { display: flex; flex-direction: column; gap: 1.4rem; }
+
+  .sechead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .sechead .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .sechead .tally {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    text-align: right;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  p { margin: 0; max-width: 68ch; color: var(--ink-2); }
+  p.lede { color: var(--ink); }
+
+  .note {
+    font-size: 0.82rem;
+    color: var(--ink-3);
+    max-width: 72ch;
+  }
+
+  a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  /* ---------- cards ---------- */
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: clamp(1.1rem, 2.4vw, 1.65rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  /* ---------- stat band ---------- */
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 1.2rem 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .stat .val {
+    font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat .lab {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .stat .sub { font-size: 0.82rem; color: var(--ink-2); }
+
+  /* ---------- horizontal bar rows ---------- */
+
+  .rows { display: flex; flex-direction: column; gap: 0.55rem; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.2rem;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .row-label {
+    font-size: 0.855rem;
+    line-height: 1.35;
+    color: var(--ink);
+    min-width: 0;
+  }
+
+  .row-label .sec { display: block; color: var(--ink-3); font-size: 0.75rem; }
+
+  .track {
+    position: relative;
+    height: 15px;
+    background: var(--track);
+    border-radius: 4px;
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .fill {
+    height: 100%;
+    background: var(--s1);
+    border-radius: 4px;
+    transform-origin: left center;
+  }
+
+  .fill[data-seg="1"] { background: var(--s1); }
+  .fill[data-seg="2"] { background: var(--s2); }
+  .fill[data-seg="3"] { background: var(--s3); }
+  .fill[data-seg="4"] { background: var(--s4); }
+  .fill[data-seg="mute"] { background: var(--neutral-fill); }
+
+  .row-val {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    text-align: right;
+    color: var(--ink-2);
+  }
+
+  .hit { cursor: default; }
+  .hit:hover .fill, .hit:focus-visible .fill { filter: saturate(1.12) brightness(1.04); }
+
+  @media (max-width: 620px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) 4rem;
+      grid-template-areas: "lab val" "bar bar";
+      gap: 0.3rem 0.9rem;
+    }
+    .row-label { grid-area: lab; }
+    .row-val { grid-area: val; }
+    .track { grid-area: bar; }
+  }
+
+  /* ---------- yearly column chart ---------- */
+
+  .col-chart { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.55rem; }
+
+  .yaxis {
+    position: relative;
+    height: 232px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-3);
+  }
+
+  .yaxis span {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plot {
+    position: relative;
+    height: 232px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .gridline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cols {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(3px, 0.9vw, 10px);
+  }
+
+  .col { flex: 1; display: flex; align-items: flex-end; justify-content: center; height: 100%; position: relative; }
+
+  .bar {
+    width: 100%;
+    background: var(--s1);
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom center;
+  }
+
+  .col .peak {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .xaxis {
+    grid-column: 2;
+    display: flex;
+    gap: clamp(3px, 0.9vw, 10px);
+    padding-top: 0.45rem;
+  }
+
+  .xaxis span {
+    flex: 1;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- era bar ---------- */
+
+  .era-bar {
+    display: flex;
+    gap: 2px;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--track);
+  }
+
+  .era {
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4px;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .era[data-o="1"] { background: var(--o1); color: #0b1a2e; }
+  .era[data-o="2"] { background: var(--o2); color: #05152b; }
+  .era[data-o="3"] { background: var(--o3); }
+  .era[data-o="4"] { background: var(--o4); }
+
+  /* ---------- legend ---------- */
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.35rem;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex: none;
+  }
+
+  /* ---------- two-column split ---------- */
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .mini { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .mini-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.7rem;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .mini-row .lab { font-size: 0.84rem; }
+  .mini-row .num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+    text-align: right;
+    color: var(--ink-2);
+  }
+
+  .mini-track {
+    display: block;
+    grid-column: 1 / -1;
+    height: 6px;
+    background: var(--track);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .mini-fill { display: block; height: 100%; border-radius: 3px; transform-origin: left center; }
+
+  /* ---------- table views ---------- */
+
+  details {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+  }
+
+  summary {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; }
+  details[open] summary::before { content: "− "; }
+  summary:hover { color: var(--ink); }
+
+  .table-wrap { overflow-x: auto; margin-top: 0.85rem; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.82rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 0.4rem 0.9rem 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+
+  td.n, th.n {
+    text-align: right;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    padding-right: 0;
+  }
+
+  /* ---------- item list ---------- */
+
+  .items { display: flex; flex-direction: column; }
+
+  .item {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.4rem 1.1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .item:last-child { border-bottom: none; }
+  .item:first-child { padding-top: 0; }
+
+  .item .date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.18rem;
+  }
+
+  .item .body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .item .ttl { font-size: 0.93rem; line-height: 1.4; }
+  .item .meta { font-size: 0.78rem; color: var(--ink-3); }
+  .item .meta b { font-weight: 500; color: var(--ink-2); }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 560px) {
+    .item { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---------- tooltip ---------- */
+
+  #tip {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -120%);
+    background: var(--tip-bg);
+    color: var(--tip-ink);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    max-width: 20rem;
+    white-space: pre-line;
+    transition: opacity 120ms ease;
+  }
+
+  #tip.on { opacity: 1; }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  footer p { font-size: 0.82rem; color: var(--ink-3); max-width: 74ch; }
+
+  /* ---------- reveal ---------- */
+
+  .fill, .bar, .mini-fill, .era { --grow: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal .fill, .reveal .mini-fill, .reveal .era { transform: scaleX(0); transition: transform 420ms cubic-bezier(.22,.7,.3,1); }
+    .reveal .bar { transform: scaleY(0); transition: transform 420ms cubic-bezier(.22,.7,.3,1); }
+    .reveal.shown .fill, .reveal.shown .mini-fill, .reveal.shown .era { transform: scaleX(1); }
+    .reveal.shown .bar { transform: scaleY(1); }
+  }
+</style>
+
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="kicker">Raport analityczny · DSpace 7.6.5 · repozytorium.example.edu.pl</div>
+    <h1>Repozytorium Instytucjonalne Uniwersytetu Przykładowego:<br><em>anatomia zasobu</em></h1>
+    <p class="standfirst">8 698 pozycji w 496 kolekcjach. Prawie sześć na dziesięć zdeponowano po 2020 roku, a niemal dwie trzecie zasobu to nie dorobek wydziałów, lecz zdigitalizowane roczniki czasopism naukowych. Poniżej przekrój przez skalę, strukturę, autorów, tematykę i dostępność.</p>
+    <div class="colophon">
+      <span>Źródło: <b>publiczne API DSpace</b></span>
+      <span>Pobrano: <b>22 lipca 2026</b></span>
+      <span>Pozycje: <b>8 698</b></span>
+      <span>Kolekcje: <b>496</b></span>
+      <span>Społeczności: <b>54</b></span>
+    </div>
+  </header>
+
+  <!-- ============ SKALA ============ -->
+  <section id="skala">
+    <div class="sechead">
+      <span class="eyebrow">Skala</span>
+      <span class="tally">stan na 22.07.2026</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="lab">Pozycji</span>
+        <span class="val">8 698</span>
+        <span class="sub">rekordów w całym repozytorium</span>
+      </div>
+      <div class="stat">
+        <span class="lab">Z plikiem</span>
+        <span class="val">99,9%</span>
+        <span class="sub">8 690 pozycji ma załączoną treść; bez pliku jest 8</span>
+      </div>
+      <div class="stat">
+        <span class="lab">Po 2020 r.</span>
+        <span class="val">58,5%</span>
+        <span class="sub">5 092 pozycje z lat 2020–2026</span>
+      </div>
+      <div class="stat">
+        <span class="lab">Szczyt roczny</span>
+        <span class="val">1 004</span>
+        <span class="sub">rok 2022 — najwięcej w historii zasobu</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Rozkład zasobu według epoki wydania</h3>
+      <div class="era-bar reveal" id="eras">
+        <div class="era" data-o="1" style="width:0.09%" tabindex="0" data-tip="1970–1979&#10;8 pozycji · 0,09% zasobu"></div>
+        <div class="era" data-o="2" style="width:0.84%" tabindex="0" data-tip="1980–1999&#10;73 pozycje · 0,8% zasobu"></div>
+        <div class="era" data-o="3" style="width:40.53%" tabindex="0" data-tip="2000–2019&#10;3 525 pozycji · 40,5% zasobu">3 525</div>
+        <div class="era" data-o="4" style="width:58.54%" tabindex="0" data-tip="2020–2026&#10;5 092 pozycje · 58,5% zasobu">5 092</div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--o1)"></i>1970–1979 · 8</span>
+        <span><i class="swatch" style="background:var(--o2)"></i>1980–1999 · 73</span>
+        <span><i class="swatch" style="background:var(--o3)"></i>2000–2019 · 3 525</span>
+        <span><i class="swatch" style="background:var(--o4)"></i>2020–2026 · 5 092</span>
+      </div>
+      <p class="note">Przedziały mają różną długość — to gotowe kubełki faceta <code>dateIssued</code> w API. Dwa najstarsze pasma odpowiadają ułamkowi procenta i są rysowane w minimalnej szerokości 4 px, żeby w ogóle były widoczne.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRZYROST ============ -->
+  <section id="przyrost">
+    <div class="sechead">
+      <span class="eyebrow">Przyrost roczny</span>
+      <span class="tally">2015–2026 · wg roku wydania</span>
+    </div>
+    <h2>Dekada wzrostu, po której przyszło plateau</h2>
+    <p class="lede">Między 2015 a 2022 rokiem roczny dopływ potroił się — z 330 do 1 004 pozycji. Od 2023 liczba ustabilizowała się w okolicach 750–780 rocznie. To nie regres, tylko wyczerpanie się jednorazowej fali retrospektywnej digitalizacji czasopism.</p>
+
+    <div class="card">
+      <div class="col-chart reveal" id="years">
+        <div class="yaxis" aria-hidden="true">
+          <span style="bottom:95.2%">1 000</span>
+          <span style="bottom:71.4%">750</span>
+          <span style="bottom:47.6%">500</span>
+          <span style="bottom:23.8%">250</span>
+          <span style="bottom:0%">0</span>
+        </div>
+        <div class="plot">
+          <div class="gridline" style="bottom:95.2%"></div>
+          <div class="gridline" style="bottom:71.4%"></div>
+          <div class="gridline" style="bottom:47.6%"></div>
+          <div class="gridline" style="bottom:23.8%"></div>
+          <div class="cols">
+            <div class="col hit" tabindex="0" data-tip="2015 · 330 pozycji"><div class="bar" style="height:31.4%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2016 · 333 pozycje"><div class="bar" style="height:31.7%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2017 · 379 pozycji"><div class="bar" style="height:36.1%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2018 · 540 pozycji"><div class="bar" style="height:51.4%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2019 · 700 pozycji"><div class="bar" style="height:66.7%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2020 · 720 pozycji"><div class="bar" style="height:68.6%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2021 · 891 pozycji"><div class="bar" style="height:84.9%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2022 · 1 004 pozycje — rekord"><span class="peak" style="bottom:97%">1 004</span><div class="bar" style="height:95.6%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2023 · 778 pozycji"><div class="bar" style="height:74.1%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2024 · 765 pozycji"><div class="bar" style="height:72.9%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2025 · 751 pozycji"><div class="bar" style="height:71.5%"></div></div>
+            <div class="col hit" tabindex="0" data-tip="2026 · 183 pozycje&#10;rok niepełny — dane do 14.07.2026"><span class="peak" style="bottom:19%">183</span><div class="bar" style="height:17.4%"></div></div>
+          </div>
+        </div>
+        <div class="xaxis" aria-hidden="true">
+          <span>’15</span><span>’16</span><span>’17</span><span>’18</span><span>’19</span><span>’20</span>
+          <span>’21</span><span>’22</span><span>’23</span><span>’24</span><span>’25</span><span>’26*</span>
+        </div>
+      </div>
+      <p class="note">* 2026 to rok niepełny — najnowsza pozycja w zasobie nosi datę 14 lipca 2026. Wcześniejsze lata: 2000–2004 razem 89 pozycji, 2005–2009 — 253, 2010–2014 — 901.</p>
+      <details>
+        <summary>Tabela</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rok</th><th class="n">Pozycji</th><th class="n">Zmiana r/r</th></tr></thead>
+            <tbody>
+              <tr><td>2015</td><td class="n">330</td><td class="n">—</td></tr>
+              <tr><td>2016</td><td class="n">333</td><td class="n">+0,9%</td></tr>
+              <tr><td>2017</td><td class="n">379</td><td class="n">+13,8%</td></tr>
+              <tr><td>2018</td><td class="n">540</td><td class="n">+42,5%</td></tr>
+              <tr><td>2019</td><td class="n">700</td><td class="n">+29,6%</td></tr>
+              <tr><td>2020</td><td class="n">720</td><td class="n">+2,9%</td></tr>
+              <tr><td>2021</td><td class="n">891</td><td class="n">+23,8%</td></tr>
+              <tr><td>2022</td><td class="n">1 004</td><td class="n">+12,7%</td></tr>
+              <tr><td>2023</td><td class="n">778</td><td class="n">−22,5%</td></tr>
+              <tr><td>2024</td><td class="n">765</td><td class="n">−1,7%</td></tr>
+              <tr><td>2025</td><td class="n">751</td><td class="n">−1,8%</td></tr>
+              <tr><td>2026*</td><td class="n">183</td><td class="n">rok niepełny</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ STRUKTURA ============ -->
+  <section id="struktura">
+    <div class="sechead">
+      <span class="eyebrow">Struktura</span>
+      <span class="tally">14 społeczności najwyższego poziomu</span>
+    </div>
+    <h2>Repozytorium to w dwóch trzecich archiwum czasopism</h2>
+    <p class="lede">Społeczność „Czasopisma naukowe Uczelni” gromadzi 5 457 pozycji — więcej niż wszystkie sześć wydziałów razem wziętych (3 892). Każdy tom każdego rocznika ma tu własną kolekcję; stąd 496 kolekcji przy 54 społecznościach.</p>
+
+    <div class="card">
+      <div class="rows reveal" id="comms">
+        <div class="row hit" tabindex="0" data-tip="Czasopisma naukowe Uczelni&#10;5 457 pozycji · 62,7% zasobu">
+          <div class="row-label">Czasopisma naukowe Uczelni</div>
+          <div class="track"><div class="fill" style="width:100%"></div></div>
+          <div class="row-val">5 457</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydział Nauk Humanistycznych&#10;1 423 pozycje · 16,4% zasobu">
+          <div class="row-label">Wydział Nauk Humanistycznych</div>
+          <div class="track"><div class="fill" style="width:26.1%"></div></div>
+          <div class="row-val">1 423</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydział Nauk Społecznych&#10;1 378 pozycji · 15,8% zasobu">
+          <div class="row-label">Wydz. Nauk Społecznych</div>
+          <div class="track"><div class="fill" style="width:25.3%"></div></div>
+          <div class="row-val">1 378</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydział Filologiczny&#10;915 pozycji · 10,5% zasobu">
+          <div class="row-label">Wydział Filologiczny</div>
+          <div class="track"><div class="fill" style="width:16.8%"></div></div>
+          <div class="row-val">915</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydział Prawa i Administracji&#10;848 pozycji · 9,8% zasobu">
+          <div class="row-label">Wydz. Prawa i Administracji</div>
+          <div class="track"><div class="fill" style="width:15.5%"></div></div>
+          <div class="row-val">848</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Rozprawy doktorskie&#10;792 pozycje · 9,1% zasobu">
+          <div class="row-label">Rozprawy doktorskie</div>
+          <div class="track"><div class="fill" style="width:14.5%"></div></div>
+          <div class="row-val">792</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydział Nauk Ścisłych&#10;166 pozycji · 1,9% zasobu">
+          <div class="row-label">Wydział Nauk Ścisłych</div>
+          <div class="track"><div class="fill" style="width:3.0%"></div></div>
+          <div class="row-val">166</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydawnictwo Uczelni&#10;135 pozycji · 1,6% zasobu">
+          <div class="row-label">Wydawnictwo Uczelni</div>
+          <div class="track"><div class="fill" style="width:2.5%"></div></div>
+          <div class="row-val">135</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Kolekcje specjalne&#10;70 pozycji · 0,8% zasobu">
+          <div class="row-label">Kolekcje specjalne</div>
+          <div class="track"><div class="fill" style="width:1.28%;min-width:3px"></div></div>
+          <div class="row-val">70</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Wydział Nauk o Zdrowiu&#10;60 pozycji · 0,7% zasobu">
+          <div class="row-label">Wydział Nauk o Zdrowiu</div>
+          <div class="track"><div class="fill" style="width:1.1%;min-width:3px"></div></div>
+          <div class="row-val">60</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Biblioteka Uniwersytecka&#10;56 pozycji · 0,6% zasobu">
+          <div class="row-label">Biblioteka Uniwersytecka</div>
+          <div class="track"><div class="fill" style="width:1.03%;min-width:3px"></div></div>
+          <div class="row-val">56</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Projekty krajowe i międzynarodowe&#10;7 pozycji">
+          <div class="row-label">Projekty krajowe i międzynarodowe</div>
+          <div class="track"><div class="fill" style="width:0.13%;min-width:3px"></div></div>
+          <div class="row-val">7</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Szkoła Języka i Kultury Polskiej&#10;2 pozycje">
+          <div class="row-label">Szkoła Języka i Kultury Polskiej</div>
+          <div class="track"><div class="fill" style="width:0.04%;min-width:3px"></div></div>
+          <div class="row-val">2</div>
+        </div>
+        <div class="row hit" tabindex="0" data-tip="Edukacja osób z niepełnosprawnościami&#10;społeczność bez pozycji">
+          <div class="row-label">Edukacja osób z niepełnosprawnościami</div>
+          <div class="track"></div>
+          <div class="row-val">0</div>
+        </div>
+      </div>
+      <p class="note">Suma społeczności (11 309) przekracza liczbę pozycji w repozytorium (8 698), ponieważ jedna pozycja bywa przypisana do kilku kolekcji naraz — np. rozprawa doktorska figuruje i w zbiorze wydziałowym, i w społeczności „Rozprawy doktorskie”. Udziały procentowe liczone są względem 8 698.</p>
+    </div>
+  </section>
+
+  <!-- ============ WYDZIAŁY ============ -->
+  <section id="wydzialy">
+    <div class="sechead">
+      <span class="eyebrow">Wydziały</span>
+      <span class="tally">6 wydziałów × 7 typów kolekcji</span>
+    </div>
+    <h2>Wszędzie dominuje artykuł — poza jednym wyjątkiem</h2>
+    <p class="lede">Każdy wydział ma identyczny szkielet siedmiu kolekcji. W pięciu z sześciu artykuły to 43–70% dorobku. Wyróżnia się Wydział Nauk Społecznych: 368 książek i rozdziałów oraz 82 zbiory danych badawczych to najwięcej w całym repozytorium.</p>
+
+    <div class="card">
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--s1)"></i>Artykuły naukowe</span>
+        <span><i class="swatch" style="background:var(--s2)"></i>Książki i rozdziały</span>
+        <span><i class="swatch" style="background:var(--s3)"></i>Rozprawy doktorskie</span>
+        <span><i class="swatch" style="background:var(--s4)"></i>Pozostałe</span>
+      </div>
+      <div class="rows reveal" id="fac">
+        <div class="row">
+          <div class="row-label">Wydział Nauk Humanistycznych<span class="sec">1 007 · 165 · 268 · 9</span></div>
+          <div class="track">
+            <div class="fill" data-seg="1" style="width:69.5%" tabindex="0" data-tip="Nauki humanistyczne — artykuły naukowe&#10;1 007 pozycji · 69,5% dorobku wydziału"></div>
+            <div class="fill" data-seg="2" style="width:11.4%" tabindex="0" data-tip="Nauki humanistyczne — książki i rozdziały&#10;165 pozycji · 11,4%"></div>
+            <div class="fill" data-seg="3" style="width:18.5%" tabindex="0" data-tip="Nauki humanistyczne — rozprawy doktorskie&#10;268 pozycji · 18,5%"></div>
+            <div class="fill" data-seg="4" style="width:0.62%;min-width:3px" tabindex="0" data-tip="Nauki humanistyczne — pozostałe&#10;9 pozycji (dane, dydaktyka, konferencje)"></div>
+          </div>
+          <div class="row-val">1 449</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Nauki Społeczne<span class="sec">773 · 368 · 144 · 110</span></div>
+          <div class="track">
+            <div class="fill" data-seg="1" style="width:53.3%" tabindex="0" data-tip="WNS — artykuły naukowe&#10;773 pozycje · 55,4% dorobku wydziału"></div>
+            <div class="fill" data-seg="2" style="width:25.4%" tabindex="0" data-tip="WNS — książki i rozdziały&#10;368 pozycji · 26,4%"></div>
+            <div class="fill" data-seg="3" style="width:9.9%" tabindex="0" data-tip="WNS — rozprawy doktorskie&#10;144 pozycje · 10,3%"></div>
+            <div class="fill" data-seg="4" style="width:7.6%" tabindex="0" data-tip="WNS — pozostałe&#10;110 pozycji, w tym 82 zbiory danych badawczych"></div>
+          </div>
+          <div class="row-val">1 395</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Filologia<span class="sec">623 · 131 · 151 · 7</span></div>
+          <div class="track">
+            <div class="fill" data-seg="1" style="width:43.0%" tabindex="0" data-tip="WFil — artykuły naukowe&#10;623 pozycje · 68,3% dorobku wydziału"></div>
+            <div class="fill" data-seg="2" style="width:9.0%" tabindex="0" data-tip="WFil — książki i rozdziały&#10;131 pozycji · 14,4%"></div>
+            <div class="fill" data-seg="3" style="width:10.4%" tabindex="0" data-tip="WFil — rozprawy doktorskie&#10;151 pozycji · 16,6%"></div>
+            <div class="fill" data-seg="4" style="width:0.48%;min-width:3px" tabindex="0" data-tip="WFil — pozostałe&#10;7 pozycji"></div>
+          </div>
+          <div class="row-val">912</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Prawo i Administracja<span class="sec">636 · 74 · 142 · 4</span></div>
+          <div class="track">
+            <div class="fill" data-seg="1" style="width:43.9%" tabindex="0" data-tip="WPA — artykuły naukowe&#10;636 pozycji · 74,3% dorobku wydziału"></div>
+            <div class="fill" data-seg="2" style="width:5.1%" tabindex="0" data-tip="WPA — książki i rozdziały&#10;74 pozycje · 8,6%"></div>
+            <div class="fill" data-seg="3" style="width:9.8%" tabindex="0" data-tip="WPA — rozprawy doktorskie&#10;142 pozycje · 16,6%"></div>
+            <div class="fill" data-seg="4" style="width:0.28%;min-width:3px" tabindex="0" data-tip="WPA — pozostałe&#10;4 pozycje"></div>
+          </div>
+          <div class="row-val">856</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Nauki ścisłe<span class="sec">88 · 17 · 58 · 3</span></div>
+          <div class="track">
+            <div class="fill" data-seg="1" style="width:6.07%" tabindex="0" data-tip="Nauki ścisłe — artykuły naukowe&#10;88 pozycji · 53,0% dorobku wydziału"></div>
+            <div class="fill" data-seg="2" style="width:1.17%;min-width:3px" tabindex="0" data-tip="Nauki ścisłe — książki i rozdziały&#10;17 pozycji · 10,2%"></div>
+            <div class="fill" data-seg="3" style="width:4.0%" tabindex="0" data-tip="Nauki ścisłe — rozprawy doktorskie&#10;58 pozycji · 34,9%"></div>
+            <div class="fill" data-seg="4" style="width:0.21%;min-width:3px" tabindex="0" data-tip="Nauki ścisłe — pozostałe&#10;3 pozycje"></div>
+          </div>
+          <div class="row-val">166</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Nauki o zdrowiu<span class="sec">47 · 4 · 1 · 8</span></div>
+          <div class="track">
+            <div class="fill" data-seg="1" style="width:3.24%" tabindex="0" data-tip="Nauki o zdrowiu — artykuły naukowe&#10;47 pozycji · 78,3% dorobku wydziału"></div>
+            <div class="fill" data-seg="2" style="width:0.28%;min-width:3px" tabindex="0" data-tip="Nauki o zdrowiu — książki i rozdziały&#10;4 pozycje"></div>
+            <div class="fill" data-seg="3" style="width:0.07%;min-width:3px" tabindex="0" data-tip="Nauki o zdrowiu — rozprawy doktorskie&#10;1 pozycja"></div>
+            <div class="fill" data-seg="4" style="width:0.55%;min-width:3px" tabindex="0" data-tip="Nauki o zdrowiu — pozostałe&#10;8 pozycji"></div>
+          </div>
+          <div class="row-val">60</div>
+        </div>
+      </div>
+      <p class="note">Skala wspólna dla wszystkich wierszy (maksimum 1 449). Pod nazwą wydziału podano surowe liczby w kolejności legendy. „Pozostałe” obejmuje raporty i dane badawcze, materiały dydaktyczne, konferencyjne i niepublikowane.</p>
+      <details>
+        <summary>Tabela</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Wydział</th><th class="n">Artykuły</th><th class="n">Książki</th><th class="n">Rozprawy</th><th class="n">Raporty i dane</th><th class="n">Dydaktyczne</th><th class="n">Konferencyjne</th><th class="n">Niepublik.</th><th class="n">Razem</th></tr></thead>
+            <tbody>
+              <tr><td>Nauki humanistyczne</td><td class="n">1 007</td><td class="n">165</td><td class="n">268</td><td class="n">7</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">1 449</td></tr>
+              <tr><td>Nauki Społeczne</td><td class="n">773</td><td class="n">368</td><td class="n">144</td><td class="n">82</td><td class="n">24</td><td class="n">4</td><td class="n">0</td><td class="n">1 395</td></tr>
+              <tr><td>Filologia</td><td class="n">623</td><td class="n">131</td><td class="n">151</td><td class="n">2</td><td class="n">0</td><td class="n">1</td><td class="n">4</td><td class="n">912</td></tr>
+              <tr><td>Prawo i Administracja</td><td class="n">636</td><td class="n">74</td><td class="n">142</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">1</td><td class="n">856</td></tr>
+              <tr><td>Nauki ścisłe</td><td class="n">88</td><td class="n">17</td><td class="n">58</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">166</td></tr>
+              <tr><td>Nauki o zdrowiu</td><td class="n">47</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">0</td><td class="n">60</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ AUTORZY ============ -->
+  <section id="autorzy">
+    <div class="sechead">
+      <span class="eyebrow">Autorzy</span>
+      <span class="tally">15 najczęściej występujących nazwisk</span>
+    </div>
+    <h2>Trzy nazwiska ponad setką pozycji</h2>
+    <p class="lede">Na czele rankingu troje autorów przekracza setkę pozycji: Dorota Nowak (148), Ewa Kowalska (124) i Marek Wiśniewski (118). Poniżej setki różnice szybko się zacierają — od czwartego do piętnastego miejsca rozpiętość wynosi zaledwie 19 pozycji.</p>
+
+    <div class="card">
+      <div class="rows reveal" id="authors">
+        <div class="row hit" tabindex="0" data-tip="Nowak, Dorota&#10;148 pozycji"><div class="row-label">Nowak, Dorota</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="row-val">148</div></div>
+        <div class="row hit" tabindex="0" data-tip="Kowalska, Ewa&#10;124 pozycje"><div class="row-label">Kowalska, Ewa</div><div class="track"><div class="fill" style="width:83.8%"></div></div><div class="row-val">124</div></div>
+        <div class="row hit" tabindex="0" data-tip="Wiśniewski, Marek&#10;118 pozycji"><div class="row-label">Wiśniewski, Marek</div><div class="track"><div class="fill" style="width:79.7%"></div></div><div class="row-val">118</div></div>
+        <div class="row hit" tabindex="0" data-tip="Wójcik, Anna&#10;74 pozycje"><div class="row-label">Wójcik, Anna</div><div class="track"><div class="fill" style="width:50.0%"></div></div><div class="row-val">74</div></div>
+        <div class="row hit" tabindex="0" data-tip="Kamińska, Maria&#10;74 pozycje"><div class="row-label">Kamińska, Maria</div><div class="track"><div class="fill" style="width:50.0%"></div></div><div class="row-val">74</div></div>
+        <div class="row hit" tabindex="0" data-tip="Zieliński, Paweł&#10;71 pozycji"><div class="row-label">Zieliński, Paweł</div><div class="track"><div class="fill" style="width:48.0%"></div></div><div class="row-val">71</div></div>
+        <div class="row hit" tabindex="0" data-tip="Szymański, Robert&#10;71 pozycji"><div class="row-label">Szymański, Robert</div><div class="track"><div class="fill" style="width:48.0%"></div></div><div class="row-val">71</div></div>
+        <div class="row hit" tabindex="0" data-tip="Woźniak, Krzysztof&#10;63 pozycje"><div class="row-label">Woźniak, Krzysztof</div><div class="track"><div class="fill" style="width:42.6%"></div></div><div class="row-val">63</div></div>
+        <div class="row hit" tabindex="0" data-tip="Dąbrowska, Beata&#10;63 pozycje"><div class="row-label">Dąbrowska, Beata</div><div class="track"><div class="fill" style="width:42.6%"></div></div><div class="row-val">63</div></div>
+        <div class="row hit" tabindex="0" data-tip="Kozłowski, Andrzej&#10;62 pozycje"><div class="row-label">Kozłowski, Andrzej</div><div class="track"><div class="fill" style="width:41.9%"></div></div><div class="row-val">62</div></div>
+        <div class="row hit" tabindex="0" data-tip="Mazur, Adam&#10;60 pozycji"><div class="row-label">Mazur, Adam</div><div class="track"><div class="fill" style="width:40.5%"></div></div><div class="row-val">60</div></div>
+        <div class="row hit" tabindex="0" data-tip="Krawczyk, Jan&#10;60 pozycji"><div class="row-label">Krawczyk, Jan</div><div class="track"><div class="fill" style="width:40.5%"></div></div><div class="row-val">60</div></div>
+        <div class="row hit" tabindex="0" data-tip="Pawlak, Artur&#10;59 pozycji"><div class="row-label">Pawlak, Artur</div><div class="track"><div class="fill" style="width:39.9%"></div></div><div class="row-val">59</div></div>
+        <div class="row hit" tabindex="0" data-tip="Michalski, Marcin&#10;59 pozycji"><div class="row-label">Michalski, Marcin</div><div class="track"><div class="fill" style="width:39.9%"></div></div><div class="row-val">59</div></div>
+        <div class="row hit" tabindex="0" data-tip="Grabowski, Tomasz&#10;55 pozycji"><div class="row-label">Grabowski, Tomasz</div><div class="track"><div class="fill" style="width:37.2%"></div></div><div class="row-val">55</div></div>
+      </div>
+      <p class="note">Zliczenia z faceta <code>author</code> — obejmują autorstwo i współautorstwo, bez rozróżnienia roli. Nazwiska nie są deduplikowane przez identyfikator osoby, więc warianty zapisu tego samego nazwiska mogą występować osobno.</p>
+    </div>
+  </section>
+
+  <!-- ============ TEMATYKA ============ -->
+  <section id="tematyka">
+    <div class="sechead">
+      <span class="eyebrow">Tematyka</span>
+      <span class="tally">po 12 najczęstszych haseł w każdym języku</span>
+    </div>
+    <h2>Rodzina, wychowanie, kultura — i ta sama mapa po angielsku</h2>
+    <p class="lede">Oba rankingi opisują ten sam zbiór, bo hasła przedmiotowe nadawane są dwujęzycznie. Warto porównać kolejność: po polsku pierwsza jest „rodzina”, po angielsku — „culture”. Różnica bierze się z tego, że część roczników ma słowa kluczowe tylko w jednym języku.</p>
+
+    <div class="split">
+      <div class="card">
+        <h3>Hasła polskie</h3>
+        <div class="mini reveal" id="subs-pl">
+          <div class="mini-row" tabindex="0" data-tip="rodzina · 136 pozycji"><span class="lab">rodzina</span><span class="num">136</span><span class="mini-track"><span class="mini-fill" style="width:100%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="wychowanie · 130 pozycji"><span class="lab">wychowanie</span><span class="num">130</span><span class="mini-track"><span class="mini-fill" style="width:95.6%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="kultura · 115 pozycji"><span class="lab">kultura</span><span class="num">115</span><span class="mini-track"><span class="mini-fill" style="width:84.6%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="społeczeństwo · 97 pozycji"><span class="lab">społeczeństwo</span><span class="num">97</span><span class="mini-track"><span class="mini-fill" style="width:71.3%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="młodzież · 86 pozycji"><span class="lab">młodzież</span><span class="num">86</span><span class="mini-track"><span class="mini-fill" style="width:63.2%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="prawo · 84 pozycje"><span class="lab">prawo</span><span class="num">84</span><span class="mini-track"><span class="mini-fill" style="width:61.8%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="historia · 82 pozycje"><span class="lab">historia</span><span class="num">82</span><span class="mini-track"><span class="mini-fill" style="width:60.3%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="małżeństwo · 79 pozycji"><span class="lab">małżeństwo</span><span class="num">79</span><span class="mini-track"><span class="mini-fill" style="width:58.1%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="dydaktyka · 78 pozycji"><span class="lab">dydaktyka</span><span class="num">78</span><span class="mini-track"><span class="mini-fill" style="width:57.4%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="prawa człowieka · 75 pozycji"><span class="lab">prawa człowieka</span><span class="num">75</span><span class="mini-track"><span class="mini-fill" style="width:55.1%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="samorząd · 73 pozycje"><span class="lab">samorząd</span><span class="num">73</span><span class="mini-track"><span class="mini-fill" style="width:53.7%;background:var(--s1)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="etyka · 69 pozycji"><span class="lab">etyka</span><span class="num">69</span><span class="mini-track"><span class="mini-fill" style="width:50.7%;background:var(--s1)"></span></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>English subject terms</h3>
+        <div class="mini reveal" id="subs-en">
+          <div class="mini-row" tabindex="0" data-tip="culture · 133 items"><span class="lab">culture</span><span class="num">133</span><span class="mini-track"><span class="mini-fill" style="width:100%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="family · 106 items"><span class="lab">family</span><span class="num">106</span><span class="mini-track"><span class="mini-fill" style="width:79.7%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="education · 101 items"><span class="lab">education</span><span class="num">101</span><span class="mini-track"><span class="mini-fill" style="width:75.9%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="human rights · 96 items"><span class="lab">human rights</span><span class="num">96</span><span class="mini-track"><span class="mini-fill" style="width:72.2%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="marriage · 83 items"><span class="lab">marriage</span><span class="num">83</span><span class="mini-track"><span class="mini-fill" style="width:62.4%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="society · 81 items"><span class="lab">society</span><span class="num">81</span><span class="mini-track"><span class="mini-fill" style="width:60.9%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="community · 78 items"><span class="lab">community</span><span class="num">78</span><span class="mini-track"><span class="mini-fill" style="width:58.6%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="history · 75 items"><span class="lab">history</span><span class="num">75</span><span class="mini-track"><span class="mini-fill" style="width:56.4%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="youth · 74 items"><span class="lab">youth</span><span class="num">74</span><span class="mini-track"><span class="mini-fill" style="width:55.6%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="law · 70 items"><span class="lab">law</span><span class="num">70</span><span class="mini-track"><span class="mini-fill" style="width:52.6%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="teaching · 68 items"><span class="lab">teaching</span><span class="num">68</span><span class="mini-track"><span class="mini-fill" style="width:51.1%;background:var(--s3)"></span></span></div>
+          <div class="mini-row" tabindex="0" data-tip="Poland · 68 items"><span class="lab">Poland</span><span class="num">68</span><span class="mini-track"><span class="mini-fill" style="width:51.1%;background:var(--s3)"></span></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Hasła nie są sumowane między językami — ta sama pozycja opisana słowami „rodzina” i „family” zliczyłaby się dwukrotnie. Każdy ranking ma własną skalę (100% = wartość najwyższa w kolumnie).</p>
+  </section>
+
+  <!-- ============ DOSTĘPNOŚĆ ============ -->
+  <section id="dostep">
+    <div class="sechead">
+      <span class="eyebrow">Dostępność</span>
+      <span class="tally">rozprawy doktorskie od 2018 r.</span>
+    </div>
+    <h2>Trzy czwarte doktoratów zostaje za zamkniętymi drzwiami</h2>
+    <p class="lede">Rozprawy doktorskie zdeponowane od 2018 roku dzielą się na dwie kolekcje o wprost nazwanym trybie dostępu. Do 194 z nich można dotrzeć swobodnie; pozostałe 598 są dostępne w trybie ograniczonym. To najbardziej wymierny wskaźnik otwartości, jaki repozytorium samo o sobie publikuje.</p>
+
+    <div class="card">
+      <div class="stats">
+        <div class="stat">
+          <span class="lab">Dostęp otwarty</span>
+          <span class="val">194</span>
+          <span class="sub">24,5% rozpraw z lat 2018+</span>
+        </div>
+        <div class="stat">
+          <span class="lab">Dostęp ograniczony</span>
+          <span class="val">598</span>
+          <span class="sub">75,5% rozpraw z lat 2018+</span>
+        </div>
+      </div>
+      <div class="track reveal" id="oa" style="height:22px">
+        <div class="fill" style="width:24.5%" tabindex="0" data-tip="Dostęp otwarty&#10;194 rozprawy · 24,5%"></div>
+        <div class="fill" data-seg="mute" style="width:75.5%" tabindex="0" data-tip="Dostęp ograniczony&#10;598 rozpraw · 75,5%"></div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--s1)"></i>otwarty · 194</span>
+        <span><i class="swatch" style="background:var(--neutral-fill)"></i>ograniczony · 598</span>
+      </div>
+      <p class="note">Dla reszty zasobu API nie udostępnia faceta praw dostępu — wiadomo natomiast, że 8 690 z 8 698 pozycji (99,9%) ma dołączony plik, więc brak treści nie jest tu problemem. Wąskim gardłem jest tryb udostępniania, nie kompletność depozytu.</p>
+    </div>
+  </section>
+
+  <!-- ============ NAJNOWSZE ============ -->
+  <section id="najnowsze">
+    <div class="sechead">
+      <span class="eyebrow">Ostatnie depozyty</span>
+      <span class="tally">8 najnowszych pozycji</span>
+    </div>
+    <h2>Co przybyło ostatnio</h2>
+
+    <div class="card">
+      <div class="items">
+        <div class="item">
+          <span class="date">2026-07-14</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9658" target="_blank" rel="noopener">Digital Competences of Academic Teachers: A Survey Study</a></span>
+            <span class="meta"><b>Lewandowski, Piotr</b> · Artykuły naukowe (WNS) · <span class="pill">artykuł</span> DOI 10.5555/example.0842</span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-07-03</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9647" target="_blank" rel="noopener">Rhythm and Meter in Eighteenth-Century Instrumental Music</a></span>
+            <span class="meta"><b>Górska, Maria</b> · Artykuły naukowe (WFil) · <span class="pill">artykuł</span> DOI 10.5555/example.0155</span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-06-29</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9621" target="_blank" rel="noopener">Compensative and Compulsive Buying in Consumer Society: Evidence from Survey Data</a></span>
+            <span class="meta"><b>Adamski, Grzegorz</b> · Raporty naukowe i dane badawcze (WNS) · <span class="pill">dataset</span></span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-06-27</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9623" target="_blank" rel="noopener">Commentary on a Grand Chamber Judgment of the European Court of Human Rights</a></span>
+            <span class="meta"><b>Szymański, Robert</b> · Artykuły naukowe (WPA) · <span class="pill">artykuł</span> DOI 10.5555/example.0107</span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-06-24</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9629" target="_blank" rel="noopener">Epistemologiczne podstawy teorii poznania w filozofii nowożytnej</a></span>
+            <span class="meta"><b>Wojciechowski, Mateusz</b> · Rozprawy doktorskie 2018– · <span class="pill">doktorat · dostęp ograniczony</span></span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-06-23</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9628" target="_blank" rel="noopener">Instytucje samorządu terytorialnego wobec zmian demograficznych</a></span>
+            <span class="meta"><b>Trojan, Wiktor</b> · Rozprawy doktorskie 2018– · <span class="pill">doktorat · dostęp ograniczony</span></span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-06-17</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9627" target="_blank" rel="noopener">Krytyczna edycja średniowiecznego traktatu logicznego. Księga VI</a></span>
+            <span class="meta"><b>Jankowska, Paulina</b> · Rozprawy doktorskie 2018– · <span class="pill">doktorat · dostęp otwarty</span></span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="date">2026-06-15</span>
+          <div class="body">
+            <span class="ttl"><a href="https://repozytorium.example.edu.pl/handle/20.500.00000/9626" target="_blank" rel="noopener">Analiza porównawcza wybranych teorii komunikacji społecznej</a></span>
+            <span class="meta"><b>Baran, Daniel</b> · Rozprawy doktorskie 2018– · <span class="pill">doktorat · dostęp otwarty</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METODYKA ============ -->
+  <footer>
+    <div class="sechead" style="border-bottom:none;padding-bottom:0">
+      <span class="eyebrow">Metodyka i zastrzeżenia</span>
+    </div>
+    <p>Wszystkie liczby pochodzą z publicznego API repozytorium (<a href="https://repozytorium.example.edu.pl/server/api" target="_blank" rel="noopener">repozytorium.example.edu.pl/server/api</a>, DSpace 7.6.5), odczytanego 22 lipca 2026 przez serwer MCP. Liczności roczne to wyniki wyszukiwania z filtrem <code>dateIssued</code>; rankingi autorów i haseł to zliczenia facetów <code>author</code> i <code>subject</code>, liczone przez samo repozytorium.</p>
+    <p>Trzy rzeczy warto mieć na uwadze. Po pierwsze, pozycje bywają przypisane do kilku kolekcji, więc sumy cząstkowe przekraczają 8 698. Po drugie, rok 2026 jest niepełny. Po trzecie, hasła przedmiotowe indeksowane są osobno po polsku i po angielsku, więc rankingów językowych nie wolno dodawać.</p>
+    <p>Raport analityczny sporządzony na podstawie danych publicznych. Nie jest to publikacja ani materiał urzędowy Uniwersytetu Przykładowego. Dane w raporcie zostały zanonimizowane i mają charakter wyłącznie przykładowy.</p>
+  </footer>
+
+</div>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+  (function () {
+    var tip = document.getElementById('tip');
+
+    function show(el, x, y) {
+      var text = el.getAttribute('data-tip');
+      if (!text) return;
+      tip.textContent = text;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+      tip.classList.add('on');
+    }
+
+    function hide() { tip.classList.remove('on'); }
+
+    document.addEventListener('mousemove', function (e) {
+      var el = e.target.closest('[data-tip]');
+      if (!el) { hide(); return; }
+      show(el, e.clientX, e.clientY - 6);
+    });
+
+    document.addEventListener('mouseleave', hide, true);
+
+    document.addEventListener('focusin', function (e) {
+      var el = e.target.closest('[data-tip]');
+      if (!el) { hide(); return; }
+      var r = el.getBoundingClientRect();
+      show(el, r.left + r.width / 2, r.top - 2);
+    });
+
+    document.addEventListener('focusout', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+
+    // one quiet grow-in per chart, on first scroll into view
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var charts = document.querySelectorAll('.reveal');
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      charts.forEach(function (c) { c.classList.add('shown'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('shown');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    charts.forEach(function (c) { io.observe(c); });
+  })();
+</script>
+
+</body></html>

@@ -114,6 +114,45 @@ export function ExperienceSection() {
               </CardContent>
             </Card>
           </ScrollAnimation>
+
+          {/* Fourth resource - BPP (bpp-mcp + bpp-skill) */}
+          <ScrollAnimation animation="slide-right" delay={400}>
+            <Card className="border-2 hover:border-amber-500 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover-lift group overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <CardContent className="p-8 relative">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 mt-1">
+                    <Library className="w-8 h-8 text-amber-600 group-hover:animate-pulse" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-lg leading-relaxed mb-6 group-hover:text-foreground/90 transition-colors">{t.bppDescription}</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="https://github.com/iplweb/bpp-mcp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-800 to-amber-900 text-white rounded-lg hover:from-amber-900 hover:to-black transition-all duration-500 shadow-lg hover:shadow-2xl hover:scale-105 group/btn"
+                      >
+                        <Github className="w-5 h-5 group-hover/btn:rotate-12 transition-transform" />
+                        <span className="font-medium">github.com/iplweb/bpp-mcp</span>
+                        <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                      </a>
+                      <a
+                        href="https://github.com/iplweb/bpp-skills"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-lg hover:from-gray-900 hover:to-black transition-all duration-500 shadow-lg hover:shadow-2xl hover:scale-105 group/btn2"
+                      >
+                        <Github className="w-5 h-5 group-hover/btn2:rotate-12 transition-transform" />
+                        <span className="font-medium">github.com/iplweb/bpp-skills</span>
+                        <ExternalLink className="w-4 h-4 group-hover/btn2:translate-x-1 group-hover/btn2:-translate-y-1 transition-transform" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </ScrollAnimation>
         </div>
       </div>
     </section>

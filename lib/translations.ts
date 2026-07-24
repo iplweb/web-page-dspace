@@ -80,6 +80,7 @@ export const translations: Record<string, any> = {
       reportText: "From a single prompt, the assistant queried a DSpace repository and produced this multi-page analytical report. The data has been anonymised.",
       promptLabel: "Example prompt",
       promptText: "Using the DSpace MCP server, prepare an interesting report about this repository as a PDF.",
+      reportHtml: "Interactive report (HTML)",
     },
     contact: {
       title: "Get in Touch",
@@ -103,6 +104,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 with improved translation scripts, simple citation export interface, and WCAG plugin.",
       mcpDescription:
         "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
+      bppDescription:
+        "bpp-mcp & bpp-skill — an MCP server plus a companion Claude skill for the BPP API (a Polish scholarly-bibliography system). They expose BPP's read-only, anonymous API as typed tools, so Claude and other MCP clients can query any BPP instance in plain language.",
     },
     about: {
       title: "About Me",
@@ -213,6 +216,7 @@ export const translations: Record<string, any> = {
       reportText: "Z jednego polecenia asystent odpytał repozytorium DSpace i przygotował ten wielostronicowy raport analityczny. Dane zostały zanonimizowane.",
       promptLabel: "Przykładowy prompt",
       promptText: "Korzystając z serwera MCP do DSpace, przygotuj interesujący raport o tym repozytorium w formie pliku PDF.",
+      reportHtml: "Raport interaktywny (HTML)",
     },
     contact: {
       title: "Skontaktuj się",
@@ -236,6 +240,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 z ulepszonymi skryptami tłumaczącymi, interfejsem do prostego eksportu cytowań i pluginem WCAG.",
       mcpDescription:
         "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
+      bppDescription:
+        "bpp-mcp i bpp-skill — serwer MCP wraz ze skillem dla Claude do API BPP (Bibliografia Publikacji Pracowników). Udostępniają read-only, anonimowe API BPP jako typowane narzędzia, dzięki czemu Claude i inne klienty MCP odpytują dowolną instancję BPP w języku naturalnym.",
     },
     about: {
       title: "O mnie",
@@ -348,6 +354,7 @@ export const translations: Record<string, any> = {
       reportText: "Aus einer einzigen Anweisung hat der Assistent ein DSpace-Repository abgefragt und diesen mehrseitigen Analysebericht erstellt. Die Daten wurden anonymisiert.",
       promptLabel: "Beispiel-Prompt",
       promptText: "Erstelle mit dem DSpace-MCP-Server einen interessanten Bericht über dieses Repository als PDF.",
+      reportHtml: "Interaktiver Bericht (HTML)",
     },
     contact: {
       title: "Kontakt aufnehmen",
@@ -371,6 +378,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 mit verbesserten Übersetzungsskripten, einfacher Zitierexport-Schnittstelle und WCAG-Plugin.",
       mcpDescription:
         "dspace-mcp — ein MCP-Server, mit dem KI-Assistenten jedes DSpace-7+-Repository in natürlicher Sprache abfragen können: Items suchen, Sammlungen durchstöbern, Statistiken zählen und PDF-Texte lesen. Konstruktionsbedingt schreibgeschützt: keine Zugangsdaten, ausschließlich GET-Anfragen.",
+      bppDescription:
+        "bpp-mcp und bpp-skill — ein MCP-Server samt begleitendem Claude-Skill für die BPP-API (ein polnisches System für wissenschaftliche Publikationsbibliografien). Sie stellen die schreibgeschützte, anonyme BPP-API als typisierte Werkzeuge bereit, sodass Claude und andere MCP-Clients jede BPP-Instanz in natürlicher Sprache abfragen können.",
     },
     about: {
       title: "Über mich",
@@ -483,6 +492,7 @@ export const translations: Record<string, any> = {
       reportText: "À partir d'une seule instruction, l'assistant a interrogé un dépôt DSpace et produit ce rapport analytique de plusieurs pages. Les données ont été anonymisées.",
       promptLabel: "Exemple d'invite",
       promptText: "À l'aide du serveur MCP pour DSpace, préparez un rapport intéressant sur ce dépôt au format PDF.",
+      reportHtml: "Rapport interactif (HTML)",
     },
     contact: {
       title: "Nous contacter",
@@ -506,6 +516,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 avec scripts de traduction améliorés, interface simple d'export de citations et plugin WCAG.",
       mcpDescription:
         "dspace-mcp — un serveur MCP qui permet aux assistants IA d'interroger n'importe quel dépôt DSpace 7+ en langage naturel : recherche d'items, parcours des collections, statistiques et lecture du texte des PDF. En lecture seule par conception : aucun identifiant stocké, uniquement des requêtes GET.",
+      bppDescription:
+        "bpp-mcp et bpp-skill — un serveur MCP accompagné d'un skill Claude pour l'API BPP (un système polonais de bibliographie scientifique). Ils exposent l'API BPP en lecture seule et anonyme sous forme d'outils typés, permettant à Claude et à d'autres clients MCP d'interroger n'importe quelle instance BPP en langage naturel.",
     },
     about: {
       title: "À propos de moi",
@@ -617,6 +629,7 @@ export const translations: Record<string, any> = {
       reportText: "Z jediného pokynu asistent dotázal repozitář DSpace a vytvořil tento vícestránkový analytický report. Data byla anonymizována.",
       promptLabel: "Ukázkový prompt",
       promptText: "Pomocí serveru MCP pro DSpace připrav zajímavý report o tomto repozitáři ve formátu PDF.",
+      reportHtml: "Interaktivní report (HTML)",
     },
     contact: {
       title: "Kontaktujte nás",
@@ -640,6 +653,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 s vylepšenými překladovými skripty, jednoduchým rozhraním pro export citací a pluginem WCAG.",
       mcpDescription:
         "dspace-mcp — MCP server, který umožňuje AI asistentům dotazovat se na libovolný repozitář DSpace 7+ běžným jazykem: vyhledávání záznamů, procházení kolekcí, statistiky a čtení textu PDF. Pouze pro čtení už ze své podstaty: neuchovává žádné přihlašovací údaje a posílá výhradně požadavky GET.",
+      bppDescription:
+        "bpp-mcp a bpp-skill — MCP server spolu se skillem pro Claude k API BPP (polský systém bibliografie vědeckých publikací). Zpřístupňují read-only, anonymní API BPP jako typované nástroje, takže Claude i další MCP klienti dotazují libovolnou instanci BPP přirozeným jazykem.",
     },
     about: {
       title: "O mně",
@@ -750,6 +765,7 @@ export const translations: Record<string, any> = {
       reportText: "Z jediného pokynu asistent dopytal repozitár DSpace a vytvoril tento viacstranový analytický report. Údaje boli anonymizované.",
       promptLabel: "Ukážkový prompt",
       promptText: "Pomocou servera MCP pre DSpace priprav zaujímavý report o tomto repozitári vo formáte PDF.",
+      reportHtml: "Interaktívny report (HTML)",
     },
     contact: {
       title: "Kontaktujte nás",
@@ -773,6 +789,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 s vylepšenými prekladovými skriptami, jednoduchým rozhraním pre export citácií a pluginom WCAG.",
       mcpDescription:
         "dspace-mcp — MCP server, ktorý umožňuje AI asistentom dopytovať sa na ľubovoľný repozitár DSpace 7+ bežným jazykom: vyhľadávanie záznamov, prehliadanie kolekcií, štatistiky a čítanie textu PDF. Iba na čítanie už zo svojej podstaty: neuchováva žiadne prihlasovacie údaje a posiela výhradne požiadavky GET.",
+      bppDescription:
+        "bpp-mcp a bpp-skill — MCP server spolu so skillom pre Claude k API BPP (poľský systém bibliografie vedeckých publikácií). Sprístupňujú read-only, anonymné API BPP ako typované nástroje, takže Claude aj ďalší MCP klienti dopytujú ľubovoľnú inštanciu BPP prirodzeným jazykom.",
     },
     about: {
       title: "O mne",
@@ -884,6 +902,7 @@ export const translations: Record<string, any> = {
       reportText: "З одного запиту асистент звернувся до репозитарію DSpace і підготував цей багатосторінковий аналітичний звіт. Дані анонімізовано.",
       promptLabel: "Приклад запиту",
       promptText: "За допомогою сервера MCP для DSpace підготуй цікавий звіт про цей репозитарій у форматі PDF.",
+      reportHtml: "Інтерактивний звіт (HTML)",
     },
     contact: {
       title: "Зв'язатися",
@@ -907,6 +926,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 з покращеними скриптами перекладу, простим інтерфейсом експорту цитувань та плагіном WCAG.",
       mcpDescription:
         "dspace-mcp — MCP-сервер, який дозволяє ШІ-асистентам звертатися до будь-якого репозитарію DSpace 7+ звичайною мовою: пошук записів, перегляд колекцій, статистика та читання тексту PDF. Лише для читання за самою будовою: не зберігає жодних облікових даних і надсилає виключно GET-запити.",
+      bppDescription:
+        "bpp-mcp і bpp-skill — MCP-сервер разом зі скілом для Claude до API BPP (польська система бібліографії наукових публікацій). Вони надають read-only, анонімне API BPP як типізовані інструменти, тож Claude та інші MCP-клієнти звертаються до будь-якого екземпляра BPP природною мовою.",
     },
     about: {
       title: "Про мене",
@@ -1018,6 +1039,7 @@ export const translations: Record<string, any> = {
       reportText: "No viena norādījuma asistents vaicāja DSpace repozitoriju un sagatavoja šo daudzlapu analītisko pārskatu. Dati ir anonimizēti.",
       promptLabel: "Piemēra uzvedne",
       promptText: "Izmantojot DSpace MCP serveri, sagatavo interesantu pārskatu par šo repozitoriju PDF formātā.",
+      reportHtml: "Interaktīvs pārskats (HTML)",
     },
     contact: {
       title: "Sazināties",
@@ -1041,6 +1063,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 ar uzlabotiem tulkošanas skriptiem, vienkāršu citātu eksporta saskarni un WCAG spraudni.",
       mcpDescription:
         "dspace-mcp — MCP serveris, kas ļauj MI asistentiem vaicāt jebkuram DSpace 7+ repozitorijam ikdienas valodā: meklēt vienumus, pārlūkot kolekcijas, iegūt statistiku un lasīt PDF tekstu. Pēc uzbūves tikai lasāms: neglabā nekādus piekļuves datus un sūta tikai GET pieprasījumus.",
+      bppDescription:
+        "bpp-mcp un bpp-skill — MCP serveris kopā ar Claude prasmi (skill) BPP API (poļu zinātnisko publikāciju bibliogrāfijas sistēma). Tie atklāj tikai lasāmo, anonīmo BPP API kā tipizētus rīkus, tāpēc Claude un citi MCP klienti var vaicāt jebkuru BPP instanci dabiskā valodā.",
     },
     about: {
       title: "Par mani",
@@ -1153,6 +1177,7 @@ export const translations: Record<string, any> = {
       reportText: "A partir de una sola instrucción, el asistente consultó un repositorio DSpace y generó este informe analítico de varias páginas. Los datos han sido anonimizados.",
       promptLabel: "Ejemplo de prompt",
       promptText: "Con el servidor MCP para DSpace, prepara un informe interesante sobre este repositorio en formato PDF.",
+      reportHtml: "Informe interactivo (HTML)",
     },
     contact: {
       title: "Contactar",
@@ -1176,6 +1201,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 con scripts de traducción mejorados, interfaz de exportación de citas simple y plugin WCAG.",
       mcpDescription:
         "dspace-mcp — un servidor MCP que permite a los asistentes de IA consultar cualquier repositorio DSpace 7+ en lenguaje natural: buscar ítems, explorar colecciones, obtener estadísticas y leer el texto de los PDF. Solo lectura por diseño: no guarda credenciales y únicamente emite peticiones GET.",
+      bppDescription:
+        "bpp-mcp y bpp-skill — un servidor MCP junto con un skill para Claude para la API de BPP (un sistema polaco de bibliografía científica). Exponen la API de BPP, de solo lectura y anónima, como herramientas tipadas, de modo que Claude y otros clientes MCP pueden consultar cualquier instancia de BPP en lenguaje natural.",
     },
     about: {
       title: "Sobre mí",
@@ -1287,6 +1314,7 @@ export const translations: Record<string, any> = {
       reportText: "A partir de uma única instrução, o assistente consultou um repositório DSpace e gerou este relatório analítico de várias páginas. Os dados foram anonimizados.",
       promptLabel: "Exemplo de prompt",
       promptText: "Usando o servidor MCP para DSpace, prepara um relatório interessante sobre este repositório em formato PDF.",
+      reportHtml: "Relatório interativo (HTML)",
     },
     contact: {
       title: "Entre em contato",
@@ -1310,6 +1338,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 com scripts de tradução aprimorados, interface de exportação de citações simples e plugin WCAG.",
       mcpDescription:
         "dspace-mcp — um servidor MCP que permite a assistentes de IA consultar qualquer repositório DSpace 7+ em linguagem natural: pesquisar itens, navegar por coleções, obter estatísticas e ler o texto dos PDF. Somente leitura por concepção: não guarda credenciais e emite apenas pedidos GET.",
+      bppDescription:
+        "bpp-mcp e bpp-skill — um servidor MCP juntamente com um skill para o Claude para a API do BPP (um sistema polaco de bibliografia científica). Expõem a API do BPP, apenas de leitura e anónima, como ferramentas tipadas, permitindo que o Claude e outros clientes MCP consultem qualquer instância do BPP em linguagem natural.",
     },
     about: {
       title: "Sobre mim",
