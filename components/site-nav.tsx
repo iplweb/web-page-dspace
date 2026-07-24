@@ -70,8 +70,8 @@ export function SiteNav() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <nav className="container mx-auto px-4 h-14 sm:h-16 flex items-center justify-between gap-3">
-        <button onClick={scrollToTop} className="flex items-center gap-2 shrink-0" aria-label="DSpace">
-          <Image src="/dspace-logo.png" alt="DSpace" width={120} height={120} className="h-7 sm:h-8 w-auto" />
+        <button onClick={scrollToTop} className="flex items-center gap-2 shrink-0" aria-label="iplweb">
+          <Image src="/images/design-mode/ipl_only_ipl_logo_ifirma_male.png" alt="iplweb" width={120} height={40} className="h-7 sm:h-8 w-auto" />
         </button>
 
         <div className="hidden lg:flex items-center gap-1">
