@@ -1,7 +1,8 @@
-import { LanguageSwitcher } from "@/components/language-switcher"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
 import { AiConnectionSection } from "@/components/ai-connection-section"
+import { ResearcherProfileSection } from "@/components/researcher-profile-section"
+import { ReportsSection } from "@/components/reports-section"
 import { DataCompletionSection } from "@/components/data-completion-section"
 import { ExperienceSection } from "@/components/experience-section"
 import { AboutSection } from "@/components/about-section"
@@ -19,11 +20,12 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-      <LanguageSwitcher />
       <HeroSection />
       <ServicesSection />
       <AiConnectionSection />
       <DataCompletionSection />
+      <ResearcherProfileSection />
+      <ReportsSection />
       <ExperienceSection />
       <AboutSection />
       <PreparationSection />

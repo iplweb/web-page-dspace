@@ -3,7 +3,7 @@
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import Image from "next/image"
-import { ArrowRight, Calendar } from "lucide-react"
+import { ArrowRight, Calendar, Sparkles } from "lucide-react"
 import { smoothScrollTo } from "@/lib/scroll-utils"
 
 export function HeroSection() {
@@ -13,6 +13,11 @@ export function HeroSection() {
   const handleContactClick = (e: React.MouseEvent) => {
     e.preventDefault()
     smoothScrollTo("contact")
+  }
+
+  const handleConnectAiClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    smoothScrollTo("ai-connection")
   }
 
   return (
@@ -63,6 +68,13 @@ export function HeroSection() {
               {t.hero.scheduleMeeting}
               <Calendar className="h-5 w-5 transition-transform group-hover:scale-110 group-hover:rotate-12" />
             </a>
+            <button
+              onClick={handleConnectAiClick}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-8 py-4 text-base font-semibold text-white hover:from-emerald-600 hover:to-teal-700 transition-all hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/30"
+            >
+              {t.hero.connectAi}
+              <Sparkles className="h-5 w-5 transition-transform group-hover:scale-110 group-hover:rotate-12" />
+            </button>
           </div>
         </div>
       </div>

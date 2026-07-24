@@ -11,7 +11,7 @@ export function ExperienceSection() {
   const t = translations[language].experience
 
   return (
-    <section className="py-20 px-4 bg-muted/30">
+    <section id="experience" className="py-20 px-4 bg-muted/30">
       <div className="container mx-auto max-w-4xl">
         <ScrollAnimation animation="fade-in">
           <div className="text-center mb-12">
