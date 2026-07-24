@@ -2,18 +2,18 @@
 
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
-import { Wand2, ScrollText, ClipboardCheck, PieChart, UserRound } from "lucide-react"
+import { Wand2, ScrollText, ClipboardCheck, PieChart, UserRound, Languages } from "lucide-react"
 import { ScrollAnimation } from "./scroll-animation"
 
 // Icons matched positionally to dataCompletion.items in /lib/translations.ts
-const itemIcons = [ScrollText, ClipboardCheck, PieChart, UserRound]
+const itemIcons = [ScrollText, ClipboardCheck, Languages, PieChart, UserRound]
 
 export function DataCompletionSection() {
   const { language } = useLanguage()
   const t = translations[language].dataCompletion
 
   return (
-    <section className="py-20 px-4 relative overflow-hidden">
+    <section id="data-completion" className="py-20 px-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(139,92,246,0.06),transparent_55%)]" />
 
       <div className="container mx-auto max-w-4xl relative z-10">

@@ -7,6 +7,7 @@ import "./globals.css"
 import { LanguageProvider } from "@/lib/language-context"
 import { PreloaderProvider } from "@/lib/preloader-context"
 import { PagePreloader } from "@/components/page-preloader"
+import { SiteNav } from "@/components/site-nav"
 import { Analytics } from "@vercel/analytics/react"
 
 // Initialize fonts
@@ -151,6 +152,7 @@ export default function RootLayout({
           <PreloaderProvider>
             <LanguageProvider>
               <PagePreloader />
+              <SiteNav />
               <div className="page-content-fade-in">
                 {children}
               </div>

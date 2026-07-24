@@ -6,7 +6,17 @@ export const translations: Record<string, any> = {
         "Expert consulting and development for your DSpace digital repository. From ancient version upgrades to custom plugins and optimization.",
       cta: "Get in Touch",
       scheduleMeeting: "Schedule Meeting",
+      connectAi: "Connect to AI",
       learnMore: "Learn More",
+    },
+    nav: {
+      services: "Services",
+      connectAi: "Connect to AI",
+      dataCompletion: "Data completion",
+      reports: "Reports & profiles",
+      experience: "Portfolio",
+      about: "About",
+      contact: "Contact",
     },
     services: {
       title: "Services",
@@ -46,9 +56,19 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Summaries from full texts", description: "Language models draft abstracts based on the full text of deposited publications." },
         { title: "Verifying summaries and completeness", description: "An LLM checks the accuracy of summaries and the completeness of record data." },
-        { title: "Cross-cutting repository reports", description: "Overviews and cross-cutting analyses covering your entire repository." },
-        { title: "Researcher profiles", description: "A researcher's profile built automatically from their body of work." },
+        { title: "Translating collection names into other languages", description: "AI translates the names and descriptions of collections into your chosen languages, filling in the repository's multilingual metadata." },
       ],
+    },
+    reports: {
+      title: "Cross-cutting reports",
+      intro:
+        "AI can query your entire repository and turn it into cross-cutting overviews — from collection statistics to trends over time and data-quality summaries.",
+      items: [
+        { title: "The whole repository at once", description: "Overviews and analyses spanning every collection and document type." },
+        { title: "Trends over time", description: "Growth of holdings, deposit rate and shifts in collection structure." },
+        { title: "Quality and completeness", description: "Summaries of metadata gaps and record consistency." },
+      ],
+      ctaLabel: "See a sample report",
     },
     aiConnection: {
       title: "Connecting Your Repository to AI",
@@ -81,6 +101,20 @@ export const translations: Record<string, any> = {
       promptLabel: "Example prompt",
       promptText: "Using the DSpace MCP server, prepare an interesting report about this repository as a PDF.",
       reportHtml: "Interactive report (HTML)",
+    },
+    researcherProfile: {
+      title: "Researcher profile from the repository",
+      intro:
+        "The same connection also works at the level of a single person. From one prompt, the assistant found the most prolific author in the repository and compiled a bibliometric profile — a publication timeline, a thematic footprint and an honest note on data quality. The example below uses public data from the DSpace Demo server.",
+      promptLabel: "Example prompt",
+      promptText:
+        "Using the DSpace MCP server, find an author with many works and prepare a \"researcher profile\" report.",
+      demoNote: "Two pages of the generated dossier — click to open the full PDF.",
+      page1Alt: "Researcher profile, page 1 — heading, key figures and context",
+      page2Alt: "Researcher profile, page 2 — records-per-year chart and cumulative curve",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Interactive version (HTML)",
     },
     contact: {
       title: "Get in Touch",
@@ -141,7 +175,17 @@ export const translations: Record<string, any> = {
         "Eksperckie doradztwo i rozwój dla Twojego repozytorium cyfrowego DSpace. Od aktualizacji starych wersji po niestandardowe wtyczki i optymalizację.",
       cta: "Skontaktuj się",
       scheduleMeeting: "Umów spotkanie",
+      connectAi: "Podłącz do AI",
       learnMore: "Dowiedz się więcej",
+    },
+    nav: {
+      services: "Usługi",
+      connectAi: "Podłącz do AI",
+      dataCompletion: "Uzupełnianie danych",
+      reports: "Raporty i sylwetki",
+      experience: "Realizacje",
+      about: "O mnie",
+      contact: "Kontakt",
     },
     services: {
       title: "Usługi",
@@ -182,9 +226,19 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Streszczenia z pełnych tekstów", description: "Modele językowe sporządzają streszczenia na podstawie pełnych tekstów zdeponowanych publikacji." },
         { title: "Weryfikacja streszczeń i kompletności", description: "LLM weryfikuje poprawność streszczeń oraz kompletność danych w rekordach." },
-        { title: "Raporty przekrojowe", description: "Zestawienia i analizy przekrojowe na temat całego repozytorium." },
-        { title: "Sylwetka naukowca", description: "Profil badacza budowany automatycznie na podstawie jego dorobku." },
+        { title: "Tłumaczenia nazw kolekcji na inne języki", description: "AI tłumaczy nazwy i opisy kolekcji na wybrane języki, uzupełniając wielojęzyczne metadane repozytorium." },
       ],
+    },
+    reports: {
+      title: "Raporty przekrojowe",
+      intro:
+        "AI potrafi odpytać całe repozytorium i złożyć z niego przekrojowe zestawienia — od statystyk kolekcji po trendy w czasie i podsumowania jakości danych.",
+      items: [
+        { title: "Całe repozytorium naraz", description: "Zestawienia i analizy obejmujące wszystkie kolekcje i typy dokumentów." },
+        { title: "Trendy w czasie", description: "Wzrost zasobu, tempo depozytów i zmiany w strukturze kolekcji." },
+        { title: "Jakość i kompletność", description: "Podsumowania braków w metadanych i spójności rekordów." },
+      ],
+      ctaLabel: "Zobacz przykładowy raport",
     },
     aiConnection: {
       title: "Podłączenie repozytorium do sztucznej inteligencji",
@@ -217,6 +271,20 @@ export const translations: Record<string, any> = {
       promptLabel: "Przykładowy prompt",
       promptText: "Korzystając z serwera MCP do DSpace, przygotuj interesujący raport o tym repozytorium w formie pliku PDF.",
       reportHtml: "Raport interaktywny (HTML)",
+    },
+    researcherProfile: {
+      title: "Sylwetka badacza na podstawie repozytorium",
+      intro:
+        "To samo połączenie działa również na poziomie pojedynczej osoby. Z jednego polecenia asystent znalazł najbardziej produktywnego autora w repozytorium i zbudował sylwetkę bibliometryczną — oś czasu publikacji, ślad tematyczny oraz uczciwą notę o jakości danych. Poniższy przykład korzysta z publicznych danych serwera DSpace Demo.",
+      promptLabel: "Przykładowy prompt",
+      promptText:
+        "Korzystając z serwera MCP do DSpace, znajdź autora z wieloma pracami i przygotuj raport „sylwetka badacza”.",
+      demoNote: "Dwie strony wygenerowanego dossier — kliknij, aby otworzyć pełny PDF.",
+      page1Alt: "Sylwetka badacza, strona 1 — nagłówek, kluczowe liczby i kontekst",
+      page2Alt: "Sylwetka badacza, strona 2 — wykres rekordów na rok i krzywa skumulowana",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Wersja interaktywna (HTML)",
     },
     contact: {
       title: "Skontaktuj się",
@@ -277,7 +345,17 @@ export const translations: Record<string, any> = {
         "Expertenberatung und -entwicklung für Ihr digitales DSpace-Repository. Von alten Versions-Upgrades bis zu benutzerdefinierten Plugins und Optimierung.",
       cta: "Kontakt aufnehmen",
       scheduleMeeting: "Termin vereinbaren",
+      connectAi: "Mit KI verbinden",
       learnMore: "Mehr erfahren",
+    },
+    nav: {
+      services: "Leistungen",
+      connectAi: "Mit KI verbinden",
+      dataCompletion: "Datenergänzung",
+      reports: "Berichte & Profile",
+      experience: "Referenzen",
+      about: "Über mich",
+      contact: "Kontakt",
     },
     services: {
       title: "Dienstleistungen",
@@ -320,9 +398,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Zusammenfassungen aus Volltexten", description: "Sprachmodelle erstellen Abstracts auf Basis der Volltexte hinterlegter Publikationen." },
         { title: "Prüfung von Zusammenfassungen und Vollständigkeit", description: "Ein LLM prüft die Richtigkeit der Zusammenfassungen und die Vollständigkeit der Datensätze." },
-        { title: "Übergreifende Repository-Berichte", description: "Übersichten und übergreifende Analysen über Ihr gesamtes Repository." },
-        { title: "Forscherprofile", description: "Ein Forscherprofil, das automatisch aus dem Werk der Person erstellt wird." },
+        { title: "Übersetzung von Sammlungsnamen in andere Sprachen", description: "Die KI übersetzt Namen und Beschreibungen von Sammlungen in die gewünschten Sprachen und vervollständigt die mehrsprachigen Metadaten des Repositoriums." },
       ],
+    },
+    reports: {
+      title: "Übergreifende Berichte",
+      intro:
+        "Die KI kann Ihr gesamtes Repository abfragen und daraus übergreifende Auswertungen erstellen — von Sammlungsstatistiken über zeitliche Trends bis zu Zusammenfassungen der Datenqualität.",
+      items: [
+        { title: "Das ganze Repository auf einmal", description: "Übersichten und Analysen über alle Sammlungen und Dokumenttypen hinweg." },
+        { title: "Zeitliche Trends", description: "Wachstum des Bestands, Einreichungsrate und Veränderungen der Sammlungsstruktur." },
+        { title: "Qualität und Vollständigkeit", description: "Zusammenfassungen von Metadatenlücken und Datensatzkonsistenz." },
+      ],
+      ctaLabel: "Beispielbericht ansehen",
+    },
+    researcherProfile: {
+      title: "Forscherprofil aus dem Repository",
+      intro:
+        "Dieselbe Verbindung funktioniert auch auf der Ebene einer einzelnen Person. Aus einer einzigen Anweisung fand der Assistent den produktivsten Autor im Repository und erstellte ein bibliometrisches Profil — eine Publikationszeitleiste, einen thematischen Fußabdruck und eine ehrliche Anmerkung zur Datenqualität. Das folgende Beispiel nutzt öffentliche Daten des DSpace-Demo-Servers.",
+      promptLabel: "Beispiel-Prompt",
+      promptText:
+        "Finde mit dem DSpace-MCP-Server einen Autor mit vielen Arbeiten und erstelle einen Bericht „Forscherprofil“.",
+      demoNote: "Zwei Seiten des generierten Dossiers — klicken, um das vollständige PDF zu öffnen.",
+      page1Alt: "Forscherprofil, Seite 1 — Überschrift, Kennzahlen und Kontext",
+      page2Alt: "Forscherprofil, Seite 2 — Diagramm der Datensätze pro Jahr und kumulative Kurve",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Interaktive Version (HTML)",
     },
     aiConnection: {
       title: "Ihr Repository mit künstlicher Intelligenz verbinden",
@@ -415,7 +517,17 @@ export const translations: Record<string, any> = {
         "Conseil et développement experts pour votre dépôt numérique DSpace. Des mises à niveau de versions anciennes aux plugins personnalisés et à l'optimisation.",
       cta: "Nous contacter",
       scheduleMeeting: "Planifier une réunion",
+      connectAi: "Connecter à l'IA",
       learnMore: "En savoir plus",
+    },
+    nav: {
+      services: "Services",
+      connectAi: "Connecter à l'IA",
+      dataCompletion: "Complétion des données",
+      reports: "Rapports & profils",
+      experience: "Réalisations",
+      about: "À propos",
+      contact: "Contact",
     },
     services: {
       title: "Services",
@@ -458,9 +570,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Résumés à partir des textes intégraux", description: "Les modèles de langage rédigent des résumés à partir du texte intégral des publications déposées." },
         { title: "Vérification des résumés et de la complétude", description: "Un LLM contrôle l'exactitude des résumés et la complétude des données des notices." },
-        { title: "Rapports transversaux sur les dépôts", description: "Synthèses et analyses transversales sur l'ensemble de votre dépôt." },
-        { title: "Profils de chercheurs", description: "Le profil d'un chercheur construit automatiquement à partir de ses travaux." },
+        { title: "Traduction des noms de collections dans d'autres langues", description: "L'IA traduit les noms et descriptions des collections dans les langues de votre choix, complétant les métadonnées multilingues du dépôt." },
       ],
+    },
+    reports: {
+      title: "Rapports transversaux",
+      intro:
+        "L'IA peut interroger l'ensemble de votre dépôt et en tirer des synthèses transversales — des statistiques de collections aux tendances dans le temps et aux résumés de qualité des données.",
+      items: [
+        { title: "Tout le dépôt d'un coup", description: "Synthèses et analyses couvrant toutes les collections et tous les types de documents." },
+        { title: "Tendances dans le temps", description: "Croissance du fonds, rythme des dépôts et évolution de la structure des collections." },
+        { title: "Qualité et complétude", description: "Résumés des lacunes de métadonnées et de la cohérence des notices." },
+      ],
+      ctaLabel: "Voir un exemple de rapport",
+    },
+    researcherProfile: {
+      title: "Profil de chercheur à partir du dépôt",
+      intro:
+        "La même connexion fonctionne aussi à l'échelle d'une seule personne. À partir d'une seule instruction, l'assistant a trouvé l'auteur le plus prolifique du dépôt et a constitué un profil bibliométrique — une chronologie des publications, une empreinte thématique et une note honnête sur la qualité des données. L'exemple ci-dessous utilise les données publiques du serveur DSpace Demo.",
+      promptLabel: "Exemple d'invite",
+      promptText:
+        "À l'aide du serveur MCP pour DSpace, trouve un auteur ayant de nombreux travaux et prépare un rapport « profil de chercheur ».",
+      demoNote: "Deux pages du dossier généré — cliquez pour ouvrir le PDF complet.",
+      page1Alt: "Profil de chercheur, page 1 — titre, chiffres clés et contexte",
+      page2Alt: "Profil de chercheur, page 2 — graphique des notices par an et courbe cumulative",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Version interactive (HTML)",
     },
     aiConnection: {
       title: "Connecter votre dépôt à l'intelligence artificielle",
@@ -553,7 +689,17 @@ export const translations: Record<string, any> = {
         "Odborné poradenství a vývoj pro vaše digitální úložiště DSpace. Od upgradů starých verzí po vlastní pluginy a optimalizaci.",
       cta: "Kontaktujte nás",
       scheduleMeeting: "Naplánovat schůzku",
+      connectAi: "Připojit k AI",
       learnMore: "Zjistit více",
+    },
+    nav: {
+      services: "Služby",
+      connectAi: "Připojit k AI",
+      dataCompletion: "Doplnění dat",
+      reports: "Reporty a profily",
+      experience: "Reference",
+      about: "O mně",
+      contact: "Kontakt",
     },
     services: {
       title: "Služby",
@@ -595,9 +741,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Souhrny z plných textů", description: "Jazykové modely vytvářejí abstrakty na základě plných textů uložených publikací." },
         { title: "Ověření souhrnů a úplnosti", description: "LLM kontroluje správnost souhrnů a úplnost dat v záznamech." },
-        { title: "Přehledové reporty o repozitáři", description: "Přehledy a průřezové analýzy celého vašeho repozitáře." },
-        { title: "Profil vědce", description: "Profil vědce sestavený automaticky na základě jeho díla." },
+        { title: "Překlad názvů kolekcí do dalších jazyků", description: "AI překládá názvy a popisy kolekcí do zvolených jazyků a doplňuje vícejazyčná metadata repozitáře." },
       ],
+    },
+    reports: {
+      title: "Přehledové reporty",
+      intro:
+        "AI dokáže projít celý váš repozitář a sestavit z něj přehledové výstupy — od statistik sbírek po trendy v čase a shrnutí kvality dat.",
+      items: [
+        { title: "Celý repozitář najednou", description: "Přehledy a analýzy napříč všemi sbírkami a typy dokumentů." },
+        { title: "Trendy v čase", description: "Růst fondu, tempo vkladů a změny ve struktuře sbírek." },
+        { title: "Kvalita a úplnost", description: "Shrnutí mezer v metadatech a konzistence záznamů." },
+      ],
+      ctaLabel: "Zobrazit ukázkový report",
+    },
+    researcherProfile: {
+      title: "Profil vědce z repozitáře",
+      intro:
+        "Totéž propojení funguje i na úrovni jednotlivce. Z jediného pokynu asistent našel nejproduktivnějšího autora v repozitáři a sestavil bibliometrický profil — časovou osu publikací, tematickou stopu a upřímnou poznámku o kvalitě dat. Následující příklad využívá veřejná data serveru DSpace Demo.",
+      promptLabel: "Ukázkový prompt",
+      promptText:
+        "Pomocí serveru MCP pro DSpace najdi autora s mnoha pracemi a připrav report „profil vědce“.",
+      demoNote: "Dvě strany vygenerovaného dossieru — kliknutím otevřete celé PDF.",
+      page1Alt: "Profil vědce, strana 1 — nadpis, klíčová čísla a kontext",
+      page2Alt: "Profil vědce, strana 2 — graf záznamů za rok a kumulativní křivka",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Interaktivní verze (HTML)",
     },
     aiConnection: {
       title: "Propojení repozitáře s umělou inteligencí",
@@ -689,7 +859,17 @@ export const translations: Record<string, any> = {
         "Odborné poradenstvo a vývoj pre vaše digitálne úložisko DSpace. Od upgradov starých verzií po vlastné pluginy a optimalizáciu.",
       cta: "Kontaktujte nás",
       scheduleMeeting: "Naplánovať stretnutie",
+      connectAi: "Pripojiť k AI",
       learnMore: "Zistiť viac",
+    },
+    nav: {
+      services: "Služby",
+      connectAi: "Pripojiť k AI",
+      dataCompletion: "Doplnenie dát",
+      reports: "Reporty a profily",
+      experience: "Referencie",
+      about: "O mne",
+      contact: "Kontakt",
     },
     services: {
       title: "Služby",
@@ -731,9 +911,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Súhrny z plných textov", description: "Jazykové modely vytvárajú abstrakty na základe plných textov uložených publikácií." },
         { title: "Overenie súhrnov a úplnosti", description: "LLM kontroluje správnosť súhrnov a úplnosť dát v záznamoch." },
-        { title: "Prehľadové reporty o repozitári", description: "Prehľady a prierezové analýzy celého vášho repozitára." },
-        { title: "Profil vedca", description: "Profil vedca zostavený automaticky na základe jeho diela." },
+        { title: "Preklad názvov kolekcií do ďalších jazykov", description: "AI prekladá názvy a popisy kolekcií do zvolených jazykov a dopĺňa viacjazyčné metadáta repozitára." },
       ],
+    },
+    reports: {
+      title: "Prehľadové reporty",
+      intro:
+        "AI dokáže prejsť celý váš repozitár a zostaviť z neho prehľadové výstupy — od štatistík zbierok po trendy v čase a zhrnutia kvality dát.",
+      items: [
+        { title: "Celý repozitár naraz", description: "Prehľady a analýzy naprieč všetkými zbierkami a typmi dokumentov." },
+        { title: "Trendy v čase", description: "Rast fondu, tempo vkladov a zmeny v štruktúre zbierok." },
+        { title: "Kvalita a úplnosť", description: "Zhrnutia medzier v metadátach a konzistencie záznamov." },
+      ],
+      ctaLabel: "Zobraziť ukážkový report",
+    },
+    researcherProfile: {
+      title: "Profil vedca z repozitára",
+      intro:
+        "To isté prepojenie funguje aj na úrovni jednotlivca. Z jediného pokynu asistent našiel najproduktívnejšieho autora v repozitári a zostavil bibliometrický profil — časovú os publikácií, tematickú stopu a úprimnú poznámku o kvalite dát. Nasledujúci príklad využíva verejné dáta servera DSpace Demo.",
+      promptLabel: "Ukážkový prompt",
+      promptText:
+        "Pomocou servera MCP pre DSpace nájdi autora s mnohými prácami a priprav report „profil vedca“.",
+      demoNote: "Dve strany vygenerovaného dossiera — kliknutím otvoríte celé PDF.",
+      page1Alt: "Profil vedca, strana 1 — nadpis, kľúčové čísla a kontext",
+      page2Alt: "Profil vedca, strana 2 — graf záznamov za rok a kumulatívna krivka",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Interaktívna verzia (HTML)",
     },
     aiConnection: {
       title: "Prepojenie repozitára s umelou inteligenciou",
@@ -825,7 +1029,17 @@ export const translations: Record<string, any> = {
         "Експертні консультації та розробка для вашого цифрового репозиторію DSpace. Від оновлення старих версій до власних плагінів та оптимізації.",
       cta: "Зв'язатися",
       scheduleMeeting: "Запланувати зустріч",
+      connectAi: "Підключити до ШІ",
       learnMore: "Дізнатися більше",
+    },
+    nav: {
+      services: "Послуги",
+      connectAi: "Підключити до ШІ",
+      dataCompletion: "Доповнення даних",
+      reports: "Звіти та профілі",
+      experience: "Реалізації",
+      about: "Про мене",
+      contact: "Контакти",
     },
     services: {
       title: "Послуги",
@@ -868,9 +1082,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Анотації на основі повних текстів", description: "Мовні моделі створюють анотації на основі повних текстів розміщених публікацій." },
         { title: "Перевірка анотацій і повноти", description: "LLM перевіряє правильність анотацій та повноту даних у записах." },
-        { title: "Оглядові звіти про репозиторій", description: "Огляди та наскрізні аналізи всього вашого репозиторію." },
-        { title: "Профіль науковця", description: "Профіль науковця, побудований автоматично на основі його доробку." },
+        { title: "Переклад назв колекцій іншими мовами", description: "ШІ перекладає назви та описи колекцій обраними мовами, доповнюючи багатомовні метадані репозитарію." },
       ],
+    },
+    reports: {
+      title: "Наскрізні звіти",
+      intro:
+        "ШІ може опрацювати весь ваш репозиторій і скласти з нього наскрізні зведення — від статистики колекцій до трендів у часі та підсумків якості даних.",
+      items: [
+        { title: "Увесь репозиторій одразу", description: "Огляди та аналізи, що охоплюють усі колекції та типи документів." },
+        { title: "Тренди в часі", description: "Зростання фонду, темп депонування та зміни у структурі колекцій." },
+        { title: "Якість і повнота", description: "Підсумки прогалин у метаданих і узгодженості записів." },
+      ],
+      ctaLabel: "Переглянути приклад звіту",
+    },
+    researcherProfile: {
+      title: "Профіль науковця з репозиторію",
+      intro:
+        "Те саме з'єднання працює й на рівні окремої людини. З одного запиту асистент знайшов найпродуктивнішого автора в репозиторії та склав бібліометричний профіль — хронологію публікацій, тематичний слід і чесну примітку про якість даних. Наведений приклад використовує відкриті дані сервера DSpace Demo.",
+      promptLabel: "Приклад запиту",
+      promptText:
+        "За допомогою сервера MCP для DSpace знайди автора з багатьма працями та підготуй звіт «профіль науковця».",
+      demoNote: "Дві сторінки згенерованого досьє — натисніть, щоб відкрити повний PDF.",
+      page1Alt: "Профіль науковця, сторінка 1 — заголовок, ключові цифри та контекст",
+      page2Alt: "Профіль науковця, сторінка 2 — графік записів за рік і кумулятивна крива",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Інтерактивна версія (HTML)",
     },
     aiConnection: {
       title: "Підключення репозиторію до штучного інтелекту",
@@ -963,7 +1201,17 @@ export const translations: Record<string, any> = {
         "Ekspertu konsultācijas un izstrāde jūsu digitālajai DSpace krātuvei. No veco versiju atjauninājumiem līdz pielāgotiem spraudņiem un optimizācijai.",
       cta: "Sazināties",
       scheduleMeeting: "Rezervēt tikšanos",
+      connectAi: "Pievienot MI",
       learnMore: "Uzzināt vairāk",
+    },
+    nav: {
+      services: "Pakalpojumi",
+      connectAi: "Pievienot MI",
+      dataCompletion: "Datu papildināšana",
+      reports: "Pārskati un profili",
+      experience: "Pieredze",
+      about: "Par mani",
+      contact: "Kontakti",
     },
     services: {
       title: "Pakalpojumi",
@@ -1005,9 +1253,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Kopsavilkumi no pilnajiem tekstiem", description: "Valodas modeļi veido kopsavilkumus, pamatojoties uz deponēto publikāciju pilnajiem tekstiem." },
         { title: "Kopsavilkumu un pilnīguma pārbaude", description: "LLM pārbauda kopsavilkumu precizitāti un ierakstu datu pilnīgumu." },
-        { title: "Pārskati par visu krātuvi", description: "Pārskati un šķērsgriezuma analīzes par visu jūsu krātuvi." },
-        { title: "Zinātnieka profils", description: "Zinātnieka profils, kas automātiski izveidots no viņa veikuma." },
+        { title: "Kolekciju nosaukumu tulkošana citās valodās", description: "MI tulko kolekciju nosaukumus un aprakstus izvēlētajās valodās, papildinot repozitārija daudzvalodu metadatus." },
       ],
+    },
+    reports: {
+      title: "Šķērsgriezuma pārskati",
+      intro:
+        "MI var apstrādāt visu jūsu krātuvi un izveidot no tās šķērsgriezuma pārskatus — no kolekciju statistikas līdz tendencēm laikā un datu kvalitātes kopsavilkumiem.",
+      items: [
+        { title: "Visa krātuve uzreiz", description: "Pārskati un analīzes, kas aptver visas kolekcijas un dokumentu tipus." },
+        { title: "Tendences laikā", description: "Krājuma pieaugums, deponēšanas temps un izmaiņas kolekciju struktūrā." },
+        { title: "Kvalitāte un pilnīgums", description: "Metadatu trūkumu un ierakstu konsekvences kopsavilkumi." },
+      ],
+      ctaLabel: "Skatīt parauga pārskatu",
+    },
+    researcherProfile: {
+      title: "Zinātnieka profils no krātuves",
+      intro:
+        "Tas pats savienojums darbojas arī atsevišķas personas līmenī. No viena norādījuma asistents atrada krātuves produktīvāko autoru un izveidoja bibliometrisko profilu — publikāciju laika līniju, tematisko nospiedumu un godīgu piezīmi par datu kvalitāti. Zemāk redzamais piemērs izmanto DSpace Demo servera publiskos datus.",
+      promptLabel: "Piemēra uzvedne",
+      promptText:
+        "Izmantojot DSpace MCP serveri, atrodi autoru ar daudziem darbiem un sagatavo pārskatu „zinātnieka profils“.",
+      demoNote: "Divas ģenerētā dosjē lapas — noklikšķiniet, lai atvērtu pilno PDF.",
+      page1Alt: "Zinātnieka profils, 1. lappuse — virsraksts, galvenie skaitļi un konteksts",
+      page2Alt: "Zinātnieka profils, 2. lappuse — ierakstu skaita gadā diagramma un kumulatīvā līkne",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Interaktīvā versija (HTML)",
     },
     aiConnection: {
       title: "Krātuves savienošana ar mākslīgo intelektu",
@@ -1100,7 +1372,17 @@ export const translations: Record<string, any> = {
         "Consultoría y desarrollo experto para su repositorio digital DSpace. Desde actualizaciones de versiones antiguas hasta plugins personalizados y optimización.",
       cta: "Contactar",
       scheduleMeeting: "Programar reunión",
+      connectAi: "Conectar con IA",
       learnMore: "Saber más",
+    },
+    nav: {
+      services: "Servicios",
+      connectAi: "Conectar con IA",
+      dataCompletion: "Completar datos",
+      reports: "Informes y perfiles",
+      experience: "Proyectos",
+      about: "Sobre mí",
+      contact: "Contacto",
     },
     services: {
       title: "Servicios",
@@ -1143,9 +1425,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Resúmenes a partir de textos completos", description: "Los modelos de lenguaje redactan resúmenes a partir del texto completo de las publicaciones depositadas." },
         { title: "Verificación de resúmenes y completitud", description: "Un LLM comprueba la exactitud de los resúmenes y la completitud de los datos de los registros." },
-        { title: "Informes transversales sobre el repositorio", description: "Panorámicas y análisis transversales de todo su repositorio." },
-        { title: "Perfiles de investigador", description: "El perfil de un investigador construido automáticamente a partir de su producción." },
+        { title: "Traducción de nombres de colecciones a otros idiomas", description: "La IA traduce los nombres y descripciones de las colecciones a los idiomas elegidos, completando los metadatos multilingües del repositorio." },
       ],
+    },
+    reports: {
+      title: "Informes transversales",
+      intro:
+        "La IA puede consultar todo su repositorio y convertirlo en panorámicas transversales: desde estadísticas de colecciones hasta tendencias en el tiempo y resúmenes de calidad de los datos.",
+      items: [
+        { title: "Todo el repositorio a la vez", description: "Panorámicas y análisis que abarcan todas las colecciones y tipos de documento." },
+        { title: "Tendencias en el tiempo", description: "Crecimiento del fondo, ritmo de depósitos y cambios en la estructura de colecciones." },
+        { title: "Calidad e integridad", description: "Resúmenes de lagunas en los metadatos y consistencia de los registros." },
+      ],
+      ctaLabel: "Ver un informe de ejemplo",
+    },
+    researcherProfile: {
+      title: "Perfil de investigador a partir del repositorio",
+      intro:
+        "La misma conexión funciona también a nivel de una sola persona. A partir de una sola instrucción, el asistente encontró al autor más prolífico del repositorio y elaboró un perfil bibliométrico — una cronología de publicaciones, una huella temática y una nota honesta sobre la calidad de los datos. El ejemplo siguiente utiliza datos públicos del servidor DSpace Demo.",
+      promptLabel: "Ejemplo de prompt",
+      promptText:
+        "Con el servidor MCP para DSpace, encuentra un autor con muchos trabajos y prepara un informe de «perfil de investigador».",
+      demoNote: "Dos páginas del dosier generado — haz clic para abrir el PDF completo.",
+      page1Alt: "Perfil de investigador, página 1 — encabezado, cifras clave y contexto",
+      page2Alt: "Perfil de investigador, página 2 — gráfico de registros por año y curva acumulada",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Versión interactiva (HTML)",
     },
     aiConnection: {
       title: "Conectar su repositorio con la inteligencia artificial",
@@ -1238,7 +1544,17 @@ export const translations: Record<string, any> = {
         "Consultoria e desenvolvimento especializado para o seu repositório digital DSpace. Desde atualizações de versões antigas até plugins personalizados e otimização.",
       cta: "Entre em contato",
       scheduleMeeting: "Agendar reunião",
+      connectAi: "Conectar à IA",
       learnMore: "Saiba mais",
+    },
+    nav: {
+      services: "Serviços",
+      connectAi: "Conectar à IA",
+      dataCompletion: "Preenchimento de dados",
+      reports: "Relatórios e perfis",
+      experience: "Projetos",
+      about: "Sobre mim",
+      contact: "Contacto",
     },
     services: {
       title: "Serviços",
@@ -1280,9 +1596,33 @@ export const translations: Record<string, any> = {
       items: [
         { title: "Resumos a partir de textos integrais", description: "Os modelos de linguagem elaboram resumos a partir do texto integral das publicações depositadas." },
         { title: "Verificação de resumos e completude", description: "Um LLM verifica a exatidão dos resumos e a completude dos dados dos registos." },
-        { title: "Relatórios transversais sobre o repositório", description: "Panorâmicas e análises transversais de todo o seu repositório." },
-        { title: "Perfis de investigador", description: "O perfil de um investigador construído automaticamente a partir da sua produção." },
+        { title: "Tradução dos nomes das coleções para outros idiomas", description: "A IA traduz os nomes e descrições das coleções para os idiomas escolhidos, completando os metadados multilingues do repositório." },
       ],
+    },
+    reports: {
+      title: "Relatórios transversais",
+      intro:
+        "A IA pode consultar todo o seu repositório e transformá-lo em panorâmicas transversais — das estatísticas de coleções às tendências ao longo do tempo e resumos de qualidade dos dados.",
+      items: [
+        { title: "Todo o repositório de uma vez", description: "Panorâmicas e análises que abrangem todas as coleções e tipos de documento." },
+        { title: "Tendências ao longo do tempo", description: "Crescimento do acervo, ritmo de depósitos e mudanças na estrutura das coleções." },
+        { title: "Qualidade e completude", description: "Resumos de lacunas nos metadados e consistência dos registos." },
+      ],
+      ctaLabel: "Ver um relatório de exemplo",
+    },
+    researcherProfile: {
+      title: "Perfil de investigador a partir do repositório",
+      intro:
+        "A mesma ligação funciona também ao nível de uma única pessoa. A partir de uma única instrução, o assistente encontrou o autor mais prolífico do repositório e elaborou um perfil bibliométrico — uma cronologia de publicações, uma pegada temática e uma nota honesta sobre a qualidade dos dados. O exemplo abaixo utiliza dados públicos do servidor DSpace Demo.",
+      promptLabel: "Exemplo de prompt",
+      promptText:
+        "Usando o servidor MCP para DSpace, encontra um autor com muitos trabalhos e prepara um relatório de «perfil de investigador».",
+      demoNote: "Duas páginas do dossiê gerado — clique para abrir o PDF completo.",
+      page1Alt: "Perfil de investigador, página 1 — cabeçalho, números-chave e contexto",
+      page2Alt: "Perfil de investigador, página 2 — gráfico de registos por ano e curva cumulativa",
+      pdfPl: "PDF · PL",
+      pdfEn: "PDF · EN",
+      htmlLabel: "Versão interativa (HTML)",
     },
     aiConnection: {
       title: "Ligar o seu repositório à inteligência artificial",

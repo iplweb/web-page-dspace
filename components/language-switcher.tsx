@@ -43,7 +43,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div className="fixed top-4 right-4 z-50" ref={dropdownRef}>
+    <div className="relative" ref={dropdownRef}>
       <Button
         variant="outline"
         size="sm"
@@ -55,7 +55,7 @@ export function LanguageSwitcher() {
       </Button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md shadow-xl overflow-hidden">
+        <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md shadow-xl overflow-hidden z-50">
           {languages.map((lang) => (
             <button
               key={lang.code}

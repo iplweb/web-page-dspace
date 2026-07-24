@@ -1,0 +1,385 @@
+<title>Researcher Profile — Cameron Simmons · DSpace Demo repository</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --paper:#EFF2EF; --surface:#FBFCFB; --surface-2:#F4F6F4;
+    --ink:#18211F; --muted:#57625E; --faint:#828B87;
+    --line:rgba(20,32,30,.11); --line-strong:rgba(20,32,30,.20);
+    --teal:#0B7A72; --teal-deep:#0A544E; --teal-soft:#DBEBE7;
+    --amber:#B96C16; --amber-soft:#F1E2CC;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Cascadia Code","Roboto Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0F1513; --surface:#161E1B; --surface-2:#1B2420;
+      --ink:#E7EAE6; --muted:#9CA5A0; --faint:#78827D;
+      --line:rgba(231,234,230,.13); --line-strong:rgba(231,234,230,.24);
+      --teal:#46B8AF; --teal-deep:#79D2C9; --teal-soft:rgba(70,184,175,.15);
+      --amber:#E0A24A; --amber-soft:rgba(224,162,74,.16);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#EFF2EF; --surface:#FBFCFB; --surface-2:#F4F6F4;
+    --ink:#18211F; --muted:#57625E; --faint:#828B87;
+    --line:rgba(20,32,30,.11); --line-strong:rgba(20,32,30,.20);
+    --teal:#0B7A72; --teal-deep:#0A544E; --teal-soft:#DBEBE7;
+    --amber:#B96C16; --amber-soft:#F1E2CC;
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1513; --surface:#161E1B; --surface-2:#1B2420;
+    --ink:#E7EAE6; --muted:#9CA5A0; --faint:#78827D;
+    --line:rgba(231,234,230,.13); --line-strong:rgba(231,234,230,.24);
+    --teal:#46B8AF; --teal-deep:#79D2C9; --teal-soft:rgba(70,184,175,.15);
+    --amber:#E0A24A; --amber-soft:rgba(224,162,74,.16);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:clamp(20px,5vw,64px) clamp(18px,5vw,44px) 72px}
+
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); font-weight:600}
+  .masthead{border-bottom:2px solid var(--ink); padding-bottom:24px; margin-bottom:6px}
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(2.1rem,6vw,3.4rem);
+    line-height:1.04; letter-spacing:-.012em; margin:.5rem 0 .3rem; text-wrap:balance;
+  }
+  .subtitle{font-family:var(--serif); font-style:italic; font-size:clamp(1.05rem,2.6vw,1.35rem); color:var(--muted); margin:0}
+  .kicker{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .kicker .who{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--faint)}
+
+  .banner{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--amber-soft); border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);
+    border-left:3px solid var(--amber);
+    padding:13px 16px; border-radius:8px; margin:22px 0 30px;
+  }
+  .banner .dot{flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--amber); margin-top:8px}
+  .banner p{margin:0; font-size:14px; line-height:1.55; color:var(--ink)}
+  .banner strong{font-weight:600}
+  .banner .lead{font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:2px}
+
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0 0 42px}
+  .kpi{background:var(--surface); padding:18px 16px}
+  .kpi .n{font-family:var(--serif); font-weight:600; font-size:clamp(1.7rem,4.4vw,2.5rem); line-height:1; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--teal-deep)}
+  .kpi .l{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:8px; line-height:1.35}
+  @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+  section{margin:0 0 46px}
+  h2{
+    font-family:var(--serif); font-weight:600; font-size:clamp(1.4rem,3.4vw,1.9rem);
+    letter-spacing:-.01em; margin:0 0 4px; text-wrap:balance;
+  }
+  .h2-eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); font-weight:600; display:block; margin-bottom:6px}
+  .lede{color:var(--muted); font-size:16px; margin:.2rem 0 1.4rem; max-width:62ch}
+  p{max-width:66ch}
+  a{color:var(--teal-deep); text-underline-offset:2px}
+  @media (prefers-color-scheme:dark){a{color:var(--teal)}}
+  :root[data-theme="dark"] a{color:var(--teal)}
+
+  figure{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 20px 16px; overflow:hidden}
+  .fig-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .fig-title{font-weight:600; font-size:15px; letter-spacing:-.005em}
+  .fig-note{font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.03em}
+  figcaption{font-size:13px; color:var(--muted); margin-top:12px; line-height:1.5}
+  .chart-scroll{overflow-x:auto}
+  svg{display:block; width:100%; height:auto; font-family:var(--sans)}
+  .ax{font-family:var(--mono); font-size:11px; fill:var(--faint)}
+  .gridline{stroke:var(--line); stroke-width:1}
+  .baseline{stroke:var(--line-strong); stroke-width:1.5}
+  .bar{fill:var(--teal); transition:fill .12s}
+  .bar.peak{fill:var(--teal-deep)}
+  .bar.partial{fill:var(--teal); opacity:.42}
+  .bar:hover{fill:var(--amber)}
+  .barlabel{font-family:var(--mono); font-size:10.5px; fill:var(--muted); text-anchor:middle; font-variant-numeric:tabular-nums}
+  .hbar{fill:var(--teal)}
+  .hbar-label{font-family:var(--sans); font-size:13px; fill:var(--ink)}
+  .hbar-val{font-family:var(--mono); font-size:12px; fill:var(--muted); font-variant-numeric:tabular-nums}
+  .area{fill:var(--teal-soft)}
+  .line{fill:none; stroke:var(--teal); stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+  .dot{fill:var(--surface); stroke:var(--teal); stroke-width:2}
+  .dot-end{fill:var(--amber); stroke:var(--surface); stroke-width:2}
+  .annot{font-family:var(--mono); font-size:11px; fill:var(--muted)}
+  .annot-line{stroke:var(--amber); stroke-width:1; stroke-dasharray:3 3}
+
+  .eras{display:grid; gap:14px; margin-top:8px}
+  .era{display:grid; grid-template-columns:132px 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line)}
+  .era:first-child{border-top:0}
+  .era .yr{font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--teal); font-weight:600; padding-top:2px}
+  .era h3{font-family:var(--serif); font-weight:600; font-size:1.12rem; margin:0 0 5px}
+  .era p{margin:0; font-size:14.5px; color:var(--muted); max-width:none}
+  @media (max-width:540px){.era{grid-template-columns:1fr; gap:4px}}
+
+  .works{list-style:none; margin:0; padding:0}
+  .work{display:grid; grid-template-columns:58px 1fr; gap:16px; padding:14px 0; border-top:1px solid var(--line)}
+  .work:first-child{border-top:0}
+  .work .wy{font-family:var(--mono); font-size:13px; color:var(--teal); font-weight:600; padding-top:3px; font-variant-numeric:tabular-nums}
+  .work .wt{margin:0; font-size:15.5px; line-height:1.42}
+  .work .wm{font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.03em; margin-top:4px; display:block}
+
+  .caveats{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:8px 22px}
+  .caveats ol{margin:0; padding:16px 0 16px 20px}
+  .caveats li{margin:0 0 13px; font-size:14.5px; line-height:1.55; color:var(--ink)}
+  .caveats li:last-child{margin-bottom:0}
+  .caveats b{font-weight:600; color:var(--teal-deep)}
+  @media (prefers-color-scheme:dark){.caveats b{color:var(--teal)}}
+  :root[data-theme="dark"] .caveats b{color:var(--teal)}
+  code{font-family:var(--mono); font-size:.86em; background:var(--surface); padding:1px 5px; border-radius:4px; border:1px solid var(--line)}
+
+  footer{border-top:2px solid var(--ink); margin-top:56px; padding-top:20px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  footer p{font-family:var(--mono); font-size:11.5px; line-height:1.6; color:var(--faint); letter-spacing:.02em; margin:0; max-width:none}
+  footer .sig{color:var(--muted)}
+
+  #tt{position:fixed; pointer-events:none; z-index:20; opacity:0; transition:opacity .1s;
+    background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12px;
+    padding:6px 9px; border-radius:6px; white-space:nowrap; transform:translate(-50%,-130%);
+    box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  #tt b{color:var(--teal-deep)}
+  @media (prefers-color-scheme:dark){#tt b{color:var(--teal)}}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  @media print{
+    :root{color-scheme:light}
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    body{background:#fff; font-size:11.5pt}
+    .wrap{max-width:none; padding:4mm 2mm}
+    figure,.caveats,.era,.work,.kpis,.banner{break-inside:avoid}
+    section{margin-bottom:16px}
+    #tt{display:none!important}
+    @page{size:A4; margin:13mm}
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="eyebrow">Researcher profile · bibliometric analysis</span>
+      <span class="who">DSpace Demo repository</span>
+    </div>
+    <h1>Cameron Simmons</h1>
+    <p class="subtitle">Twenty-three years of output read from the records of a single repository — from bacterial vaccines to the biocontrol of dengue-carrying mosquitoes.</p>
+  </header>
+
+  <div class="banner">
+    <span class="dot" aria-hidden="true"></span>
+    <p>
+      <span class="lead">Source disclosure</span>
+      The data comes from a <strong>public DSpace demonstration server</strong> (<a href="https://demo.dspace.org">demo.dspace.org</a>, DSpace 10.1-SNAPSHOT) — a publicly accessible testing sandbox, and the records it holds are <strong>public data of an illustrative nature</strong>. This is not an official publication database, nor a measure of a person's real output. The figures concern only what is stored in this repository.
+    </p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">190</div><div class="l">records attributed<br>to the name</div></div>
+    <div class="kpi"><div class="n">1996&ndash;2018</div><div class="l">span of<br>issue years</div></div>
+    <div class="kpi"><div class="n">113</div><div class="l">records mention<br>&bdquo;dengue&rdquo;</div></div>
+    <div class="kpi"><div class="n">#1</div><div class="l">most frequent author<br>in the repository</div></div>
+  </div>
+
+  <section>
+    <span class="h2-eyebrow">Context</span>
+    <h2>What this record is in the data</h2>
+    <p class="lede">Among the 525 items in the whole DSpace Demo repository, the name <strong>Simmons, Cameron</strong> appears on 190 records — by far the most frequent author in this instance (the next in the ranking has 7 records). All 190 items landed in a single collection, <em>Articles</em>, and almost every one is described as a journal article.</p>
+    <p>The repository stores no affiliation, ORCID identifier or journal names alongside these records, so the portrait below is reconstructed solely from <strong>titles and issue dates</strong>. That is enough to read a clear, coherent thematic trajectory — but it should not be mistaken for a researcher's full CV.</p>
+  </section>
+
+  <section>
+    <span class="h2-eyebrow">Trajectory</span>
+    <h2>Productivity over time</h2>
+    <p class="lede">Number of records by year of issue. Activity rises markedly after 2009 and holds a high level through the following decade, with three peaks of 19 records.</p>
+    <figure>
+      <div class="fig-head">
+        <span class="fig-title">Records by year of issue (1996&ndash;2018)</span>
+        <span class="fig-note">n = 190</span>
+      </div>
+      <div class="chart-scroll"><svg id="barchart" viewBox="0 0 820 340" role="img" aria-label="Bar chart of the number of records in each year from 1996 to 2018"></svg></div>
+      <figcaption>2018 (the lighter bar) is incomplete — the last record is dated 9 January 2018, so the import evidently stops early in the year. Hover over a bar to see the exact count.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <figure>
+      <div class="fig-head">
+        <span class="fig-title">Cumulative number of records</span>
+        <span class="fig-note">cumulative &rarr; 190</span>
+      </div>
+      <div class="chart-scroll"><svg id="cumchart" viewBox="0 0 820 300" role="img" aria-label="Chart of the cumulative number of records rising from 1 in 1996 to 190 in 2018"></svg></div>
+      <figcaption>The slope of the curve is the rate of accrual. By 2009, 64 records had accumulated; the next 126 arrived in 2010&ndash;2018 — the second half of the period accounts for two thirds of the total.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <span class="h2-eyebrow">Thematic footprint</span>
+    <h2>What the works are about</h2>
+    <p class="lede">How many records mention a given term (server-side full-text search, within this name's records). The categories <strong>overlap</strong> — one work can count towards several — so the bars do not sum to 190.</p>
+    <figure>
+      <div class="fig-head">
+        <span class="fig-title">Records mentioning selected terms</span>
+        <span class="fig-note">non-exclusive categories</span>
+      </div>
+      <div class="chart-scroll"><svg id="topicchart" viewBox="0 0 820 300" role="img" aria-label="Horizontal bar chart of the number of records mentioning each topic"></svg></div>
+      <figcaption>Dengue dominates (113 of 190 records), and 77 records refer to Vietnam — the geographic centre of this work. The early bacterial-vaccine strand (25) and <em>Wolbachia</em>-based biocontrol of <em>Aedes</em> mosquitoes (15) form distinct poles at the two ends of the timeline.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <span class="h2-eyebrow">Observation</span>
+    <h2>Three thematic phases</h2>
+    <p class="lede">An approximate division, read from the wording of titles across the years — not a formal classification from metadata, but a pattern visible in the data.</p>
+    <div class="eras">
+      <div class="era">
+        <div class="yr">1996&ndash;2004</div>
+        <div>
+          <h3>Bacterial pathogenesis and mucosal vaccines</h3>
+          <p>The earliest titles concern <em>Corynebacterium pseudotuberculosis</em>, attenuated <em>Salmonella</em> Typhimurium strains, <em>E. coli</em> intimin and <em>Citrobacter rodentium</em>, and enterotoxin-based adjuvants — laboratory work on vaccine vectors and mucosal immunity.</p>
+        </div>
+      </div>
+      <div class="era">
+        <div class="yr">2003&ndash;2011</div>
+        <div>
+          <h3>Clinical infectious disease in Vietnam</h3>
+          <p>Tuberculous meningitis appears (studies of dexamethasone, HIV co-infection) alongside avian influenza A/H5N1 — &bdquo;fatal outcome&hellip; associated with high viral load and hypercytokinemia". The centre of gravity shifts to the patient and to field epidemiology.</p>
+        </div>
+      </div>
+      <div class="era">
+        <div class="yr">2005&ndash;2018</div>
+        <div>
+          <h3>Dengue and flaviviruses</h3>
+          <p>The dominant thread: dengue pathogenesis, diagnostics (NS1), clinical drug trials (chloroquine, balapiravir, lovastatin, corticosteroids), epidemiology and phylogeography, and finally the biocontrol of <em>Aedes aegypti</em> mosquitoes with the <em>Wolbachia</em> wMel strain, plus antibodies against Zika virus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="h2-eyebrow">Cross-section</span>
+    <h2>Representative works</h2>
+    <p class="lede">One record from each stage — titles in their original wording, exactly as stored in the repository.</p>
+    <ol class="works">
+      <li class="work"><div class="wy">1996</div><div><p class="wt">Cloning and manipulation of the <em>Corynebacterium pseudotuberculosis</em> recA gene for live vaccine vector development</p><span class="wm">earliest record · handle 123456789/81</span></div></li>
+      <li class="work"><div class="wy">2006</div><div><p class="wt">Fatal outcome of human influenza A (H5N1) is associated with high viral load and hypercytokinemia</p><span class="wm">strand: avian influenza H5N1</span></div></li>
+      <li class="work"><div class="wy">2011</div><div><p class="wt">Genome-wide association study identifies susceptibility loci for dengue shock syndrome at MICB and PLCE1</p><span class="wm">strand: host genetics in dengue</span></div></li>
+      <li class="work"><div class="wy">2013</div><div><p class="wt">The global distribution and burden of dengue</p><span class="wm">strand: global epidemiology</span></div></li>
+      <li class="work"><div class="wy">2015</div><div><p class="wt">Wolbachia Reduces the Transmission Potential of Dengue-Infected <em>Aedes aegypti</em></p><span class="wm">strand: vector biocontrol</span></div></li>
+      <li class="work"><div class="wy">2016</div><div><p class="wt">Specificity, cross-reactivity, and function of antibodies elicited by Zika virus infection</p><span class="wm">strand: Zika</span></div></li>
+      <li class="work"><div class="wy">2018</div><div><p class="wt">Field- and clinically derived estimates of Wolbachia-mediated blocking of dengue virus transmission potential in <em>Aedes aegypti</em> mosquitoes</p><span class="wm">most recent record · the only one with an available abstract</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="h2-eyebrow">Rigour</span>
+    <h2>Data provenance and caveats</h2>
+    <p class="lede">What you need to know before taking these figures literally. Every point follows directly from inspecting the records.</p>
+    <div class="caveats">
+      <ol>
+        <li><b>Demonstration server.</b> The source is a public DSpace test instance. The URIs in the records point to an import (e.g. <code>demo7.dspace.org/handle/&hellip;</code>). The data is illustrative — it exists to showcase the software, not to assess anyone's output.</li>
+        <li><b>Author reduced to a single name.</b> In almost all records the author field contains only <code>Simmons, Cameron</code>, although these are multi-author works. One record (handle 233) shows the full list of co-authors. The figure <b>190 is the number of records attributed to this name</b>, not a measure of sole authorship.</li>
+        <li><b>Duplicates.</b> At least 10 titles appear as pairs of records with different handles (incl. &bdquo;Central role for B lymphocytes&hellip;", &bdquo;Serial MRI&hellip;", &bdquo;Fatal outcome&hellip; H5N1", &bdquo;Into the Eye of the Cytokine Storm", &bdquo;&hellip;MICB and PLCE1"), plus errata and spelling variants. <b>The number of unique works is lower than 190.</b></li>
+        <li><b>Sparse metadata.</b> In the records checked there is no DOI, no journal name (<code>dc.relation.ispartof</code> empty), no keywords and no full-text files (<code>files: 0</code>). Hence the thematic analysis rests on titles, not on abstracts or keywords.</li>
+        <li><b>2018 incomplete.</b> The last record is dated 2018-01-09, so the 2018 bar represents only a fragment of the year and does not signal a drop in activity.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">Generated by Claude (Opus 4.8)<br>from data served by the MCP server <b style="color:var(--teal-deep)">dspace-demo</b></p>
+    <p>Source: DSpace Demo · demo.dspace.org<br>Public, illustrative data · retrieved 2026-07-24</p>
+  </footer>
+</div>
+
+<div id="tt" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SVGNS="http://www.w3.org/2000/svg";
+  var tt=document.getElementById("tt");
+  function el(name,attrs){var e=document.createElementNS(SVGNS,name);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  function showTip(html,evt){tt.innerHTML=html;tt.style.left=evt.clientX+"px";tt.style.top=evt.clientY+"px";tt.style.opacity="1";}
+  function hideTip(){tt.style.opacity="0";}
+
+  var years=[[1996,1],[1997,3],[1998,4],[1999,3],[2000,3],[2001,7],[2002,3],[2003,8],[2004,1],[2005,4],[2006,4],[2007,7],[2008,9],[2009,7],[2010,19],[2011,13],[2012,19],[2013,18],[2014,10],[2015,19],[2016,14],[2017,13],[2018,1]];
+
+  (function(){
+    var svg=document.getElementById("barchart");
+    var W=820,H=340,padL=34,padR=12,padT=18,padB=42;
+    var plotW=W-padL-padR, plotH=H-padT-padB;
+    var maxV=20, n=years.length;
+    var gap=6, bw=(plotW/n)-gap;
+    var yOf=function(v){return padT+plotH-(v/maxV)*plotH;};
+    [0,5,10,15,20].forEach(function(g){
+      var y=yOf(g);
+      svg.appendChild(el("line",{x1:padL,y1:y,x2:W-padR,y2:y,class:g===0?"baseline":"gridline"}));
+      var t=el("text",{x:padL-8,y:y+3.5,class:"ax","text-anchor":"end"});t.textContent=g;svg.appendChild(t);
+    });
+    years.forEach(function(d,i){
+      var v=d[1], x=padL+i*(plotW/n)+gap/2, y=yOf(v), h=padT+plotH-y;
+      var cls="bar"+(v===maxV-1?" peak":"")+(d[0]===2018?" partial":"");
+      var r=el("rect",{x:x,y:y,width:bw,height:h,rx:3,class:cls});
+      r.addEventListener("mousemove",function(e){showTip("<b>"+d[0]+"</b> · "+v+" record"+(v===1?"":"s"),e);});
+      r.addEventListener("mouseleave",hideTip);
+      svg.appendChild(r);
+      if(v>=13){var lb=el("text",{x:x+bw/2,y:y-6,class:"barlabel"});lb.textContent=v;svg.appendChild(lb);}
+      if(d[0]%3===0||i===0||i===n-1){var xl=el("text",{x:x+bw/2,y:H-padB+18,class:"ax","text-anchor":"middle"});xl.textContent="'"+String(d[0]).slice(2);svg.appendChild(xl);}
+    });
+  })();
+
+  (function(){
+    var svg=document.getElementById("cumchart");
+    var W=820,H=300,padL=40,padR=14,padT=16,padB=40;
+    var plotW=W-padL-padR, plotH=H-padT-padB;
+    var cum=[],run=0;
+    years.forEach(function(d){run+=d[1];cum.push([d[0],run]);});
+    var maxV=200, n=cum.length;
+    var xOf=function(i){return padL+(i/(n-1))*plotW;};
+    var yOf=function(v){return padT+plotH-(v/maxV)*plotH;};
+    [0,50,100,150,200].forEach(function(g){
+      var y=yOf(g);
+      svg.appendChild(el("line",{x1:padL,y1:y,x2:W-padR,y2:y,class:g===0?"baseline":"gridline"}));
+      var t=el("text",{x:padL-8,y:y+3.5,class:"ax","text-anchor":"end"});t.textContent=g;svg.appendChild(t);
+    });
+    var dLine="";
+    cum.forEach(function(c,i){var x=xOf(i),y=yOf(c[1]);dLine+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)+" ";});
+    var dArea="M"+xOf(0).toFixed(1)+" "+yOf(0).toFixed(1)+" "+dLine.replace(/^M/,"L")+"L"+xOf(n-1).toFixed(1)+" "+yOf(0).toFixed(1)+" Z";
+    svg.appendChild(el("path",{d:dArea,class:"area"}));
+    svg.appendChild(el("path",{d:dLine,class:"line"}));
+    cum.forEach(function(c,i){
+      var x=xOf(i),y=yOf(c[1]),last=i===n-1;
+      var dot=el("circle",{cx:x,cy:y,r:last?5:3.5,class:last?"dot-end":"dot"});
+      dot.addEventListener("mousemove",function(e){showTip("through <b>"+c[0]+"</b> · "+c[1]+" total",e);});
+      dot.addEventListener("mouseleave",hideTip);
+      svg.appendChild(dot);
+      if(c[0]%3===0||i===0||last){var xl=el("text",{x:x,y:H-padB+18,class:"ax","text-anchor":"middle"});xl.textContent="'"+String(c[0]).slice(2);svg.appendChild(xl);}
+    });
+    var eL=el("text",{x:xOf(n-1)-6,y:yOf(190)-12,class:"annot","text-anchor":"end"});eL.textContent="190";
+    eL.setAttribute("fill","var(--amber)");svg.appendChild(eL);
+  })();
+
+  (function(){
+    var svg=document.getElementById("topicchart");
+    var data=[["dengue",113],["Vietnam",77],["bacteria / enteric vaccines",25],["Wolbachia / Aedes (vector)",15],["influenza",15],["meningitis / tuberculosis",13],["Zika",3]];
+    var W=820,padR=48,rowH=34,gap=10,top=6;
+    var labelW=232, barX=labelW+12, barMax=W-barX-padR;
+    var maxV=120;
+    var H=top+data.length*(rowH+gap);
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    data.forEach(function(d,i){
+      var y=top+i*(rowH+gap);
+      var w=Math.max(3,(d[1]/maxV)*barMax);
+      var lab=el("text",{x:labelW,y:y+rowH/2+4.5,class:"hbar-label","text-anchor":"end"});lab.textContent=d[0];svg.appendChild(lab);
+      var r=el("rect",{x:barX,y:y+4,width:w,height:rowH-8,rx:3,class:"hbar"});
+      r.addEventListener("mousemove",function(e){showTip("<b>"+d[1]+"</b> records mention “"+d[0]+"”",e);});
+      r.addEventListener("mouseleave",hideTip);
+      svg.appendChild(r);
+      var vl=el("text",{x:barX+w+8,y:y+rowH/2+4.5,class:"hbar-val"});vl.textContent=d[1];svg.appendChild(vl);
+    });
+  })();
+})();
+</script>
