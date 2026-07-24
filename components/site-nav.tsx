@@ -16,8 +16,6 @@ const NAV_ITEMS: { key: string; ids: string[] }[] = [
   { key: "reports", ids: ["reports", "researcher-profile"] },
   { key: "dataCompletion", ids: ["data-completion"] },
   { key: "experience", ids: ["experience"] },
-  { key: "about", ids: ["about"] },
-  { key: "contact", ids: ["contact"] },
 ]
 
 const ALL_IDS = NAV_ITEMS.flatMap((item) => item.ids)
@@ -25,6 +23,8 @@ const ALL_IDS = NAV_ITEMS.flatMap((item) => item.ids)
 export function SiteNav() {
   const { language } = useLanguage()
   const nav = (translations[language] ?? translations.en).nav ?? translations.en.nav
+  const bookCall =
+    (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
   const [activeId, setActiveId] = useState<string>("")
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -91,6 +91,12 @@ export function SiteNav() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={() => handleNavClick(["contact"])}
+            className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            {bookCall}
+          </button>
           <LanguageSwitcher />
           <button
             onClick={() => setMobileOpen((o) => !o)}
@@ -119,6 +125,12 @@ export function SiteNav() {
                 {nav[item.key]}
               </button>
             ))}
+            <button
+              onClick={() => handleNavClick(["contact"])}
+              className="mt-1 text-center px-3 py-2.5 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
+              {bookCall}
+            </button>
           </div>
         </div>
       )}
