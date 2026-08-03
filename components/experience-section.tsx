@@ -36,11 +36,11 @@ export function ExperienceSection() {
       links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1" }],
     },
     {
-      name: "bpp-mcp · bpp-skills",
-      description: t.bppDescription,
+      name: "oai-pmh-mcp",
+      description: t.oaiPmhDescription,
       links: [
-        { label: "GitHub · bpp-mcp", href: "https://github.com/iplweb/bpp-mcp" },
-        { label: "GitHub · bpp-skills", href: "https://github.com/iplweb/bpp-skills" },
+        { label: "PyPI", href: "https://pypi.org/project/oai-pmh-mcp/" },
+        { label: "GitHub", href: "https://github.com/mpasternak/oai-pmh-mcp" },
       ],
     },
   ]

@@ -78,7 +78,7 @@
   --color-cobalt-bright: var(--color-accent-on-dark);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-geist), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --text-display: var(--text-display);
@@ -103,7 +103,7 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+    font-family: var(--font-geist), var(--font-inter), ui-sans-serif, sans-serif;
     font-style: normal;
     letter-spacing: -0.025em;
     overflow-wrap: anywhere;

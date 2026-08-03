@@ -32,7 +32,7 @@
   --color-graphite-muted: oklch(72% 0.012 252);
   --color-accent-on-dark: oklch(72% 0.14 252); /* accent lifted for dark ground */
 
-  /* Type — Space Grotesk display / Inter body / JetBrains Mono labels.
+  /* Type — Geist display / Inter body / JetBrains Mono labels.
      Font-family stacks are wired through next/font variables in layout.tsx. */
   --text-display: clamp(2.4rem, 4vw + 0.6rem, 4.25rem);
   --text-display-s: clamp(1.75rem, 2.2vw + 0.75rem, 2.6rem);

@@ -140,8 +140,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
       mcpWriteDescription:
         "dspace-mcp-write — the write-capable counterpart of dspace-mcp: an authenticated MCP server that lets an AI assistant deposit new items, upload files, edit metadata and create collections in a DSpace 7+ repository. Deposits are draft-first — nothing becomes public without an explicit submission step — and writing can be confined to selected collections.",
-      bppDescription:
-        "bpp-mcp & bpp-skill — an MCP server plus a companion Claude skill for the BPP API (a Polish scholarly-bibliography system). They expose BPP's read-only, anonymous API as typed tools, so Claude and other MCP clients can query any BPP instance in plain language.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — a universal MCP server for the OAI-PMH protocol: an AI assistant can query any public repository that speaks OAI-PMH — DSpace, EPrints, dLibra and others — with no per-host configuration. Read-only, with bulk harvesting, automatic pagination and hardened XML parsing.",
     },
     about: {
       title: "About Me",
@@ -312,8 +312,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
       mcpWriteDescription:
         "dspace-mcp-write — piszący odpowiednik dspace-mcp: uwierzytelniony serwer MCP, dzięki któremu asystent AI deponuje nowe pozycje, wgrywa pliki, edytuje metadane i zakłada kolekcje w repozytorium DSpace 7+. Deponowanie zaczyna się od wersji roboczej — nic nie trafia do publicznego obiegu bez jawnego kroku zgłoszenia — a zapis można ograniczyć do wybranych kolekcji.",
-      bppDescription:
-        "bpp-mcp i bpp-skill — serwer MCP wraz ze skillem dla Claude do API BPP (Bibliografia Publikacji Pracowników). Udostępniają read-only, anonimowe API BPP jako typowane narzędzia, dzięki czemu Claude i inne klienty MCP odpytują dowolną instancję BPP w języku naturalnym.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — uniwersalny serwer MCP dla protokołu OAI-PMH: asystent AI może odpytywać dowolne publiczne repozytorium obsługujące OAI-PMH — DSpace, EPrints, dLibra i inne — bez konfiguracji per host. Tylko do odczytu, z masowym pobieraniem danych (harvesting), automatycznym stronicowaniem i utwardzonym parsowaniem XML.",
     },
     about: {
       title: "O mnie",
@@ -486,8 +486,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — ein MCP-Server, mit dem KI-Assistenten jedes DSpace-7+-Repository in natürlicher Sprache abfragen können: Items suchen, Sammlungen durchstöbern, Statistiken zählen und PDF-Texte lesen. Konstruktionsbedingt schreibgeschützt: keine Zugangsdaten, ausschließlich GET-Anfragen.",
       mcpWriteDescription:
         "dspace-mcp-write — das schreibfähige Gegenstück zu dspace-mcp: ein authentifizierter MCP-Server, mit dem ein KI-Assistent neue Items einstellt, Dateien hochlädt, Metadaten bearbeitet und Sammlungen anlegt — in einem DSpace-7+-Repository. Einreichungen beginnen als Entwurf — nichts wird ohne einen ausdrücklichen Einreichungsschritt öffentlich — und Schreibzugriffe lassen sich auf ausgewählte Sammlungen beschränken.",
-      bppDescription:
-        "bpp-mcp und bpp-skill — ein MCP-Server samt begleitendem Claude-Skill für die BPP-API (ein polnisches System für wissenschaftliche Publikationsbibliografien). Sie stellen die schreibgeschützte, anonyme BPP-API als typisierte Werkzeuge bereit, sodass Claude und andere MCP-Clients jede BPP-Instanz in natürlicher Sprache abfragen können.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — ein universeller MCP-Server für das OAI-PMH-Protokoll: Ein KI-Assistent kann jedes öffentliche OAI-PMH-Repositorium abfragen — DSpace, EPrints, dLibra und andere — ohne Konfiguration pro Host. Nur-Lese-Zugriff, mit Massen-Harvesting, automatischer Paginierung und gehärtetem XML-Parsing.",
     },
     about: {
       title: "Über mich",
@@ -660,8 +660,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — un serveur MCP qui permet aux assistants IA d'interroger n'importe quel dépôt DSpace 7+ en langage naturel : recherche d'items, parcours des collections, statistiques et lecture du texte des PDF. En lecture seule par conception : aucun identifiant stocké, uniquement des requêtes GET.",
       mcpWriteDescription:
         "dspace-mcp-write — le pendant en écriture de dspace-mcp : un serveur MCP authentifié qui permet à un assistant IA de déposer de nouveaux items, téléverser des fichiers, modifier les métadonnées et créer des collections dans un dépôt DSpace 7+. Les dépôts commencent à l'état de brouillon — rien n'est publié sans une étape de soumission explicite — et l'écriture peut être limitée à certaines collections.",
-      bppDescription:
-        "bpp-mcp et bpp-skill — un serveur MCP accompagné d'un skill Claude pour l'API BPP (un système polonais de bibliographie scientifique). Ils exposent l'API BPP en lecture seule et anonyme sous forme d'outils typés, permettant à Claude et à d'autres clients MCP d'interroger n'importe quelle instance BPP en langage naturel.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — un serveur MCP universel pour le protocole OAI-PMH : un assistant IA peut interroger n'importe quel dépôt public compatible OAI-PMH — DSpace, EPrints, dLibra et autres — sans configuration par hôte. En lecture seule, avec moissonnage en masse, pagination automatique et analyse XML durcie.",
     },
     about: {
       title: "À propos de moi",
@@ -833,8 +833,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — MCP server, který umožňuje AI asistentům dotazovat se na libovolný repozitář DSpace 7+ běžným jazykem: vyhledávání záznamů, procházení kolekcí, statistiky a čtení textu PDF. Pouze pro čtení už ze své podstaty: neuchovává žádné přihlašovací údaje a posílá výhradně požadavky GET.",
       mcpWriteDescription:
         "dspace-mcp-write — zapisující protějšek dspace-mcp: ověřený MCP server, s nímž AI asistent vkládá nové záznamy, nahrává soubory, upravuje metadata a zakládá kolekce v repozitáři DSpace 7+. Vklad začíná jako koncept — nic se nezveřejní bez výslovného kroku odeslání — a zápis lze omezit na vybrané kolekce.",
-      bppDescription:
-        "bpp-mcp a bpp-skill — MCP server spolu se skillem pro Claude k API BPP (polský systém bibliografie vědeckých publikací). Zpřístupňují read-only, anonymní API BPP jako typované nástroje, takže Claude i další MCP klienti dotazují libovolnou instanci BPP přirozeným jazykem.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — univerzální MCP server pro protokol OAI-PMH: AI asistent může dotazovat jakýkoli veřejný repozitář podporující OAI-PMH — DSpace, EPrints, dLibra a další — bez konfigurace pro jednotlivé hosty. Pouze pro čtení, s hromadnou sklizní dat (harvesting), automatickým stránkováním a zabezpečeným parsováním XML.",
     },
     about: {
       title: "O mně",
@@ -1005,8 +1005,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — MCP server, ktorý umožňuje AI asistentom dopytovať sa na ľubovoľný repozitár DSpace 7+ bežným jazykom: vyhľadávanie záznamov, prehliadanie kolekcií, štatistiky a čítanie textu PDF. Iba na čítanie už zo svojej podstaty: neuchováva žiadne prihlasovacie údaje a posiela výhradne požiadavky GET.",
       mcpWriteDescription:
         "dspace-mcp-write — zapisujúci náprotivok dspace-mcp: overený MCP server, s ktorým AI asistent vkladá nové záznamy, nahráva súbory, upravuje metadáta a zakladá kolekcie v repozitári DSpace 7+. Vklad začína ako koncept — nič sa nezverejní bez výslovného kroku odoslania — a zápis možno obmedziť na vybrané kolekcie.",
-      bppDescription:
-        "bpp-mcp a bpp-skill — MCP server spolu so skillom pre Claude k API BPP (poľský systém bibliografie vedeckých publikácií). Sprístupňujú read-only, anonymné API BPP ako typované nástroje, takže Claude aj ďalší MCP klienti dopytujú ľubovoľnú inštanciu BPP prirodzeným jazykom.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — univerzálny MCP server pre protokol OAI-PMH: AI asistent môže dopytovať akýkoľvek verejný repozitár podporujúci OAI-PMH — DSpace, EPrints, dLibra a ďalšie — bez konfigurácie pre jednotlivé hosty. Iba na čítanie, s hromadným zberom dát (harvesting), automatickým stránkovaním a zabezpečeným parsovaním XML.",
     },
     about: {
       title: "O mne",
@@ -1178,8 +1178,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — MCP-сервер, який дозволяє ШІ-асистентам звертатися до будь-якого репозитарію DSpace 7+ звичайною мовою: пошук записів, перегляд колекцій, статистика та читання тексту PDF. Лише для читання за самою будовою: не зберігає жодних облікових даних і надсилає виключно GET-запити.",
       mcpWriteDescription:
         "dspace-mcp-write — записувальний відповідник dspace-mcp: автентифікований MCP-сервер, за допомогою якого ШІ-асистент депонує нові записи, завантажує файли, редагує метадані та створює колекції в репозитарії DSpace 7+. Депонування починається з чернетки — ніщо не стає публічним без явного кроку подання — а запис можна обмежити вибраними колекціями.",
-      bppDescription:
-        "bpp-mcp і bpp-skill — MCP-сервер разом зі скілом для Claude до API BPP (польська система бібліографії наукових публікацій). Вони надають read-only, анонімне API BPP як типізовані інструменти, тож Claude та інші MCP-клієнти звертаються до будь-якого екземпляра BPP природною мовою.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — універсальний MCP-сервер для протоколу OAI-PMH: ШІ-асистент може запитувати будь-який публічний репозитарій із підтримкою OAI-PMH — DSpace, EPrints, dLibra та інші — без налаштування для окремих хостів. Лише читання, з масовим збиранням даних, автоматичною пагінацією та захищеним парсингом XML.",
     },
     about: {
       title: "Про мене",
@@ -1351,8 +1351,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — MCP serveris, kas ļauj MI asistentiem vaicāt jebkuram DSpace 7+ repozitorijam ikdienas valodā: meklēt vienumus, pārlūkot kolekcijas, iegūt statistiku un lasīt PDF tekstu. Pēc uzbūves tikai lasāms: neglabā nekādus piekļuves datus un sūta tikai GET pieprasījumus.",
       mcpWriteDescription:
         "dspace-mcp-write — dspace-mcp rakstīšanas papildinājums: autentificēts MCP serveris, ar kuru MI asistents var deponēt jaunus vienumus, augšupielādēt failus, rediģēt metadatus un veidot kolekcijas DSpace 7+ repozitorijā. Deponēšana sākas ar melnrakstu — nekas nekļūst publisks bez skaidra iesniegšanas soļa — un rakstīšanu var ierobežot līdz izvēlētām kolekcijām.",
-      bppDescription:
-        "bpp-mcp un bpp-skill — MCP serveris kopā ar Claude prasmi (skill) BPP API (poļu zinātnisko publikāciju bibliogrāfijas sistēma). Tie atklāj tikai lasāmo, anonīmo BPP API kā tipizētus rīkus, tāpēc Claude un citi MCP klienti var vaicāt jebkuru BPP instanci dabiskā valodā.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — universāls MCP serveris OAI-PMH protokolam: MI asistents var vaicāt jebkuru publisku repozitoriju, kas atbalsta OAI-PMH — DSpace, EPrints, dLibra un citus — bez konfigurācijas katram resursam. Tikai lasāms, ar masveida datu ievākšanu, automātisku lapošanu un drošu XML parsēšanu.",
     },
     about: {
       title: "Par mani",
@@ -1525,8 +1525,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — un servidor MCP que permite a los asistentes de IA consultar cualquier repositorio DSpace 7+ en lenguaje natural: buscar ítems, explorar colecciones, obtener estadísticas y leer el texto de los PDF. Solo lectura por diseño: no guarda credenciales y únicamente emite peticiones GET.",
       mcpWriteDescription:
         "dspace-mcp-write — la contraparte de escritura de dspace-mcp: un servidor MCP autenticado que permite a un asistente de IA depositar nuevos ítems, subir archivos, editar metadatos y crear colecciones en un repositorio DSpace 7+. Los depósitos empiezan como borrador —nada se publica sin un paso de envío explícito— y la escritura puede limitarse a colecciones concretas.",
-      bppDescription:
-        "bpp-mcp y bpp-skill — un servidor MCP junto con un skill para Claude para la API de BPP (un sistema polaco de bibliografía científica). Exponen la API de BPP, de solo lectura y anónima, como herramientas tipadas, de modo que Claude y otros clientes MCP pueden consultar cualquier instancia de BPP en lenguaje natural.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — un servidor MCP universal para el protocolo OAI-PMH: un asistente de IA puede consultar cualquier repositorio público compatible con OAI-PMH — DSpace, EPrints, dLibra y otros — sin configuración por servidor. De solo lectura, con recolección masiva de datos, paginación automática y análisis XML reforzado.",
     },
     about: {
       title: "Sobre mí",
@@ -1698,8 +1698,8 @@ export const translations: Record<string, any> = {
         "dspace-mcp — um servidor MCP que permite a assistentes de IA consultar qualquer repositório DSpace 7+ em linguagem natural: pesquisar itens, navegar por coleções, obter estatísticas e ler o texto dos PDF. Somente leitura por concepção: não guarda credenciais e emite apenas pedidos GET.",
       mcpWriteDescription:
         "dspace-mcp-write — a contraparte de escrita do dspace-mcp: um servidor MCP autenticado que permite a um assistente de IA depositar novos itens, carregar ficheiros, editar metadados e criar coleções num repositório DSpace 7+. Os depósitos começam como rascunho — nada é publicado sem um passo de submissão explícito — e a escrita pode ser limitada a coleções específicas.",
-      bppDescription:
-        "bpp-mcp e bpp-skill — um servidor MCP juntamente com um skill para o Claude para a API do BPP (um sistema polaco de bibliografia científica). Expõem a API do BPP, apenas de leitura e anónima, como ferramentas tipadas, permitindo que o Claude e outros clientes MCP consultem qualquer instância do BPP em linguagem natural.",
+      oaiPmhDescription:
+        "oai-pmh-mcp — um servidor MCP universal para o protocolo OAI-PMH: um assistente de IA pode consultar qualquer repositório público compatível com OAI-PMH — DSpace, EPrints, dLibra e outros — sem configuração por servidor. Apenas de leitura, com colheita de dados em massa, paginação automática e análise XML reforçada.",
     },
     about: {
       title: "Sobre mim",

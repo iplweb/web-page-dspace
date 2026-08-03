@@ -8,10 +8,10 @@ import { LanguageProvider } from "@/lib/language-context"
 import { SiteNav } from "@/components/site-nav"
 import { Analytics } from "@vercel/analytics/react"
 
-// Fonts — Space Grotesk (display) + Inter (body) + JetBrains Mono (labels/terminal).
-// Space Grotesk has no Cyrillic; Ukrainian headings fall back to Inter via the
+// Fonts — Geist (display) + Inter (body) + JetBrains Mono (labels/terminal).
+// Geist has no Cyrillic; Ukrainian headings fall back to Inter via the
 // --font-display stack in globals.css. Inter and JetBrains Mono carry Cyrillic.
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"
+import { Inter, Geist, JetBrains_Mono } from "next/font/google"
 
 const inter = Inter({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -19,9 +19,9 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 })
 
-const spaceGrotesk = Space_Grotesk({
+const geist = Geist({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-space-grotesk",
+  variable: "--font-geist",
   weight: ["500", "600", "700"],
 })
 
@@ -115,7 +115,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${geist.variable} ${jetbrainsMono.variable} antialiased`}>
       <head>
         <link rel="preconnect" href="https://assets.calendly.com" />
         <script
