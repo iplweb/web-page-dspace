@@ -18,7 +18,7 @@ export function ServicesSection() {
   ]
 
   return (
-    <section id="services" className="py-20 sm:py-28">
+    <section id="services" className="pt-10 pb-20 sm:pt-14 sm:pb-28">
       <div className="container mx-auto px-4">
         <Reveal>
           <header className="max-w-2xl">

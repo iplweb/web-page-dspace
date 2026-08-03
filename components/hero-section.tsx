@@ -3,19 +3,8 @@
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import Image from "next/image"
+import { Heart } from "lucide-react"
 import { smoothScrollTo } from "@/lib/scroll-utils"
-
-// DSpace release line — matches the site's own copy ("from versions as old
-// as 3.x", installer targets 9.1). Numerals are language-neutral. Alternate
-// stops drop out below `sm` so the row fits a 320px viewport.
-const UPGRADE_STOPS = [
-  { version: "3.x", mobile: true },
-  { version: "4", mobile: false },
-  { version: "5", mobile: true },
-  { version: "6", mobile: false },
-  { version: "7", mobile: true },
-  { version: "8", mobile: false },
-]
 
 export function HeroSection() {
   const { language } = useLanguage()
@@ -27,7 +16,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="pt-32 pb-24 sm:pt-40 sm:pb-32">
+    <section className="pt-32 pb-12 sm:pt-40 sm:pb-16">
       <div className="container mx-auto px-4">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Text half — left-biased, 7/12 */}
@@ -54,43 +43,40 @@ export function HeroSection() {
               </button>
             </div>
 
-            <div className="mt-12 flex items-center gap-4">
+            {/* ipl ♥ DSpace — the brand lockup, sized to be seen */}
+            <div className="mt-10 flex items-center gap-5">
               <Image
                 src="/images/design-mode/ipl_only_ipl_logo_ifirma_male.png"
                 alt="iplweb"
-                width={120}
-                height={48}
-                className="h-8 w-auto"
+                width={180}
+                height={72}
+                className="h-12 w-auto sm:h-14"
               />
-              <span className="text-ink-muted" aria-hidden="true">
-                ·
-              </span>
-              <Image src="/dspace-logo.png" alt="DSpace" width={120} height={120} className="h-8 w-auto" />
+              <Heart className="h-6 w-6 text-cobalt" fill="currentColor" aria-hidden="true" />
+              <Image src="/dspace-logo.png" alt="DSpace" width={180} height={180} className="h-12 w-auto sm:h-14" />
             </div>
           </div>
 
-          {/* Proof half — the upgrade path, 5/12. The page's primary service,
-              drawn with a ruler: old release left, current release right. */}
+          {/* Proof half — the version jump, 5/12. The primary service as one
+              typographic statement: from versions as old as 3.x to DSpace 10. */}
           <div className="lg:col-span-5">
-            <figure className="rounded-card border border-rule bg-card shadow-[var(--shadow-whisper)]">
-              <figcaption className="flex items-center justify-between gap-3 border-b border-rule px-5 py-3">
+            <figure>
+              <div className="flex items-end gap-4 [font-variant-numeric:tabular-nums]">
+                <span className="font-display text-4xl font-medium leading-none text-ink-muted">3.x</span>
+                <span className="relative mb-3 h-px flex-1 bg-rule-2" aria-hidden="true">
+                  <span className="absolute right-0 top-1/2 -translate-y-1/2 border-y-[5px] border-l-[9px] border-y-transparent border-l-rule-2" />
+                </span>
+                <span
+                  className="font-display font-semibold leading-none text-cobalt"
+                  style={{ fontSize: "clamp(4.5rem, 6vw, 6.5rem)" }}
+                >
+                  10
+                </span>
+              </div>
+              <figcaption className="mt-6 flex items-center justify-between gap-3 border-t border-rule pt-4">
                 <span className="label-mono text-ink-muted">{t.services.upgrade.title}</span>
                 <span className="label-mono text-cobalt">DSpace</span>
               </figcaption>
-              <div className="flex items-center gap-2 px-5 py-8 font-mono text-sm [font-variant-numeric:tabular-nums] sm:gap-3">
-                {UPGRADE_STOPS.map((stop) => (
-                  <span
-                    key={stop.version}
-                    className={`min-w-0 flex-1 items-center gap-2 sm:flex sm:gap-3 ${stop.mobile ? "flex" : "hidden"}`}
-                  >
-                    <span className="text-ink-muted">{stop.version}</span>
-                    <span className="h-px min-w-2 flex-1 border-t border-dashed border-rule-2" aria-hidden="true" />
-                  </span>
-                ))}
-                <span className="rounded-[var(--radius-btn)] bg-cobalt px-2.5 py-1 font-medium text-cobalt-ink">
-                  9.1
-                </span>
-              </div>
             </figure>
           </div>
         </div>
