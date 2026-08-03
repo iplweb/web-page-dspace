@@ -3,52 +3,38 @@
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
+const FOOTER_LINKS = [
+  { label: "iplweb.pl", href: "https://iplweb.pl" },
+  { label: "dspace-installer", href: "https://github.com/mpasternak/dspace-installer" },
+  { label: "dspace-angular", href: "https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1" },
+  { label: "dspace-mcp", href: "https://pypi.org/project/dspace-mcp/" },
+]
+
 export function Footer() {
   const { language } = useLanguage()
-  const t = translations[language]
+  const t = translations[language] ?? translations.en
 
   return (
-    <footer className="border-t border-border py-8">
+    <footer className="border-t border-rule py-8">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground text-center sm:text-left">
-            © {new Date().getFullYear()} Michał Pasternak. {t.footer.rights}
-          </p>
-          <div className="flex gap-6">
-            <a
-              href="https://iplweb.pl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              iplweb.pl
-            </a>
-            <a
-              href="https://github.com/mpasternak/dspace-installer"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              DSpace Installer
-            </a>
-            <a
-              href="https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              DSpace Angular
-            </a>
-            <a
-              href="https://pypi.org/project/dspace-mcp/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              DSpace MCP
-            </a>
-          </div>
-        </div>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
+          <span>
+            © {new Date().getFullYear()} Michał Pasternak · {t.footer.rights}
+          </span>
+          {FOOTER_LINKS.map((link) => (
+            <span key={link.href} className="flex items-center gap-x-3">
+              <span aria-hidden="true">·</span>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap transition-colors duration-200 hover:text-ink"
+              >
+                {link.label}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
     </footer>
   )

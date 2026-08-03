@@ -1,0 +1,54 @@
+/* Hallmark · macrostructure: Split Studio · genre: modern-minimal · theme: Cobalt
+ * tone: technical · anchor hue: 250–258 (cool cobalt) · accent: oklch(48% 0.19 256)
+ * nav: N1b (links=5, dropdowns=none, frost-on-scroll) · footer: Ft2 (credit/links, middot, spaced)
+ * hero: H2 split diptych (7/5, right=terminal card, divider=negative space)
+ * enrichment: Tier-A terminal card · motion: reveal + hover-lift + underline-grow
+ * pre-emit critique: P4 H5 E4 S4 R5 V4
+ */
+:root {
+  /* Paper — cool engineered near-white, never #fff */
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-0: oklch(99.3% 0.003 250); /* raised surface (cards) */
+  --color-paper-2: oklch(96.2% 0.006 250); /* recessed surface */
+
+  /* Ink — cool charcoal, never #000 */
+  --color-ink: oklch(24% 0.02 258);
+  --color-ink-2: oklch(34% 0.018 257); /* body copy */
+  --color-ink-muted: oklch(46% 0.015 255); /* secondary text, ≥4.5:1 on paper */
+
+  /* Hairlines do the structural work */
+  --color-rule: oklch(90% 0.008 250);
+  --color-rule-2: oklch(84% 0.01 250);
+
+  /* One cobalt signal, < 5% of any viewport */
+  --color-accent: oklch(48% 0.19 256);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-focus: oklch(48% 0.19 256);
+
+  /* The one dark graphite band + terminal card */
+  --color-graphite: oklch(22% 0.016 260);
+  --color-graphite-2: oklch(26.5% 0.016 260);
+  --color-graphite-ink: oklch(93% 0.006 250);
+  --color-graphite-muted: oklch(72% 0.012 252);
+  --color-accent-on-dark: oklch(72% 0.14 252); /* accent lifted for dark ground */
+
+  /* Type — Space Grotesk display / Inter body / JetBrains Mono labels.
+     Font-family stacks are wired through next/font variables in layout.tsx. */
+  --text-display: clamp(2.4rem, 4vw + 0.6rem, 4.25rem);
+  --text-display-s: clamp(1.75rem, 2.2vw + 0.75rem, 2.6rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Tight technical radii — drawn with a ruler */
+  --radius-btn: 6px;
+  --radius-card: 10px;
+
+  /* The one shadow: a whisper under raised surfaces */
+  --shadow-whisper: 0 1px 2px oklch(24% 0.02 258 / 0.05);
+}

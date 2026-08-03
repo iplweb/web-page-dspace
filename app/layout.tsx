@@ -5,18 +5,30 @@ import Script from "next/script"
 
 import "./globals.css"
 import { LanguageProvider } from "@/lib/language-context"
-import { PreloaderProvider } from "@/lib/preloader-context"
-import { PagePreloader } from "@/components/page-preloader"
 import { SiteNav } from "@/components/site-nav"
 import { Analytics } from "@vercel/analytics/react"
 
-// Initialize fonts
-import { Inter } from "next/font/google"
+// Fonts — Space Grotesk (display) + Inter (body) + JetBrains Mono (labels/terminal).
+// Space Grotesk has no Cyrillic; Ukrainian headings fall back to Inter via the
+// --font-display stack in globals.css. Inter and JetBrains Mono carry Cyrillic.
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-space-grotesk",
+  weight: ["500", "600", "700"],
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-jetbrains",
+  weight: ["400", "500"],
 })
 
 export const metadata: Metadata = {
@@ -103,7 +115,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}>
       <head>
         <link rel="preconnect" href="https://assets.calendly.com" />
         <script
@@ -148,17 +160,12 @@ export default function RootLayout({
           src="https://plausible.io/js/script.hash.outbound-links.js"
           strategy="afterInteractive"
         />
-        <Suspense fallback={<div>Loading...</div>}>
-          <PreloaderProvider>
-            <LanguageProvider>
-              <PagePreloader />
-              <SiteNav />
-              <div className="page-content-fade-in">
-                {children}
-              </div>
-              <Analytics />
-            </LanguageProvider>
-          </PreloaderProvider>
+        <Suspense fallback={<div>Loading…</div>}>
+          <LanguageProvider>
+            <SiteNav />
+            {children}
+            <Analytics />
+          </LanguageProvider>
         </Suspense>
       </body>
     </html>

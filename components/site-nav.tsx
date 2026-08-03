@@ -26,14 +26,15 @@ export function SiteNav() {
   const bookCall =
     (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
   const [activeId, setActiveId] = useState<string>("")
+  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  // Scroll spy: active section = the last one whose top has scrolled just
-  // under the fixed bar. Throttled with requestAnimationFrame.
+  // Scroll spy + frost-on-scroll, throttled with requestAnimationFrame.
   useEffect(() => {
     let frame = 0
     const update = () => {
       frame = 0
+      setScrolled(window.scrollY > 24)
       const offset = 100
       let current = ""
       for (const id of ALL_IDS) {
@@ -68,21 +69,33 @@ export function SiteNav() {
   const isActive = (ids: string[]) => ids.includes(activeId)
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <nav className="container mx-auto px-4 h-14 sm:h-16 flex items-center justify-between gap-3">
-        <button onClick={scrollToTop} className="flex items-center gap-2 shrink-0" aria-label="iplweb">
-          <Image src="/images/design-mode/ipl_only_ipl_logo_ifirma_male.png" alt="iplweb" width={120} height={40} className="h-7 sm:h-8 w-auto" />
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ${
+        scrolled || mobileOpen
+          ? "border-b border-rule bg-[color-mix(in_oklch,var(--color-paper)_80%,transparent)] backdrop-blur-md"
+          : "border-b border-transparent"
+      }`}
+    >
+      <nav className="container mx-auto flex h-16 items-center justify-between gap-3 px-4">
+        <button onClick={scrollToTop} className="flex shrink-0 items-center gap-2" aria-label="iplweb">
+          <Image
+            src="/images/design-mode/ipl_only_ipl_logo_ifirma_male.png"
+            alt="iplweb"
+            width={120}
+            height={40}
+            className="h-7 w-auto sm:h-8"
+          />
         </button>
 
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.key}
               onClick={() => handleNavClick(item.ids)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
                 isActive(item.ids)
-                  ? "bg-muted text-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  ? "text-cobalt underline decoration-2"
+                  : "text-ink-2 hover:text-ink hover:underline hover:decoration-rule-2"
               }`}
             >
               {nav[item.key]}
@@ -90,17 +103,18 @@ export function SiteNav() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => handleNavClick(["contact"])}
-            className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-          >
-            {bookCall}
-          </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Wrapper controls visibility — .btn-cobalt sets display and would
+              otherwise override the `hidden` utility at equal specificity. */}
+          <div className="hidden sm:block">
+            <button onClick={() => handleNavClick(["contact"])} className="btn-cobalt px-4 py-2 text-sm">
+              {bookCall}
+            </button>
+          </div>
           <LanguageSwitcher />
           <button
             onClick={() => setMobileOpen((o) => !o)}
-            className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-md border border-border bg-background/80 text-foreground"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-btn)] border border-rule-2 text-ink lg:hidden"
             aria-label="Menu"
             aria-expanded={mobileOpen}
           >
@@ -110,25 +124,20 @@ export function SiteNav() {
       </nav>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-md">
-          <div className="container mx-auto px-4 py-3 flex flex-col gap-1">
+        <div className="border-t border-rule bg-paper lg:hidden">
+          <div className="container mx-auto flex flex-col gap-1 px-4 py-3">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.key}
                 onClick={() => handleNavClick(item.ids)}
-                className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive(item.ids)
-                    ? "bg-muted text-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                className={`min-h-11 whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
+                  isActive(item.ids) ? "text-cobalt" : "text-ink-2 hover:text-ink"
                 }`}
               >
                 {nav[item.key]}
               </button>
             ))}
-            <button
-              onClick={() => handleNavClick(["contact"])}
-              className="mt-1 text-center px-3 py-2.5 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
+            <button onClick={() => handleNavClick(["contact"])} className="btn-cobalt mt-2 px-4 py-2.5 text-sm">
               {bookCall}
             </button>
           </div>

@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/language-context"
 
 const languages = [
@@ -23,17 +22,24 @@ export function LanguageSwitcher() {
   const dropdownRef = useRef<HTMLDivElement>(null)
   const currentLang = languages.find((lang) => lang.code === language) || languages[0]
 
-  // Close dropdown when clicking outside
+  // Close dropdown when clicking outside or pressing Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false)
       }
     }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsOpen(false)
+    }
 
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside)
-      return () => document.removeEventListener("mousedown", handleClickOutside)
+      document.addEventListener("keydown", handleEscape)
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside)
+        document.removeEventListener("keydown", handleEscape)
+      }
     }
   }, [isOpen])
 
@@ -44,28 +50,33 @@ export function LanguageSwitcher() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-2 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-gray-200 dark:border-gray-700"
+      <button
+        className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] border border-rule-2 bg-paper px-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-cobalt"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
       >
-        <span className="text-lg">{currentLang.flag}</span>
+        <span aria-hidden="true">{currentLang.flag}</span>
         <span className="hidden sm:inline">{currentLang.name}</span>
-      </Button>
+      </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md shadow-xl overflow-hidden z-50">
+        <div
+          className="absolute right-0 z-[100] mt-2 w-48 overflow-hidden rounded-card border border-rule bg-card shadow-[var(--shadow-whisper)]"
+          role="listbox"
+        >
           {languages.map((lang) => (
             <button
               key={lang.code}
               onClick={() => handleLanguageChange(lang.code)}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${
-                lang.code === language ? "bg-gray-50 dark:bg-gray-800" : ""
+              role="option"
+              aria-selected={lang.code === language}
+              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-200 hover:bg-paper-2 ${
+                lang.code === language ? "bg-paper-2 text-cobalt" : "text-ink"
               }`}
             >
-              <span className="text-xl">{lang.flag}</span>
-              <span className="text-sm text-gray-900 dark:text-gray-100">{lang.name}</span>
+              <span aria-hidden="true">{lang.flag}</span>
+              <span>{lang.name}</span>
             </button>
           ))}
         </div>

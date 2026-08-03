@@ -1,7 +1,6 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import { usePreloader } from "@/lib/preloader-context"
 
 type LanguageContextType = {
   language: string
@@ -43,7 +42,6 @@ function detectBrowserLanguage(): string {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<string | null>(null)
   const [isLanguageReady, setIsLanguageReady] = useState(false)
-  const { setLanguageLoaded } = usePreloader()
 
   useEffect(() => {
     // Determine language synchronously on mount
@@ -61,8 +59,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // Set the language immediately and mark as ready
     setLanguageState(finalLanguage)
     setIsLanguageReady(true)
-    setLanguageLoaded()
-  }, [setLanguageLoaded])
+  }, [])
 
   const setLanguage = (lang: string) => {
     setLanguageState(lang)

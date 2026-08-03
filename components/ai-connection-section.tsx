@@ -2,50 +2,33 @@
 
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
-import { Sparkles, Search, FileText, BarChart3, Server, FileDown } from "lucide-react"
-import { ScrollAnimation } from "./scroll-animation"
-
-// Icons matched positionally to aiConnection.items in /lib/translations.ts
-const itemIcons = [Search, FileText, BarChart3, Server, FileDown]
+import { Reveal } from "./scroll-animation"
 
 export function AiConnectionSection() {
   const { language } = useLanguage()
-  const t = translations[language].aiConnection
+  const t = translations[language]?.aiConnection ?? translations.en.aiConnection
 
   return (
-    <section id="ai-connection" className="py-20 px-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(16,185,129,0.06),transparent_55%)]" />
+    <section id="ai-connection" className="bg-graphite py-20 text-graphite-ink sm:py-28">
+      <div className="container mx-auto px-4">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Text half */}
+          <Reveal className="lg:col-span-5">
+            <h2 className="text-3xl font-semibold text-graphite-ink sm:text-4xl">{t.title}</h2>
+            <p className="mt-5 leading-relaxed text-graphite-muted">{t.intro}</p>
+          </Reveal>
 
-      <div className="container mx-auto max-w-4xl relative z-10">
-        <ScrollAnimation animation="fade-in">
-          <div className="text-center mb-8">
-            <div className="mb-6 inline-flex p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-              <Sparkles className="w-8 h-8 text-emerald-600" />
-            </div>
-            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-              {t.title}
-            </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground max-w-3xl mx-auto">{t.intro}</p>
-          </div>
-        </ScrollAnimation>
-
-        <div className="grid gap-5 sm:grid-cols-2 mt-10">
-          {t.items.map((item: { title: string; description: string }, index: number) => {
-            const Icon = itemIcons[index] ?? Sparkles
-            return (
-              <ScrollAnimation key={index} animation="scale" delay={index * 80}>
-                <div className="group h-full flex items-start gap-4 p-6 bg-card rounded-2xl border border-border hover:border-emerald-500/40 transition-all duration-500 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1">
-                  <div className="flex-shrink-0 mt-0.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 group-hover:scale-110 transition-transform duration-500">
-                    <Icon className="w-5 h-5 text-emerald-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1.5 group-hover:text-emerald-600 transition-colors">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              </ScrollAnimation>
-            )
-          })}
+          {/* Proof half — capability rows, hairline-separated */}
+          <Reveal className="lg:col-span-7">
+            <ul className="border-t border-graphite-2">
+              {t.items.map((item: { title: string; description: string }, index: number) => (
+                <li key={index} className="border-b border-graphite-2 py-5">
+                  <h3 className="font-display text-base font-medium text-graphite-ink">{item.title}</h3>
+                  <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-graphite-muted">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </div>
     </section>
