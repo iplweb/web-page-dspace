@@ -28,6 +28,7 @@
   /* The one dark graphite band + terminal card */
   --color-graphite: oklch(22% 0.016 260);
   --color-graphite-2: oklch(26.5% 0.016 260);
+  --color-graphite-deep: oklch(17.5% 0.016 260); /* inset terminal on the band */
   --color-graphite-ink: oklch(93% 0.006 250);
   --color-graphite-muted: oklch(72% 0.012 252);
   --color-accent-on-dark: oklch(72% 0.14 252); /* accent lifted for dark ground */

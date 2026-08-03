@@ -5,10 +5,21 @@ import { translations } from "@/lib/translations"
 import Image from "next/image"
 import { smoothScrollTo } from "@/lib/scroll-utils"
 
+// DSpace release line — matches the site's own copy ("from versions as old
+// as 3.x", installer targets 9.1). Numerals are language-neutral. Alternate
+// stops drop out below `sm` so the row fits a 320px viewport.
+const UPGRADE_STOPS = [
+  { version: "3.x", mobile: true },
+  { version: "4", mobile: false },
+  { version: "5", mobile: true },
+  { version: "6", mobile: false },
+  { version: "7", mobile: true },
+  { version: "8", mobile: false },
+]
+
 export function HeroSection() {
   const { language } = useLanguage()
   const t = translations[language] ?? translations.en
-  const prompt = t.aiConnection?.promptText ?? translations.en.aiConnection.promptText
 
   const handleConnectAiClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -58,30 +69,27 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Proof half — the terminal card, 5/12 */}
+          {/* Proof half — the upgrade path, 5/12. The page's primary service,
+              drawn with a ruler: old release left, current release right. */}
           <div className="lg:col-span-5">
-            <figure className="rounded-card border border-rule-2 bg-graphite shadow-[var(--shadow-whisper)]">
-              <figcaption className="flex items-center justify-between border-b border-graphite-2 px-5 py-3">
-                <span className="label-mono text-graphite-muted">dspace-mcp</span>
-                <span className="label-mono text-cobalt-bright">read-only</span>
+            <figure className="rounded-card border border-rule bg-card shadow-[var(--shadow-whisper)]">
+              <figcaption className="flex items-center justify-between gap-3 border-b border-rule px-5 py-3">
+                <span className="label-mono text-ink-muted">{t.services.upgrade.title}</span>
+                <span className="label-mono text-cobalt">DSpace</span>
               </figcaption>
-              <div className="px-5 py-5 font-mono text-[0.8125rem] leading-relaxed">
-                <p className="text-graphite-muted">
-                  <span aria-hidden="true">$ </span>uvx dspace-mcp
-                </p>
-                <p className="text-graphite-muted">✓ connected · demo.dspace.org</p>
-                <p className="mt-4 text-graphite-ink">
-                  <span className="text-cobalt-bright" aria-hidden="true">
-                    &gt;{" "}
+              <div className="flex items-center gap-2 px-5 py-8 font-mono text-sm [font-variant-numeric:tabular-nums] sm:gap-3">
+                {UPGRADE_STOPS.map((stop) => (
+                  <span
+                    key={stop.version}
+                    className={`min-w-0 flex-1 items-center gap-2 sm:flex sm:gap-3 ${stop.mobile ? "flex" : "hidden"}`}
+                  >
+                    <span className="text-ink-muted">{stop.version}</span>
+                    <span className="h-px min-w-2 flex-1 border-t border-dashed border-rule-2" aria-hidden="true" />
                   </span>
-                  {prompt}
-                </p>
-                <p className="mt-4 text-graphite-muted">
-                  <span className="text-cobalt-bright" aria-hidden="true">
-                    ●{" "}
-                  </span>
-                  report.pdf · 200 OK
-                </p>
+                ))}
+                <span className="rounded-[var(--radius-btn)] bg-cobalt px-2.5 py-1 font-medium text-cobalt-ink">
+                  9.1
+                </span>
               </div>
             </figure>
           </div>

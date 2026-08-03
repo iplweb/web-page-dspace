@@ -1,7 +1,7 @@
 /* Hallmark · macrostructure: Split Studio · genre: modern-minimal · theme: Cobalt
  * tone: technical · anchor hue: 250–258 · accent: oklch(48% 0.19 256) · studied: no
  * nav: N1b (links=5, dropdowns=none, frost-on-scroll) · footer: Ft2 (credit/links, middot, spaced)
- * enrichment: Tier-A terminal card · motion: reveal + hover-lift + underline-grow
+ * enrichment: Tier-A upgrade-path card (hero) + terminal card (AI band) · motion: reveal + hover-lift + underline-grow
  * contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47)
  * tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57)
  * pre-emit critique: P4 H5 E4 S4 R5 V4
@@ -73,6 +73,7 @@
   --color-cobalt-ink: var(--color-accent-ink);
   --color-graphite: var(--color-graphite);
   --color-graphite-2: var(--color-graphite-2);
+  --color-graphite-deep: var(--color-graphite-deep);
   --color-graphite-ink: var(--color-graphite-ink);
   --color-graphite-muted: var(--color-graphite-muted);
   --color-cobalt-bright: var(--color-accent-on-dark);
