@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Menu, X } from "lucide-react"
@@ -7,6 +8,7 @@ import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { smoothScrollTo } from "@/lib/scroll-utils"
+import { BOOKING_URL, isPlainClick, useBookingDialog } from "@/components/booking-link"
 
 // Nav items → section id(s). One entry may span several adjacent sections
 // (e.g. "Reports & profiles" covers both researcher-profile and reports).
@@ -25,6 +27,9 @@ export function SiteNav() {
   const nav = (translations[language] ?? translations.en).nav ?? translations.en.nav
   const bookCall =
     (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
+  // One dialog shared by the desktop and mobile buttons; it lives here (not in
+  // the mobile menu) so closing the menu on click doesn't unmount it.
+  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall })
   const [activeId, setActiveId] = useState<string>("")
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -64,6 +69,13 @@ export function SiteNav() {
   const handleNavClick = (ids: string[]) => {
     setMobileOpen(false)
     smoothScrollTo(ids[0])
+  }
+
+  const handleBookingClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isPlainClick(event)) return
+    event.preventDefault()
+    setMobileOpen(false)
+    openBooking()
   }
 
   const isActive = (ids: string[]) => ids.includes(activeId)
@@ -107,9 +119,15 @@ export function SiteNav() {
           {/* Wrapper controls visibility — .btn-cobalt sets display and would
               otherwise override the `hidden` utility at equal specificity. */}
           <div className="hidden sm:block">
-            <button onClick={() => handleNavClick(["contact"])} className="btn-cobalt px-4 py-2 text-sm">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleBookingClick}
+              className="btn-cobalt px-4 py-2 text-sm"
+            >
               {bookCall}
-            </button>
+            </a>
           </div>
           <LanguageSwitcher />
           <button
@@ -137,12 +155,19 @@ export function SiteNav() {
                 {nav[item.key]}
               </button>
             ))}
-            <button onClick={() => handleNavClick(["contact"])} className="btn-cobalt mt-2 px-4 py-2.5 text-sm">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleBookingClick}
+              className="btn-cobalt mt-2 px-4 py-2.5 text-sm"
+            >
               {bookCall}
-            </button>
+            </a>
           </div>
         </div>
       )}
+      {bookingDialog}
     </header>
   )
 }
