@@ -117,7 +117,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geist.variable} ${jetbrainsMono.variable} antialiased`}>
       <head>
-        <link rel="preconnect" href="https://assets.calendly.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

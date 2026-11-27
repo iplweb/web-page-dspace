@@ -1,5 +1,6 @@
 "use client"
 
+import { BookingLink } from "@/components/booking-link"
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import Image from "next/image"
@@ -30,14 +31,12 @@ export function HeroSection() {
             <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-ink-2">{t.hero.subtitle}</p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="https://calendly.com/mpasternak/dspace/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookingLink
+                labels={{ title: t.hero.scheduleMeeting }}
                 className="btn-cobalt px-6 py-3 text-sm"
               >
                 {t.hero.scheduleMeeting}
-              </a>
+              </BookingLink>
               <button onClick={handleConnectAiClick} className="btn-hairline px-6 py-3 text-sm">
                 {t.hero.connectAi}
               </button>
