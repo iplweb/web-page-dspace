@@ -51,6 +51,8 @@ export type Content = {
   copy: string
   copied: string
   copyFailed: string
+  individualTitle: string
+  individualText: string
   discountsTitle: string
   discountsHead: [condition: string, appliesTo: string, discount: string]
   // Same order as DISCOUNTS in pricing.ts.
@@ -151,6 +153,8 @@ const pl: Content = {
   copy: "Kopiuj wycenę",
   copied: "Skopiowano.",
   copyFailed: "Nie udało się skopiować. Wyślij wycenę e-mailem.",
+  individualTitle: "Kalkulator to punkt wyjścia",
+  individualText: "Każde repozytorium jest inne. Obejrzymy próbkę danych, zapytamy o Wasze procedury i serwer, a potem przygotujemy ofertę dla Waszej instytucji: z zakresem, etapami i rozliczeniem dopasowanymi do potrzeb i budżetu.",
   discountsTitle: "Kiedy cena może być niższa",
   discountsHead: ["Warunek", "Rabat od", "Rabat"],
   discounts: [
@@ -270,6 +274,8 @@ const en: Content = {
   copy: "Copy estimate",
   copied: "Copied.",
   copyFailed: "Copying failed. Please send the estimate by e-mail.",
+  individualTitle: "The calculator is a starting point",
+  individualText: "Every repository is different. We will look at a sample of your data, ask about your procedures and server, and then prepare an offer for your institution, with scope, stages and billing that fit your needs and budget.",
   discountsTitle: "When the price can be lower",
   discountsHead: ["Condition", "Applies to", "Discount"],
   discounts: [
@@ -389,6 +395,8 @@ const de: Content = {
   copy: "Schätzung kopieren",
   copied: "Kopiert.",
   copyFailed: "Kopieren fehlgeschlagen. Bitte per E-Mail senden.",
+  individualTitle: "Der Rechner ist ein Ausgangspunkt",
+  individualText: "Jedes Repositorium ist anders. Wir sehen uns eine Stichprobe Ihrer Daten an, fragen nach Ihren Abläufen und Ihrem Server und erstellen dann ein Angebot für Ihre Einrichtung: Umfang, Etappen und Abrechnung passend zu Bedarf und Budget.",
   discountsTitle: "Wann der Preis niedriger sein kann",
   discountsHead: ["Bedingung", "Gilt für", "Rabatt"],
   discounts: [
@@ -496,6 +504,8 @@ const fr: Content = {
   copy: "Copier l'estimation",
   copied: "Copié.",
   copyFailed: "Échec de la copie. Envoyez l'estimation par e-mail.",
+  individualTitle: "Le calculateur est un point de départ",
+  individualText: "Chaque dépôt est différent. Nous examinons un échantillon de vos données, nous vous interrogeons sur vos procédures et votre serveur, puis nous préparons une offre pour votre institution : périmètre, étapes et facturation adaptés à vos besoins et à votre budget.",
   discountsTitle: "Quand le prix peut être plus bas",
   discountsHead: ["Condition", "S'applique à", "Remise"],
   discounts: [
@@ -590,6 +600,8 @@ const cs: Content = {
   copy: "Kopírovat odhad",
   copied: "Zkopírováno.",
   copyFailed: "Kopírování selhalo. Pošlete odhad e-mailem.",
+  individualTitle: "Kalkulačka je výchozí bod",
+  individualText: "Každý repozitář je jiný. Podíváme se na vzorek vašich dat, zeptáme se na vaše postupy a server a pak připravíme nabídku pro vaši instituci: s rozsahem, etapami a fakturací podle vašich potřeb a rozpočtu.",
   discountsTitle: "Kdy může být cena nižší",
   discountsHead: ["Podmínka", "Platí pro", "Sleva"],
   discounts: [
@@ -684,6 +696,8 @@ const sk: Content = {
   copy: "Kopírovať odhad",
   copied: "Skopírované.",
   copyFailed: "Kopírovanie zlyhalo. Pošlite odhad e-mailom.",
+  individualTitle: "Kalkulačka je východiskový bod",
+  individualText: "Každý repozitár je iný. Pozrieme si vzorku vašich dát, opýtame sa na vaše postupy a server a potom pripravíme ponuku pre vašu inštitúciu: s rozsahom, etapami a fakturáciou podľa vašich potrieb a rozpočtu.",
   discountsTitle: "Kedy môže byť cena nižšia",
   discountsHead: ["Podmienka", "Platí pre", "Zľava"],
   discounts: [
@@ -778,6 +792,8 @@ const uk: Content = {
   copy: "Копіювати розрахунок",
   copied: "Скопійовано.",
   copyFailed: "Не вдалося скопіювати. Надішліть розрахунок електронною поштою.",
+  individualTitle: "Калькулятор — це відправна точка",
+  individualText: "Кожен репозитарій інший. Ми переглянемо зразок ваших даних, запитаємо про ваші процедури та сервер, а потім підготуємо пропозицію для вашої установи: з обсягом, етапами й розрахунками відповідно до ваших потреб і бюджету.",
   discountsTitle: "Коли ціна може бути нижчою",
   discountsHead: ["Умова", "Діє на", "Знижка"],
   discounts: [
@@ -872,6 +888,8 @@ const lv: Content = {
   copy: "Kopēt tāmi",
   copied: "Nokopēts.",
   copyFailed: "Neizdevās nokopēt. Nosūtiet tāmi e-pastā.",
+  individualTitle: "Kalkulators ir sākumpunkts",
+  individualText: "Katrs repozitorijs ir citāds. Apskatīsim jūsu datu paraugu, uzzināsim par jūsu procedūrām un serveri un pēc tam sagatavosim piedāvājumu jūsu iestādei: ar apjomu, posmiem un norēķiniem atbilstoši jūsu vajadzībām un budžetam.",
   discountsTitle: "Kad cena var būt zemāka",
   discountsHead: ["Nosacījums", "Attiecas uz", "Atlaide"],
   discounts: [
@@ -966,6 +984,8 @@ const es: Content = {
   copy: "Copiar estimación",
   copied: "Copiado.",
   copyFailed: "No se pudo copiar. Envíe la estimación por correo.",
+  individualTitle: "La calculadora es un punto de partida",
+  individualText: "Cada repositorio es diferente. Revisaremos una muestra de sus datos, preguntaremos por sus procedimientos y su servidor, y después prepararemos una oferta para su institución, con alcance, etapas y facturación adaptados a sus necesidades y presupuesto.",
   discountsTitle: "Cuándo el precio puede ser menor",
   discountsHead: ["Condición", "Se aplica a", "Descuento"],
   discounts: [
@@ -1060,6 +1080,8 @@ const pt: Content = {
   copy: "Copiar estimativa",
   copied: "Copiado.",
   copyFailed: "Não foi possível copiar. Envie a estimativa por e-mail.",
+  individualTitle: "A calculadora é um ponto de partida",
+  individualText: "Cada repositório é diferente. Analisamos uma amostra dos seus dados, perguntamos sobre os seus procedimentos e o seu servidor e depois preparamos uma proposta para a sua instituição, com âmbito, etapas e faturação adaptados às suas necessidades e ao seu orçamento.",
   discountsTitle: "Quando o preço pode ser mais baixo",
   discountsHead: ["Condição", "Aplica-se a", "Desconto"],
   discounts: [

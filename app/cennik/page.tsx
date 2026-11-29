@@ -440,6 +440,12 @@ export default function CennikPage() {
           </section>
 
           <section className="mt-20 border-t border-rule pt-16">
+            <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{t.individualTitle}</h2>
+            <p className="mt-4 mb-6 max-w-[75ch] leading-relaxed text-ink-2">{t.individualText}</p>
+            {bookButton("btn-cobalt px-4 py-3 text-sm")}
+          </section>
+
+          <section className="mt-20 border-t border-rule pt-16">
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{t.discountsTitle}</h2>
             <table className="mt-6 w-full border-collapse text-left">
               <thead>
