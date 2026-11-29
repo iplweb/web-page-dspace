@@ -3,8 +3,10 @@
 import type React from "react"
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
 import { Menu, X } from "lucide-react"
-import { useLanguage } from "@/lib/language-context"
+import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { smoothScrollTo } from "@/lib/scroll-utils"
@@ -20,16 +22,21 @@ const NAV_ITEMS: { key: string; ids: string[] }[] = [
   { key: "experience", ids: ["experience"] },
 ]
 
+const PRICING_PATH = "/cennik"
+
 const ALL_IDS = NAV_ITEMS.flatMap((item) => item.ids)
 
 export function SiteNav() {
   const { language } = useLanguage()
+  const pathname = usePathname()
+  const router = useRouter()
+  const isHome = pathname === "/"
   const nav = (translations[language] ?? translations.en).nav ?? translations.en.nav
   const bookCall =
     (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
   // One dialog shared by the desktop and mobile buttons; it lives here (not in
   // the mobile menu) so closing the menu on click doesn't unmount it.
-  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall })
+  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall, language: googleLanguage(language) })
   const [activeId, setActiveId] = useState<string>("")
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -59,15 +66,23 @@ export function SiteNav() {
       window.removeEventListener("resize", onScroll)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [pathname])
 
   const scrollToTop = () => {
     setMobileOpen(false)
+    if (!isHome) {
+      router.push("/")
+      return
+    }
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   const handleNavClick = (ids: string[]) => {
     setMobileOpen(false)
+    if (!isHome) {
+      router.push(`/#${ids[0]}`)
+      return
+    }
     smoothScrollTo(ids[0])
   }
 
@@ -99,7 +114,7 @@ export function SiteNav() {
           />
         </button>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.key}
@@ -113,6 +128,17 @@ export function SiteNav() {
               {nav[item.key]}
             </button>
           ))}
+          <Link
+            href={PRICING_PATH}
+            aria-current={pathname === PRICING_PATH ? "page" : undefined}
+            className={`whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
+              pathname === PRICING_PATH
+                ? "text-cobalt underline decoration-2"
+                : "text-ink-2 hover:text-ink hover:underline hover:decoration-rule-2"
+            }`}
+          >
+            {nav.pricing}
+          </Link>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -132,7 +158,7 @@ export function SiteNav() {
           <LanguageSwitcher />
           <button
             onClick={() => setMobileOpen((o) => !o)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-btn)] border border-rule-2 text-ink lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-btn)] border border-rule-2 text-ink xl:hidden"
             aria-label="Menu"
             aria-expanded={mobileOpen}
           >
@@ -142,7 +168,7 @@ export function SiteNav() {
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-rule bg-paper lg:hidden">
+        <div className="border-t border-rule bg-paper xl:hidden">
           <div className="container mx-auto flex flex-col gap-1 px-4 py-3">
             {NAV_ITEMS.map((item) => (
               <button
@@ -155,6 +181,16 @@ export function SiteNav() {
                 {nav[item.key]}
               </button>
             ))}
+            <Link
+              href={PRICING_PATH}
+              onClick={() => setMobileOpen(false)}
+              aria-current={pathname === PRICING_PATH ? "page" : undefined}
+              className={`min-h-11 whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
+                pathname === PRICING_PATH ? "text-cobalt" : "text-ink-2 hover:text-ink"
+              }`}
+            >
+              {nav.pricing}
+            </Link>
             <a
               href={BOOKING_URL}
               target="_blank"

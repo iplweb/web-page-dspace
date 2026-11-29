@@ -1,0 +1,206 @@
+// Single source of truth for prices (in PLN) and for the calculator. The budget slider
+// thresholds are computed from the same prices, so the two parts of the page cannot disagree.
+// All texts live in content.ts.
+
+import { fill, type Content } from "./content"
+
+export const BASE_PRICE = 25_000
+
+export const MIGRATIONS = [
+  { id: "none", min: 0, max: 0 },
+  { id: "omeka", min: 7_000, max: 7_000 },
+  { id: "dspace", min: 5_000, max: 15_000 },
+  { id: "export", min: 15_000, max: 25_000 },
+  { id: "hard", min: 25_000, max: 35_000 },
+] as const
+
+export const OPTIONS = [
+  { id: "wcag", price: 25_000 },
+  { id: "m365", price: 5_000 },
+  { id: "orcid", price: 3_000 },
+  { id: "doi", price: 7_000 },
+  { id: "openaire", price: 5_000 },
+  { id: "stats", price: 6_000 },
+  { id: "bpp", price: 0 },
+] as const
+
+export const CARE = [
+  { id: "none", monthly: 0 },
+  { id: "basic", monthly: 1_200 },
+  { id: "extended", monthly: 2_400 },
+] as const
+
+export const TRAINING_RATE = 400
+export const TRAINING_MAX = 40
+export const PREPAID_DISCOUNT_PERCENT = 10
+
+// Same order as `discounts` in content.ts.
+export const DISCOUNTS: { percent: number; orMore?: boolean }[] = [
+  { percent: 5 },
+  { percent: PREPAID_DISCOUNT_PERCENT },
+  { percent: 10 },
+  { percent: 10 },
+  { percent: 15, orMore: true },
+]
+
+export type MigrationId = (typeof MIGRATIONS)[number]["id"]
+export type OptionId = (typeof OPTIONS)[number]["id"]
+export type CareId = (typeof CARE)[number]["id"]
+
+// National Bank of Poland, table 231/A/NBP/2026. Update the rates and the date together.
+export const RATE_DATE = "2026-11-27"
+export const CURRENCIES = {
+  PLN: { rate: 1, sliderStep: 1_000, sliderMax: 150_000, large: 140_000 },
+  EUR: { rate: 4.4673, sliderStep: 250, sliderMax: 34_000, large: 31_500 },
+  USD: { rate: 4.0754, sliderStep: 250, sliderMax: 37_000, large: 34_500 },
+} as const
+export type Currency = keyof typeof CURRENCIES
+export const CURRENCY_CODES = Object.keys(CURRENCIES) as Currency[]
+
+// English is also what visitors from outside Europe get; the other languages are European.
+export const defaultCurrency = (language: string): Currency =>
+  language === "pl" ? "PLN" : language === "en" ? "USD" : "EUR"
+
+/**
+ * Price list entry in the chosen currency. Every entry is rounded on its own and the totals add
+ * up the rounded entries, so the visible lines always sum exactly to the visible total.
+ */
+export const convert = (pln: number, currency: Currency) =>
+  currency === "PLN" ? pln : Math.round(pln / CURRENCIES[currency].rate / 10) * 10
+
+export type Selection = {
+  migration: MigrationId
+  options: OptionId[]
+  trainingHours: number
+  care: CareId
+  prepaid: boolean
+}
+
+export type Range = { min: number; max: number }
+
+export function formatter(language: string, currency: Currency) {
+  const format = new Intl.NumberFormat(language === "pt" ? "pt-PT" : language, {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    maximumFractionDigits: 0,
+  })
+  const money = (n: number) =>
+    language === "pl" && currency === "PLN"
+      ? // Grouped by hand: "pl-PL" formatting leaves four-digit numbers without the separator.
+        `${String(n).replace(/\B(?=(\d{3})+$)/g, " ")} zł`
+      : format.format(n)
+  const range = ({ min, max }: Range) => (min === max ? money(min) : `${money(min)} – ${money(max)}`)
+  return { money, range }
+}
+
+function byId<T extends { id: string }>(items: readonly T[], id: T["id"]): T {
+  const item = items.find((candidate) => candidate.id === id)
+  if (!item) throw new Error(`Unknown pricing item: ${id}`)
+  return item
+}
+
+/** Yearly cost of care, from the monthly price already converted to the chosen currency. */
+export const careYearly = (monthly: number, prepaid: boolean) =>
+  Math.round((monthly * 12 * (100 - (prepaid ? PREPAID_DISCOUNT_PERCENT : 0))) / 100)
+
+export const migrationRange = (id: MigrationId, currency: Currency): Range => {
+  const { min, max } = byId(MIGRATIONS, id)
+  return { min: convert(min, currency), max: convert(max, currency) }
+}
+
+export function calculate(selection: Selection, currency: Currency) {
+  const migration = migrationRange(selection.migration, currency)
+  const monthly = convert(byId(CARE, selection.care).monthly, currency)
+  const options = OPTIONS.filter(({ id }) => selection.options.includes(id)).map(({ id, price }) => ({
+    id,
+    price: convert(price, currency),
+  }))
+  const training = selection.trainingHours * convert(TRAINING_RATE, currency)
+  const fixed = convert(BASE_PRICE, currency) + training + options.reduce((sum, { price }) => sum + price, 0)
+  const oneOff: Range = { min: fixed + migration.min, max: fixed + migration.max }
+  const yearly = careYearly(monthly, selection.prepaid)
+  const firstYear: Range = { min: oneOff.min + yearly, max: oneOff.max + yearly }
+  return { migration, options, training, monthly, oneOff, yearly, firstYear }
+}
+
+/** Lines of the estimate, shared by the summary panel and by the text to copy or e-mail. */
+export function estimateLines(selection: Selection, t: Content, language: string, currency: Currency) {
+  const { migration, options, training, monthly, yearly } = calculate(selection, currency)
+  const { money, range } = formatter(language, currency)
+  const lines = [{ label: t.baseTitle, value: money(convert(BASE_PRICE, currency)) }]
+  if (selection.migration !== "none")
+    lines.push({ label: `${t.migrationTitle}: ${t.migrations[selection.migration][0]}`, value: range(migration) })
+  for (const { id, price } of options)
+    lines.push(
+      price > 0
+        ? { label: t.options[id][0], value: money(price) }
+        : { label: `${t.options[id][0]} (${t.bppNote})`, value: t.free },
+    )
+  if (training > 0)
+    lines.push({ label: fill(t.trainingLine, { n: selection.trainingHours }), value: money(training) })
+  if (selection.care !== "none")
+    lines.push({
+      label: `${t.care[selection.care][0]}, ${selection.prepaid ? t.prepaidLine : t.monthlyLine}`,
+      value: selection.prepaid ? fill(t.perYear, { x: money(yearly) }) : fill(t.perMonth, { x: money(monthly) }),
+    })
+  return lines
+}
+
+export function rateNote(t: Content, language: string, currency: Currency) {
+  if (currency === "PLN") return null
+  return fill(t.rateNote, {
+    c: currency,
+    d: new Date(`${RATE_DATE}T12:00:00Z`).toLocaleDateString(language, { timeZone: "UTC" }),
+    r: CURRENCIES[currency].rate.toLocaleString(language, { minimumFractionDigits: 4 }),
+  })
+}
+
+export function estimateText(selection: Selection, t: Content, language: string, currency: Currency) {
+  const { oneOff, yearly, firstYear } = calculate(selection, currency)
+  const { money, range } = formatter(language, currency)
+  const note = rateNote(t, language, currency)
+  return [
+    `DSpace 10: ${t.estimate}`,
+    "",
+    ...estimateLines(selection, t, language, currency).map(({ label, value }) => `- ${label}: ${value}`),
+    "",
+    `${t.oneOff}: ${range(oneOff)}`,
+    ...(yearly > 0 ? [`${t.careYearly}: ${money(yearly)}`] : []),
+    `${t.total}: ${range(firstYear)}`,
+    "",
+    t.legalShort,
+    // Net amounts, taxes and changes of prices.
+    t.legal[3],
+    ...(note ? [note] : []),
+    "https://dspace.iplweb.pl/cennik",
+  ].join("\n")
+}
+
+const MINIMAL: Selection = { migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
+const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }
+const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
+// Example scope: a university moving its repository, with all the integrations.
+export const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
+const FULL: Selection = { ...EXAMPLE, options: OPTIONS.map(({ id }) => id), care: "extended" }
+
+// Same order as `tiers` in content.ts.
+const TIER_SELECTIONS = [MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
+export const EXAMPLE_TIER = 2 + TIER_SELECTIONS.indexOf(EXAMPLE)
+
+/** Lowest budget of every tier, with the calculator selection it stands for. */
+export function tiers(currency: Currency): { from: number; selection?: Selection }[] {
+  const { sliderStep, large } = CURRENCIES[currency]
+  return [
+    { from: 0 },
+    { from: sliderStep },
+    ...TIER_SELECTIONS.map((selection) => ({ from: calculate(selection, currency).firstYear.min, selection })),
+    { from: large },
+  ]
+}
+
+export const DOWNLOADS = [
+  { href: "https://github.com/mpasternak/dspace-installer", name: "dspace-installer" },
+  { href: "https://github.com/mpasternak/dspace-mcp", name: "dspace-mcp" },
+  { href: "https://github.com/mpasternak/dspace-mcp-write", name: "dspace-mcp-write" },
+]

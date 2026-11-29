@@ -1,7 +1,7 @@
 "use client"
 
 import { BookingLink } from "@/components/booking-link"
-import { useLanguage } from "@/lib/language-context"
+import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { Reveal } from "./scroll-animation"
 
@@ -46,6 +46,10 @@ export function ContactSection() {
                 <dt className="label-mono pt-0.5 text-ink-muted">{t.contact.languages}</dt>
                 <dd className="text-ink-2">{t.contact.languagesList}</dd>
               </div>
+              <div className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[minmax(0,8rem)_minmax(0,1fr)] sm:gap-4">
+                <dt className="label-mono pt-0.5 text-ink-muted">{t.contact.remote}</dt>
+                <dd className="text-ink-2">{t.contact.remoteText}</dd>
+              </div>
             </dl>
           </Reveal>
 
@@ -55,7 +59,7 @@ export function ContactSection() {
               <h3 className="font-display text-xl font-medium text-ink">{t.contact.bookMeeting}</h3>
               <p className="mt-3 max-w-[55ch] leading-relaxed text-ink-2">{t.contact.bookMeetingDescription}</p>
               <BookingLink
-                labels={{ title: t.contact.bookMeeting }}
+                labels={{ title: t.contact.bookMeeting, language: googleLanguage(language) }}
                 className="btn-cobalt mt-6 px-6 py-3 text-sm"
               >
                 {t.contact.scheduleConsultation}

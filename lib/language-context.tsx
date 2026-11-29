@@ -39,6 +39,9 @@ function detectBrowserLanguage(): string {
   return "en" // Default to English
 }
 
+// Google treats plain "pt" as Brazilian; the site uses European Portuguese.
+export const googleLanguage = (language: string) => (language === "pt" ? "pt-PT" : language)
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<string | null>(null)
   const [isLanguageReady, setIsLanguageReady] = useState(false)

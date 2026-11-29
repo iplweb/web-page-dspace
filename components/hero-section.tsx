@@ -1,7 +1,7 @@
 "use client"
 
 import { BookingLink } from "@/components/booking-link"
-import { useLanguage } from "@/lib/language-context"
+import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import Image from "next/image"
 import { Heart } from "lucide-react"
@@ -32,7 +32,7 @@ export function HeroSection() {
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <BookingLink
-                labels={{ title: t.hero.scheduleMeeting }}
+                labels={{ title: t.hero.scheduleMeeting, language: googleLanguage(language) }}
                 className="btn-cobalt px-6 py-3 text-sm"
               >
                 {t.hero.scheduleMeeting}
