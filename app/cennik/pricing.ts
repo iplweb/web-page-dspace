@@ -177,16 +177,17 @@ export function estimateText(selection: Selection, t: Content, language: string,
   ].join("\n")
 }
 
-const MINIMAL: Selection = { migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
+// Initial state of the calculator and of the budget slider: the basic installation only.
+export const MINIMAL: Selection = { migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
 const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }
 const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
 // Example scope: a university moving its repository, with all the integrations.
-export const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
+const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
 const FULL: Selection = { ...EXAMPLE, options: OPTIONS.map(({ id }) => id), care: "extended" }
 
 // Same order as `tiers` in content.ts.
 const TIER_SELECTIONS = [MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
-export const EXAMPLE_TIER = 2 + TIER_SELECTIONS.indexOf(EXAMPLE)
+export const START_TIER = 2 + TIER_SELECTIONS.indexOf(MINIMAL)
 
 /** Lowest budget of every tier, with the calculator selection it stands for. */
 export function tiers(currency: Currency): { from: number; selection?: Selection }[] {

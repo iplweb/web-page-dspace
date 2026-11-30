@@ -14,11 +14,11 @@ import {
   CURRENCY_CODES,
   DISCOUNTS,
   DOWNLOADS,
-  EXAMPLE,
-  EXAMPLE_TIER,
   MIGRATIONS,
+  MINIMAL,
   OPTIONS,
   PREPAID_DISCOUNT_PERCENT,
+  START_TIER,
   TRAINING_MAX,
   TRAINING_RATE,
   calculate,
@@ -80,7 +80,7 @@ export default function CennikPage() {
 
   // The slider keeps its position only within one currency.
   const [picked, setPicked] = useState<{ currency: Currency; budget: number } | null>(null)
-  const [selection, setSelection] = useState<Selection>(EXAMPLE)
+  const [selection, setSelection] = useState<Selection>(MINIMAL)
   const [copyStatus, setCopyStatus] = useState<"" | "copied" | "copyFailed">("")
   // The visitor changed something and has not copied or e-mailed the result yet.
   const [unsaved, setUnsaved] = useState(false)
@@ -89,7 +89,7 @@ export default function CennikPage() {
   const thresholds = tiers(currency)
   // Round up to the slider step so that the thumb lands inside the tier.
   const snap = (amount: number) => Math.ceil(amount / sliderStep) * sliderStep
-  const budget = picked?.currency === currency ? picked.budget : snap(thresholds[EXAMPLE_TIER].from)
+  const budget = picked?.currency === currency ? picked.budget : snap(thresholds[START_TIER].from)
   const setBudget = (value: number) => setPicked({ currency, budget: value })
 
   const tierIndex = thresholds.findLastIndex(({ from }) => budget >= from)
