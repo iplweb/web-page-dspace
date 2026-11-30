@@ -6,6 +6,7 @@ import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { CONTENT, fill } from "./content"
+import { ExitPopup } from "./exit-popup"
 import {
   BASE_PRICE,
   CARE,
@@ -81,6 +82,8 @@ export default function CennikPage() {
   const [picked, setPicked] = useState<{ currency: Currency; budget: number } | null>(null)
   const [selection, setSelection] = useState<Selection>(EXAMPLE)
   const [copyStatus, setCopyStatus] = useState<"" | "copied" | "copyFailed">("")
+  // The visitor changed something and has not copied or e-mailed the result yet.
+  const [unsaved, setUnsaved] = useState(false)
   const calculatorRef = useRef<HTMLElement>(null)
 
   const thresholds = tiers(currency)
@@ -110,6 +113,7 @@ export default function CennikPage() {
 
   const change = (patch: Partial<Selection>) => {
     setSelection((current) => ({ ...current, ...patch }))
+    setUnsaved(true)
     setCopyStatus("")
   }
 
@@ -127,6 +131,7 @@ export default function CennikPage() {
     try {
       await navigator.clipboard.writeText(text)
       setCopyStatus("copied")
+      setUnsaved(false)
     } catch (error) {
       console.error("Clipboard write failed:", error)
       setCopyStatus("copyFailed")
@@ -413,6 +418,7 @@ export default function CennikPage() {
                   <div className="mt-6 flex flex-col gap-3">
                     <a
                       href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(text)}`}
+                      onClick={() => setUnsaved(false)}
                       className="btn-cobalt px-4 py-3 text-sm"
                     >
                       {t.email}
@@ -507,6 +513,28 @@ export default function CennikPage() {
         </div>
       </main>
       <Footer />
+      <ExitPopup active={unsaved} language={language} title={t.exitTitle} close={t.close}>
+        <p className="mt-3 leading-relaxed text-ink-2">{t.exitText}</p>
+        <p className="mt-5 border-t border-rule pt-4 text-sm text-ink-2">{t.total}</p>
+        <p className="font-display text-3xl font-semibold text-cobalt tabular-nums">{range(sum.firstYear)}</p>
+        <p className="mt-2 text-xs leading-relaxed text-ink-muted">{t.legalShort}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {/* No recipient: the visitor sends it to themselves or to a colleague. */}
+          <a
+            href={`mailto:?subject=${encodeURIComponent(`DSpace: ${t.estimate}`)}&body=${encodeURIComponent(text)}`}
+            onClick={() => setUnsaved(false)}
+            className="btn-cobalt px-4 py-3 text-sm"
+          >
+            {t.email}
+          </a>
+          <button type="button" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
+            {t.copy}
+          </button>
+        </div>
+        <p role="status" className="mt-3 text-sm text-ink-muted empty:hidden">
+          {copyStatus && t[copyStatus]}
+        </p>
+      </ExitPopup>
     </>
   )
 }

@@ -51,6 +51,8 @@ export type Content = {
   copy: string
   copied: string
   copyFailed: string
+  exitTitle: string
+  exitText: string
   individualTitle: string
   individualText: string
   discountsTitle: string
@@ -153,6 +155,8 @@ const pl: Content = {
   copy: "Kopiuj wycenę",
   copied: "Skopiowano.",
   copyFailed: "Nie udało się skopiować. Wyślij wycenę e-mailem.",
+  exitTitle: "Zabierz wyliczenie ze sobą",
+  exitText: "Po zamknięciu strony wybór zniknie. Wyliczenie można wysłać e-mailem, także do siebie, albo skopiować.",
   individualTitle: "Kalkulator to punkt wyjścia",
   individualText: "Każde repozytorium jest inne. Obejrzymy próbkę danych, zapytamy o Wasze procedury i serwer, a potem przygotujemy ofertę dla Waszej instytucji: z zakresem, etapami i rozliczeniem dopasowanymi do potrzeb i budżetu.",
   discountsTitle: "Kiedy cena może być niższa",
@@ -274,6 +278,8 @@ const en: Content = {
   copy: "Copy estimate",
   copied: "Copied.",
   copyFailed: "Copying failed. Please send the estimate by e-mail.",
+  exitTitle: "Take your estimate with you",
+  exitText: "Your selection is lost when you close the page. E-mail the estimate to anyone you like, or copy it.",
   individualTitle: "The calculator is a starting point",
   individualText: "Every repository is different. We will look at a sample of your data, ask about your procedures and server, and then prepare an offer for your institution, with scope, stages and billing that fit your needs and budget.",
   discountsTitle: "When the price can be lower",
@@ -395,6 +401,8 @@ const de: Content = {
   copy: "Schätzung kopieren",
   copied: "Kopiert.",
   copyFailed: "Kopieren fehlgeschlagen. Bitte per E-Mail senden.",
+  exitTitle: "Nehmen Sie Ihre Schätzung mit",
+  exitText: "Beim Schließen der Seite geht Ihre Auswahl verloren. Senden Sie die Schätzung per E-Mail an wen Sie möchten oder kopieren Sie sie.",
   individualTitle: "Der Rechner ist ein Ausgangspunkt",
   individualText: "Jedes Repositorium ist anders. Wir sehen uns eine Stichprobe Ihrer Daten an, fragen nach Ihren Abläufen und Ihrem Server und erstellen dann ein Angebot für Ihre Einrichtung: Umfang, Etappen und Abrechnung passend zu Bedarf und Budget.",
   discountsTitle: "Wann der Preis niedriger sein kann",
@@ -504,6 +512,8 @@ const fr: Content = {
   copy: "Copier l'estimation",
   copied: "Copié.",
   copyFailed: "Échec de la copie. Envoyez l'estimation par e-mail.",
+  exitTitle: "Emportez votre estimation",
+  exitText: "Votre sélection sera perdue à la fermeture de la page. Envoyez l'estimation par e-mail à qui vous voulez, ou copiez-la.",
   individualTitle: "Le calculateur est un point de départ",
   individualText: "Chaque dépôt est différent. Nous examinons un échantillon de vos données, nous vous interrogeons sur vos procédures et votre serveur, puis nous préparons une offre pour votre institution : périmètre, étapes et facturation adaptés à vos besoins et à votre budget.",
   discountsTitle: "Quand le prix peut être plus bas",
@@ -600,6 +610,8 @@ const cs: Content = {
   copy: "Kopírovat odhad",
   copied: "Zkopírováno.",
   copyFailed: "Kopírování selhalo. Pošlete odhad e-mailem.",
+  exitTitle: "Vezměte si odhad s sebou",
+  exitText: "Po zavření stránky se váš výběr ztratí. Pošlete odhad e-mailem, komu chcete, nebo si ho zkopírujte.",
   individualTitle: "Kalkulačka je výchozí bod",
   individualText: "Každý repozitář je jiný. Podíváme se na vzorek vašich dat, zeptáme se na vaše postupy a server a pak připravíme nabídku pro vaši instituci: s rozsahem, etapami a fakturací podle vašich potřeb a rozpočtu.",
   discountsTitle: "Kdy může být cena nižší",
@@ -696,6 +708,8 @@ const sk: Content = {
   copy: "Kopírovať odhad",
   copied: "Skopírované.",
   copyFailed: "Kopírovanie zlyhalo. Pošlite odhad e-mailom.",
+  exitTitle: "Vezmite si odhad so sebou",
+  exitText: "Po zatvorení stránky sa váš výber stratí. Pošlite odhad e-mailom, komu chcete, alebo si ho skopírujte.",
   individualTitle: "Kalkulačka je východiskový bod",
   individualText: "Každý repozitár je iný. Pozrieme si vzorku vašich dát, opýtame sa na vaše postupy a server a potom pripravíme ponuku pre vašu inštitúciu: s rozsahom, etapami a fakturáciou podľa vašich potrieb a rozpočtu.",
   discountsTitle: "Kedy môže byť cena nižšia",
@@ -792,6 +806,8 @@ const uk: Content = {
   copy: "Копіювати розрахунок",
   copied: "Скопійовано.",
   copyFailed: "Не вдалося скопіювати. Надішліть розрахунок електронною поштою.",
+  exitTitle: "Візьміть розрахунок із собою",
+  exitText: "Після закриття сторінки ваш вибір зникне. Надішліть розрахунок електронною поштою кому завгодно або скопіюйте його.",
   individualTitle: "Калькулятор — це відправна точка",
   individualText: "Кожен репозитарій інший. Ми переглянемо зразок ваших даних, запитаємо про ваші процедури та сервер, а потім підготуємо пропозицію для вашої установи: з обсягом, етапами й розрахунками відповідно до ваших потреб і бюджету.",
   discountsTitle: "Коли ціна може бути нижчою",
@@ -888,6 +904,8 @@ const lv: Content = {
   copy: "Kopēt tāmi",
   copied: "Nokopēts.",
   copyFailed: "Neizdevās nokopēt. Nosūtiet tāmi e-pastā.",
+  exitTitle: "Paņemiet tāmi līdzi",
+  exitText: "Aizverot lapu, jūsu izvēle pazudīs. Nosūtiet tāmi e-pastā, kam vēlaties, vai nokopējiet to.",
   individualTitle: "Kalkulators ir sākumpunkts",
   individualText: "Katrs repozitorijs ir citāds. Apskatīsim jūsu datu paraugu, uzzināsim par jūsu procedūrām un serveri un pēc tam sagatavosim piedāvājumu jūsu iestādei: ar apjomu, posmiem un norēķiniem atbilstoši jūsu vajadzībām un budžetam.",
   discountsTitle: "Kad cena var būt zemāka",
@@ -984,6 +1002,8 @@ const es: Content = {
   copy: "Copiar estimación",
   copied: "Copiado.",
   copyFailed: "No se pudo copiar. Envíe la estimación por correo.",
+  exitTitle: "Llévese su estimación",
+  exitText: "Al cerrar la página se perderá su selección. Envíe la estimación por correo a quien quiera o cópiela.",
   individualTitle: "La calculadora es un punto de partida",
   individualText: "Cada repositorio es diferente. Revisaremos una muestra de sus datos, preguntaremos por sus procedimientos y su servidor, y después prepararemos una oferta para su institución, con alcance, etapas y facturación adaptados a sus necesidades y presupuesto.",
   discountsTitle: "Cuándo el precio puede ser menor",
@@ -1080,6 +1100,8 @@ const pt: Content = {
   copy: "Copiar estimativa",
   copied: "Copiado.",
   copyFailed: "Não foi possível copiar. Envie a estimativa por e-mail.",
+  exitTitle: "Leve a sua estimativa consigo",
+  exitText: "Ao fechar a página, a sua seleção perde-se. Envie a estimativa por e-mail a quem quiser ou copie-a.",
   individualTitle: "A calculadora é um ponto de partida",
   individualText: "Cada repositório é diferente. Analisamos uma amostra dos seus dados, perguntamos sobre os seus procedimentos e o seu servidor e depois preparamos uma proposta para a sua instituição, com âmbito, etapas e faturação adaptados às suas necessidades e ao seu orçamento.",
   discountsTitle: "Quando o preço pode ser mais baixo",
