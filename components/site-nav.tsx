@@ -1,34 +1,60 @@
 "use client"
 
 import type React from "react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { ChevronDown, Menu, X } from "lucide-react"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { smoothScrollTo } from "@/lib/scroll-utils"
 import { BOOKING_URL, isPlainClick, useBookingDialog } from "@/components/booking-link"
 
-// Nav items → section id(s). One entry may span several adjacent sections
-// (e.g. "Reports & profiles" covers both researcher-profile and reports).
-const NAV_ITEMS: { key: string; ids: string[] }[] = [
-  { key: "services", ids: ["services"] },
-  { key: "connectAi", ids: ["ai-connection"] },
-  { key: "reports", ids: ["reports", "researcher-profile"] },
-  { key: "dataCompletion", ids: ["data-completion"] },
-  { key: "experience", ids: ["experience"] },
+// An item either scrolls to home-page section(s) or opens a separate page.
+// One item may span several adjacent sections (e.g. "Reports & profiles").
+type NavItem = { key: string; ids?: string[]; path?: string }
+type NavGroup = { key: string; items: NavItem[] }
+
+const GROUPS: NavGroup[] = [
+  {
+    key: "groupDeployment",
+    items: [
+      { key: "services", ids: ["services"] },
+      { key: "pricing", path: "/cennik" },
+      { key: "requirements", path: "/wymagania" },
+    ],
+  },
+  {
+    key: "groupAi",
+    items: [
+      { key: "connectAi", ids: ["ai-connection"] },
+      { key: "reports", ids: ["reports", "researcher-profile"] },
+      { key: "dataCompletion", ids: ["data-completion"] },
+    ],
+  },
+  {
+    key: "groupAbout",
+    items: [
+      { key: "experience", ids: ["experience"] },
+      { key: "bio", ids: ["about"] },
+      { key: "contact", ids: ["contact"] },
+    ],
+  },
 ]
 
-// Separate pages, linked after the section anchors.
-const PAGES: { key: string; path: string }[] = [
-  { key: "pricing", path: "/cennik" },
-  { key: "requirements", path: "/wymagania" },
+// Home-page sections in document order, for the scroll spy.
+const SECTION_IDS = [
+  "services",
+  "ai-connection",
+  "reports",
+  "researcher-profile",
+  "data-completion",
+  "experience",
+  "about",
+  "contact",
 ]
-
-const ALL_IDS = NAV_ITEMS.flatMap((item) => item.ids)
 
 export function SiteNav() {
   const { language } = useLanguage()
@@ -36,6 +62,7 @@ export function SiteNav() {
   const router = useRouter()
   const isHome = pathname === "/"
   const nav = (translations[language] ?? translations.en).nav ?? translations.en.nav
+  const label = (key: string) => nav[key] ?? translations.en.nav[key]
   const bookCall =
     (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
   // One dialog shared by the desktop and mobile buttons; it lives here (not in
@@ -44,6 +71,8 @@ export function SiteNav() {
   const [activeId, setActiveId] = useState<string>("")
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const desktopRef = useRef<HTMLDivElement>(null)
 
   // Scroll spy + frost-on-scroll, throttled with requestAnimationFrame.
   useEffect(() => {
@@ -53,7 +82,7 @@ export function SiteNav() {
       setScrolled(window.scrollY > 24)
       const offset = 100
       let current = ""
-      for (const id of ALL_IDS) {
+      for (const id of SECTION_IDS) {
         const el = document.getElementById(id)
         if (el && el.getBoundingClientRect().top <= offset) current = id
       }
@@ -72,8 +101,32 @@ export function SiteNav() {
     }
   }, [pathname])
 
-  const scrollToTop = () => {
+  // Close the open dropdown on a click outside it or on Escape.
+  useEffect(() => {
+    if (!openGroup) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!desktopRef.current?.contains(event.target as Node)) setOpenGroup(null)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenGroup(null)
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [openGroup])
+
+  useEffect(() => setOpenGroup(null), [pathname])
+
+  const closeMenus = () => {
     setMobileOpen(false)
+    setOpenGroup(null)
+  }
+
+  const scrollToTop = () => {
+    closeMenus()
     if (!isHome) {
       router.push("/")
       return
@@ -81,8 +134,8 @@ export function SiteNav() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  const handleNavClick = (ids: string[]) => {
-    setMobileOpen(false)
+  const handleSectionClick = (ids: string[]) => {
+    closeMenus()
     if (!isHome) {
       router.push(`/#${ids[0]}`)
       return
@@ -93,16 +146,40 @@ export function SiteNav() {
   const handleBookingClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!isPlainClick(event)) return
     event.preventDefault()
-    setMobileOpen(false)
+    closeMenus()
     openBooking()
   }
 
-  const isActive = (ids: string[]) => ids.includes(activeId)
+  const isItemActive = (item: NavItem) =>
+    item.path ? pathname === item.path : isHome && (item.ids ?? []).includes(activeId)
+  const isGroupActive = (group: NavGroup) => group.items.some(isItemActive)
+
+  const renderItem = (item: NavItem, className: (active: boolean) => string) => {
+    const active = isItemActive(item)
+    if (item.path) {
+      return (
+        <Link
+          key={item.key}
+          href={item.path}
+          onClick={closeMenus}
+          aria-current={active ? "page" : undefined}
+          className={className(active)}
+        >
+          {label(item.key)}
+        </Link>
+      )
+    }
+    return (
+      <button key={item.key} type="button" onClick={() => handleSectionClick(item.ids ?? [])} className={className(active)}>
+        {label(item.key)}
+      </button>
+    )
+  }
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ${
-        scrolled || mobileOpen
+        scrolled || mobileOpen || openGroup
           ? "border-b border-rule bg-[color-mix(in_oklch,var(--color-paper)_80%,transparent)] backdrop-blur-md"
           : "border-b border-transparent"
       }`}
@@ -118,34 +195,48 @@ export function SiteNav() {
           />
         </button>
 
-        <div className="hidden items-center gap-1 xl:flex">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.key}
-              onClick={() => handleNavClick(item.ids)}
-              className={`whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
-                isActive(item.ids)
-                  ? "text-cobalt underline decoration-2"
-                  : "text-ink-2 hover:text-ink hover:underline hover:decoration-rule-2"
-              }`}
-            >
-              {nav[item.key]}
-            </button>
-          ))}
-          {PAGES.map((page) => (
-            <Link
-              key={page.key}
-              href={page.path}
-              aria-current={pathname === page.path ? "page" : undefined}
-              className={`whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
-                pathname === page.path
-                  ? "text-cobalt underline decoration-2"
-                  : "text-ink-2 hover:text-ink hover:underline hover:decoration-rule-2"
-              }`}
-            >
-              {nav[page.key]}
-            </Link>
-          ))}
+        <div ref={desktopRef} className="hidden items-center gap-1 lg:flex">
+          {GROUPS.map((group) => {
+            const open = openGroup === group.key
+            const active = isGroupActive(group)
+            return (
+              <div key={group.key} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`nav-${group.key}`}
+                  onClick={() => setOpenGroup(open ? null : group.key)}
+                  className={`flex items-center gap-1 whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
+                    active || open
+                      ? "text-cobalt" + (active ? " underline decoration-2" : "")
+                      : "text-ink-2 hover:text-ink"
+                  }`}
+                >
+                  {label(group.key)}
+                  <ChevronDown
+                    aria-hidden
+                    className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {open && (
+                  <div
+                    id={`nav-${group.key}`}
+                    className="absolute top-full left-0 mt-2 flex min-w-56 flex-col rounded-card border border-rule bg-paper py-2 shadow-lg"
+                  >
+                    {group.items.map((item) =>
+                      renderItem(
+                        item,
+                        (itemActive) =>
+                          `whitespace-nowrap px-4 py-2.5 text-left text-sm transition-colors duration-200 hover:bg-paper-2 ${
+                            itemActive ? "font-medium text-cobalt" : "text-ink-2 hover:text-ink"
+                          }`,
+                      ),
+                    )}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -165,7 +256,7 @@ export function SiteNav() {
           <LanguageSwitcher />
           <button
             onClick={() => setMobileOpen((o) => !o)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-btn)] border border-rule-2 text-ink xl:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-btn)] border border-rule-2 text-ink lg:hidden"
             aria-label="Menu"
             aria-expanded={mobileOpen}
           >
@@ -175,38 +266,30 @@ export function SiteNav() {
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-rule bg-paper xl:hidden">
-          <div className="container mx-auto flex flex-col gap-1 px-4 py-3">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.key}
-                onClick={() => handleNavClick(item.ids)}
-                className={`min-h-11 whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
-                  isActive(item.ids) ? "text-cobalt" : "text-ink-2 hover:text-ink"
-                }`}
-              >
-                {nav[item.key]}
-              </button>
-            ))}
-            {PAGES.map((page) => (
-              <Link
-                key={page.key}
-                href={page.path}
-                onClick={() => setMobileOpen(false)}
-                aria-current={pathname === page.path ? "page" : undefined}
-                className={`min-h-11 whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
-                  pathname === page.path ? "text-cobalt" : "text-ink-2 hover:text-ink"
-                }`}
-              >
-                {nav[page.key]}
-              </Link>
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper lg:hidden">
+          <div className="container mx-auto flex flex-col px-4 py-3">
+            {GROUPS.map((group) => (
+              <div key={group.key} className="border-b border-rule py-2 last:border-b-0">
+                <p className="px-3 pt-2 pb-1 text-xs font-medium tracking-wide text-ink-muted uppercase">
+                  {label(group.key)}
+                </p>
+                {group.items.map((item) =>
+                  renderItem(
+                    item,
+                    (itemActive) =>
+                      `block min-h-11 w-full whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
+                        itemActive ? "text-cobalt" : "text-ink-2 hover:text-ink"
+                      }`,
+                  ),
+                )}
+              </div>
             ))}
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}
-              className="btn-cobalt mt-2 px-4 py-2.5 text-sm"
+              className="btn-cobalt mt-3 px-4 py-2.5 text-sm"
             >
               {bookCall}
             </a>
