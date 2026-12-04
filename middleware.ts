@@ -63,6 +63,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Pages only: not Next internals, Vercel scripts, or files with an extension.
-  matcher: ["/((?!_next/|_vercel/|api/|.*\\.[^/]+$).*)"],
+  // Pages only: not Next internals, Vercel scripts, the preview image route, or files with an extension.
+  matcher: ["/((?!_next/|_vercel/|api/|og$|.*\\.[^/]+$).*)"],
 }

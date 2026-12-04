@@ -47,8 +47,7 @@ export default async function RootLayout({ children, params }: Props) {
               name: "DSpace Services",
               description: "Expert DSpace consulting and development services",
               url: absoluteUrl(lang, "/"),
-              logo: "https://dspace.iplweb.pl/dspace-logo.png",
-              image: "https://dspace.iplweb.pl/dspace-logo-blue-yellow-digital-repository.jpg",
+              logo: "https://dspace.iplweb.pl/images/design-mode/ipl_only_ipl_logo_ifirma_male.png",
               founder: {
                 "@type": "Person",
                 name: "Michal Pasternak",

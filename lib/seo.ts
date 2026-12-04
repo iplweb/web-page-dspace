@@ -261,6 +261,7 @@ export function pageMetadata(page: PageId, language: Language): Metadata {
   const path = PAGE_PATH[page]
   const languages = PAGE_LANGUAGES[page]
   const url = absoluteUrl(language, path)
+  const image = `/og?${new URLSearchParams({ title, subtitle: description.split(/(?<=[.?!])\s/)[0] })}`
   return {
     // The home page title stands alone; others get the site name from the template.
     title: page === "home" ? { absolute: `${title} | IPL` } : title,
@@ -282,8 +283,8 @@ export function pageMetadata(page: PageId, language: Language): Metadata {
       description,
       url,
       locale: OG_LOCALE[language],
-      images: [{ url: "/dspace-logo-blue-yellow-digital-repository.jpg", width: 1200, height: 630, alt: title }],
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   }
 }
