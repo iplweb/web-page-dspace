@@ -14,7 +14,8 @@ import { BOOKING_URL, isPlainClick, useBookingDialog } from "@/components/bookin
 
 // An item either scrolls to home-page section(s) or opens a separate page.
 // One item may span several adjacent sections (e.g. "Reports & profiles").
-type NavItem = { key: string; ids?: string[]; path?: string }
+// `languages`: show the item only in these site languages.
+type NavItem = { key: string; ids?: string[]; path?: string; languages?: string[] }
 type NavGroup = { key: string; items: NavItem[] }
 
 const GROUPS: NavGroup[] = [
@@ -22,8 +23,12 @@ const GROUPS: NavGroup[] = [
     key: "groupDeployment",
     items: [
       { key: "services", ids: ["services"] },
+      { key: "timeline", ids: ["timeline"] },
       { key: "pricing", path: "/cennik" },
       { key: "requirements", path: "/wymagania" },
+      { key: "questionnaire", path: "/kwestionariusz" },
+      // The tenders page is Polish only: it is about Polish public procurement.
+      { key: "tenders", path: "/przetargi", languages: ["pl"] },
     ],
   },
   {
@@ -48,6 +53,7 @@ const GROUPS: NavGroup[] = [
 // Home-page sections in document order, for the scroll spy.
 const SECTION_IDS = [
   "services",
+  "timeline",
   "ai-connection",
   "reports",
   "researcher-profile",
@@ -152,6 +158,8 @@ export function SiteNav() {
     openBooking()
   }
 
+  const visible = (items: NavItem[]) => items.filter((item) => !item.languages || item.languages.includes(language))
+
   const isItemActive = (item: NavItem) =>
     item.path ? pathname === item.path : isHome && (item.ids ?? []).includes(activeId)
   const isGroupActive = (group: NavGroup) => group.items.some(isItemActive)
@@ -180,7 +188,7 @@ export function SiteNav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 print:hidden transition-[background-color,border-color,backdrop-filter] duration-200 ${
         scrolled || mobileOpen || openGroup
           ? "border-b border-rule bg-[color-mix(in_oklch,var(--color-paper)_80%,transparent)] backdrop-blur-md"
           : "border-b border-transparent"
@@ -225,7 +233,7 @@ export function SiteNav() {
                     id={`nav-${group.key}`}
                     className="absolute top-full left-0 mt-2 flex min-w-56 flex-col rounded-card border border-rule bg-paper py-2 shadow-lg"
                   >
-                    {group.items.map((item) =>
+                    {visible(group.items).map((item) =>
                       renderItem(
                         item,
                         (itemActive) =>
@@ -275,7 +283,7 @@ export function SiteNav() {
                 <p className="px-3 pt-2 pb-1 text-xs font-medium tracking-wide text-ink-muted uppercase">
                   {label(group.key)}
                 </p>
-                {group.items.map((item) =>
+                {visible(group.items).map((item) =>
                   renderItem(
                     item,
                     (itemActive) =>

@@ -5,7 +5,7 @@ import { Check } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
-import { CONTENT, fill } from "./content"
+import { COMPANY, CONTENT, fill } from "./content"
 import { ExitPopup } from "./exit-popup"
 import {
   BASE_PRICE,
@@ -140,7 +140,7 @@ export default function CennikPage() {
 
   return (
     <>
-      <main lang={language} className="min-h-screen bg-background pt-28 pb-20 sm:pt-36">
+      <main lang={language} className="min-h-screen bg-background pt-28 pb-20 sm:pt-36 print:hidden">
         <div className="container mx-auto px-4">
           <header className="max-w-2xl">
             <h1 className="font-semibold text-ink text-balance" style={{ fontSize: "var(--text-display-s)", lineHeight: 1.1 }}>
@@ -426,6 +426,16 @@ export default function CennikPage() {
                     <button type="button" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
                       {t.copy}
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUnsaved(false)
+                        window.print()
+                      }}
+                      className="btn-hairline px-4 py-3 text-sm"
+                    >
+                      {t.pdf}
+                    </button>
                     {bookButton("btn-hairline px-4 py-3 text-sm")}
                     <p role="status" className="text-sm text-ink-muted empty:hidden">
                       {copyStatus && t[copyStatus]}
@@ -512,7 +522,46 @@ export default function CennikPage() {
           </section>
         </div>
       </main>
-      <Footer />
+      {/* What "Save as PDF" prints: the estimate alone, dated, with the seller and the disclaimers. */}
+      <div lang={language} className="hidden p-8 text-sm text-black print:block">
+        <h1 className="text-2xl font-semibold">DSpace 10: {t.estimate}</h1>
+        <p className="mt-1">
+          {t.printedOn}: {new Date().toLocaleDateString(language)} · {COMPANY}
+        </p>
+        <table className="mt-6 w-full border-collapse">
+          <tbody>
+            {estimateLines(selection, t, language, currency).map((line) => (
+              <tr key={line.label} className="border-b border-gray-300 align-top">
+                <td className="py-2 pr-4">{line.label}</td>
+                <td className="py-2 text-right whitespace-nowrap">{line.value}</td>
+              </tr>
+            ))}
+            <tr className="border-b border-gray-300">
+              <td className="py-2 pr-4 font-medium">{t.oneOff}</td>
+              <td className="py-2 text-right font-medium whitespace-nowrap">{range(sum.oneOff)}</td>
+            </tr>
+            {sum.yearly > 0 && (
+              <tr className="border-b border-gray-300">
+                <td className="py-2 pr-4 font-medium">{t.careYearly}</td>
+                <td className="py-2 text-right font-medium whitespace-nowrap">{money(sum.yearly)}</td>
+              </tr>
+            )}
+            <tr>
+              <td className="py-3 pr-4 text-base font-semibold">{t.total}</td>
+              <td className="py-3 text-right text-base font-semibold whitespace-nowrap">{range(sum.firstYear)}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="mt-6 space-y-2 text-xs leading-relaxed">
+          <p>{t.legalShort}</p>
+          <p>{t.legal[3]}</p>
+          {note && <p>{note}</p>}
+          <p>https://dspace.iplweb.pl/cennik</p>
+        </div>
+      </div>
+      <div className="print:hidden">
+        <Footer />
+      </div>
       <ExitPopup active={unsaved} language={language} title={t.exitTitle} close={t.close}>
         <p className="mt-3 leading-relaxed text-ink-2">{t.exitText}</p>
         <p className="mt-5 border-t border-rule pt-4 text-sm text-ink-2">{t.total}</p>

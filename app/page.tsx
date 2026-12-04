@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
+import { TimelineSection } from "@/components/timeline-section"
 import { AiConnectionSection } from "@/components/ai-connection-section"
 import { ResearcherProfileSection } from "@/components/researcher-profile-section"
 import { ReportsSection } from "@/components/reports-section"
@@ -23,6 +24,7 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <HeroSection />
       <ServicesSection />
+      <TimelineSection />
       <AiConnectionSection />
       <ReportsSection />
       <ResearcherProfileSection />
