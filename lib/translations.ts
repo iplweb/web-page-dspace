@@ -141,6 +141,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "All rights reserved.",
+      trademark: "DSpace is a trademark of LYRASIS. This site is independent and not affiliated with LYRASIS.",
     },
     experience: {
       title: "Open-source tools",
@@ -325,6 +326,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Wszelkie prawa zastrzeżone.",
+      trademark: "DSpace jest znakiem towarowym LYRASIS. Ta strona jest niezależna i niepowiązana z LYRASIS.",
     },
     experience: {
       title: "Narzędzia open source",
@@ -390,7 +392,7 @@ export const translations: Record<string, any> = {
       connectAi: "Mit KI verbinden",
       dataCompletion: "Datenergänzung",
       reports: "Berichte & Profile",
-      caseStudies: "Referenzen",
+      caseStudies: "Projektbeispiele",
       experience: "Open Source",
       about: "Über mich",
       contact: "Kontakt",
@@ -511,6 +513,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Alle Rechte vorbehalten.",
+      trademark: "DSpace ist eine Marke von LYRASIS. Diese Website ist unabhängig und nicht mit LYRASIS verbunden.",
     },
     experience: {
       title: "Open-Source-Werkzeuge",
@@ -697,6 +700,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Tous droits réservés.",
+      trademark: "DSpace est une marque de LYRASIS. Ce site est indépendant et sans lien avec LYRASIS.",
     },
     experience: {
       title: "Outils open source",
@@ -762,7 +766,7 @@ export const translations: Record<string, any> = {
       connectAi: "Připojit k AI",
       dataCompletion: "Doplnění dat",
       reports: "Reporty a profily",
-      caseStudies: "Reference",
+      caseStudies: "Realizované projekty",
       experience: "Open source",
       about: "O mně",
       contact: "Kontakt",
@@ -882,6 +886,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Všechna práva vyhrazena.",
+      trademark: "DSpace je ochranná známka LYRASIS. Tento web je nezávislý a není spojen s LYRASIS.",
     },
     experience: {
       title: "Open-source nástroje",
@@ -946,7 +951,7 @@ export const translations: Record<string, any> = {
       connectAi: "Pripojiť k AI",
       dataCompletion: "Doplnenie dát",
       reports: "Reporty a profily",
-      caseStudies: "Referencie",
+      caseStudies: "Realizované projekty",
       experience: "Open source",
       about: "O mne",
       contact: "Kontakt",
@@ -1066,6 +1071,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Všetky práva vyhradené.",
+      trademark: "DSpace je ochranná známka LYRASIS. Tento web je nezávislý a nie je spojený s LYRASIS.",
     },
     experience: {
       title: "Open-source nástroje",
@@ -1251,6 +1257,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Всі права захищені.",
+      trademark: "DSpace — торговельна марка LYRASIS. Цей сайт незалежний і не пов’язаний з LYRASIS.",
     },
     experience: {
       title: "Інструменти з відкритим кодом",
@@ -1436,6 +1443,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Visas tiesības aizsargātas.",
+      trademark: "DSpace ir LYRASIS preču zīme. Šī vietne ir neatkarīga un nav saistīta ar LYRASIS.",
     },
     experience: {
       title: "Atvērtā koda rīki",
@@ -1622,6 +1630,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Todos los derechos reservados.",
+      trademark: "DSpace es una marca de LYRASIS. Este sitio es independiente y no está vinculado a LYRASIS.",
     },
     experience: {
       title: "Herramientas de código abierto",
@@ -1807,6 +1816,7 @@ export const translations: Record<string, any> = {
     },
     footer: {
       rights: "Todos os direitos reservados.",
+      trademark: "DSpace é uma marca da LYRASIS. Este site é independente e não está associado à LYRASIS.",
     },
     experience: {
       title: "Ferramentas de código aberto",

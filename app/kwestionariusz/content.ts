@@ -19,6 +19,8 @@ export type QuestionnaireContent = {
   subject: string
   heading: string
   mailNote: string
+  rodoTitle: string
+  rodo: string[]
 }
 
 const pl: QuestionnaireContent = {
@@ -120,10 +122,18 @@ const pl: QuestionnaireContent = {
   clearAgain: "Kliknij jeszcze raz, aby wyczyścić",
   copied: "Skopiowano.",
   copyFailed: "Nie udało się skopiować. Pobierz odpowiedzi jako plik.",
-  saved: "Odpowiedzi są zapisane w tej przeglądarce.",
+  saved: "Szkic jest zapisany w tej przeglądarce przez 30 dni. Na wspólnym komputerze wyczyść formularz po wysłaniu.",
   subject: "DSpace: kwestionariusz wdrożeniowy",
   heading: "Kwestionariusz wdrożeniowy DSpace",
   mailNote: "Jeśli program pocztowy się nie otworzy, skopiuj odpowiedzi i wyślij je na adres",
+  rodoTitle: "Informacja o danych osobowych",
+  rodo: [
+    "Administratorem danych z wysłanego kwestionariusza jest IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Dane wykorzystujemy, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b RODO), a kontakt z instytucją prowadzimy w naszym prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO).",
+    "Wiadomość trafia do skrzynki obsługiwanej przez Google (Google Workspace). Dane mogą być przetwarzane poza EOG na podstawie zabezpieczeń przewidzianych w RODO.",
+    "Jeśli nie zawrzemy umowy, usuwamy korespondencję po 12 miesiącach. Gdy umowa dojdzie do skutku, przechowujemy ją przez czas umowy i okres wymagany przepisami.",
+    "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz sprzeciwu, a także skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale bez adresu e-mail nie odpowiemy.",
+  ],
 }
 
 const en: QuestionnaireContent = {
@@ -225,10 +235,18 @@ const en: QuestionnaireContent = {
   clearAgain: "Click again to clear",
   copied: "Copied.",
   copyFailed: "Copying failed. Download the answers as a file.",
-  saved: "Your answers are saved in this browser.",
+  saved: "The draft is kept in this browser for 30 days. On a shared computer, clear the form after sending.",
   subject: "DSpace: implementation questionnaire",
   heading: "DSpace implementation questionnaire",
   mailNote: "If your mail program does not open, copy the answers and send them to",
+  rodoTitle: "Personal data notice",
+  rodo: [
+    "The controller of the data in a sent questionnaire is IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "We use the data to answer your enquiry and prepare an offer (Art. 6(1)(b) GDPR), and we keep in touch with your institution on the basis of our legitimate interest (Art. 6(1)(f) GDPR).",
+    "The message goes to a mailbox run by Google (Google Workspace). The data may be processed outside the EEA under the safeguards provided by the GDPR.",
+    "If no contract follows, we delete the correspondence after 12 months. If it does, we keep it for the term of the contract and the period required by law.",
+    "You have the right to access, rectify and erase your data, to restrict processing, to data portability and to object, and to lodge a complaint with a supervisory authority (in Poland, the President of the Personal Data Protection Office). Providing data is voluntary, but without an e-mail address we cannot reply.",
+  ],
 }
 
 const de: QuestionnaireContent = {
@@ -330,10 +348,18 @@ const de: QuestionnaireContent = {
   clearAgain: "Zum Leeren erneut klicken",
   copied: "Kopiert.",
   copyFailed: "Kopieren fehlgeschlagen. Laden Sie die Antworten als Datei herunter.",
-  saved: "Ihre Antworten sind in diesem Browser gespeichert.",
+  saved: "Der Entwurf bleibt 30 Tage in diesem Browser gespeichert. Leeren Sie das Formular an einem gemeinsam genutzten Computer nach dem Senden.",
   subject: "DSpace: Einführungsfragebogen",
   heading: "DSpace-Einführungsfragebogen",
   mailNote: "Falls sich Ihr E-Mail-Programm nicht öffnet, kopieren Sie die Antworten und senden Sie sie an",
+  rodoTitle: "Hinweise zum Datenschutz",
+  rodo: [
+    "Verantwortlicher für die Daten eines gesendeten Fragebogens ist IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Wir nutzen die Daten, um Ihre Anfrage zu beantworten und ein Angebot zu erstellen (Art. 6 Abs. 1 lit. b DSGVO); den Kontakt mit Ihrer Einrichtung pflegen wir auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO).",
+    "Die Nachricht geht an ein von Google betriebenes Postfach (Google Workspace). Die Daten können außerhalb des EWR verarbeitet werden, mit den in der DSGVO vorgesehenen Garantien.",
+    "Kommt kein Vertrag zustande, löschen wir die Korrespondenz nach 12 Monaten; sonst bewahren wir sie für die Vertragsdauer und die gesetzlichen Fristen auf.",
+    "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Aufsichtsbehörde. Die Angabe der Daten ist freiwillig, ohne E-Mail-Adresse können wir aber nicht antworten.",
+  ],
 }
 
 const fr: QuestionnaireContent = {
@@ -435,10 +461,18 @@ const fr: QuestionnaireContent = {
   clearAgain: "Cliquez encore pour vider",
   copied: "Copié.",
   copyFailed: "La copie a échoué. Téléchargez les réponses sous forme de fichier.",
-  saved: "Vos réponses sont enregistrées dans ce navigateur.",
+  saved: "Le brouillon est conservé dans ce navigateur pendant 30 jours. Sur un ordinateur partagé, effacez le formulaire après l'envoi.",
   subject: "DSpace : questionnaire de déploiement",
   heading: "Questionnaire de déploiement DSpace",
   mailNote: "Si votre messagerie ne s'ouvre pas, copiez les réponses et envoyez-les à",
+  rodoTitle: "Données personnelles",
+  rodo: [
+    "Le responsable du traitement des données d'un questionnaire envoyé est IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Nous utilisons les données pour répondre à votre demande et préparer une offre (art. 6, par. 1, point b du RGPD), et nous restons en contact avec votre établissement sur la base de notre intérêt légitime (art. 6, par. 1, point f du RGPD).",
+    "Le message arrive dans une boîte gérée par Google (Google Workspace). Les données peuvent être traitées hors de l'EEE avec les garanties prévues par le RGPD.",
+    "Sans contrat, nous supprimons la correspondance après 12 mois ; avec un contrat, nous la conservons pendant sa durée et les délais légaux.",
+    "Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition, ainsi que du droit d'introduire une réclamation auprès d'une autorité de contrôle. La fourniture des données est facultative, mais sans adresse e-mail nous ne pouvons pas répondre.",
+  ],
 }
 
 const cs: QuestionnaireContent = {
@@ -540,10 +574,18 @@ const cs: QuestionnaireContent = {
   clearAgain: "Klikněte znovu pro vymazání",
   copied: "Zkopírováno.",
   copyFailed: "Kopírování se nezdařilo. Stáhněte odpovědi jako soubor.",
-  saved: "Odpovědi jsou uložené v tomto prohlížeči.",
+  saved: "Koncept zůstává v tomto prohlížeči 30 dní. Na sdíleném počítači formulář po odeslání vymažte.",
   subject: "DSpace: dotazník k zavedení",
   heading: "Dotazník k zavedení DSpace",
   mailNote: "Pokud se poštovní program neotevře, zkopírujte odpovědi a pošlete je na adresu",
+  rodoTitle: "Informace o osobních údajích",
+  rodo: [
+    "Správcem údajů z odeslaného dotazníku je IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Údaje používáme k odpovědi na dotaz a přípravě nabídky (čl. 6 odst. 1 písm. b GDPR) a kontakt s vaší institucí udržujeme na základě oprávněného zájmu (čl. 6 odst. 1 písm. f GDPR).",
+    "Zpráva přichází do schránky provozované společností Google (Google Workspace). Údaje mohou být zpracovávány mimo EHP se zárukami podle GDPR.",
+    "Pokud smlouvu neuzavřeme, korespondenci smažeme po 12 měsících; jinak ji uchováme po dobu smlouvy a zákonných lhůt.",
+    "Máte právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost a vznést námitku a také podat stížnost u dozorového úřadu. Poskytnutí údajů je dobrovolné, bez e-mailové adresy ale nemůžeme odpovědět.",
+  ],
 }
 
 const sk: QuestionnaireContent = {
@@ -645,10 +687,18 @@ const sk: QuestionnaireContent = {
   clearAgain: "Kliknite znova na vymazanie",
   copied: "Skopírované.",
   copyFailed: "Kopírovanie zlyhalo. Stiahnite odpovede ako súbor.",
-  saved: "Odpovede sú uložené v tomto prehliadači.",
+  saved: "Koncept zostáva v tomto prehliadači 30 dní. Na zdieľanom počítači formulár po odoslaní vymažte.",
   subject: "DSpace: dotazník k zavedeniu",
   heading: "Dotazník k zavedeniu DSpace",
   mailNote: "Ak sa poštový program neotvorí, skopírujte odpovede a pošlite ich na adresu",
+  rodoTitle: "Informácie o osobných údajoch",
+  rodo: [
+    "Prevádzkovateľom údajov z odoslaného dotazníka je IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Údaje používame na odpoveď na dopyt a prípravu ponuky (čl. 6 ods. 1 písm. b GDPR) a kontakt s vašou inštitúciou udržiavame na základe oprávneného záujmu (čl. 6 ods. 1 písm. f GDPR).",
+    "Správa prichádza do schránky prevádzkovanej spoločnosťou Google (Google Workspace). Údaje môžu byť spracúvané mimo EHP so zárukami podľa GDPR.",
+    "Ak zmluvu neuzavrieme, korešpondenciu vymažeme po 12 mesiacoch; inak ju uchováme počas trvania zmluvy a zákonných lehôt.",
+    "Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a namietať, ako aj podať sťažnosť dozornému orgánu. Poskytnutie údajov je dobrovoľné, bez e-mailovej adresy však nemôžeme odpovedať.",
+  ],
 }
 
 const uk: QuestionnaireContent = {
@@ -750,10 +800,18 @@ const uk: QuestionnaireContent = {
   clearAgain: "Натисніть ще раз, щоб очистити",
   copied: "Скопійовано.",
   copyFailed: "Не вдалося скопіювати. Завантажте відповіді файлом.",
-  saved: "Відповіді збережено в цьому браузері.",
+  saved: "Чернетка зберігається в цьому браузері 30 днів. На спільному комп’ютері очистіть форму після надсилання.",
   subject: "DSpace: анкета впровадження",
   heading: "Анкета впровадження DSpace",
   mailNote: "Якщо поштова програма не відкриється, скопіюйте відповіді й надішліть їх на адресу",
+  rodoTitle: "Інформація про персональні дані",
+  rodo: [
+    "Контролером даних з надісланої анкети є IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Ми використовуємо дані, щоб відповісти на запит і підготувати пропозицію (ст. 6(1)(b) GDPR), а контакт з вашою установою підтримуємо на підставі законного інтересу (ст. 6(1)(f) GDPR).",
+    "Лист надходить до скриньки, яку обслуговує Google (Google Workspace). Дані можуть оброблятися поза ЄЕЗ із гарантіями, передбаченими GDPR.",
+    "Якщо договір не буде укладено, ми видаляємо листування через 12 місяців; інакше зберігаємо його протягом дії договору й строків, визначених законом.",
+    "Ви маєте право на доступ, виправлення, видалення, обмеження обробки, перенесення даних і заперечення, а також на скаргу до наглядового органу. Надання даних добровільне, але без адреси e-mail ми не зможемо відповісти.",
+  ],
 }
 
 const lv: QuestionnaireContent = {
@@ -855,10 +913,18 @@ const lv: QuestionnaireContent = {
   clearAgain: "Noklikšķiniet vēlreiz, lai notīrītu",
   copied: "Nokopēts.",
   copyFailed: "Neizdevās nokopēt. Lejupielādējiet atbildes kā failu.",
-  saved: "Atbildes ir saglabātas šajā pārlūkā.",
+  saved: "Melnraksts šajā pārlūkā tiek glabāts 30 dienas. Koplietošanas datorā pēc nosūtīšanas notīriet veidlapu.",
   subject: "DSpace: ieviešanas anketa",
   heading: "DSpace ieviešanas anketa",
   mailNote: "Ja e-pasta programma neatveras, nokopējiet atbildes un nosūtiet tās uz",
+  rodoTitle: "Informācija par personas datiem",
+  rodo: [
+    "Nosūtītās anketas datu pārzinis ir IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Datus izmantojam, lai atbildētu uz pieprasījumu un sagatavotu piedāvājumu (VDAR 6. panta 1. punkta b) apakšpunkts), un saziņu ar jūsu iestādi uzturam, pamatojoties uz leģitīmām interesēm (6. panta 1. punkta f) apakšpunkts).",
+    "Ziņa nonāk Google pārvaldītā pastkastē (Google Workspace). Datus var apstrādāt ārpus EEZ ar VDAR paredzētajām garantijām.",
+    "Ja līgums netiek noslēgts, saraksti dzēšam pēc 12 mēnešiem; pretējā gadījumā glabājam to līguma darbības laikā un likumā noteiktos termiņus.",
+    "Jums ir tiesības piekļūt datiem, labot, dzēst, ierobežot apstrādi, pārnest datus un iebilst, kā arī iesniegt sūdzību uzraudzības iestādei. Datu sniegšana ir brīvprātīga, bet bez e-pasta adreses mēs nevarēsim atbildēt.",
+  ],
 }
 
 const es: QuestionnaireContent = {
@@ -960,10 +1026,18 @@ const es: QuestionnaireContent = {
   clearAgain: "Haga clic otra vez para vaciar",
   copied: "Copiado.",
   copyFailed: "No se pudo copiar. Descargue las respuestas como archivo.",
-  saved: "Sus respuestas están guardadas en este navegador.",
+  saved: "El borrador se guarda en este navegador durante 30 días. En un ordenador compartido, borre el formulario después de enviarlo.",
   subject: "DSpace: cuestionario de implantación",
   heading: "Cuestionario de implantación de DSpace",
   mailNote: "Si su programa de correo no se abre, copie las respuestas y envíelas a",
+  rodoTitle: "Información sobre datos personales",
+  rodo: [
+    "El responsable de los datos de un cuestionario enviado es IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Usamos los datos para responder a su consulta y preparar una oferta (art. 6.1.b RGPD), y mantenemos el contacto con su institución sobre la base de nuestro interés legítimo (art. 6.1.f RGPD).",
+    "El mensaje llega a un buzón gestionado por Google (Google Workspace). Los datos pueden tratarse fuera del EEE con las garantías previstas en el RGPD.",
+    "Si no llegamos a un contrato, borramos la correspondencia a los 12 meses; si lo hay, la conservamos durante el contrato y los plazos legales.",
+    "Tiene derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición, y a presentar una reclamación ante una autoridad de control. Facilitar los datos es voluntario, pero sin una dirección de correo no podemos responder.",
+  ],
 }
 
 const pt: QuestionnaireContent = {
@@ -1065,10 +1139,18 @@ const pt: QuestionnaireContent = {
   clearAgain: "Clique de novo para limpar",
   copied: "Copiado.",
   copyFailed: "Não foi possível copiar. Descarreguem as respostas como ficheiro.",
-  saved: "As respostas estão guardadas neste navegador.",
+  saved: "O rascunho fica guardado neste navegador durante 30 dias. Num computador partilhado, limpe o formulário depois de enviar.",
   subject: "DSpace: questionário de implementação",
   heading: "Questionário de implementação do DSpace",
   mailNote: "Se o programa de e-mail não abrir, copiem as respostas e enviem-nas para",
+  rodoTitle: "Informação sobre dados pessoais",
+  rodo: [
+    "O responsável pelos dados de um questionário enviado é IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Usamos os dados para responder ao pedido e preparar uma proposta (art. 6.º, n.º 1, al. b) do RGPD), e mantemos o contacto com a sua instituição com base no nosso interesse legítimo (al. f)).",
+    "A mensagem chega a uma caixa de correio gerida pela Google (Google Workspace). Os dados podem ser tratados fora do EEE com as garantias previstas no RGPD.",
+    "Se não houver contrato, apagamos a correspondência ao fim de 12 meses; havendo, conservamo-la durante o contrato e os prazos legais.",
+    "Tem direito de acesso, retificação, apagamento, limitação, portabilidade e oposição, e de apresentar reclamação a uma autoridade de controlo. Fornecer os dados é voluntário, mas sem endereço de e-mail não podemos responder.",
+  ],
 }
 
 export const QUESTIONNAIRE: Record<string, QuestionnaireContent> = { pl, en, de, fr, cs, sk, uk, lv, es, pt }

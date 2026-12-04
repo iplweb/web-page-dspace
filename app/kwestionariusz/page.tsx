@@ -32,10 +32,20 @@ function summary(answers: Answers, t: QuestionnaireContent) {
   return lines.join("\n")
 }
 
+// A draft holds personal data and may sit on a shared library computer: keep it
+// for a limited time only.
+const DRAFT_DAYS = 30
+
 function readStored(): Answers {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as Answers) : {}
+    if (!raw) return {}
+    const stored = JSON.parse(raw) as { savedAt?: number; answers?: Answers }
+    if (!stored.savedAt || !stored.answers || Date.now() - stored.savedAt > DRAFT_DAYS * 86_400_000) {
+      localStorage.removeItem(STORAGE_KEY)
+      return {}
+    }
+    return stored.answers
   } catch (error) {
     // A broken or foreign value in storage: start with an empty form.
     console.error("Could not read saved questionnaire answers:", error)
@@ -44,7 +54,7 @@ function readStored(): Answers {
 }
 
 const inputClass =
-  "mt-2 w-full rounded-[var(--radius-btn)] border border-rule-2 bg-paper px-3 py-2.5 text-ink outline-none transition-colors focus:border-cobalt"
+  "mt-2 w-full rounded-[var(--radius-btn)] border border-ink-muted bg-paper px-3 py-2.5 text-ink transition-colors focus:border-cobalt"
 
 export default function KwestionariuszPage() {
   const { language: siteLanguage } = useLanguage()
@@ -62,7 +72,14 @@ export default function KwestionariuszPage() {
   }, [])
 
   useEffect(() => {
-    if (loaded) localStorage.setItem(STORAGE_KEY, JSON.stringify(answers))
+    if (!loaded) return
+    try {
+      if (Object.keys(answers).length === 0) localStorage.removeItem(STORAGE_KEY)
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), answers }))
+    } catch (error) {
+      // Storage full or blocked: the form still works, the draft is just not kept.
+      console.error("Could not save questionnaire answers:", error)
+    }
   }, [answers, loaded])
 
   const set = (id: string, value: Answers[string]) => {
@@ -207,6 +224,16 @@ export default function KwestionariuszPage() {
                 {status ? t[status] : loaded && Object.keys(answers).length > 0 ? t.saved : ""}
               </p>
             </div>
+            <section aria-labelledby="rodo" className="mt-8 rounded-card border border-rule bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
+              <h2 id="rodo" className="font-medium text-ink">
+                {t.rodoTitle}
+              </h2>
+              {t.rodo.map((paragraph) => (
+                <p key={paragraph} className="mt-2">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
             <p className="mt-4 text-sm text-ink-muted">
               {t.mailNote}{" "}
               <a href={`mailto:${EMAIL}`} className="link-quiet">

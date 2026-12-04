@@ -19,7 +19,11 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
           <span>
-            © {new Date().getFullYear()} Michał Pasternak · {t.footer.rights}
+            © {new Date().getFullYear()} IPL Michał Pasternak · NIP 946-228-27-76 ·{" "}
+            <a href="mailto:m+dspace@iplweb.pl" className="transition-colors duration-200 hover:text-ink">
+              m+dspace@iplweb.pl
+            </a>{" "}
+            · {t.footer.rights}
           </span>
           {FOOTER_LINKS.map((link) => (
             <span key={link.href} className="flex items-center gap-x-3">
@@ -35,6 +39,7 @@ export function Footer() {
             </span>
           ))}
         </p>
+        <p className="mt-3 text-xs text-ink-muted">{t.footer.trademark}</p>
       </div>
     </footer>
   )

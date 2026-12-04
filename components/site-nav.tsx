@@ -116,7 +116,10 @@ export function SiteNav() {
       if (!desktopRef.current?.contains(event.target as Node)) setOpenGroup(null)
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenGroup(null)
+      if (event.key !== "Escape") return
+      // Return focus to the group button, so keyboard users don't lose their place.
+      desktopRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="nav-${openGroup}"]`)?.focus()
+      setOpenGroup(null)
     }
     document.addEventListener("pointerdown", onPointerDown)
     document.addEventListener("keydown", onKeyDown)

@@ -9,7 +9,7 @@ export const OPZ: Block[] = [
   {
     title: "1. Przedmiot zamówienia",
     items: [
-      "Dostawa, instalacja, konfiguracja i uruchomienie repozytorium instytucjonalnego [nazwa Zamawiającego] opartego na oprogramowaniu o otwartym kodzie źródłowym, bez opłat licencyjnych, np. DSpace w wersji co najmniej 9 lub równoważnym.",
+      "Dostawa, instalacja, konfiguracja i uruchomienie repozytorium instytucjonalnego [nazwa Zamawiającego] opartego na oprogramowaniu o otwartym kodzie źródłowym, bez opłat licencyjnych, spełniającym wymagania z punktów 2–4.",
       "[Jeśli dotyczy] Migracja danych z obecnego systemu [nazwa systemu]: ok. [liczba] pozycji, ok. [liczba] GB plików.",
       "Szkolenia administratorów i redaktorów oraz dokumentacja w języku polskim.",
       "Utrzymanie i wsparcie techniczne przez [12] miesięcy od odbioru.",
@@ -42,11 +42,11 @@ export const OPZ: Block[] = [
   {
     title: "4. Dostępność, bezpieczeństwo, dane osobowe",
     items: [
-      "Interfejs zgodny z WCAG 2.1 na poziomie AA, zgodnie z ustawą z 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklaracja dostępności.",
+      "Interfejs zgodny z WCAG 2.1 na poziomie AA, zgodnie z ustawą z 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklarację dostępności publikuje Zamawiający, Wykonawca dostarcza informacje potrzebne do jej przygotowania.",
       "Połączenia szyfrowane (HTTPS). Aktualizacje bezpieczeństwa wszystkich komponentów przez cały okres utrzymania.",
       "Kopie zapasowe bazy danych i plików [codziennie / co tydzień], przechowywane poza serwerem repozytorium, z co najmniej jednym udokumentowanym testem odtworzenia.",
       "Role i uprawnienia użytkowników. [Jeśli dotyczy] Logowanie kontem instytucji (np. Microsoft Entra ID, SAML lub OpenID Connect).",
-      "Przetwarzanie danych osobowych zgodnie z RODO. Umowa powierzenia przetwarzania, jeśli Wykonawca ma dostęp do danych.",
+      "Przetwarzanie danych osobowych zgodnie z RODO. Umowa powierzenia przetwarzania (art. 28 RODO), jeśli Wykonawca przetwarza dane osobowe w imieniu Zamawiającego.",
     ],
   },
   {
@@ -85,25 +85,25 @@ export const OPZ: Block[] = [
     items: [
       "Odbiór po testach akceptacyjnych przeprowadzonych przez Zamawiającego, protokołem odbioru.",
       "Gwarancja: [3–12] miesięcy od odbioru.",
-      "Przekazanie Zamawiającemu konfiguracji oraz kodu źródłowego modyfikacji wykonanych na jego potrzeby, z prawem do ich dalszego używania i zmieniania, także przez innych wykonawców.",
+      "Przekazanie Zamawiającemu konfiguracji oraz kodu źródłowego modyfikacji wykonanych na jego potrzeby, wraz z [przeniesieniem autorskich praw majątkowych / licencją] na polach eksploatacji określonych w umowie, tak aby Zamawiający mógł je dalej używać i zmieniać, także przy pomocy innych wykonawców. [Treść tego zapisu uzgodnijcie z prawnikiem.]",
     ],
   },
   {
     title: "10. Termin",
     items: [
-      "Uruchomienie repozytorium w ciągu [8–12] tygodni od udostępnienia serwera. [Jeśli dotyczy] Migracja w ciągu [4] tygodni od przekazania kompletu danych.",
+      "Uruchomienie repozytorium w ciągu [6–8] tygodni od udostępnienia serwera i uzgodnienia struktury zbiorów (instalacja, testy i szkolenia). [Jeśli dotyczy] Migracja w ciągu [2–4] tygodni od przekazania kompletu danych.",
     ],
   },
 ]
 
 export const PITFALLS: { title: string; text: string }[] = [
   {
-    title: "Certyfikat partnera jako kryterium",
-    text: "DSpace jest otwarty i nie wymaga autoryzacji producenta. Kryterium typu „certyfikat partnera organizacji X” nie mówi nic o jakości wdrożenia, a wyklucza część wykonawców. Lepiej oceniać doświadczenie: wdrożenia z referencjami i adresami działających repozytoriów.",
+    title: "Certyfikat partnera jako warunek albo kryterium",
+    text: "DSpace jest otwarty i nie wymaga autoryzacji producenta. Certyfikat partnera nie mówi nic o jakości wdrożenia, a wyklucza część wykonawców. Zamiast niego w warunkach udziału można wymagać proporcjonalnego doświadczenia, np. jednego lub dwóch wdrożeń repozytorium z referencjami (art. 112 Pzp). Doświadczenia samego wykonawcy nie ocenia się w kryteriach oceny ofert (art. 241 ust. 3 Pzp). W kryteriach można ocenić doświadczenie osób skierowanych do realizacji, jeśli ma wpływ na jakość wykonania (art. 242 ust. 2 pkt 5 Pzp).",
   },
   {
-    title: "Nazwa produktu bez „lub równoważny”",
-    text: "Jeśli opis wskazuje konkretny produkt, potrzebny jest dopisek „lub równoważny” i kryteria równoważności (art. 99 ust. 5 Pzp). Wzór powyżej opisuje wymagania funkcjami, a DSpace podaje tylko jako przykład.",
+    title: "Nazwa produktu w opisie",
+    text: "Opis przedmiotu zamówienia powinien być neutralny. Nazwę produktu można wskazać tylko wyjątkowo, gdy nie da się opisać zamówienia wystarczająco precyzyjnie, z dopiskiem „lub równoważny” (art. 99 ust. 5 Pzp) i z kryteriami równoważności (art. 99 ust. 6 Pzp). Wzór powyżej opisuje wymagania funkcjami i nie podaje nazwy produktu.",
   },
   {
     title: "Wygórowane warunki udziału",
@@ -111,7 +111,7 @@ export const PITFALLS: { title: string; text: string }[] = [
   },
   {
     title: "Sama cena",
-    text: "Przy usłudze utrzymania liczy się też czas reakcji, okres gwarancji i termin realizacji. Warto wpisać je jako kryteria albo opisać je wprost w wymaganiach.",
+    text: "Przy usłudze utrzymania liczy się też czas reakcji, okres gwarancji i termin realizacji. Można je wpisać jako kryteria oceny albo jako wymagania w opisie. Część zamawiających publicznych może nadać cenie wagę powyżej 60% tylko wtedy, gdy opisze w zamówieniu standardy jakościowe (art. 246 Pzp).",
   },
   {
     title: "Brak praw do konfiguracji",
@@ -119,32 +119,36 @@ export const PITFALLS: { title: string; text: string }[] = [
   },
   {
     title: "Migracja „w ciemno”",
-    text: "Bez próbki danych wykonawcy wyceniają migrację z dużym zapasem albo pomijają trudne przypadki. Próbka ok. 100 rekordów z plikami wystarczy, żeby ceny były realne.",
+    text: "Bez próbki danych wykonawcy wyceniają migrację z dużym zapasem albo pomijają trudne przypadki. Wystarczy reprezentatywna próbka ok. 100 rekordów z plikami, w miarę możliwości bez danych osobowych, udostępniona wszystkim wykonawcom.",
+  },
+  {
+    title: "Zamówienie poniżej progu",
+    text: "Wiele wdrożeń repozytorium ma wartość poniżej progu stosowania Pzp. Wtedy obowiązuje regulamin zamówień Waszej instytucji, ale neutralny opis i proporcjonalne warunki warto stosować tak samo.",
   },
 ]
 
 export type Fragment = { title: string; text: string }
 
-// {care} is replaced with the yearly price of basic care from the price list.
+// {basic} and {extended} are replaced with yearly prices of care from the price list.
 export const FRAGMENTS: Fragment[] = [
   {
     title: "Opis rozwiązania",
-    text: "Repozytorium zostanie zbudowane na oprogramowaniu DSpace, najczęściej używanym na świecie otwartym systemie repozytoriów instytucjonalnych, z którego korzysta ponad 2000 instytucji. Oprogramowanie jest bezpłatne i rozwijane przez społeczność uczelni i bibliotek. Repozytorium udostępni publikacje i dane w otwartym dostępie, z trwałymi identyfikatorami, opisami w standardzie Dublin Core i interfejsem zgodnym z WCAG 2.1 AA.",
+    text: "Repozytorium zostanie zbudowane na otwartym oprogramowaniu do repozytoriów instytucjonalnych (np. DSpace, z którego według projektu DSpace korzysta ponad 2000 instytucji). Oprogramowanie jest bezpłatne i rozwijane przez społeczność uczelni i bibliotek. Repozytorium udostępni publikacje i dane z trwałymi identyfikatorami, opisami w standardzie Dublin Core i interfejsem dostosowanym do WCAG 2.1 AA [jeśli audyt dostępności jest w zakresie projektu].",
   },
   {
     title: "Otwarta nauka i zasady FAIR",
-    text: "Repozytorium spełni wymóg deponowania publikacji w otwartym repozytorium, stawiany m.in. w projektach Horyzontu Europa i w polityce otwartego dostępu NCN. Zasoby będą łatwe do znalezienia (OAI-PMH, OpenAIRE, Google Scholar, trwałe identyfikatory, DOI), dostępne (otwarte pliki, embargo tam, gdzie wymaga go wydawca), interoperacyjne (Dublin Core, standardowe protokoły) i gotowe do ponownego użycia (licencje Creative Commons przy każdej pozycji).",
+    text: "Repozytorium umożliwi spełnienie obowiązków otwartego dostępu wynikających z umowy o finansowanie. W Horyzoncie Europa publikacje recenzowane trzeba udostępnić w otwartym dostępie natychmiast, zwykle na licencji CC BY. Wymagania innych programów, np. NCN, sprawdźcie w regulaminie konkursu i umowie. Zasoby będą łatwe do znalezienia (OAI-PMH, OpenAIRE, Google Scholar, trwałe identyfikatory), dostępne (otwarte pliki; embargo tylko tam, gdzie pozwalają na nie warunki finansowania), interoperacyjne (Dublin Core, standardowe protokoły) i gotowe do ponownego użycia (licencja przy każdej pozycji).",
   },
   {
     title: "Wskaźniki",
-    text: "Proponowane wskaźniki produktu i rezultatu: liczba pozycji udostępnionych w otwartym dostępie [liczba] w ciągu [okres]; liczba pobrań plików rocznie [liczba]; liczba przeszkolonych redaktorów [liczba]; zgodność z WCAG 2.1 AA potwierdzona audytem; rejestracja repozytorium w OpenAIRE i OpenDOAR.",
+    text: "Proponowane wskaźniki produktu i rezultatu: liczba pozycji udostępnionych w otwartym dostępie [liczba] w ciągu [okres]; liczba pobrań plików rocznie [liczba]; liczba przeszkolonych redaktorów [liczba]; [jeśli audyt jest w zakresie projektu] zgodność z WCAG 2.1 AA potwierdzona audytem; rejestracja repozytorium w OpenAIRE i OpenDOAR.",
   },
   {
     title: "Trwałość projektu",
-    text: "Po zakończeniu projektu repozytorium będzie utrzymywane przez [nazwa instytucji] ze środków własnych, w ramach umowy serwisowej obejmującej aktualizacje bezpieczeństwa, kopie zapasowe poza serwerem i wsparcie techniczne. Szacowany koszt utrzymania wynosi ok. {care} netto rocznie. Oprogramowanie nie wymaga opłat licencyjnych, a konfiguracja i kod zmian należą do instytucji, więc utrzymanie można powierzyć dowolnemu wykonawcy.",
+    text: "Po zakończeniu projektu repozytorium będzie utrzymywane przez [nazwa instytucji] ze środków własnych, w ramach umowy serwisowej. Szacowany koszt: ok. {basic} netto rocznie przy podstawowym zakresie (aktualizacje bezpieczeństwa, kopie zapasowe raz w tygodniu, reakcja do 5 dni roboczych) albo ok. {extended} netto rocznie przy rozszerzonym (codzienne kopie, monitoring, nowe wersje oprogramowania, reakcja do 1 dnia roboczego). Do tego koszt serwera lub hostingu. Oprogramowanie nie wymaga opłat licencyjnych, a konfiguracja i kod zmian będą przekazane instytucji, więc utrzymanie można powierzyć dowolnemu wykonawcy.",
   },
   {
     title: "Ryzyka i ich ograniczenie",
-    text: "Utrata danych: codzienne kopie zapasowe przechowywane poza serwerem i okresowy test odtworzenia. Uzależnienie od dostawcy: otwarte oprogramowanie, przekazanie konfiguracji i kodu zmian. Opóźnienie migracji: próbka danych analizowana przed rozpoczęciem prac, raport z liczbą rekordów przed i po migracji. Niska liczba depozytów: szkolenia dla autorów i redaktorów, prosty formularz zgłoszeniowy.",
+    text: "Utrata danych: regularne kopie zapasowe przechowywane poza serwerem i okresowy test odtworzenia. Uzależnienie od dostawcy: otwarte oprogramowanie, przekazanie konfiguracji i kodu zmian. Opóźnienie migracji: próbka danych analizowana przed rozpoczęciem prac, raport z liczbą rekordów przed i po migracji. Niska liczba depozytów: szkolenia dla autorów i redaktorów, prosty formularz zgłoszeniowy.",
   },
 ]

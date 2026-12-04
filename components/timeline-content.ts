@@ -23,7 +23,7 @@ const pl: TimelineContent = {
   youLabel: "Wy",
   steps: [
     { title: "Rozmowa i kwestionariusz", time: "tydzień 1", we: "Poznajemy potrzeby, oglądamy obecny system i próbkę danych.", you: "Wypełniony kwestionariusz, a przy migracji próbka ok. 100 rekordów z plikami." },
-    { title: "Oferta i umowa", time: "1–2 tygodnie", we: "Oferta z zakresem, etapami i terminami. Na życzenie wycena do szacowania wartości zamówienia.", you: "Decyzja i, jeśli trzeba, procedura zamówienia." },
+    { title: "Zamówienie i umowa", time: "1–2 tygodnie", we: "Na prośbę wycena do szacowania wartości zamówienia, a po wyborze wykonawcy umowa z zakresem, etapami i terminami.", you: "Procedura zamówienia zgodna z Waszymi zasadami i decyzja." },
     { title: "Serwer i dostępy", time: "równolegle", we: "Podajemy wymagania i sprawdzamy gotowy serwer.", you: "Serwer z Linuksem, domena, dostęp SSH, konto pocztowe SMTP." },
     { title: "Instalacja i konfiguracja", time: "4–6 tygodni", we: "DSpace z polskim interfejsem, wygląd uczelni, zbiory i kolekcje, formularz zgłoszeniowy, licencje, kopie zapasowe.", you: "Logo i kolory, struktura zbiorów, regulamin i licencja deponowania, osoba kontaktowa w bibliotece." },
     { title: "Migracja danych", time: "2–4 tygodnie", we: "Przeniesienie rekordów, plików i kolekcji z zachowaniem ograniczeń dostępu, raport z liczbami przed i po.", you: "Eksport danych ze starego systemu, decyzje o przypisaniu pól." },
@@ -32,7 +32,7 @@ const pl: TimelineContent = {
     { title: "Gwarancja i opieka", time: "3 miesiące, potem wg umowy", we: "Poprawki w ramach gwarancji, potem aktualizacje, kopie zapasowe i pomoc.", you: "Zgłaszanie uwag i potrzeb." },
   ],
   optional: "tylko przy migracji",
-  total: "Bez migracji zwykle 2–3 miesiące od pierwszej rozmowy do uruchomienia. Migracja wydłuża to o 2–4 tygodnie.",
+  total: "Sama instalacja trwa 4–6 tygodni od udostępnienia serwera i uzgodnienia struktury zbiorów. Od pierwszej rozmowy do uruchomienia mijają zwykle 2–3 miesiące, bo dochodzą zamówienie, testy i szkolenia. Migracja dodaje 2–4 tygodnie od otrzymania kompletu danych.",
   questionnaire: "Wypełnij kwestionariusz wdrożeniowy",
 }
 
@@ -43,7 +43,7 @@ const en: TimelineContent = {
   youLabel: "You",
   steps: [
     { title: "Conversation and questionnaire", time: "week 1", we: "We learn your needs and look at your current system and a sample of the data.", you: "The completed questionnaire and, for a migration, a sample of about 100 records with files." },
-    { title: "Offer and contract", time: "1–2 weeks", we: "An offer with scope, stages and dates. On request, a quote for estimating the contract value.", you: "A decision and, if needed, the procurement procedure." },
+    { title: "Procurement and contract", time: "1–2 weeks", we: "On request, a quote for estimating the contract value; once a contractor is chosen, a contract with scope, stages and dates.", you: "A purchasing procedure under your own rules, and a decision." },
     { title: "Server and access", time: "in parallel", we: "We give you the requirements and check the server once it is ready.", you: "A Linux server, a domain, SSH access, an SMTP mail account." },
     { title: "Installation and configuration", time: "4–6 weeks", we: "DSpace with your languages, your institution's look, communities and collections, submission form, licences, backups.", you: "Logo and colours, collection structure, terms of use and deposit licence, a contact person in the library." },
     { title: "Data migration", time: "2–4 weeks", we: "Moving records, files and collections with access restrictions kept, plus a report with counts before and after.", you: "An export from the old system, decisions on field mapping." },
@@ -52,7 +52,7 @@ const en: TimelineContent = {
     { title: "Warranty and care", time: "3 months, then by contract", we: "Fixes under warranty, then updates, backups and help.", you: "Reporting remarks and needs." },
   ],
   optional: "only with a migration",
-  total: "Without a migration usually 2–3 months from the first conversation to launch. A migration adds 2–4 weeks.",
+  total: "The installation itself takes 4–6 weeks from server access and an agreed collection structure. From the first conversation to launch it is usually 2–3 months, because procurement, testing and training come on top. A migration adds 2–4 weeks from receiving complete data.",
   questionnaire: "Fill in the implementation questionnaire",
 }
 
@@ -63,7 +63,7 @@ const de: TimelineContent = {
   youLabel: "Sie",
   steps: [
     { title: "Gespräch und Fragebogen", time: "Woche 1", we: "Wir lernen Ihren Bedarf kennen und sehen uns das bestehende System und eine Datenprobe an.", you: "Der ausgefüllte Fragebogen und bei einer Migration eine Probe von etwa 100 Datensätzen mit Dateien." },
-    { title: "Angebot und Vertrag", time: "1–2 Wochen", we: "Ein Angebot mit Umfang, Etappen und Terminen. Auf Wunsch eine Preisauskunft zur Schätzung des Auftragswerts.", you: "Entscheidung und, falls nötig, das Vergabeverfahren." },
+    { title: "Beschaffung und Vertrag", time: "1–2 Wochen", we: "Auf Wunsch eine Preisauskunft zur Schätzung des Auftragswerts; nach der Vergabe ein Vertrag mit Umfang, Etappen und Terminen.", you: "Ein Beschaffungsverfahren nach Ihren Regeln und eine Entscheidung." },
     { title: "Server und Zugänge", time: "parallel", we: "Wir nennen die Anforderungen und prüfen den bereitgestellten Server.", you: "Ein Linux-Server, eine Domain, SSH-Zugang, ein SMTP-Konto." },
     { title: "Installation und Konfiguration", time: "4–6 Wochen", we: "DSpace in Ihren Sprachen, Design der Hochschule, Bereiche und Sammlungen, Einreichungsformular, Lizenzen, Backups.", you: "Logo und Farben, Struktur der Sammlungen, Nutzungsbedingungen und Einreichungslizenz, eine Ansprechperson in der Bibliothek." },
     { title: "Datenmigration", time: "2–4 Wochen", we: "Übernahme von Datensätzen, Dateien und Sammlungen mit Zugriffsbeschränkungen, Bericht mit Zahlen vorher und nachher.", you: "Ein Export aus dem alten System, Entscheidungen zur Feldzuordnung." },
@@ -72,7 +72,7 @@ const de: TimelineContent = {
     { title: "Gewährleistung und Betreuung", time: "3 Monate, dann laut Vertrag", we: "Korrekturen im Rahmen der Gewährleistung, danach Updates, Backups und Hilfe.", you: "Anmerkungen und Bedarf melden." },
   ],
   optional: "nur bei einer Migration",
-  total: "Ohne Migration meist 2–3 Monate vom ersten Gespräch bis zum Start. Eine Migration verlängert das um 2–4 Wochen.",
+  total: "Die Installation selbst dauert 4–6 Wochen ab Serverzugang und abgestimmter Sammlungsstruktur. Vom ersten Gespräch bis zum Start vergehen meist 2–3 Monate, weil Beschaffung, Tests und Schulungen hinzukommen. Eine Migration dauert zusätzlich 2–4 Wochen ab Erhalt aller Daten.",
   questionnaire: "Einführungsfragebogen ausfüllen",
 }
 
@@ -83,7 +83,7 @@ const fr: TimelineContent = {
   youLabel: "Vous",
   steps: [
     { title: "Échange et questionnaire", time: "semaine 1", we: "Nous découvrons vos besoins, votre système actuel et un échantillon de données.", you: "Le questionnaire rempli et, en cas de migration, un échantillon d'environ 100 notices avec fichiers." },
-    { title: "Offre et contrat", time: "1–2 semaines", we: "Une offre avec périmètre, étapes et délais. Sur demande, un chiffrage pour estimer la valeur du marché.", you: "La décision et, si nécessaire, la procédure d'achat." },
+    { title: "Achat et contrat", time: "1–2 semaines", we: "Sur demande, un chiffrage pour estimer la valeur du marché ; une fois le prestataire choisi, un contrat avec périmètre, étapes et délais.", you: "Une procédure d'achat selon vos règles, et la décision." },
     { title: "Serveur et accès", time: "en parallèle", we: "Nous fournissons les prérequis et vérifions le serveur une fois prêt.", you: "Un serveur Linux, un domaine, un accès SSH, un compte de messagerie SMTP." },
     { title: "Installation et configuration", time: "4–6 semaines", we: "DSpace dans vos langues, charte graphique de l'établissement, communautés et collections, formulaire de dépôt, licences, sauvegardes.", you: "Logo et couleurs, structure des collections, conditions d'utilisation et licence de dépôt, un contact à la bibliothèque." },
     { title: "Migration des données", time: "2–4 semaines", we: "Reprise des notices, fichiers et collections en conservant les restrictions d'accès, rapport avec les chiffres avant et après.", you: "Un export de l'ancien système, les décisions de correspondance des champs." },
@@ -92,7 +92,7 @@ const fr: TimelineContent = {
     { title: "Garantie et maintenance", time: "3 mois, puis selon contrat", we: "Corrections sous garantie, puis mises à jour, sauvegardes et assistance.", you: "Signaler remarques et besoins." },
   ],
   optional: "seulement en cas de migration",
-  total: "Sans migration, en général 2 à 3 mois entre le premier échange et la mise en ligne. Une migration ajoute 2 à 4 semaines.",
+  total: "L'installation elle-même prend 4 à 6 semaines à partir de l'accès au serveur et de l'accord sur la structure des collections. Entre le premier échange et la mise en ligne, il faut en général 2 à 3 mois, car s'y ajoutent l'achat, les tests et les formations. Une migration ajoute 2 à 4 semaines à partir de la réception de toutes les données.",
   questionnaire: "Remplir le questionnaire de déploiement",
 }
 
@@ -103,7 +103,7 @@ const cs: TimelineContent = {
   youLabel: "Vy",
   steps: [
     { title: "Rozhovor a dotazník", time: "1. týden", we: "Seznámíme se s vašimi potřebami, současným systémem a vzorkem dat.", you: "Vyplněný dotazník a při migraci vzorek asi 100 záznamů se soubory." },
-    { title: "Nabídka a smlouva", time: "1–2 týdny", we: "Nabídka s rozsahem, etapami a termíny. Na přání cenový odhad pro stanovení hodnoty zakázky.", you: "Rozhodnutí a v případě potřeby zadávací řízení." },
+    { title: "Zadání a smlouva", time: "1–2 týdny", we: "Na požádání cenový odhad pro stanovení hodnoty zakázky; po výběru dodavatele smlouva s rozsahem, etapami a termíny.", you: "Zadávací postup podle vašich pravidel a rozhodnutí." },
     { title: "Server a přístupy", time: "souběžně", we: "Předáme požadavky a zkontrolujeme připravený server.", you: "Linuxový server, doména, přístup SSH, poštovní účet SMTP." },
     { title: "Instalace a konfigurace", time: "4–6 týdnů", we: "DSpace ve vašich jazycích, vzhled instituce, komunity a kolekce, formulář pro vkládání, licence, zálohy.", you: "Logo a barvy, struktura kolekcí, podmínky užívání a licence pro vkládání, kontaktní osoba v knihovně." },
     { title: "Migrace dat", time: "2–4 týdny", we: "Převod záznamů, souborů a kolekcí se zachováním omezení přístupu, zpráva s počty před a po.", you: "Export ze starého systému, rozhodnutí o mapování polí." },
@@ -112,7 +112,7 @@ const cs: TimelineContent = {
     { title: "Záruka a péče", time: "3 měsíce, pak dle smlouvy", we: "Opravy v rámci záruky, poté aktualizace, zálohy a pomoc.", you: "Hlášení připomínek a potřeb." },
   ],
   optional: "jen při migraci",
-  total: "Bez migrace obvykle 2–3 měsíce od prvního rozhovoru do spuštění. Migrace to prodlouží o 2–4 týdny.",
+  total: "Samotná instalace trvá 4–6 týdnů od zpřístupnění serveru a dohody o struktuře kolekcí. Od prvního rozhovoru do spuštění obvykle uplynou 2–3 měsíce, protože přibude zadání zakázky, testy a školení. Migrace přidá 2–4 týdny od převzetí všech dat.",
   questionnaire: "Vyplnit dotazník k zavedení",
 }
 
@@ -123,7 +123,7 @@ const sk: TimelineContent = {
   youLabel: "Vy",
   steps: [
     { title: "Rozhovor a dotazník", time: "1. týždeň", we: "Spoznáme vaše potreby, súčasný systém a vzorku dát.", you: "Vyplnený dotazník a pri migrácii vzorka asi 100 záznamov so súbormi." },
-    { title: "Ponuka a zmluva", time: "1–2 týždne", we: "Ponuka s rozsahom, etapami a termínmi. Na želanie cenový odhad na určenie hodnoty zákazky.", you: "Rozhodnutie a v prípade potreby verejné obstarávanie." },
+    { title: "Obstarávanie a zmluva", time: "1–2 týždne", we: "Na požiadanie cenový odhad na určenie hodnoty zákazky; po výbere dodávateľa zmluva s rozsahom, etapami a termínmi.", you: "Postup obstarávania podľa vašich pravidiel a rozhodnutie." },
     { title: "Server a prístupy", time: "súbežne", we: "Odovzdáme požiadavky a skontrolujeme pripravený server.", you: "Linuxový server, doména, prístup SSH, poštový účet SMTP." },
     { title: "Inštalácia a konfigurácia", time: "4–6 týždňov", we: "DSpace vo vašich jazykoch, vzhľad inštitúcie, komunity a kolekcie, formulár na vkladanie, licencie, zálohy.", you: "Logo a farby, štruktúra kolekcií, podmienky používania a licencia na vkladanie, kontaktná osoba v knižnici." },
     { title: "Migrácia dát", time: "2–4 týždne", we: "Prevod záznamov, súborov a kolekcií so zachovaním obmedzení prístupu, správa s počtami pred a po.", you: "Export zo starého systému, rozhodnutia o mapovaní polí." },
@@ -132,7 +132,7 @@ const sk: TimelineContent = {
     { title: "Záruka a starostlivosť", time: "3 mesiace, potom podľa zmluvy", we: "Opravy v rámci záruky, potom aktualizácie, zálohy a pomoc.", you: "Hlásenie pripomienok a potrieb." },
   ],
   optional: "len pri migrácii",
-  total: "Bez migrácie zvyčajne 2–3 mesiace od prvého rozhovoru po spustenie. Migrácia to predĺži o 2–4 týždne.",
+  total: "Samotná inštalácia trvá 4–6 týždňov od sprístupnenia servera a dohody o štruktúre kolekcií. Od prvého rozhovoru po spustenie zvyčajne uplynú 2–3 mesiace, pretože pribudne obstarávanie, testy a školenia. Migrácia pridá 2–4 týždne od prevzatia všetkých dát.",
   questionnaire: "Vyplniť dotazník k zavedeniu",
 }
 
@@ -143,7 +143,7 @@ const uk: TimelineContent = {
   youLabel: "Ви",
   steps: [
     { title: "Розмова й анкета", time: "1-й тиждень", we: "Знайомимося з потребами, чинною системою і вибіркою даних.", you: "Заповнена анкета, а при міграції — вибірка близько 100 записів із файлами." },
-    { title: "Пропозиція й договір", time: "1–2 тижні", we: "Пропозиція з обсягом, етапами й строками. На прохання — розрахунок для оцінки вартості закупівлі.", you: "Рішення і, за потреби, процедура закупівлі." },
+    { title: "Закупівля й договір", time: "1–2 тижні", we: "На прохання — розрахунок для оцінки вартості закупівлі; після вибору виконавця — договір з обсягом, етапами й строками.", you: "Процедура закупівлі за вашими правилами й рішення." },
     { title: "Сервер і доступи", time: "паралельно", we: "Надаємо вимоги й перевіряємо підготовлений сервер.", you: "Сервер з Linux, домен, доступ SSH, поштовий обліковий запис SMTP." },
     { title: "Встановлення й налаштування", time: "4–6 тижнів", we: "DSpace вашими мовами, оформлення установи, фонди й колекції, форма подання, ліцензії, резервні копії.", you: "Логотип і кольори, структура колекцій, правила користування й ліцензія депонування, контактна особа в бібліотеці." },
     { title: "Міграція даних", time: "2–4 тижні", we: "Перенесення записів, файлів і колекцій зі збереженням обмежень доступу, звіт із кількостями до і після.", you: "Експорт зі старої системи, рішення щодо відповідності полів." },
@@ -152,7 +152,7 @@ const uk: TimelineContent = {
     { title: "Гарантія й супровід", time: "3 місяці, далі за договором", we: "Виправлення в межах гарантії, далі оновлення, резервні копії й допомога.", you: "Повідомлення про зауваження й потреби." },
   ],
   optional: "лише при міграції",
-  total: "Без міграції зазвичай 2–3 місяці від першої розмови до запуску. Міграція додає 2–4 тижні.",
+  total: "Саме встановлення триває 4–6 тижнів від надання доступу до сервера й узгодження структури колекцій. Від першої розмови до запуску зазвичай минає 2–3 місяці, бо додаються закупівля, тести й навчання. Міграція додає 2–4 тижні від отримання повних даних.",
   questionnaire: "Заповнити анкету впровадження",
 }
 
@@ -163,7 +163,7 @@ const lv: TimelineContent = {
   youLabel: "Jūs",
   steps: [
     { title: "Saruna un anketa", time: "1. nedēļa", we: "Iepazīstam vajadzības, pašreizējo sistēmu un datu paraugu.", you: "Aizpildīta anketa un migrācijas gadījumā ap 100 ierakstu paraugs ar failiem." },
-    { title: "Piedāvājums un līgums", time: "1–2 nedēļas", we: "Piedāvājums ar apjomu, posmiem un termiņiem. Pēc pieprasījuma — tāme līguma vērtības noteikšanai.", you: "Lēmums un, ja vajag, iepirkuma procedūra." },
+    { title: "Iepirkums un līgums", time: "1–2 nedēļas", we: "Pēc pieprasījuma — tāme līguma vērtības noteikšanai; pēc izpildītāja izvēles — līgums ar apjomu, posmiem un termiņiem.", you: "Iepirkuma procedūra pēc jūsu noteikumiem un lēmums." },
     { title: "Serveris un piekļuves", time: "paralēli", we: "Nosūtām prasības un pārbaudām sagatavoto serveri.", you: "Linux serveris, domēns, SSH piekļuve, SMTP pasta konts." },
     { title: "Instalēšana un konfigurēšana", time: "4–6 nedēļas", we: "DSpace jūsu valodās, iestādes noformējums, kopienas un kolekcijas, iesniegšanas veidlapa, licences, rezerves kopijas.", you: "Logotips un krāsas, kolekciju struktūra, lietošanas noteikumi un deponēšanas licence, kontaktpersona bibliotēkā." },
     { title: "Datu migrācija", time: "2–4 nedēļas", we: "Ierakstu, failu un kolekciju pārnešana, saglabājot piekļuves ierobežojumus, atskaite ar skaitļiem pirms un pēc.", you: "Eksports no vecās sistēmas, lēmumi par lauku atbilstību." },
@@ -172,7 +172,7 @@ const lv: TimelineContent = {
     { title: "Garantija un uzturēšana", time: "3 mēneši, pēc tam pēc līguma", we: "Labojumi garantijas ietvaros, pēc tam atjauninājumi, rezerves kopijas un palīdzība.", you: "Piezīmju un vajadzību paziņošana." },
   ],
   optional: "tikai migrācijas gadījumā",
-  total: "Bez migrācijas parasti 2–3 mēneši no pirmās sarunas līdz palaišanai. Migrācija to pagarina par 2–4 nedēļām.",
+  total: "Pati instalēšana aizņem 4–6 nedēļas no piekļuves serverim un vienošanās par kolekciju struktūru. No pirmās sarunas līdz palaišanai parasti paiet 2–3 mēneši, jo nāk klāt iepirkums, testi un apmācības. Migrācija pievieno 2–4 nedēļas no visu datu saņemšanas.",
   questionnaire: "Aizpildīt ieviešanas anketu",
 }
 
@@ -183,7 +183,7 @@ const es: TimelineContent = {
   youLabel: "Ustedes",
   steps: [
     { title: "Conversación y cuestionario", time: "semana 1", we: "Conocemos sus necesidades, el sistema actual y una muestra de datos.", you: "El cuestionario rellenado y, si hay migración, una muestra de unos 100 registros con archivos." },
-    { title: "Oferta y contrato", time: "1–2 semanas", we: "Una oferta con alcance, etapas y plazos. Si lo piden, un presupuesto para estimar el valor del contrato.", you: "La decisión y, si hace falta, el procedimiento de contratación." },
+    { title: "Contratación y contrato", time: "1–2 semanas", we: "Si lo piden, un presupuesto para estimar el valor del contrato; una vez elegido el proveedor, un contrato con alcance, etapas y plazos.", you: "Un procedimiento de contratación según sus normas, y la decisión." },
     { title: "Servidor y accesos", time: "en paralelo", we: "Les damos los requisitos y revisamos el servidor una vez listo.", you: "Un servidor Linux, un dominio, acceso SSH, una cuenta de correo SMTP." },
     { title: "Instalación y configuración", time: "4–6 semanas", we: "DSpace en sus idiomas, imagen de la institución, comunidades y colecciones, formulario de envío, licencias, copias de seguridad.", you: "Logotipo y colores, estructura de colecciones, condiciones de uso y licencia de depósito, una persona de contacto en la biblioteca." },
     { title: "Migración de datos", time: "2–4 semanas", we: "Traslado de registros, archivos y colecciones conservando las restricciones de acceso, con informe de recuentos antes y después.", you: "Una exportación del sistema antiguo, decisiones sobre la correspondencia de campos." },
@@ -192,7 +192,7 @@ const es: TimelineContent = {
     { title: "Garantía y mantenimiento", time: "3 meses, después según contrato", we: "Correcciones en garantía, después actualizaciones, copias y ayuda.", you: "Comunicar observaciones y necesidades." },
   ],
   optional: "solo con migración",
-  total: "Sin migración, normalmente 2–3 meses desde la primera conversación hasta la puesta en marcha. La migración añade 2–4 semanas.",
+  total: "La instalación en sí lleva 4–6 semanas desde el acceso al servidor y el acuerdo sobre la estructura de colecciones. Desde la primera conversación hasta la puesta en marcha suelen pasar 2–3 meses, porque se suman la contratación, las pruebas y la formación. Una migración añade 2–4 semanas desde la recepción de todos los datos.",
   questionnaire: "Rellenar el cuestionario de implantación",
 }
 
@@ -203,7 +203,7 @@ const pt: TimelineContent = {
   youLabel: "Vós",
   steps: [
     { title: "Conversa e questionário", time: "semana 1", we: "Conhecemos as necessidades, o sistema atual e uma amostra dos dados.", you: "O questionário preenchido e, havendo migração, uma amostra de cerca de 100 registos com ficheiros." },
-    { title: "Proposta e contrato", time: "1–2 semanas", we: "Uma proposta com âmbito, fases e prazos. A pedido, um orçamento para estimar o valor do contrato.", you: "A decisão e, se necessário, o procedimento de contratação." },
+    { title: "Aquisição e contrato", time: "1–2 semanas", we: "A pedido, um orçamento para estimar o valor do contrato; depois de escolhido o fornecedor, um contrato com âmbito, fases e prazos.", you: "Um procedimento de aquisição segundo as vossas regras, e a decisão." },
     { title: "Servidor e acessos", time: "em paralelo", we: "Indicamos os requisitos e verificamos o servidor quando estiver pronto.", you: "Um servidor Linux, um domínio, acesso SSH, uma conta de correio SMTP." },
     { title: "Instalação e configuração", time: "4–6 semanas", we: "DSpace nas vossas línguas, imagem da instituição, comunidades e coleções, formulário de submissão, licenças, cópias de segurança.", you: "Logótipo e cores, estrutura das coleções, termos de utilização e licença de depósito, uma pessoa de contacto na biblioteca." },
     { title: "Migração de dados", time: "2–4 semanas", we: "Transferência de registos, ficheiros e coleções mantendo as restrições de acesso, com relatório dos números antes e depois.", you: "Uma exportação do sistema antigo, decisões sobre a correspondência de campos." },
@@ -212,7 +212,7 @@ const pt: TimelineContent = {
     { title: "Garantia e manutenção", time: "3 meses, depois conforme contrato", we: "Correções em garantia, depois atualizações, cópias e apoio.", you: "Comunicar observações e necessidades." },
   ],
   optional: "só com migração",
-  total: "Sem migração, normalmente 2–3 meses desde a primeira conversa até ao arranque. A migração acrescenta 2–4 semanas.",
+  total: "A instalação em si demora 4–6 semanas a partir do acesso ao servidor e do acordo sobre a estrutura das coleções. Da primeira conversa ao arranque passam normalmente 2–3 meses, porque se somam a aquisição, os testes e a formação. Uma migração acrescenta 2–4 semanas a partir da receção de todos os dados.",
   questionnaire: "Preencher o questionário de implementação",
 }
 

@@ -64,6 +64,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setIsLanguageReady(true)
   }, [])
 
+  // Keep <html lang> in step with the chosen language (WCAG 3.1.1); the server
+  // renders "en" because the choice lives in the browser.
+  useEffect(() => {
+    if (language) document.documentElement.lang = language
+  }, [language])
+
   const setLanguage = (lang: string) => {
     setLanguageState(lang)
     localStorage.setItem("language", lang)

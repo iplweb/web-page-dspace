@@ -9,14 +9,16 @@ import { FRAGMENTS, OPZ, OPZ_TITLE, PITFALLS } from "./content"
 
 const EMAIL = "m+dspace@iplweb.pl"
 
-const basicCareYearly = formatter("pl", "PLN").money(CARE.find(({ id }) => id === "basic")!.monthly * 12)
-const fragments = FRAGMENTS.map((f) => ({ ...f, text: f.text.replace("{care}", basicCareYearly) }))
+const careYearly = (id: string) => formatter("pl", "PLN").money(CARE.find((care) => care.id === id)!.monthly * 12)
+const fragments = FRAGMENTS.map((f) => ({
+  ...f,
+  text: f.text.replace("{basic}", careYearly("basic")).replace("{extended}", careYearly("extended")),
+}))
 
 const opzText = [
   OPZ_TITLE,
   "",
   ...OPZ.flatMap((block) => [block.title, ...block.items.map((item) => `- ${item}`), ""]),
-  "Źródło wzoru: https://dspace.iplweb.pl/przetargi",
 ].join("\n")
 
 const TOC = [
@@ -54,7 +56,7 @@ export default function PrzetargiPage() {
     const url = URL.createObjectURL(new Blob([opzText], { type: "text/plain;charset=utf-8" }))
     const link = document.createElement("a")
     link.href = url
-    link.download = "opz-repozytorium-dspace.txt"
+    link.download = "opz-repozytorium.txt"
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -71,6 +73,18 @@ export default function PrzetargiPage() {
               Dla osób, które piszą opis przedmiotu zamówienia albo wniosek o finansowanie repozytorium. Wszystko na tej
               stronie można kopiować i zmieniać bez pytania o zgodę.
             </p>
+            <aside className="mt-6 rounded-card border border-rule bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
+              <p className="font-medium text-ink">Kto to pisze</p>
+              <p className="mt-2">
+                IPL Michał Pasternak wdraża repozytoria DSpace, więc może być wykonawcą w Waszym postępowaniu. Materiały
+                na tej stronie są ogólne, publiczne i takie same dla wszystkich. Nie są poradą prawną: opis dopasujcie
+                samodzielnie i sprawdźcie z działem zamówień albo prawnikiem.
+              </p>
+              <p className="mt-2">
+                Jeśli przed postępowaniem korzystacie z naszej pomocy (wycena, kwestionariusz, rozmowa o zakresie),
+                odnotujcie to w dokumentacji i przekażcie te same informacje wszystkim wykonawcom (art. 85 Pzp).
+              </p>
+            </aside>
             <nav aria-label="Na tej stronie" className="mt-6">
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {TOC.map(([href, text]) => (
