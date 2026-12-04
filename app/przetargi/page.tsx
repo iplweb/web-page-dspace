@@ -1,11 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { TimelineSection } from "@/components/timeline-section"
 import { CARE, formatter } from "../cennik/pricing"
-import { FRAGMENTS, OPZ, OPZ_TITLE, PITFALLS } from "./content"
+import { FRAGMENTS, OPZ, OPZ_FIELD_GROUPS, OPZ_TITLE, PITFALLS, type OpzField } from "./content"
 
 const EMAIL = "m+dspace@iplweb.pl"
 
@@ -15,11 +15,69 @@ const fragments = FRAGMENTS.map((f) => ({
   text: f.text.replace("{basic}", careYearly("basic")).replace("{extended}", careYearly("extended")),
 }))
 
-const opzText = [
-  OPZ_TITLE,
-  "",
-  ...OPZ.flatMap((block) => [block.title, ...block.items.map((item) => `- ${item}`), ""]),
-].join("\n")
+type OpzValues = Record<string, string | boolean>
+
+const OPZ_FIELDS = OPZ_FIELD_GROUPS.flatMap((group) => group.fields)
+const FIELD_BY_ID = Object.fromEntries(OPZ_FIELDS.map((field) => [field.id, field]))
+const OPZ_INITIAL: OpzValues = Object.fromEntries(
+  OPZ_FIELDS.map((field) => [field.id, field.initial ?? (field.kind === "toggle" ? false : "")]),
+)
+const OPZ_STORAGE_KEY = "dspace-opz"
+
+// "migration" → a yes/no field is on; "server=Zamawiający" → a choice has that value.
+function holds(condition: string | undefined, values: OpzValues) {
+  if (!condition) return true
+  const [id, expected] = condition.split("=")
+  return expected === undefined ? values[id] === true : values[id] === expected
+}
+
+// Splits a template text into literal parts and field references.
+function parts(text: string) {
+  return text.split(/(\{\w+\})/).map((part) => {
+    const match = part.match(/^\{(\w+)\}$/)
+    return match ? { field: FIELD_BY_ID[match[1]] } : { text: part }
+  })
+}
+
+function fieldValue(field: OpzField, values: OpzValues) {
+  const value = String(values[field.id] ?? "").trim()
+  return value || `[${field.hint ?? field.label}]`
+}
+
+function visibleBlocks(values: OpzValues) {
+  return OPZ.filter((block) => holds(block.when, values))
+    .map((block, index) => ({
+      title: `${index + 1}. ${block.title}`,
+      items: block.items.filter((item) => holds(item.when, values)),
+    }))
+    .filter((block) => block.items.length > 0)
+}
+
+function opzText(values: OpzValues) {
+  const fill = (text: string) =>
+    parts(text)
+      .map((part) => ("field" in part && part.field ? fieldValue(part.field, values) : (part.text ?? "")))
+      .join("")
+  return [
+    OPZ_TITLE,
+    "",
+    ...visibleBlocks(values).flatMap((block) => [block.title, ...block.items.map((item) => `- ${fill(item.text)}`), ""]),
+  ].join("\n")
+}
+
+function readOpz(): OpzValues {
+  try {
+    const raw = localStorage.getItem(OPZ_STORAGE_KEY)
+    return raw ? { ...OPZ_INITIAL, ...(JSON.parse(raw) as OpzValues) } : OPZ_INITIAL
+  } catch (error) {
+    // A broken value in storage: start from the defaults.
+    console.error("Could not read the saved description:", error)
+    return OPZ_INITIAL
+  }
+}
+
+const fieldClass =
+  "mt-1.5 w-full rounded-[var(--radius-btn)] border border-ink-muted bg-paper px-3 py-2 text-sm text-ink transition-colors focus:border-cobalt"
 
 const TOC = [
   ["#opz", "Wzór opisu przedmiotu zamówienia"],
@@ -51,9 +109,75 @@ const section = "mt-20 scroll-mt-24 border-t border-rule pt-16"
 
 export default function PrzetargiPage() {
   const { copy, label } = useCopy()
+  const [values, setValues] = useState<OpzValues>(OPZ_INITIAL)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    setValues(readOpz())
+    setLoaded(true)
+  }, [])
+
+  useEffect(() => {
+    if (!loaded) return
+    try {
+      localStorage.setItem(OPZ_STORAGE_KEY, JSON.stringify(values))
+    } catch (error) {
+      // Storage full or blocked: the form still works, the values are just not kept.
+      console.error("Could not save the description:", error)
+    }
+  }, [values, loaded])
+
+  const setValue = (id: string, value: string | boolean) => setValues((current) => ({ ...current, [id]: value }))
+  const text = opzText(values)
+
+  const renderField = (field: OpzField) => {
+    if (!holds(field.when, values)) return null
+    const id = `opz-${field.id}`
+    if (field.kind === "toggle") {
+      return (
+        <label key={field.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink sm:col-span-2">
+          <input
+            type="checkbox"
+            checked={values[field.id] === true}
+            onChange={(event) => setValue(field.id, event.target.checked)}
+            className="h-4 w-4 accent-[var(--color-cobalt)]"
+          />
+          {field.label}
+        </label>
+      )
+    }
+    return (
+      <div key={field.id}>
+        <label htmlFor={id} className="text-sm font-medium text-ink">
+          {field.label}
+        </label>
+        {field.kind === "choice" ? (
+          <select
+            id={id}
+            value={String(values[field.id])}
+            onChange={(event) => setValue(field.id, event.target.value)}
+            className={fieldClass}
+          >
+            {field.options?.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            id={id}
+            type="text"
+            value={String(values[field.id])}
+            placeholder={field.hint}
+            onChange={(event) => setValue(field.id, event.target.value)}
+            className={fieldClass}
+          />
+        )}
+      </div>
+    )
+  }
 
   const download = () => {
-    const url = URL.createObjectURL(new Blob([opzText], { type: "text/plain;charset=utf-8" }))
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }))
     const link = document.createElement("a")
     link.href = url
     link.download = "opz-repozytorium.txt"
@@ -101,11 +225,30 @@ export default function PrzetargiPage() {
           <section id="opz" className={section}>
             <h2 className={h2}>Wzór opisu przedmiotu zamówienia</h2>
             <p className="mt-4 max-w-[75ch] leading-relaxed text-ink-2">
-              Wymagania opisane funkcjami, a nie nazwą produktu. W nawiasach kwadratowych to, co trzeba uzupełnić albo
-              wybrać. Przed publikacją sprawdźcie treść z działem zamówień publicznych.
+              Wymagania opisane funkcjami, a nie nazwą produktu. Uzupełnijcie pola poniżej: opis zmienia się od razu,
+              a kopiujecie i pobieracie już wypełniony tekst. Czego nie uzupełnicie, zostaje w nawiasach kwadratowych.
+              Wartości zostają w tej przeglądarce. Przed publikacją sprawdźcie treść z działem zamówień publicznych.
             </p>
+            <form
+              onSubmit={(event) => event.preventDefault()}
+              className="mt-8 max-w-4xl space-y-8 rounded-card border border-rule bg-paper-2 p-6 sm:p-8"
+            >
+              {OPZ_FIELD_GROUPS.map((group) => (
+                <fieldset key={group.title}>
+                  <legend className="font-medium text-ink">{group.title}</legend>
+                  <div className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2">{group.fields.map(renderField)}</div>
+                </fieldset>
+              ))}
+              <button
+                type="button"
+                onClick={() => setValues(OPZ_INITIAL)}
+                className="text-sm text-ink-muted underline underline-offset-4 hover:text-ink"
+              >
+                Przywróć wartości domyślne
+              </button>
+            </form>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={() => copy("opz", opzText)} className="btn-cobalt px-4 py-3 text-sm">
+              <button type="button" onClick={() => copy("opz", text)} className="btn-cobalt px-4 py-3 text-sm">
                 {label("opz") === "Kopiuj" ? "Kopiuj cały opis" : label("opz")}
               </button>
               <button type="button" onClick={download} className="btn-hairline px-4 py-3 text-sm">
@@ -114,12 +257,29 @@ export default function PrzetargiPage() {
             </div>
             <div className="mt-8 max-w-4xl rounded-card border border-rule bg-card p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-ink">{OPZ_TITLE}</h3>
-              {OPZ.map((block) => (
+              {visibleBlocks(values).map((block) => (
                 <div key={block.title} className="mt-6">
                   <h4 className="font-medium text-ink">{block.title}</h4>
                   <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-2 marker:text-cobalt">
                     {block.items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item.text}>
+                        {parts(item.text).map((part, index) =>
+                          "field" in part && part.field ? (
+                            <mark
+                              key={index}
+                              className={`rounded px-0.5 ${
+                                String(values[part.field.id] ?? "").trim()
+                                  ? "bg-[color-mix(in_oklch,var(--color-cobalt)_12%,transparent)] text-ink"
+                                  : "bg-[color-mix(in_oklch,orange_25%,transparent)] text-ink"
+                              }`}
+                            >
+                              {fieldValue(part.field, values)}
+                            </mark>
+                          ) : (
+                            part.text
+                          ),
+                        )}
+                      </li>
                     ))}
                   </ul>
                 </div>

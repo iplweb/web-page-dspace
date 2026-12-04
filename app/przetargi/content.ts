@@ -1,97 +1,192 @@
 // "For contracting authorities" page. Polish only: public procurement and grant
-// applications it helps with are Polish. Square brackets mark what the reader fills in.
+// applications it helps with are Polish.
 
-export type Block = { title: string; items: string[] }
+// The model description of the contract is a template the reader fills in on the
+// page. `{id}` in a text is replaced with the value of field `id`; an empty field
+// prints as "[hint]", so the copied text shows what is still missing.
+// `when` keeps an item or block only if a yes/no field is on ("migration") or a
+// choice field has a given value ("server=own").
+
+export type OpzField = {
+  id: string
+  label: string
+  kind: "text" | "choice" | "toggle"
+  hint?: string
+  options?: string[]
+  initial?: string | boolean
+  when?: string
+}
+
+export type OpzItem = { text: string; when?: string }
+export type OpzBlock = { title: string; items: OpzItem[]; when?: string }
 
 export const OPZ_TITLE = "Opis przedmiotu zamówienia: wdrożenie i utrzymanie repozytorium instytucjonalnego"
 
-export const OPZ: Block[] = [
+// Initial values follow the site: /wymagania (suggested server), the price list
+// (response times, timeline). Everything institution-specific starts empty.
+export const OPZ_FIELD_GROUPS: { title: string; fields: OpzField[] }[] = [
   {
-    title: "1. Przedmiot zamówienia",
-    items: [
-      "Dostawa, instalacja, konfiguracja i uruchomienie repozytorium instytucjonalnego [nazwa Zamawiającego] opartego na oprogramowaniu o otwartym kodzie źródłowym, bez opłat licencyjnych, spełniającym wymagania z punktów 2–4.",
-      "[Jeśli dotyczy] Migracja danych z obecnego systemu [nazwa systemu]: ok. [liczba] pozycji, ok. [liczba] GB plików.",
-      "Szkolenia administratorów i redaktorów oraz dokumentacja w języku polskim.",
-      "Utrzymanie i wsparcie techniczne przez [12] miesięcy od odbioru.",
+    title: "Zamawiający i zakres",
+    fields: [
+      { id: "buyer", label: "Nazwa Zamawiającego", kind: "text", hint: "nazwa Zamawiającego" },
+      { id: "integration", label: "Wymiana danych z innym systemem uczelni", kind: "toggle", initial: false },
+      { id: "integrationSystem", label: "Z jakim systemem", kind: "text", hint: "np. bibliografia, CRIS, PBN", when: "integration" },
+      { id: "integrationScope", label: "Zakres wymiany", kind: "text", hint: "opis zakresu", when: "integration" },
+      { id: "sso", label: "Logowanie kontem instytucji", kind: "toggle", initial: true },
     ],
   },
   {
-    title: "2. Wymagania funkcjonalne",
-    items: [
-      "Deponowanie przez autorów i pracowników biblioteki, ze ścieżką akceptacji obejmującą co najmniej jeden etap weryfikacji.",
-      "Konfigurowalne formularze opisu dla różnych typów zasobów (artykuł, książka, rozdział, praca dyplomowa, rozprawa doktorska, dane badawcze). Metadane w schemacie Dublin Core lub zgodnym.",
-      "Struktura zbiorów i kolekcji odwzorowująca jednostki Zamawiającego.",
-      "Embargo i ograniczenie dostępu do wybranych plików. Licencja (np. Creative Commons) widoczna przy pozycji.",
-      "Trwałe identyfikatory pozycji (np. Handle) oraz możliwość nadawania DOI.",
-      "Wyszukiwanie pełnotekstowe i fasetowe. Przeglądanie według autora, tytułu, daty i słów kluczowych.",
-      "Identyfikatory ORCID autorów.",
-      "Statystyki wyświetleń i pobrań dla pozycji, kolekcji i całego repozytorium.",
-      "Interfejs w języku polskim i angielskim.",
-      "Eksport opisów bibliograficznych (np. BibTeX, RIS).",
+    title: "Migracja",
+    fields: [
+      { id: "migration", label: "Migracja danych ze starego systemu", kind: "toggle", initial: true },
+      { id: "oldSystem", label: "Obecny system", kind: "text", hint: "nazwa systemu", when: "migration" },
+      { id: "items", label: "Liczba pozycji", kind: "text", hint: "liczba", when: "migration" },
+      { id: "filesGb", label: "Objętość plików (GB)", kind: "text", hint: "liczba", when: "migration" },
+      { id: "sample", label: "Próbka danych dla wykonawców", kind: "text", initial: "ok. 100 rekordów z plikami", when: "migration" },
+      { id: "migrationWeeks", label: "Termin migracji (tygodnie)", kind: "text", initial: "2–4", when: "migration" },
     ],
   },
   {
-    title: "3. Interoperacyjność",
-    items: [
-      "Udostępnianie metadanych przez OAI-PMH, zgodnie z wytycznymi OpenAIRE dla repozytoriów literatury.",
-      "Metadane dla Google Scholar (znaczniki citation_*) w kodzie strony wysyłanym do robotów wyszukiwarek. Mapa strony (sitemap).",
-      "Interfejs programistyczny (REST API) do odczytu i zapisu danych.",
-      "[Jeśli dotyczy] Wymiana danych z systemem [bibliografii / CRIS / PBN] Zamawiającego: [opis zakresu].",
+    title: "Serwer i kopie zapasowe",
+    fields: [
+      {
+        id: "server",
+        label: "Kto zapewnia serwer",
+        kind: "choice",
+        options: ["Zamawiający", "Wykonawca (hosting)"],
+        initial: "Zamawiający",
+      },
+      { id: "vcpu", label: "vCPU", kind: "text", initial: "4", when: "server=Zamawiający" },
+      { id: "ram", label: "RAM (GB)", kind: "text", initial: "16", when: "server=Zamawiający" },
+      { id: "disk", label: "Dysk SSD (GB)", kind: "text", initial: "100", when: "server=Zamawiający" },
+      { id: "backups", label: "Kopie zapasowe", kind: "choice", options: ["codziennie", "co tydzień"], initial: "codziennie" },
     ],
   },
   {
-    title: "4. Dostępność, bezpieczeństwo, dane osobowe",
+    title: "Szkolenia, utrzymanie, gwarancja",
+    fields: [
+      { id: "trainingHours", label: "Szkolenia (godziny)", kind: "text", hint: "liczba" },
+      {
+        id: "trainingMode",
+        label: "Forma szkoleń",
+        kind: "choice",
+        options: ["online", "w siedzibie Zamawiającego", "online i w siedzibie Zamawiającego"],
+        initial: "online",
+      },
+      { id: "careMonths", label: "Utrzymanie (miesiące)", kind: "text", initial: "12" },
+      { id: "responseCritical", label: "Reakcja na awarię (dni robocze)", kind: "text", initial: "1" },
+      { id: "responseOther", label: "Reakcja na inne zgłoszenia (dni robocze)", kind: "text", initial: "5" },
+      {
+        id: "upgrades",
+        label: "Nowe wersje oprogramowania",
+        kind: "choice",
+        options: ["w ramach wynagrodzenia", "wyceniane osobno"],
+        initial: "w ramach wynagrodzenia",
+      },
+      { id: "warrantyMonths", label: "Gwarancja (miesiące)", kind: "text", hint: "3–12" },
+      {
+        id: "rights",
+        label: "Prawa do konfiguracji i kodu zmian",
+        kind: "choice",
+        options: ["przeniesieniem autorskich praw majątkowych", "licencją"],
+        initial: "licencją",
+      },
+      { id: "launchWeeks", label: "Termin uruchomienia (tygodnie)", kind: "text", initial: "6–8" },
+    ],
+  },
+]
+
+export const OPZ: OpzBlock[] = [
+  {
+    title: "Przedmiot zamówienia",
     items: [
-      "Interfejs zgodny z WCAG 2.1 na poziomie AA, zgodnie z ustawą z 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklarację dostępności publikuje Zamawiający, Wykonawca dostarcza informacje potrzebne do jej przygotowania.",
-      "Połączenia szyfrowane (HTTPS). Aktualizacje bezpieczeństwa wszystkich komponentów przez cały okres utrzymania.",
-      "Kopie zapasowe bazy danych i plików [codziennie / co tydzień], przechowywane poza serwerem repozytorium, z co najmniej jednym udokumentowanym testem odtworzenia.",
-      "Role i uprawnienia użytkowników. [Jeśli dotyczy] Logowanie kontem instytucji (np. Microsoft Entra ID, SAML lub OpenID Connect).",
-      "Przetwarzanie danych osobowych zgodnie z RODO. Umowa powierzenia przetwarzania (art. 28 RODO), jeśli Wykonawca przetwarza dane osobowe w imieniu Zamawiającego.",
+      { text: "Dostawa, instalacja, konfiguracja i uruchomienie repozytorium instytucjonalnego Zamawiającego ({buyer}), opartego na oprogramowaniu o otwartym kodzie źródłowym, bez opłat licencyjnych, spełniającym wymagania z punktów 2–4." },
+      { text: "Migracja danych z obecnego systemu {oldSystem}: ok. {items} pozycji, ok. {filesGb} GB plików.", when: "migration" },
+      { text: "Szkolenia administratorów i redaktorów oraz dokumentacja w języku polskim." },
+      { text: "Utrzymanie i wsparcie techniczne przez {careMonths} mies. od odbioru." },
     ],
   },
   {
-    title: "5. Migracja danych",
+    title: "Wymagania funkcjonalne",
     items: [
-      "Przeniesienie wszystkich rekordów, plików, struktury kolekcji i ograniczeń dostępu.",
-      "Zachowanie trwałych identyfikatorów albo przekierowanie dotychczasowych adresów na nowe.",
-      "Raport z migracji z liczbą rekordów i plików przed i po przeniesieniu oraz listą wyjątków.",
-      "Zamawiający udostępni próbkę danych przed złożeniem ofert: [np. 100 rekordów z plikami].",
+      { text: "Deponowanie przez autorów i pracowników biblioteki, ze ścieżką akceptacji obejmującą co najmniej jeden etap weryfikacji." },
+      { text: "Konfigurowalne formularze opisu dla różnych typów zasobów (artykuł, książka, rozdział, praca dyplomowa, rozprawa doktorska, dane badawcze). Metadane w schemacie Dublin Core lub zgodnym." },
+      { text: "Struktura zbiorów i kolekcji odwzorowująca jednostki Zamawiającego." },
+      { text: "Embargo i ograniczenie dostępu do wybranych plików. Licencja (np. Creative Commons) widoczna przy pozycji." },
+      { text: "Trwałe identyfikatory pozycji (np. Handle) oraz możliwość nadawania DOI." },
+      { text: "Wyszukiwanie pełnotekstowe i fasetowe. Przeglądanie według autora, tytułu, daty i słów kluczowych." },
+      { text: "Identyfikatory ORCID autorów." },
+      { text: "Statystyki wyświetleń i pobrań dla pozycji, kolekcji i całego repozytorium." },
+      { text: "Interfejs w języku polskim i angielskim." },
+      { text: "Eksport opisów bibliograficznych (np. BibTeX, RIS)." },
     ],
   },
   {
-    title: "6. Środowisko",
+    title: "Interoperacyjność",
     items: [
-      "[Wariant A] Zamawiający udostępnia serwer: [liczba] vCPU, [liczba] GB RAM, [liczba] GB SSD, system Linux, dostęp SSH dla Wykonawcy.",
-      "[Wariant B] Wykonawca zapewnia hosting na serwerach zlokalizowanych w Unii Europejskiej.",
+      { text: "Udostępnianie metadanych przez OAI-PMH, zgodnie z wytycznymi OpenAIRE dla repozytoriów literatury." },
+      { text: "Metadane dla Google Scholar (znaczniki citation_*) w kodzie strony wysyłanym do robotów wyszukiwarek. Mapa strony (sitemap)." },
+      { text: "Interfejs programistyczny (REST API) do odczytu i zapisu danych." },
+      { text: "Wymiana danych z systemem Zamawiającego ({integrationSystem}): {integrationScope}.", when: "integration" },
     ],
   },
   {
-    title: "7. Szkolenia i dokumentacja",
+    title: "Dostępność, bezpieczeństwo, dane osobowe",
     items: [
-      "Szkolenie administratorów i redaktorów: [liczba] godzin, [online / w siedzibie Zamawiającego].",
-      "Dokumentacja administratora i instrukcja dla deponujących w języku polskim.",
+      { text: "Interfejs zgodny z WCAG 2.1 na poziomie AA, zgodnie z ustawą z 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklarację dostępności publikuje Zamawiający, Wykonawca dostarcza informacje potrzebne do jej przygotowania." },
+      { text: "Połączenia szyfrowane (HTTPS). Aktualizacje bezpieczeństwa wszystkich komponentów przez cały okres utrzymania." },
+      { text: "Kopie zapasowe bazy danych i plików wykonywane {backups}, przechowywane poza serwerem repozytorium, z co najmniej jednym udokumentowanym testem odtworzenia." },
+      { text: "Role i uprawnienia użytkowników." },
+      { text: "Logowanie kontem instytucji (np. Microsoft Entra ID, SAML lub OpenID Connect).", when: "sso" },
+      { text: "Przetwarzanie danych osobowych zgodnie z RODO. Umowa powierzenia przetwarzania (art. 28 RODO), jeśli Wykonawca przetwarza dane osobowe w imieniu Zamawiającego." },
     ],
   },
   {
-    title: "8. Utrzymanie",
+    title: "Migracja danych",
+    when: "migration",
     items: [
-      "Czas reakcji na awarię uniemożliwiającą korzystanie z repozytorium: do [1] dnia roboczego. Pozostałe zgłoszenia: do [5] dni roboczych.",
-      "Aktualizacje bezpieczeństwa i kopie zapasowe zgodnie z punktem 4.",
-      "[Wariant A] Aktualizacja do nowych wersji oprogramowania w ramach wynagrodzenia. [Wariant B] Aktualizacja wyceniana osobno.",
+      { text: "Przeniesienie wszystkich rekordów, plików, struktury kolekcji i ograniczeń dostępu." },
+      { text: "Zachowanie trwałych identyfikatorów albo przekierowanie dotychczasowych adresów na nowe." },
+      { text: "Raport z migracji z liczbą rekordów i plików przed i po przeniesieniu oraz listą wyjątków." },
+      { text: "Zamawiający udostępni wszystkim wykonawcom próbkę danych przed złożeniem ofert: {sample}, w miarę możliwości bez danych osobowych." },
     ],
   },
   {
-    title: "9. Odbiór, gwarancja, prawa",
+    title: "Środowisko",
     items: [
-      "Odbiór po testach akceptacyjnych przeprowadzonych przez Zamawiającego, protokołem odbioru.",
-      "Gwarancja: [3–12] miesięcy od odbioru.",
-      "Przekazanie Zamawiającemu konfiguracji oraz kodu źródłowego modyfikacji wykonanych na jego potrzeby, wraz z [przeniesieniem autorskich praw majątkowych / licencją] na polach eksploatacji określonych w umowie, tak aby Zamawiający mógł je dalej używać i zmieniać, także przy pomocy innych wykonawców. [Treść tego zapisu uzgodnijcie z prawnikiem.]",
+      { text: "Zamawiający udostępnia serwer: {vcpu} vCPU, {ram} GB RAM, {disk} GB SSD, system Linux, dostęp SSH dla Wykonawcy.", when: "server=Zamawiający" },
+      { text: "Wykonawca zapewnia hosting na serwerach zlokalizowanych w Unii Europejskiej.", when: "server=Wykonawca (hosting)" },
     ],
   },
   {
-    title: "10. Termin",
+    title: "Szkolenia i dokumentacja",
     items: [
-      "Uruchomienie repozytorium w ciągu [6–8] tygodni od udostępnienia serwera i uzgodnienia struktury zbiorów (instalacja, testy i szkolenia). [Jeśli dotyczy] Migracja w ciągu [2–4] tygodni od przekazania kompletu danych.",
+      { text: "Szkolenie administratorów i redaktorów: {trainingHours} godz., {trainingMode}." },
+      { text: "Dokumentacja administratora i instrukcja dla deponujących w języku polskim." },
+    ],
+  },
+  {
+    title: "Utrzymanie",
+    items: [
+      { text: "Maksymalny czas reakcji w dniach roboczych: na awarię uniemożliwiającą korzystanie z repozytorium {responseCritical}, na pozostałe zgłoszenia {responseOther}." },
+      { text: "Aktualizacje bezpieczeństwa i kopie zapasowe zgodnie z punktem 4." },
+      { text: "Aktualizacja do nowych wersji oprogramowania w ramach wynagrodzenia.", when: "upgrades=w ramach wynagrodzenia" },
+      { text: "Aktualizacja do nowych wersji oprogramowania wyceniana osobno.", when: "upgrades=wyceniane osobno" },
+    ],
+  },
+  {
+    title: "Odbiór, gwarancja, prawa",
+    items: [
+      { text: "Odbiór po testach akceptacyjnych przeprowadzonych przez Zamawiającego, protokołem odbioru." },
+      { text: "Gwarancja: {warrantyMonths} mies. od odbioru." },
+      { text: "Przekazanie Zamawiającemu konfiguracji oraz kodu źródłowego modyfikacji wykonanych na jego potrzeby, wraz z {rights} na polach eksploatacji określonych w umowie, tak aby Zamawiający mógł je dalej używać i zmieniać, także przy pomocy innych wykonawców. [Treść tego zapisu uzgodnijcie z prawnikiem.]" },
+    ],
+  },
+  {
+    title: "Termin",
+    items: [
+      { text: "Uruchomienie repozytorium w ciągu {launchWeeks} tyg. od udostępnienia serwera i uzgodnienia struktury zbiorów (instalacja, testy i szkolenia)." },
+      { text: "Migracja w ciągu {migrationWeeks} tyg. od przekazania kompletu danych.", when: "migration" },
     ],
   },
 ]
