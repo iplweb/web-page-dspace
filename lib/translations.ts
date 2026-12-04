@@ -142,6 +142,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "All rights reserved.",
       trademark: "DSpace is a trademark of LYRASIS. This site is independent and not affiliated with LYRASIS.",
+      privacy: "Privacy",
     },
     experience: {
       title: "Open-source tools",
@@ -327,6 +328,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Wszelkie prawa zastrzeżone.",
       trademark: "DSpace jest znakiem towarowym LYRASIS. Ta strona jest niezależna i niepowiązana z LYRASIS.",
+      privacy: "Prywatność",
     },
     experience: {
       title: "Narzędzia open source",
@@ -514,6 +516,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Alle Rechte vorbehalten.",
       trademark: "DSpace ist eine Marke von LYRASIS. Diese Website ist unabhängig und nicht mit LYRASIS verbunden.",
+      privacy: "Datenschutz",
     },
     experience: {
       title: "Open-Source-Werkzeuge",
@@ -701,6 +704,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Tous droits réservés.",
       trademark: "DSpace est une marque de LYRASIS. Ce site est indépendant et sans lien avec LYRASIS.",
+      privacy: "Confidentialité",
     },
     experience: {
       title: "Outils open source",
@@ -887,6 +891,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Všechna práva vyhrazena.",
       trademark: "DSpace je ochranná známka LYRASIS. Tento web je nezávislý a není spojen s LYRASIS.",
+      privacy: "Soukromí",
     },
     experience: {
       title: "Open-source nástroje",
@@ -1072,6 +1077,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Všetky práva vyhradené.",
       trademark: "DSpace je ochranná známka LYRASIS. Tento web je nezávislý a nie je spojený s LYRASIS.",
+      privacy: "Súkromie",
     },
     experience: {
       title: "Open-source nástroje",
@@ -1258,6 +1264,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Всі права захищені.",
       trademark: "DSpace — торговельна марка LYRASIS. Цей сайт незалежний і не пов’язаний з LYRASIS.",
+      privacy: "Конфіденційність",
     },
     experience: {
       title: "Інструменти з відкритим кодом",
@@ -1444,6 +1451,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Visas tiesības aizsargātas.",
       trademark: "DSpace ir LYRASIS preču zīme. Šī vietne ir neatkarīga un nav saistīta ar LYRASIS.",
+      privacy: "Privātums",
     },
     experience: {
       title: "Atvērtā koda rīki",
@@ -1631,6 +1639,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Todos los derechos reservados.",
       trademark: "DSpace es una marca de LYRASIS. Este sitio es independiente y no está vinculado a LYRASIS.",
+      privacy: "Privacidad",
     },
     experience: {
       title: "Herramientas de código abierto",
@@ -1817,6 +1826,7 @@ export const translations: Record<string, any> = {
     footer: {
       rights: "Todos os direitos reservados.",
       trademark: "DSpace é uma marca da LYRASIS. Este site é independente e não está associado à LYRASIS.",
+      privacy: "Privacidade",
     },
     experience: {
       title: "Ferramentas de código aberto",

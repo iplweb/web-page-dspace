@@ -19,9 +19,13 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
           <span>
-            © {new Date().getFullYear()} IPL Michał Pasternak · NIP 946-228-27-76 ·{" "}
+            © {new Date().getFullYear()} IPL Michał Pasternak, 20-388 Dominów 115M-2 · NIP 946-228-27-76 ·{" "}
             <a href="mailto:m+dspace@iplweb.pl" className="transition-colors duration-200 hover:text-ink">
               m+dspace@iplweb.pl
+            </a>{" "}
+            ·{" "}
+            <a href="/prywatnosc" className="transition-colors duration-200 hover:text-ink">
+              {t.footer.privacy}
             </a>{" "}
             · {t.footer.rights}
           </span>

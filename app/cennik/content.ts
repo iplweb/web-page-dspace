@@ -79,7 +79,7 @@ export const fill = (template: string, values: Record<string, string | number>) 
     return String(values[key])
   })
 
-export const COMPANY = "IPL Michał Pasternak, NIP/VAT ID: PL 946-228-27-76"
+export const COMPANY = "IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP/VAT ID: PL 946-228-27-76"
 
 const pl: Content = {
   h1: "Jaki masz budżet na DSpace?",

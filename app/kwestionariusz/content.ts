@@ -128,7 +128,7 @@ const pl: QuestionnaireContent = {
   mailNote: "Jeśli program pocztowy się nie otworzy, skopiuj odpowiedzi i wyślij je na adres",
   rodoTitle: "Informacja o danych osobowych",
   rodo: [
-    "Administratorem danych z wysłanego kwestionariusza jest IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Administratorem danych z wysłanego kwestionariusza jest IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Dane wykorzystujemy, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b RODO), a kontakt z instytucją prowadzimy w naszym prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO).",
     "Wiadomość trafia do skrzynki obsługiwanej przez Google (Google Workspace). Dane mogą być przetwarzane poza EOG na podstawie zabezpieczeń przewidzianych w RODO.",
     "Jeśli nie zawrzemy umowy, usuwamy korespondencję po 12 miesiącach. Gdy umowa dojdzie do skutku, przechowujemy ją przez czas umowy i okres wymagany przepisami.",
@@ -241,7 +241,7 @@ const en: QuestionnaireContent = {
   mailNote: "If your mail program does not open, copy the answers and send them to",
   rodoTitle: "Personal data notice",
   rodo: [
-    "The controller of the data in a sent questionnaire is IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "The controller of the data in a sent questionnaire is IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "We use the data to answer your enquiry and prepare an offer (Art. 6(1)(b) GDPR), and we keep in touch with your institution on the basis of our legitimate interest (Art. 6(1)(f) GDPR).",
     "The message goes to a mailbox run by Google (Google Workspace). The data may be processed outside the EEA under the safeguards provided by the GDPR.",
     "If no contract follows, we delete the correspondence after 12 months. If it does, we keep it for the term of the contract and the period required by law.",
@@ -354,7 +354,7 @@ const de: QuestionnaireContent = {
   mailNote: "Falls sich Ihr E-Mail-Programm nicht öffnet, kopieren Sie die Antworten und senden Sie sie an",
   rodoTitle: "Hinweise zum Datenschutz",
   rodo: [
-    "Verantwortlicher für die Daten eines gesendeten Fragebogens ist IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Verantwortlicher für die Daten eines gesendeten Fragebogens ist IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Wir nutzen die Daten, um Ihre Anfrage zu beantworten und ein Angebot zu erstellen (Art. 6 Abs. 1 lit. b DSGVO); den Kontakt mit Ihrer Einrichtung pflegen wir auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO).",
     "Die Nachricht geht an ein von Google betriebenes Postfach (Google Workspace). Die Daten können außerhalb des EWR verarbeitet werden, mit den in der DSGVO vorgesehenen Garantien.",
     "Kommt kein Vertrag zustande, löschen wir die Korrespondenz nach 12 Monaten; sonst bewahren wir sie für die Vertragsdauer und die gesetzlichen Fristen auf.",
@@ -467,7 +467,7 @@ const fr: QuestionnaireContent = {
   mailNote: "Si votre messagerie ne s'ouvre pas, copiez les réponses et envoyez-les à",
   rodoTitle: "Données personnelles",
   rodo: [
-    "Le responsable du traitement des données d'un questionnaire envoyé est IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Le responsable du traitement des données d'un questionnaire envoyé est IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Nous utilisons les données pour répondre à votre demande et préparer une offre (art. 6, par. 1, point b du RGPD), et nous restons en contact avec votre établissement sur la base de notre intérêt légitime (art. 6, par. 1, point f du RGPD).",
     "Le message arrive dans une boîte gérée par Google (Google Workspace). Les données peuvent être traitées hors de l'EEE avec les garanties prévues par le RGPD.",
     "Sans contrat, nous supprimons la correspondance après 12 mois ; avec un contrat, nous la conservons pendant sa durée et les délais légaux.",
@@ -580,7 +580,7 @@ const cs: QuestionnaireContent = {
   mailNote: "Pokud se poštovní program neotevře, zkopírujte odpovědi a pošlete je na adresu",
   rodoTitle: "Informace o osobních údajích",
   rodo: [
-    "Správcem údajů z odeslaného dotazníku je IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Správcem údajů z odeslaného dotazníku je IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Údaje používáme k odpovědi na dotaz a přípravě nabídky (čl. 6 odst. 1 písm. b GDPR) a kontakt s vaší institucí udržujeme na základě oprávněného zájmu (čl. 6 odst. 1 písm. f GDPR).",
     "Zpráva přichází do schránky provozované společností Google (Google Workspace). Údaje mohou být zpracovávány mimo EHP se zárukami podle GDPR.",
     "Pokud smlouvu neuzavřeme, korespondenci smažeme po 12 měsících; jinak ji uchováme po dobu smlouvy a zákonných lhůt.",
@@ -693,7 +693,7 @@ const sk: QuestionnaireContent = {
   mailNote: "Ak sa poštový program neotvorí, skopírujte odpovede a pošlite ich na adresu",
   rodoTitle: "Informácie o osobných údajoch",
   rodo: [
-    "Prevádzkovateľom údajov z odoslaného dotazníka je IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Prevádzkovateľom údajov z odoslaného dotazníka je IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Údaje používame na odpoveď na dopyt a prípravu ponuky (čl. 6 ods. 1 písm. b GDPR) a kontakt s vašou inštitúciou udržiavame na základe oprávneného záujmu (čl. 6 ods. 1 písm. f GDPR).",
     "Správa prichádza do schránky prevádzkovanej spoločnosťou Google (Google Workspace). Údaje môžu byť spracúvané mimo EHP so zárukami podľa GDPR.",
     "Ak zmluvu neuzavrieme, korešpondenciu vymažeme po 12 mesiacoch; inak ju uchováme počas trvania zmluvy a zákonných lehôt.",
@@ -806,7 +806,7 @@ const uk: QuestionnaireContent = {
   mailNote: "Якщо поштова програма не відкриється, скопіюйте відповіді й надішліть їх на адресу",
   rodoTitle: "Інформація про персональні дані",
   rodo: [
-    "Контролером даних з надісланої анкети є IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Контролером даних з надісланої анкети є IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Ми використовуємо дані, щоб відповісти на запит і підготувати пропозицію (ст. 6(1)(b) GDPR), а контакт з вашою установою підтримуємо на підставі законного інтересу (ст. 6(1)(f) GDPR).",
     "Лист надходить до скриньки, яку обслуговує Google (Google Workspace). Дані можуть оброблятися поза ЄЕЗ із гарантіями, передбаченими GDPR.",
     "Якщо договір не буде укладено, ми видаляємо листування через 12 місяців; інакше зберігаємо його протягом дії договору й строків, визначених законом.",
@@ -919,7 +919,7 @@ const lv: QuestionnaireContent = {
   mailNote: "Ja e-pasta programma neatveras, nokopējiet atbildes un nosūtiet tās uz",
   rodoTitle: "Informācija par personas datiem",
   rodo: [
-    "Nosūtītās anketas datu pārzinis ir IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "Nosūtītās anketas datu pārzinis ir IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Datus izmantojam, lai atbildētu uz pieprasījumu un sagatavotu piedāvājumu (VDAR 6. panta 1. punkta b) apakšpunkts), un saziņu ar jūsu iestādi uzturam, pamatojoties uz leģitīmām interesēm (6. panta 1. punkta f) apakšpunkts).",
     "Ziņa nonāk Google pārvaldītā pastkastē (Google Workspace). Datus var apstrādāt ārpus EEZ ar VDAR paredzētajām garantijām.",
     "Ja līgums netiek noslēgts, saraksti dzēšam pēc 12 mēnešiem; pretējā gadījumā glabājam to līguma darbības laikā un likumā noteiktos termiņus.",
@@ -1032,7 +1032,7 @@ const es: QuestionnaireContent = {
   mailNote: "Si su programa de correo no se abre, copie las respuestas y envíelas a",
   rodoTitle: "Información sobre datos personales",
   rodo: [
-    "El responsable de los datos de un cuestionario enviado es IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "El responsable de los datos de un cuestionario enviado es IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Usamos los datos para responder a su consulta y preparar una oferta (art. 6.1.b RGPD), y mantenemos el contacto con su institución sobre la base de nuestro interés legítimo (art. 6.1.f RGPD).",
     "El mensaje llega a un buzón gestionado por Google (Google Workspace). Los datos pueden tratarse fuera del EEE con las garantías previstas en el RGPD.",
     "Si no llegamos a un contrato, borramos la correspondencia a los 12 meses; si lo hay, la conservamos durante el contrato y los plazos legales.",
@@ -1145,7 +1145,7 @@ const pt: QuestionnaireContent = {
   mailNote: "Se o programa de e-mail não abrir, copiem as respostas e enviem-nas para",
   rodoTitle: "Informação sobre dados pessoais",
   rodo: [
-    "O responsável pelos dados de um questionário enviado é IPL Michał Pasternak (NIP 946-228-27-76), m+dspace@iplweb.pl.",
+    "O responsável pelos dados de um questionário enviado é IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-27-76, m+dspace@iplweb.pl.",
     "Usamos os dados para responder ao pedido e preparar uma proposta (art. 6.º, n.º 1, al. b) do RGPD), e mantemos o contacto com a sua instituição com base no nosso interesse legítimo (al. f)).",
     "A mensagem chega a uma caixa de correio gerida pela Google (Google Workspace). Os dados podem ser tratados fora do EEE com as garantias previstas no RGPD.",
     "Se não houver contrato, apagamos a correspondência ao fim de 12 meses; havendo, conservamo-la durante o contrato e os prazos legais.",
