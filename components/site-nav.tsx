@@ -22,7 +22,11 @@ const NAV_ITEMS: { key: string; ids: string[] }[] = [
   { key: "experience", ids: ["experience"] },
 ]
 
-const PRICING_PATH = "/cennik"
+// Separate pages, linked after the section anchors.
+const PAGES: { key: string; path: string }[] = [
+  { key: "pricing", path: "/cennik" },
+  { key: "requirements", path: "/wymagania" },
+]
 
 const ALL_IDS = NAV_ITEMS.flatMap((item) => item.ids)
 
@@ -128,17 +132,20 @@ export function SiteNav() {
               {nav[item.key]}
             </button>
           ))}
-          <Link
-            href={PRICING_PATH}
-            aria-current={pathname === PRICING_PATH ? "page" : undefined}
-            className={`whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
-              pathname === PRICING_PATH
-                ? "text-cobalt underline decoration-2"
-                : "text-ink-2 hover:text-ink hover:underline hover:decoration-rule-2"
-            }`}
-          >
-            {nav.pricing}
-          </Link>
+          {PAGES.map((page) => (
+            <Link
+              key={page.key}
+              href={page.path}
+              aria-current={pathname === page.path ? "page" : undefined}
+              className={`whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
+                pathname === page.path
+                  ? "text-cobalt underline decoration-2"
+                  : "text-ink-2 hover:text-ink hover:underline hover:decoration-rule-2"
+              }`}
+            >
+              {nav[page.key]}
+            </Link>
+          ))}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -181,16 +188,19 @@ export function SiteNav() {
                 {nav[item.key]}
               </button>
             ))}
-            <Link
-              href={PRICING_PATH}
-              onClick={() => setMobileOpen(false)}
-              aria-current={pathname === PRICING_PATH ? "page" : undefined}
-              className={`min-h-11 whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
-                pathname === PRICING_PATH ? "text-cobalt" : "text-ink-2 hover:text-ink"
-              }`}
-            >
-              {nav.pricing}
-            </Link>
+            {PAGES.map((page) => (
+              <Link
+                key={page.key}
+                href={page.path}
+                onClick={() => setMobileOpen(false)}
+                aria-current={pathname === page.path ? "page" : undefined}
+                className={`min-h-11 whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
+                  pathname === page.path ? "text-cobalt" : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                {nav[page.key]}
+              </Link>
+            ))}
             <a
               href={BOOKING_URL}
               target="_blank"

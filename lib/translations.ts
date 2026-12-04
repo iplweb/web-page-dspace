@@ -11,6 +11,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Pricing",
+      requirements: "Requirements",
       services: "Services",
       connectAi: "Connect to AI",
       dataCompletion: "Data completion",
@@ -185,6 +186,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Cennik",
+      requirements: "Wymagania",
       services: "Usługi",
       connectAi: "Podłącz do AI",
       dataCompletion: "Uzupełnianie danych",
@@ -360,6 +362,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Preise",
+      requirements: "Anforderungen",
       services: "Leistungen",
       connectAi: "Mit KI verbinden",
       dataCompletion: "Datenergänzung",
@@ -537,6 +540,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Tarifs",
+      requirements: "Prérequis",
       services: "Services",
       connectAi: "Connecter à l'IA",
       dataCompletion: "Complétion des données",
@@ -714,6 +718,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Ceník",
+      requirements: "Požadavky",
       services: "Služby",
       connectAi: "Připojit k AI",
       dataCompletion: "Doplnění dat",
@@ -889,6 +894,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Cenník",
+      requirements: "Požiadavky",
       services: "Služby",
       connectAi: "Pripojiť k AI",
       dataCompletion: "Doplnenie dát",
@@ -1064,6 +1070,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Ціни",
+      requirements: "Вимоги",
       services: "Послуги",
       connectAi: "Підключити до ШІ",
       dataCompletion: "Доповнення даних",
@@ -1241,6 +1248,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Cenas",
+      requirements: "Prasības",
       services: "Pakalpojumi",
       connectAi: "Pievienot MI",
       dataCompletion: "Datu papildināšana",
@@ -1417,6 +1425,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Precios",
+      requirements: "Requisitos",
       services: "Servicios",
       connectAi: "Conectar con IA",
       dataCompletion: "Completar datos",
@@ -1594,6 +1603,7 @@ export const translations: Record<string, any> = {
     },
     nav: {
       pricing: "Preços",
+      requirements: "Requisitos",
       services: "Serviços",
       connectAi: "Conectar à IA",
       dataCompletion: "Preenchimento de dados",
