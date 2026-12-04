@@ -1,3 +1,6 @@
+import type { Metadata } from "next"
+import { isLanguage } from "@/lib/i18n"
+import { pageMetadata } from "@/lib/seo"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
 import { TimelineSection } from "@/components/timeline-section"
@@ -12,11 +15,9 @@ import { PreparationSection } from "@/components/preparation-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
-// Added metadata for better SEO
-export const metadata = {
-  title: "DSpace Services - Professional Consulting & Development",
-  description:
-    "Expert DSpace consulting and development services by Michal Pasternak. Specializing in DSpace upgrades, translations, customization, plugins, and server optimization.",
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return isLanguage(lang) ? pageMetadata("home", lang) : {}
 }
 
 export default function Home() {

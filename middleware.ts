@@ -1,0 +1,68 @@
+import { NextResponse, type NextRequest } from "next/server"
+import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE, localePath, negotiate } from "@/lib/i18n"
+
+// Polish pages live at the root (/cennik) and are served from app/[lang] with
+// lang=pl; other languages have a prefix (/fr/cennik) that maps to it directly.
+//
+// A person arriving at a root URL with a browser in another language goes to
+// that language's version, unless they picked a language before (cookie).
+// Crawlers are never redirected, so they index the Polish root pages as they
+// are and find the other versions through hreflang links.
+// Keep in step with PAGE_LANGUAGES in lib/seo.ts.
+const POLISH_ONLY = ["/przetargi"]
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i
+
+export function middleware(request: NextRequest) {
+  const { pathname, searchParams } = request.nextUrl
+  const first = pathname.split("/")[1]
+
+  // Old links: /?lang=fr from the earlier sitemap and shared URLs.
+  const legacy = searchParams.get("lang")
+  if (legacy !== null) {
+    const url = request.nextUrl.clone()
+    url.searchParams.delete("lang")
+    url.pathname = isLanguage(legacy) ? localePath(legacy, pathname) : pathname
+    return NextResponse.redirect(url, 308)
+  }
+
+  // /pl/... duplicates the root: one address per page.
+  if (first === DEFAULT_LANGUAGE) {
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.slice(DEFAULT_LANGUAGE.length + 1) || "/"
+    return NextResponse.redirect(url, 308)
+  }
+
+  if (isLanguage(first)) return NextResponse.next()
+
+  // Pages that exist only in Polish (Polish public procurement) are not redirected.
+  const polishOnly = POLISH_ONLY.some((path) => pathname === path || pathname.startsWith(`${path}/`))
+
+  const chosen = request.cookies.get(LANGUAGE_COOKIE)?.value
+  const agent = request.headers.get("user-agent") ?? ""
+  const preferred = polishOnly
+    ? DEFAULT_LANGUAGE
+    : isLanguage(chosen)
+    ? chosen
+    : BOT.test(agent)
+      ? DEFAULT_LANGUAGE
+      : negotiate(request.headers.get("accept-language"))
+  if (preferred !== DEFAULT_LANGUAGE) {
+    const url = request.nextUrl.clone()
+    url.pathname = localePath(preferred, pathname)
+    // Temporary: depends on the visitor, so caches must not keep it.
+    const response = NextResponse.redirect(url, 307)
+    response.headers.set("Vary", "Accept-Language, Cookie")
+    return response
+  }
+
+  const url = request.nextUrl.clone()
+  url.pathname = `/${DEFAULT_LANGUAGE}${pathname === "/" ? "" : pathname}`
+  const response = NextResponse.rewrite(url)
+  response.headers.set("Vary", "Accept-Language, Cookie")
+  return response
+}
+
+export const config = {
+  // Pages only: not Next internals, Vercel scripts, or files with an extension.
+  matcher: ["/((?!_next/|_vercel/|api/|.*\\.[^/]+$).*)"],
+}

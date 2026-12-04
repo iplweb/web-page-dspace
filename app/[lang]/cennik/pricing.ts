@@ -3,6 +3,7 @@
 // All texts live in content.ts.
 
 import { fill, type Content } from "./content"
+import { absoluteUrl } from "@/lib/i18n"
 
 export const BASE_PRICE = 25_000
 
@@ -173,7 +174,7 @@ export function estimateText(selection: Selection, t: Content, language: string,
     // Net amounts, taxes and changes of prices.
     t.legal[3],
     ...(note ? [note] : []),
-    "https://dspace.iplweb.pl/cennik",
+    absoluteUrl(language, "/cennik"),
   ].join("\n")
 }
 

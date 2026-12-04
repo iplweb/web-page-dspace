@@ -12,7 +12,7 @@ const CONTROLLER = "IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-2
 
 const pl: PrivacyContent = {
   title: "Polityka prywatności",
-  updated: "Stan na 4 grudnia 2026 r.",
+  updated: "Stan na 5 grudnia 2026 r.",
   sections: [
     {
       title: "Administrator",
@@ -21,9 +21,9 @@ const pl: PrivacyContent = {
       ],
     },
     {
-      title: "Ciasteczka",
+      title: "Ciasteczko",
       paragraphs: [
-        "Strona nie zapisuje ciasteczek (cookies) i nie śledzi odwiedzających między stronami internetowymi. Dlatego nie wyświetlamy okna zgody na ciasteczka.",
+        "Strona zapisuje tylko jedno ciasteczko (cookie), „lang”, i tylko wtedy, gdy sam wybierzesz język w przełączniku. Pamięta ten wybór przez rok, żeby strona nie przekierowywała Cię według języka przeglądarki. Nie śledzimy odwiedzających między stronami internetowymi. Ciasteczko służy wyłącznie do działania funkcji, o którą prosisz, dlatego nie wyświetlamy okna zgody.",
       ],
     },
     {
@@ -55,7 +55,7 @@ const pl: PrivacyContent = {
     {
       title: "Dane zapisane w przeglądarce",
       paragraphs: [
-        "Strona zapisuje w pamięci Twojej przeglądarki (localStorage) wybrany język, szkic kwestionariusza wdrożeniowego (usuwany po 30 dniach) i wartości wpisane we wzór opisu przedmiotu zamówienia. Te dane nie są wysyłane do nas ani nikomu innemu. Możesz je usunąć przyciskiem „Wyczyść formularz” albo w ustawieniach przeglądarki.",
+        "Strona zapisuje w pamięci Twojej przeglądarki (localStorage) szkic kwestionariusza wdrożeniowego (usuwany po 30 dniach) i wartości wpisane we wzór opisu przedmiotu zamówienia. Te dane nie są wysyłane do nas ani nikomu innemu. Możesz je usunąć przyciskiem „Wyczyść formularz” albo w ustawieniach przeglądarki.",
       ],
     },
     {
@@ -70,7 +70,7 @@ const pl: PrivacyContent = {
 
 const en: PrivacyContent = {
   title: "Privacy policy",
-  updated: "As of 4 December 2026. The Polish version is binding.",
+  updated: "As of 5 December 2026. The Polish version is binding.",
   sections: [
     {
       title: "Controller",
@@ -81,7 +81,7 @@ const en: PrivacyContent = {
     {
       title: "Cookies",
       paragraphs: [
-        "This site sets no cookies and does not track visitors across websites, so there is no cookie consent banner.",
+        "The site sets a single cookie, “lang”, and only when you pick a language in the switcher. It remembers that choice for a year, so the site does not redirect you by your browser's language. We do not track visitors across websites. The cookie only makes a feature you asked for work, so there is no consent banner.",
       ],
     },
     {
@@ -113,7 +113,7 @@ const en: PrivacyContent = {
     {
       title: "Data stored in your browser",
       paragraphs: [
-        "The site stores in your browser (localStorage) the chosen language, a draft of the implementation questionnaire (deleted after 30 days) and values typed into the model tender description. This data is not sent to us or anyone else. You can remove it with “Clear the form” or in your browser settings.",
+        "The site stores in your browser (localStorage) a draft of the implementation questionnaire (deleted after 30 days) and values typed into the model tender description. This data is not sent to us or anyone else. You can remove it with “Clear the form” or in your browser settings.",
       ],
     },
     {

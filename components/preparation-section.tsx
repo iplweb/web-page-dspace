@@ -7,7 +7,7 @@ import { Reveal } from "./scroll-animation"
 import { TIMELINE } from "./timeline-content"
 
 export function PreparationSection() {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]?.preparation ?? translations.en.preparation
 
   return (
@@ -32,7 +32,7 @@ export function PreparationSection() {
             ))}
           </ol>
           <p className="mt-8 max-w-[75ch] text-sm leading-relaxed text-ink-muted">{t.note}</p>
-          <Link href="/kwestionariusz" className="btn-cobalt mt-6 inline-flex px-4 py-3 text-sm">
+          <Link href={href("/kwestionariusz")} className="btn-cobalt mt-6 inline-flex px-4 py-3 text-sm">
             {(TIMELINE[language] ?? TIMELINE.en).questionnaire}
           </Link>
         </Reveal>

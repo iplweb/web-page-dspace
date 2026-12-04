@@ -9,7 +9,7 @@ import { Reveal } from "./scroll-animation"
 const MIGRATION_STEP = 4
 
 export function TimelineSection({ language: forced }: { language?: string } = {}) {
-  const { language: siteLanguage } = useLanguage()
+  const { language: siteLanguage, href } = useLanguage()
   const language = forced ?? siteLanguage
   const t = TIMELINE[language] ?? TIMELINE.en
 
@@ -50,7 +50,7 @@ export function TimelineSection({ language: forced }: { language?: string } = {}
             ))}
           </ol>
           <p className="mt-8 max-w-[75ch] leading-relaxed text-ink">{t.total}</p>
-          <Link href="/kwestionariusz" className="btn-cobalt mt-6 inline-flex px-4 py-3 text-sm">
+          <Link href={href("/kwestionariusz")} className="btn-cobalt mt-6 inline-flex px-4 py-3 text-sm">
             {t.questionnaire}
           </Link>
         </Reveal>

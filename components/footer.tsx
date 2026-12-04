@@ -11,7 +11,7 @@ const FOOTER_LINKS = [
 ]
 
 export function Footer() {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language] ?? translations.en
 
   return (
@@ -24,7 +24,7 @@ export function Footer() {
               m+dspace@iplweb.pl
             </a>{" "}
             ·{" "}
-            <a href="/prywatnosc" className="transition-colors duration-200 hover:text-ink">
+            <a href={href("/prywatnosc")} className="transition-colors duration-200 hover:text-ink">
               {t.footer.privacy}
             </a>{" "}
             · {t.footer.rights}

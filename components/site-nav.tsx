@@ -7,6 +7,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ChevronDown, Menu, X } from "lucide-react"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { splitLocale } from "@/lib/i18n"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { smoothScrollTo } from "@/lib/scroll-utils"
@@ -65,8 +66,9 @@ const SECTION_IDS = [
 ]
 
 export function SiteNav() {
-  const { language } = useLanguage()
-  const pathname = usePathname()
+  const { language, href } = useLanguage()
+  // Path without the language prefix, e.g. "/cennik" also on /fr/cennik.
+  const pathname = splitLocale(usePathname()).path
   const router = useRouter()
   const isHome = pathname === "/"
   const nav = (translations[language] ?? translations.en).nav ?? translations.en.nav
@@ -139,7 +141,7 @@ export function SiteNav() {
   const scrollToTop = () => {
     closeMenus()
     if (!isHome) {
-      router.push("/")
+      router.push(href("/"))
       return
     }
     window.scrollTo({ top: 0, behavior: "smooth" })
@@ -148,7 +150,7 @@ export function SiteNav() {
   const handleSectionClick = (ids: string[]) => {
     closeMenus()
     if (!isHome) {
-      router.push(`/#${ids[0]}`)
+      router.push(`${href("/")}#${ids[0]}`)
       return
     }
     smoothScrollTo(ids[0])
@@ -173,7 +175,7 @@ export function SiteNav() {
       return (
         <Link
           key={item.key}
-          href={item.path}
+          href={href(item.path)}
           onClick={closeMenus}
           aria-current={active ? "page" : undefined}
           className={className(active)}

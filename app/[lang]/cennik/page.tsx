@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { COMPANY, CONTENT, fill } from "./content"
 import { ExitPopup } from "./exit-popup"
+import { absoluteUrl } from "@/lib/i18n"
 import {
   BASE_PRICE,
   CARE,
@@ -556,7 +557,7 @@ export default function CennikPage() {
           <p>{t.legalShort}</p>
           <p>{t.legal[3]}</p>
           {note && <p>{note}</p>}
-          <p>https://dspace.iplweb.pl/cennik</p>
+          <p>{absoluteUrl(language, "/cennik")}</p>
         </div>
       </div>
       <div className="print:hidden">

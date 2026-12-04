@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer"
 import { useLanguage } from "@/lib/language-context"
 import { QUESTIONNAIRE, type QuestionnaireContent } from "./content"
 import { SECTIONS, type Answers, type Field } from "./schema"
+import { absoluteUrl } from "@/lib/i18n"
 
 const EMAIL = "m+dspace@iplweb.pl"
 const STORAGE_KEY = "dspace-questionnaire"
@@ -17,7 +18,7 @@ function answerText(field: Field, value: Answers[string] | undefined, t: Questio
   return String(value).trim()
 }
 
-function summary(answers: Answers, t: QuestionnaireContent) {
+function summary(answers: Answers, t: QuestionnaireContent, language: string) {
   const lines = [t.heading, new Date().toISOString().slice(0, 10), ""]
   for (const section of SECTIONS) {
     const answered = section.fields
@@ -28,7 +29,7 @@ function summary(answers: Answers, t: QuestionnaireContent) {
     for (const [label, text] of answered) lines.push(text.includes("\n") ? `${label}:\n${text}` : `${label}: ${text}`)
     lines.push("")
   }
-  lines.push("https://dspace.iplweb.pl/kwestionariusz")
+  lines.push(absoluteUrl(language, "/kwestionariusz"))
   return lines.join("\n")
 }
 
@@ -93,7 +94,7 @@ export default function KwestionariuszPage() {
     set(id, current.includes(option) ? current.filter((o) => o !== option) : [...current, option])
   }
 
-  const text = summary(answers, t)
+  const text = summary(answers, t, language)
   const subject = `${t.subject}${answers.name ? `: ${answers.name}` : ""}`
 
   const send = (event: React.FormEvent) => {

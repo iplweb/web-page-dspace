@@ -1,87 +1,43 @@
 "use client"
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
+import { createContext, useCallback, useContext, type ReactNode } from "react"
+import { usePathname, useRouter } from "next/navigation"
+import { LANGUAGE_COOKIE, localePath, splitLocale } from "@/lib/i18n"
 
+// The language comes from the URL (app/[lang]), so the server renders the page
+// in the right language and search engines see every version.
 type LanguageContextType = {
   language: string
   setLanguage: (lang: string) => void
+  // Kept for components written when the language was detected in the browser.
   isLanguageReady: boolean
+  // "/cennik" → the same page's URL in the current language.
+  href: (path: string) => string
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-function detectBrowserLanguage(): string {
-  if (typeof window === "undefined") return "en"
-
-  const browserLang = navigator.language.toLowerCase()
-
-  // Map browser language codes to our supported languages
-  const langMap: Record<string, string> = {
-    en: "en",
-    pl: "pl",
-    de: "de",
-    fr: "fr",
-    cs: "cs",
-    sk: "sk",
-    uk: "uk",
-    lv: "lv",
-    es: "es",
-    pt: "pt",
-  }
-
-  // Check exact match first
-  if (langMap[browserLang]) return langMap[browserLang]
-
-  // Check language prefix (e.g., 'en-US' -> 'en')
-  const langPrefix = browserLang.split("-")[0]
-  if (langMap[langPrefix]) return langMap[langPrefix]
-
-  return "en" // Default to English
-}
-
 // Google treats plain "pt" as Brazilian; the site uses European Portuguese.
 export const googleLanguage = (language: string) => (language === "pt" ? "pt-PT" : language)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<string | null>(null)
-  const [isLanguageReady, setIsLanguageReady] = useState(false)
+export function LanguageProvider({ language, children }: { language: string; children: ReactNode }) {
+  const router = useRouter()
+  const pathname = usePathname()
 
-  useEffect(() => {
-    // Determine language synchronously on mount
-    let finalLanguage = "en"
+  const setLanguage = useCallback(
+    (lang: string) => {
+      // Remember the choice for a year, so the root URLs don't redirect by browser language.
+      document.cookie = `${LANGUAGE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`
+      const { path } = splitLocale(pathname)
+      router.push(localePath(lang, path) + window.location.hash)
+    },
+    [pathname, router],
+  )
 
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("language")
-      if (savedLang) {
-        finalLanguage = savedLang
-      } else {
-        finalLanguage = detectBrowserLanguage()
-      }
-    }
-
-    // Set the language immediately and mark as ready
-    setLanguageState(finalLanguage)
-    setIsLanguageReady(true)
-  }, [])
-
-  // Keep <html lang> in step with the chosen language (WCAG 3.1.1); the server
-  // renders "en" because the choice lives in the browser.
-  useEffect(() => {
-    if (language) document.documentElement.lang = language
-  }, [language])
-
-  const setLanguage = (lang: string) => {
-    setLanguageState(lang)
-    localStorage.setItem("language", lang)
-  }
-
-  // Don't render children until language is determined
-  if (!isLanguageReady || !language) {
-    return null
-  }
+  const href = useCallback((path: string) => localePath(language, path), [language])
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, isLanguageReady }}>
+    <LanguageContext.Provider value={{ language, setLanguage, isLanguageReady: true, href }}>
       {children}
     </LanguageContext.Provider>
   )
