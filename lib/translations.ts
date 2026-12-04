@@ -152,6 +152,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 with improved translation scripts, simple citation export interface, and WCAG plugin.",
       mcpDescription:
         "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — a remote MCP server that runs next to a DSpace 7+ repository (Docker). Staff and depositors connect their AI assistant once with their usual DSpace login (OAuth 2.1) and then search, edit metadata and deposit files with their own DSpace permissions — nothing more. Every change is previewed first and logged; nothing can be deleted.",
       mcpWriteDescription:
         "dspace-mcp-write — the write-capable counterpart of dspace-mcp: an authenticated MCP server that lets an AI assistant deposit new items, upload files, edit metadata and create collections in a DSpace 7+ repository. Deposits are draft-first — nothing becomes public without an explicit submission step — and writing can be confined to selected collections.",
       oaiPmhDescription:
@@ -338,6 +340,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 z ulepszonymi skryptami tłumaczącymi, interfejsem do prostego eksportu cytowań i pluginem WCAG.",
       mcpDescription:
         "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — zdalny serwer MCP uruchamiany obok repozytorium DSpace 7+ (Docker). Bibliotekarze i deponujący raz łączą asystenta AI zwykłym logowaniem do DSpace (OAuth 2.1), a potem wyszukują, poprawiają metadane i deponują pliki z własnymi uprawnieniami w DSpace — i niczym więcej. Każda zmiana jest najpierw pokazywana do akceptacji i zapisywana w dzienniku; usuwać nie można niczego.",
       mcpWriteDescription:
         "dspace-mcp-write — piszący odpowiednik dspace-mcp: uwierzytelniony serwer MCP, dzięki któremu asystent AI deponuje nowe pozycje, wgrywa pliki, edytuje metadane i zakłada kolekcje w repozytorium DSpace 7+. Deponowanie zaczyna się od wersji roboczej — nic nie trafia do publicznego obiegu bez jawnego kroku zgłoszenia — a zapis można ograniczyć do wybranych kolekcji.",
       oaiPmhDescription:
@@ -526,6 +530,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 mit verbesserten Übersetzungsskripten, einfacher Zitierexport-Schnittstelle und WCAG-Plugin.",
       mcpDescription:
         "dspace-mcp — ein MCP-Server, mit dem KI-Assistenten jedes DSpace-7+-Repository in natürlicher Sprache abfragen können: Items suchen, Sammlungen durchstöbern, Statistiken zählen und PDF-Texte lesen. Konstruktionsbedingt schreibgeschützt: keine Zugangsdaten, ausschließlich GET-Anfragen.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — ein entfernter MCP-Server, der neben einem DSpace-7+-Repositorium läuft (Docker). Mitarbeitende und Einreichende verbinden ihren KI-Assistenten einmal mit dem gewohnten DSpace-Login (OAuth 2.1) und suchen, bearbeiten Metadaten und reichen Dateien ein — mit genau ihren DSpace-Rechten. Jede Änderung wird erst als Vorschau gezeigt und protokolliert; löschen lässt sich nichts.",
       mcpWriteDescription:
         "dspace-mcp-write — das schreibfähige Gegenstück zu dspace-mcp: ein authentifizierter MCP-Server, mit dem ein KI-Assistent neue Items einstellt, Dateien hochlädt, Metadaten bearbeitet und Sammlungen anlegt — in einem DSpace-7+-Repository. Einreichungen beginnen als Entwurf — nichts wird ohne einen ausdrücklichen Einreichungsschritt öffentlich — und Schreibzugriffe lassen sich auf ausgewählte Sammlungen beschränken.",
       oaiPmhDescription:
@@ -714,6 +720,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 avec scripts de traduction améliorés, interface simple d'export de citations et plugin WCAG.",
       mcpDescription:
         "dspace-mcp — un serveur MCP qui permet aux assistants IA d'interroger n'importe quel dépôt DSpace 7+ en langage naturel : recherche d'items, parcours des collections, statistiques et lecture du texte des PDF. En lecture seule par conception : aucun identifiant stocké, uniquement des requêtes GET.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — un serveur MCP distant installé à côté d'un dépôt DSpace 7+ (Docker). Le personnel et les déposants connectent une fois leur assistant IA avec leur identifiant DSpace habituel (OAuth 2.1), puis recherchent, corrigent les métadonnées et déposent des fichiers avec leurs propres droits DSpace, sans plus. Chaque modification est d'abord présentée pour validation et journalisée ; rien ne peut être supprimé.",
       mcpWriteDescription:
         "dspace-mcp-write — le pendant en écriture de dspace-mcp : un serveur MCP authentifié qui permet à un assistant IA de déposer de nouveaux items, téléverser des fichiers, modifier les métadonnées et créer des collections dans un dépôt DSpace 7+. Les dépôts commencent à l'état de brouillon — rien n'est publié sans une étape de soumission explicite — et l'écriture peut être limitée à certaines collections.",
       oaiPmhDescription:
@@ -901,6 +909,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 s vylepšenými překladovými skripty, jednoduchým rozhraním pro export citací a pluginem WCAG.",
       mcpDescription:
         "dspace-mcp — MCP server, který umožňuje AI asistentům dotazovat se na libovolný repozitář DSpace 7+ běžným jazykem: vyhledávání záznamů, procházení kolekcí, statistiky a čtení textu PDF. Pouze pro čtení už ze své podstaty: neuchovává žádné přihlašovací údaje a posílá výhradně požadavky GET.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — vzdálený MCP server běžící vedle repozitáře DSpace 7+ (Docker). Knihovníci a vkladatelé jednou připojí svého AI asistenta běžným přihlášením do DSpace (OAuth 2.1) a pak vyhledávají, upravují metadata a vkládají soubory se svými vlastními oprávněními v DSpace — nic víc. Každá změna se nejprve zobrazí ke schválení a zapíše do protokolu; mazat nelze nic.",
       mcpWriteDescription:
         "dspace-mcp-write — zapisující protějšek dspace-mcp: ověřený MCP server, s nímž AI asistent vkládá nové záznamy, nahrává soubory, upravuje metadata a zakládá kolekce v repozitáři DSpace 7+. Vklad začíná jako koncept — nic se nezveřejní bez výslovného kroku odeslání — a zápis lze omezit na vybrané kolekce.",
       oaiPmhDescription:
@@ -1087,6 +1097,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 s vylepšenými prekladovými skriptami, jednoduchým rozhraním pre export citácií a pluginom WCAG.",
       mcpDescription:
         "dspace-mcp — MCP server, ktorý umožňuje AI asistentom dopytovať sa na ľubovoľný repozitár DSpace 7+ bežným jazykom: vyhľadávanie záznamov, prehliadanie kolekcií, štatistiky a čítanie textu PDF. Iba na čítanie už zo svojej podstaty: neuchováva žiadne prihlasovacie údaje a posiela výhradne požiadavky GET.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — vzdialený MCP server bežiaci vedľa repozitára DSpace 7+ (Docker). Knihovníci a vkladatelia raz pripoja svojho AI asistenta bežným prihlásením do DSpace (OAuth 2.1) a potom vyhľadávajú, upravujú metadáta a vkladajú súbory so svojimi vlastnými oprávneniami v DSpace — nič viac. Každá zmena sa najprv zobrazí na schválenie a zapíše do protokolu; mazať nemožno nič.",
       mcpWriteDescription:
         "dspace-mcp-write — zapisujúci náprotivok dspace-mcp: overený MCP server, s ktorým AI asistent vkladá nové záznamy, nahráva súbory, upravuje metadáta a zakladá kolekcie v repozitári DSpace 7+. Vklad začína ako koncept — nič sa nezverejní bez výslovného kroku odoslania — a zápis možno obmedziť na vybrané kolekcie.",
       oaiPmhDescription:
@@ -1274,6 +1286,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 з покращеними скриптами перекладу, простим інтерфейсом експорту цитувань та плагіном WCAG.",
       mcpDescription:
         "dspace-mcp — MCP-сервер, який дозволяє ШІ-асистентам звертатися до будь-якого репозитарію DSpace 7+ звичайною мовою: пошук записів, перегляд колекцій, статистика та читання тексту PDF. Лише для читання за самою будовою: не зберігає жодних облікових даних і надсилає виключно GET-запити.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — віддалений MCP-сервер, що працює поруч із репозитарієм DSpace 7+ (Docker). Бібліотекарі та автори один раз підключають свого ШІ-асистента звичайним входом до DSpace (OAuth 2.1), а потім шукають, виправляють метадані й депонують файли з власними правами в DSpace — і нічим більше. Кожна зміна спершу показується для підтвердження й записується в журнал; видаляти нічого не можна.",
       mcpWriteDescription:
         "dspace-mcp-write — записувальний відповідник dspace-mcp: автентифікований MCP-сервер, за допомогою якого ШІ-асистент депонує нові записи, завантажує файли, редагує метадані та створює колекції в репозитарії DSpace 7+. Депонування починається з чернетки — ніщо не стає публічним без явного кроку подання — а запис можна обмежити вибраними колекціями.",
       oaiPmhDescription:
@@ -1461,6 +1475,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 ar uzlabotiem tulkošanas skriptiem, vienkāršu citātu eksporta saskarni un WCAG spraudni.",
       mcpDescription:
         "dspace-mcp — MCP serveris, kas ļauj MI asistentiem vaicāt jebkuram DSpace 7+ repozitorijam ikdienas valodā: meklēt vienumus, pārlūkot kolekcijas, iegūt statistiku un lasīt PDF tekstu. Pēc uzbūves tikai lasāms: neglabā nekādus piekļuves datus un sūta tikai GET pieprasījumus.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — attāls MCP serveris, kas darbojas blakus DSpace 7+ repozitorijam (Docker). Darbinieki un deponētāji vienreiz pievieno savu MI asistentu ar parasto DSpace pieteikšanos (OAuth 2.1) un pēc tam meklē, labo metadatus un deponē failus ar savām DSpace tiesībām — ne vairāk. Katra izmaiņa vispirms tiek parādīta apstiprināšanai un reģistrēta žurnālā; neko nevar dzēst.",
       mcpWriteDescription:
         "dspace-mcp-write — dspace-mcp rakstīšanas papildinājums: autentificēts MCP serveris, ar kuru MI asistents var deponēt jaunus vienumus, augšupielādēt failus, rediģēt metadatus un veidot kolekcijas DSpace 7+ repozitorijā. Deponēšana sākas ar melnrakstu — nekas nekļūst publisks bez skaidra iesniegšanas soļa — un rakstīšanu var ierobežot līdz izvēlētām kolekcijām.",
       oaiPmhDescription:
@@ -1649,6 +1665,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 con scripts de traducción mejorados, interfaz de exportación de citas simple y plugin WCAG.",
       mcpDescription:
         "dspace-mcp — un servidor MCP que permite a los asistentes de IA consultar cualquier repositorio DSpace 7+ en lenguaje natural: buscar ítems, explorar colecciones, obtener estadísticas y leer el texto de los PDF. Solo lectura por diseño: no guarda credenciales y únicamente emite peticiones GET.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — un servidor MCP remoto que se ejecuta junto a un repositorio DSpace 7+ (Docker). El personal y los depositantes conectan una vez su asistente de IA con su acceso habitual a DSpace (OAuth 2.1) y después buscan, corrigen metadatos y depositan archivos con sus propios permisos de DSpace, nada más. Cada cambio se muestra antes para su aprobación y queda registrado; no se puede borrar nada.",
       mcpWriteDescription:
         "dspace-mcp-write — la contraparte de escritura de dspace-mcp: un servidor MCP autenticado que permite a un asistente de IA depositar nuevos ítems, subir archivos, editar metadatos y crear colecciones en un repositorio DSpace 7+. Los depósitos empiezan como borrador —nada se publica sin un paso de envío explícito— y la escritura puede limitarse a colecciones concretas.",
       oaiPmhDescription:
@@ -1836,6 +1854,8 @@ export const translations: Record<string, any> = {
         "dspace-angular 9.1 com scripts de tradução aprimorados, interface de exportação de citações simples e plugin WCAG.",
       mcpDescription:
         "dspace-mcp — um servidor MCP que permite a assistentes de IA consultar qualquer repositório DSpace 7+ em linguagem natural: pesquisar itens, navegar por coleções, obter estatísticas e ler o texto dos PDF. Somente leitura por concepção: não guarda credenciais e emite apenas pedidos GET.",
+      mcpRemoteDescription:
+        "iplweb/dspace-mcp — um servidor MCP remoto que corre ao lado de um repositório DSpace 7+ (Docker). Os funcionários e depositantes ligam uma vez o seu assistente de IA com o acesso habitual ao DSpace (OAuth 2.1) e depois pesquisam, corrigem metadados e depositam ficheiros com as suas próprias permissões no DSpace, nada mais. Cada alteração é mostrada antes para aprovação e fica registada; nada pode ser apagado.",
       mcpWriteDescription:
         "dspace-mcp-write — a contraparte de escrita do dspace-mcp: um servidor MCP autenticado que permite a um assistente de IA depositar novos itens, carregar ficheiros, editar metadados e criar coleções num repositório DSpace 7+. Os depósitos começam como rascunho — nada é publicado sem um passo de submissão explícito — e a escrita pode ser limitada a coleções específicas.",
       oaiPmhDescription:

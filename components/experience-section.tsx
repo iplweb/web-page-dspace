@@ -10,6 +10,11 @@ export function ExperienceSection() {
 
   const projects = [
     {
+      name: "iplweb/dspace-mcp",
+      description: t.mcpRemoteDescription,
+      links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-mcp" }],
+    },
+    {
       name: "dspace-mcp",
       description: t.mcpDescription,
       links: [
