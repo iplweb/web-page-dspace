@@ -37,6 +37,7 @@ const GROUPS: NavGroup[] = [
   {
     key: "groupAbout",
     items: [
+      { key: "caseStudies", ids: ["case-studies"] },
       { key: "experience", ids: ["experience"] },
       { key: "bio", ids: ["about"] },
       { key: "contact", ids: ["contact"] },
@@ -51,6 +52,7 @@ const SECTION_IDS = [
   "reports",
   "researcher-profile",
   "data-completion",
+  "case-studies",
   "experience",
   "about",
   "contact",

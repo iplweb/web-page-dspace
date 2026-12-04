@@ -20,7 +20,8 @@ export const translations: Record<string, any> = {
       connectAi: "Connect to AI",
       dataCompletion: "Data completion",
       reports: "Reports & profiles",
-      experience: "Portfolio",
+      caseStudies: "Case studies",
+      experience: "Open source",
       about: "About",
       contact: "Contact",
     },
@@ -139,7 +140,7 @@ export const translations: Record<string, any> = {
       rights: "All rights reserved.",
     },
     experience: {
-      title: "Sharing My Experience",
+      title: "Open-source tools",
       description:
         "To make it easier for my clients and future collaborators to install DSpace, I created an Ansible scripts repository that installs DSpace 9.1 on Linux servers.",
       angularDescription:
@@ -199,7 +200,8 @@ export const translations: Record<string, any> = {
       connectAi: "Podłącz do AI",
       dataCompletion: "Uzupełnianie danych",
       reports: "Raporty i sylwetki",
-      experience: "Realizacje",
+      caseStudies: "Realizacje",
+      experience: "Open source",
       about: "O mnie",
       contact: "Kontakt",
     },
@@ -319,7 +321,7 @@ export const translations: Record<string, any> = {
       rights: "Wszelkie prawa zastrzeżone.",
     },
     experience: {
-      title: "Dzielę się doświadczeniem",
+      title: "Narzędzia open source",
       description:
         "Aby ułatwić moim Klientom i przyszłym współpracownikom instalację DSpace, stworzyłem repozytorium skryptów Ansible instalujące DSpace 9.1 na serwerach Linux.",
       angularDescription:
@@ -379,7 +381,8 @@ export const translations: Record<string, any> = {
       connectAi: "Mit KI verbinden",
       dataCompletion: "Datenergänzung",
       reports: "Berichte & Profile",
-      experience: "Referenzen",
+      caseStudies: "Referenzen",
+      experience: "Open Source",
       about: "Über mich",
       contact: "Kontakt",
     },
@@ -501,7 +504,7 @@ export const translations: Record<string, any> = {
       rights: "Alle Rechte vorbehalten.",
     },
     experience: {
-      title: "Meine Erfahrung teilen",
+      title: "Open-Source-Werkzeuge",
       description:
         "Um meinen Kunden und zukünftigen Mitarbeitern die Installation von DSpace zu erleichtern, habe ich ein Ansible-Skript-Repository erstellt, das DSpace 9.1 auf Linux-Servern installiert.",
       angularDescription:
@@ -561,7 +564,8 @@ export const translations: Record<string, any> = {
       connectAi: "Connecter à l'IA",
       dataCompletion: "Complétion des données",
       reports: "Rapports & profils",
-      experience: "Réalisations",
+      caseStudies: "Réalisations",
+      experience: "Open source",
       about: "À propos",
       contact: "Contact",
     },
@@ -683,7 +687,7 @@ export const translations: Record<string, any> = {
       rights: "Tous droits réservés.",
     },
     experience: {
-      title: "Partager mon expérience",
+      title: "Outils open source",
       description:
         "Pour faciliter l'installation de DSpace pour mes clients et futurs collaborateurs, j'ai créé un référentiel de scripts Ansible qui installe DSpace 9.1 sur les serveurs Linux.",
       angularDescription:
@@ -743,7 +747,8 @@ export const translations: Record<string, any> = {
       connectAi: "Připojit k AI",
       dataCompletion: "Doplnění dat",
       reports: "Reporty a profily",
-      experience: "Reference",
+      caseStudies: "Reference",
+      experience: "Open source",
       about: "O mně",
       contact: "Kontakt",
     },
@@ -864,7 +869,7 @@ export const translations: Record<string, any> = {
       rights: "Všechna práva vyhrazena.",
     },
     experience: {
-      title: "Sdílení mých zkušeností",
+      title: "Open-source nástroje",
       description:
         "Abych usnadnil svým klientům a budoucím spolupracovníkům instalaci DSpace, vytvořil jsem repozitář skriptů Ansible, které instalují DSpace 9.1 na servery Linux.",
       angularDescription:
@@ -923,7 +928,8 @@ export const translations: Record<string, any> = {
       connectAi: "Pripojiť k AI",
       dataCompletion: "Doplnenie dát",
       reports: "Reporty a profily",
-      experience: "Referencie",
+      caseStudies: "Referencie",
+      experience: "Open source",
       about: "O mne",
       contact: "Kontakt",
     },
@@ -1044,7 +1050,7 @@ export const translations: Record<string, any> = {
       rights: "Všetky práva vyhradené.",
     },
     experience: {
-      title: "Zdieľanie mojich skúseností",
+      title: "Open-source nástroje",
       description:
         "Aby som uľahčil svojim klientom a budúcim spolupracovníkom inštaláciu DSpace, vytvoril som repozitár skriptov Ansible, ktoré inštalujú DSpace 9.1 na servery Linux.",
       angularDescription:
@@ -1103,7 +1109,8 @@ export const translations: Record<string, any> = {
       connectAi: "Підключити до ШІ",
       dataCompletion: "Доповнення даних",
       reports: "Звіти та профілі",
-      experience: "Реалізації",
+      caseStudies: "Реалізації",
+      experience: "Відкритий код",
       about: "Про мене",
       contact: "Контакти",
     },
@@ -1225,7 +1232,7 @@ export const translations: Record<string, any> = {
       rights: "Всі права захищені.",
     },
     experience: {
-      title: "Ділюся своїм досвідом",
+      title: "Інструменти з відкритим кодом",
       description:
         "Щоб полегшити встановлення DSpace для моїх клієнтів та майбутніх співробітників, я створив репозиторій скриптів Ansible, які встановлюють DSpace 9.1 на серверах Linux.",
       angularDescription:
@@ -1285,7 +1292,8 @@ export const translations: Record<string, any> = {
       connectAi: "Pievienot MI",
       dataCompletion: "Datu papildināšana",
       reports: "Pārskati un profili",
-      experience: "Pieredze",
+      caseStudies: "Īstenotie projekti",
+      experience: "Atvērtais kods",
       about: "Par mani",
       contact: "Kontakti",
     },
@@ -1406,7 +1414,7 @@ export const translations: Record<string, any> = {
       rights: "Visas tiesības aizsargātas.",
     },
     experience: {
-      title: "Dalīšanās ar savu pieredzi",
+      title: "Atvērtā koda rīki",
       description:
         "Lai atvieglotu saviem klientiem un nākotnes sadarbības partneriem DSpace instalēšanu, es izveidoju Ansible skriptu repozitoriju, kas instalē DSpace 9.1 uz Linux serveriem.",
       angularDescription:
@@ -1466,7 +1474,8 @@ export const translations: Record<string, any> = {
       connectAi: "Conectar con IA",
       dataCompletion: "Completar datos",
       reports: "Informes y perfiles",
-      experience: "Proyectos",
+      caseStudies: "Proyectos",
+      experience: "Código abierto",
       about: "Sobre mí",
       contact: "Contacto",
     },
@@ -1588,7 +1597,7 @@ export const translations: Record<string, any> = {
       rights: "Todos los derechos reservados.",
     },
     experience: {
-      title: "Compartiendo mi experiencia",
+      title: "Herramientas de código abierto",
       description:
         "Para facilitar la instalación de DSpace a mis clientes y futuros colaboradores, creé un repositorio de scripts Ansible que instala DSpace 9.1 en servidores Linux.",
       angularDescription:
@@ -1648,7 +1657,8 @@ export const translations: Record<string, any> = {
       connectAi: "Conectar à IA",
       dataCompletion: "Preenchimento de dados",
       reports: "Relatórios e perfis",
-      experience: "Projetos",
+      caseStudies: "Projetos",
+      experience: "Código aberto",
       about: "Sobre mim",
       contact: "Contacto",
     },
@@ -1769,7 +1779,7 @@ export const translations: Record<string, any> = {
       rights: "Todos os direitos reservados.",
     },
     experience: {
-      title: "Compartilhando minha experiência",
+      title: "Ferramentas de código aberto",
       description:
         "Para facilitar a instalação do DSpace para meus clientes e futuros colaboradores, criei um repositório de scripts Ansible que instala o DSpace 9.1 em servidores Linux.",
       angularDescription:

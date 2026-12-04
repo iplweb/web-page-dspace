@@ -4,6 +4,7 @@ import { AiConnectionSection } from "@/components/ai-connection-section"
 import { ResearcherProfileSection } from "@/components/researcher-profile-section"
 import { ReportsSection } from "@/components/reports-section"
 import { DataCompletionSection } from "@/components/data-completion-section"
+import { CaseStudiesSection } from "@/components/case-studies-section"
 import { ExperienceSection } from "@/components/experience-section"
 import { AboutSection } from "@/components/about-section"
 import { PreparationSection } from "@/components/preparation-section"
@@ -26,6 +27,7 @@ export default function Home() {
       <ReportsSection />
       <ResearcherProfileSection />
       <DataCompletionSection />
+      <CaseStudiesSection />
       <ExperienceSection />
       <AboutSection />
       <PreparationSection />
