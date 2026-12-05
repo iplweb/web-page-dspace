@@ -11,7 +11,7 @@ import { splitLocale } from "@/lib/i18n"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { smoothScrollTo } from "@/lib/scroll-utils"
-import { BOOKING_URL, isPlainClick, useBookingDialog } from "@/components/booking-link"
+import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking-link"
 
 // An item either scrolls to home-page section(s) or opens a separate page.
 // One item may span several adjacent sections (e.g. "Reports & profiles").
@@ -259,7 +259,7 @@ export function SiteNav() {
               otherwise override the `hidden` utility at equal specificity. */}
           <div className="hidden sm:block">
             <a
-              href={BOOKING_URL}
+              href={bookingUrl(googleLanguage(language))}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}
@@ -300,7 +300,7 @@ export function SiteNav() {
               </div>
             ))}
             <a
-              href={BOOKING_URL}
+              href={bookingUrl(googleLanguage(language))}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}
