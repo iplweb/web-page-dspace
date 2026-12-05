@@ -4,6 +4,7 @@
 // public/images/dspace-iplweb/ come from the stack's docs/img/
 // (scripts/docs-screenshots.py there).
 // Polish and English; other languages show English until translated.
+// `plus[].doc`: the page of the stack's documentation (relative to DOCS_URL).
 
 type Feature = { title: string; text: string }
 type Step = { title: string; text?: string; code: string }
@@ -16,7 +17,7 @@ export type Content = {
   title: string
   intro: string
   plusLabel: string
-  plus: string[]
+  plus: { label: string; doc: string }[]
   aims: Feature[]
   featuresTitle: string
   features: Feature[]
@@ -59,17 +60,17 @@ const pl: Content = {
     "dspace-iplweb to najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10. Interfejs, API, wyszukiwarka, statystyki, HTTPS, kopie zapasowe i zadania okresowe startują razem, z gotowych obrazów Dockera. Niczego nie trzeba kompilować, a AI jest w zestawie.",
   plusLabel: "DSpace 10 +",
   plus: [
-    "projektant wyglądu",
-    "tryb jasny i ciemny",
-    "szybkie globalne wyszukiwanie",
-    "cytowanie rekordów",
-    "udostępnianie",
-    "obserwowanie kolekcji (e-mail, RSS)",
-    "aktualności",
-    "sztuczna inteligencja (MCP)",
-    "konfigurator w przeglądarce",
-    "HTTPS, kopie zapasowe, zadania okresowe",
-    "przejęcie istniejącego DSpace",
+    { label: "projektant wyglądu", doc: "appearance/" },
+    { label: "tryb jasny i ciemny", doc: "features/#2-light-and-dark-mode" },
+    { label: "szybkie globalne wyszukiwanie", doc: "quick-search/" },
+    { label: "cytowanie rekordów", doc: "citation/" },
+    { label: "udostępnianie", doc: "share/" },
+    { label: "obserwowanie kolekcji (e-mail, RSS)", doc: "follow/" },
+    { label: "aktualności", doc: "news/" },
+    { label: "sztuczna inteligencja (MCP)", doc: "mcp/" },
+    { label: "konfigurator w przeglądarce", doc: "configurator/" },
+    { label: "HTTPS, kopie zapasowe, zadania okresowe", doc: "operations/" },
+    { label: "przejęcie istniejącego DSpace", doc: "adopt/" },
   ],
   aims: [
     {
@@ -165,17 +166,17 @@ const en: Content = {
     "dspace-iplweb is the simplest way to run a complete, ready-made DSpace 10. The user interface, REST API, search, statistics, HTTPS, backups and scheduled tasks come up together, from ready-made Docker images. Nothing to compile, and it comes with AI included.",
   plusLabel: "DSpace 10 +",
   plus: [
-    "appearance designer",
-    "light and dark mode",
-    "quick global search",
-    "record citations",
-    "sharing",
-    "follow collections (e-mail, RSS)",
-    "news",
-    "artificial intelligence (MCP)",
-    "configurator in the browser",
-    "HTTPS, backups, scheduled tasks",
-    "takeover of an existing DSpace",
+    { label: "appearance designer", doc: "appearance/" },
+    { label: "light and dark mode", doc: "features/#2-light-and-dark-mode" },
+    { label: "quick global search", doc: "quick-search/" },
+    { label: "record citations", doc: "citation/" },
+    { label: "sharing", doc: "share/" },
+    { label: "follow collections (e-mail, RSS)", doc: "follow/" },
+    { label: "news", doc: "news/" },
+    { label: "artificial intelligence (MCP)", doc: "mcp/" },
+    { label: "configurator in the browser", doc: "configurator/" },
+    { label: "HTTPS, backups, scheduled tasks", doc: "operations/" },
+    { label: "takeover of an existing DSpace", doc: "adopt/" },
   ],
   aims: [
     {

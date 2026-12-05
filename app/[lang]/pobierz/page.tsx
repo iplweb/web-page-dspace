@@ -74,8 +74,15 @@ export default function PobierzPage() {
               <span className="font-mono text-sm font-semibold text-cobalt">{t.plusLabel}</span>
               <ul className="contents">
                 {t.plus.map((feature) => (
-                  <li key={feature} className="rounded-full border border-rule bg-card px-3 py-1 text-sm text-ink-2">
-                    {feature}
+                  <li key={feature.label}>
+                    <a
+                      href={DOCS_URL + feature.doc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-full border border-rule bg-card px-3 py-1 text-sm text-ink-2 transition-colors duration-200 hover:border-cobalt hover:text-cobalt"
+                    >
+                      {feature.label}
+                    </a>
                   </li>
                 ))}
               </ul>
