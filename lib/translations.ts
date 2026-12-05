@@ -161,7 +161,7 @@ export const translations: Record<string, any> = {
       oaiPmhDescription:
         "oai-pmh-mcp — a universal MCP server for the OAI-PMH protocol: an AI assistant can query any public repository that speaks OAI-PMH — DSpace, EPrints, dLibra and others — with no per-host configuration. Read-only, with bulk harvesting, automatic pagination and hardened XML parsing.",
       downloadTeaser:
-        "The simplest way to run a complete, ready-made DSpace 10: compatible with standard DSpace, with an appearance designer and convenient features. Three steps to start.",
+        "The simplest way to run a complete, ready-made DSpace 10: compatible with standard DSpace, with an appearance designer and convenient features, and it comes with AI included. Three steps to start.",
       downloadMore:
         "More and how to start",
       skillsDescription:
@@ -361,7 +361,7 @@ export const translations: Record<string, any> = {
       oaiPmhDescription:
         "oai-pmh-mcp — uniwersalny serwer MCP dla protokołu OAI-PMH: asystent AI może odpytywać dowolne publiczne repozytorium obsługujące OAI-PMH — DSpace, EPrints, dLibra i inne — bez konfiguracji per host. Tylko do odczytu, z masowym pobieraniem danych (harvesting), automatycznym stronicowaniem i utwardzonym parsowaniem XML.",
       downloadTeaser:
-        "Najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10: zgodny ze standardowym DSpace, z projektantem wyglądu i wygodnymi funkcjami. Start w trzech krokach.",
+        "Najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10: zgodny ze standardowym DSpace, z projektantem wyglądu, wygodnymi funkcjami i AI w zestawie. Start w trzech krokach.",
       downloadMore:
         "Więcej i instrukcja uruchomienia",
       skillsDescription:
