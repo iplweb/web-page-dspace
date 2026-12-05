@@ -15,8 +15,9 @@ import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking
 
 // An item either scrolls to home-page section(s) or opens a separate page.
 // One item may span several adjacent sections (e.g. "Reports & profiles").
-// `languages`: show the item only in these site languages.
-type NavItem = { key: string; ids?: string[]; path?: string; languages?: string[] }
+// `languages`: show the item only in these site languages. `name`: a fixed
+// label (a project name) instead of a translation; `hash`: an anchor on the page.
+type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[] }
 type NavGroup = { key: string; items: NavItem[] }
 
 const GROUPS: NavGroup[] = [
@@ -48,10 +49,21 @@ const GROUPS: NavGroup[] = [
       { key: "contact", ids: ["contact"] },
     ],
   },
+  {
+    // The tools by name; each opens its description on /pobierz (/download).
+    key: "download",
+    items: [
+      { key: "dspace-iplweb", name: "dspace-iplweb", path: "/pobierz" },
+      { key: "dspace-mcp", name: "dspace-mcp", path: "/pobierz", hash: "dspace-mcp" },
+      { key: "dspace-angular", name: "dspace-angular", path: "/pobierz", hash: "dspace-angular" },
+      { key: "oai-pmh-mcp", name: "oai-pmh-mcp", path: "/pobierz", hash: "oai-pmh-mcp" },
+      { key: "dspace-skills", name: "dspace-skills", path: "/pobierz", hash: "dspace-skills" },
+      { key: "z3950-mcp", name: "z3950-mcp", path: "/pobierz", hash: "z3950-mcp" },
+      { key: "ojs-mcp", name: "ojs-mcp", path: "/pobierz", hash: "ojs-mcp" },
+    ],
+  },
 ]
 
-// Top-level links next to the groups.
-const LINKS: NavItem[] = [{ key: "download", path: "/pobierz" }]
 
 // Home-page sections in document order, for the scroll spy.
 const SECTION_IDS = [
@@ -168,7 +180,7 @@ export function SiteNav() {
   const visible = (items: NavItem[]) => items.filter((item) => !item.languages || item.languages.includes(language))
 
   const isItemActive = (item: NavItem) =>
-    item.path ? pathname === item.path : isHome && (item.ids ?? []).includes(activeId)
+    item.path ? pathname === item.path && !item.hash : isHome && (item.ids ?? []).includes(activeId)
   const isGroupActive = (group: NavGroup) => group.items.some(isItemActive)
 
   const renderItem = (item: NavItem, className: (active: boolean) => string) => {
@@ -177,12 +189,12 @@ export function SiteNav() {
       return (
         <Link
           key={item.key}
-          href={href(item.path)}
+          href={href(item.path) + (item.hash ? `#${item.hash}` : "")}
           onClick={closeMenus}
           aria-current={active ? "page" : undefined}
-          className={className(active)}
+          className={item.name ? `${className(active)} font-mono` : className(active)}
         >
-          {label(item.key)}
+          {item.name ?? label(item.key)}
         </Link>
       )
     }
@@ -254,15 +266,6 @@ export function SiteNav() {
               </div>
             )
           })}
-          {LINKS.map((item) =>
-            renderItem(
-              item,
-              (active) =>
-                `whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
-                  active ? "text-cobalt underline decoration-2" : "text-ink-2 hover:text-ink"
-                }`,
-            ),
-          )}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -310,17 +313,6 @@ export function SiteNav() {
                 )}
               </div>
             ))}
-            <div className="border-b border-rule py-2">
-              {LINKS.map((item) =>
-                renderItem(
-                  item,
-                  (itemActive) =>
-                    `block min-h-11 w-full whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
-                      itemActive ? "text-cobalt" : "text-ink-2 hover:text-ink"
-                    }`,
-                ),
-              )}
-            </div>
             <a
               href={bookingUrl(googleLanguage(language))}
               target="_blank"
