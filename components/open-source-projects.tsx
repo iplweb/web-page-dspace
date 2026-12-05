@@ -3,7 +3,7 @@
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
-type Project = { id: string; name: string; description: string; links: { label: string; href: string }[]; older?: boolean }
+type Project = { id: string; title?: string; name: string; description: string; links: { label: string; href: string }[]; older?: boolean }
 
 // The open source projects other than dspace-iplweb (which /pobierz presents on
 // its own), shown on the home page and on /pobierz. Descriptions missing in a
@@ -12,10 +12,14 @@ export function OpenSourceProjects() {
   const { language } = useLanguage()
   const t = translations[language]?.experience ?? translations.en.experience
   const text = (key: string): string => t[key] ?? translations.en.experience[key]
+  // The plain-language names, shared with the "Download" menu.
+  const nav = translations[language]?.nav ?? translations.en.nav
+  const title = (key: string): string => nav[key] ?? translations.en.nav[key]
 
   const projects: Project[] = [
     {
       id: "dspace-mcp",
+      title: title("toolMcp"),
       name: "iplweb/dspace-mcp",
       description: text("mcpRemoteDescription"),
       links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-mcp" }],
@@ -49,12 +53,14 @@ export function OpenSourceProjects() {
     },
     {
       id: "dspace-angular",
+      older: true,
       name: "dspace-angular",
       description: text("angularDescription"),
       links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1" }],
     },
     {
       id: "oai-pmh-mcp",
+      title: title("toolOaiPmh"),
       name: "oai-pmh-mcp",
       description: text("oaiPmhDescription"),
       links: [
@@ -64,12 +70,14 @@ export function OpenSourceProjects() {
     },
     {
       id: "dspace-skills",
+      title: title("toolSkills"),
       name: "dspace-skills",
       description: text("skillsDescription"),
       links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-skills" }],
     },
     {
       id: "z3950-mcp",
+      title: title("toolZ3950"),
       name: "z3950-mcp",
       description: text("z3950Description"),
       links: [
@@ -79,6 +87,7 @@ export function OpenSourceProjects() {
     },
     {
       id: "ojs-mcp",
+      title: title("toolOjs"),
       name: "ojs-mcp",
       description: text("ojsDescription"),
       links: [
@@ -97,7 +106,14 @@ export function OpenSourceProjects() {
       id={project.id}
       className="scroll-mt-24 grid gap-3 border-b border-rule py-7 first:border-t md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8"
     >
-      <h3 className="font-mono text-sm font-medium text-ink">{project.name}</h3>
+      <div>
+        {project.title && <h3 className="font-semibold text-ink">{project.title}</h3>}
+        {project.title ? (
+          <p className="mt-1 font-mono text-xs text-ink-muted">{project.name}</p>
+        ) : (
+          <h3 className="font-mono text-sm font-medium text-ink">{project.name}</h3>
+        )}
+      </div>
       <div>
         <p className="max-w-[70ch] text-sm leading-relaxed text-ink-2">{project.description}</p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">

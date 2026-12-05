@@ -53,13 +53,12 @@ const GROUPS: NavGroup[] = [
     // The tools by name; each opens its description on /pobierz (/download).
     key: "download",
     items: [
-      { key: "dspace-iplweb", name: "dspace-iplweb", path: "/pobierz" },
-      { key: "dspace-mcp", name: "dspace-mcp", path: "/pobierz", hash: "dspace-mcp" },
-      { key: "dspace-angular", name: "dspace-angular", path: "/pobierz", hash: "dspace-angular" },
-      { key: "oai-pmh-mcp", name: "oai-pmh-mcp", path: "/pobierz", hash: "oai-pmh-mcp" },
-      { key: "dspace-skills", name: "dspace-skills", path: "/pobierz", hash: "dspace-skills" },
-      { key: "z3950-mcp", name: "z3950-mcp", path: "/pobierz", hash: "z3950-mcp" },
-      { key: "ojs-mcp", name: "ojs-mcp", path: "/pobierz", hash: "ojs-mcp" },
+      { key: "toolDspace", path: "/pobierz" },
+      { key: "toolMcp", path: "/pobierz", hash: "dspace-mcp" },
+      { key: "toolOaiPmh", path: "/pobierz", hash: "oai-pmh-mcp" },
+      { key: "toolSkills", path: "/pobierz", hash: "dspace-skills" },
+      { key: "toolZ3950", path: "/pobierz", hash: "z3950-mcp" },
+      { key: "toolOjs", path: "/pobierz", hash: "ojs-mcp" },
     ],
   },
 ]
