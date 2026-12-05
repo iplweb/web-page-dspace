@@ -25,6 +25,7 @@ export const translations: Record<string, any> = {
       reports: "Reports & profiles",
       caseStudies: "Case studies",
       experience: "Open source",
+      download: "Download",
       about: "About",
       contact: "Contact",
     },
@@ -159,6 +160,16 @@ export const translations: Record<string, any> = {
         "dspace-mcp-write — the write-capable counterpart of dspace-mcp: an authenticated MCP server that lets an AI assistant deposit new items, upload files, edit metadata and create collections in a DSpace 7+ repository. Deposits are draft-first — nothing becomes public without an explicit submission step — and writing can be confined to selected collections.",
       oaiPmhDescription:
         "oai-pmh-mcp — a universal MCP server for the OAI-PMH protocol: an AI assistant can query any public repository that speaks OAI-PMH — DSpace, EPrints, dLibra and others — with no per-host configuration. Read-only, with bulk harvesting, automatic pagination and hardened XML parsing.",
+      downloadTeaser:
+        "The simplest way to run a complete, ready-made DSpace 10: compatible with standard DSpace, with an appearance designer and convenient features. Three steps to start.",
+      downloadMore:
+        "More and how to start",
+      skillsDescription:
+        "dspace-skills — skills for Claude Code that teach an AI assistant to read any DSpace 7+ repository through its public REST API: search, items, files, statistics. Nothing to install on the server; read-only and anonymous. Installed as a Claude Code plugin.",
+      z3950Description:
+        "z3950-mcp — an MCP server that lets an AI assistant search library catalogues over Z39.50 and get structured MARC 21 records back: standard bibliographic data instead of scraped web pages.",
+      ojsDescription:
+        "ojs-mcp — an MCP server for the Open Journal Systems REST API (OJS 3.5/3.6): the assistant sees a journal's submissions, reviews, issues and editorial statistics, and, with writing explicitly switched on, makes editorial decisions, publishes and edits metadata.",
     },
     about: {
       title: "About Me",
@@ -213,6 +224,7 @@ export const translations: Record<string, any> = {
       reports: "Raporty i sylwetki",
       caseStudies: "Realizacje",
       experience: "Open source",
+      download: "Pobierz",
       about: "O mnie",
       contact: "Kontakt",
     },
@@ -348,6 +360,16 @@ export const translations: Record<string, any> = {
         "dspace-mcp-write — piszący odpowiednik dspace-mcp: uwierzytelniony serwer MCP, dzięki któremu asystent AI deponuje nowe pozycje, wgrywa pliki, edytuje metadane i zakłada kolekcje w repozytorium DSpace 7+. Deponowanie zaczyna się od wersji roboczej — nic nie trafia do publicznego obiegu bez jawnego kroku zgłoszenia — a zapis można ograniczyć do wybranych kolekcji.",
       oaiPmhDescription:
         "oai-pmh-mcp — uniwersalny serwer MCP dla protokołu OAI-PMH: asystent AI może odpytywać dowolne publiczne repozytorium obsługujące OAI-PMH — DSpace, EPrints, dLibra i inne — bez konfiguracji per host. Tylko do odczytu, z masowym pobieraniem danych (harvesting), automatycznym stronicowaniem i utwardzonym parsowaniem XML.",
+      downloadTeaser:
+        "Najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10: zgodny ze standardowym DSpace, z projektantem wyglądu i wygodnymi funkcjami. Start w trzech krokach.",
+      downloadMore:
+        "Więcej i instrukcja uruchomienia",
+      skillsDescription:
+        "dspace-skills — umiejętności (skills) dla Claude Code, dzięki którym asystent AI czyta dowolne repozytorium DSpace 7+ przez jego publiczne REST API: wyszukiwanie, pozycje, pliki, statystyki. Bez instalowania czegokolwiek na serwerze; tylko odczyt, bez logowania. Instalowane jako wtyczka Claude Code.",
+      z3950Description:
+        "z3950-mcp — serwer MCP, przez który asystent AI przeszukuje katalogi bibliotek protokołem Z39.50 i dostaje uporządkowane rekordy MARC 21: standardowe dane bibliograficzne zamiast treści zeskrobanych ze stron.",
+      ojsDescription:
+        "ojs-mcp — serwer MCP dla REST API Open Journal Systems (OJS 3.5/3.6): asystent widzi zgłoszenia, recenzje, numery i statystyki redakcyjne czasopisma, a po jawnym włączeniu zapisu podejmuje decyzje redakcyjne, publikuje i poprawia metadane.",
     },
     about: {
       title: "O mnie",
@@ -402,6 +424,7 @@ export const translations: Record<string, any> = {
       reports: "Berichte & Profile",
       caseStudies: "Projektbeispiele",
       experience: "Open Source",
+      download: "Download",
       about: "Über mich",
       contact: "Kontakt",
     },
@@ -593,6 +616,7 @@ export const translations: Record<string, any> = {
       reports: "Rapports & profils",
       caseStudies: "Réalisations",
       experience: "Open source",
+      download: "Télécharger",
       about: "À propos",
       contact: "Contact",
     },
@@ -784,6 +808,7 @@ export const translations: Record<string, any> = {
       reports: "Reporty a profily",
       caseStudies: "Realizované projekty",
       experience: "Open source",
+      download: "Ke stažení",
       about: "O mně",
       contact: "Kontakt",
     },
@@ -973,6 +998,7 @@ export const translations: Record<string, any> = {
       reports: "Reporty a profily",
       caseStudies: "Realizované projekty",
       experience: "Open source",
+      download: "Na stiahnutie",
       about: "O mne",
       contact: "Kontakt",
     },
@@ -1162,6 +1188,7 @@ export const translations: Record<string, any> = {
       reports: "Звіти та профілі",
       caseStudies: "Реалізації",
       experience: "Відкритий код",
+      download: "Завантажити",
       about: "Про мене",
       contact: "Контакти",
     },
@@ -1353,6 +1380,7 @@ export const translations: Record<string, any> = {
       reports: "Pārskati un profili",
       caseStudies: "Īstenotie projekti",
       experience: "Atvērtais kods",
+      download: "Lejupielāde",
       about: "Par mani",
       contact: "Kontakti",
     },
@@ -1543,6 +1571,7 @@ export const translations: Record<string, any> = {
       reports: "Informes y perfiles",
       caseStudies: "Proyectos",
       experience: "Código abierto",
+      download: "Descargar",
       about: "Sobre mí",
       contact: "Contacto",
     },
@@ -1734,6 +1763,7 @@ export const translations: Record<string, any> = {
       reports: "Relatórios e perfis",
       caseStudies: "Projetos",
       experience: "Código aberto",
+      download: "Transferir",
       about: "Sobre mim",
       contact: "Contacto",
     },

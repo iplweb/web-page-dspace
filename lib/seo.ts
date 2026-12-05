@@ -3,7 +3,7 @@
 import type { Metadata } from "next"
 import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, type Language } from "./i18n"
 
-export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi"
+export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz"
 
 export const PAGE_PATH: Record<PageId, string> = {
   home: "/",
@@ -12,6 +12,7 @@ export const PAGE_PATH: Record<PageId, string> = {
   kwestionariusz: "/kwestionariusz",
   prywatnosc: "/prywatnosc",
   przetargi: "/przetargi",
+  pobierz: "/pobierz",
 }
 
 // The tenders page is about Polish public procurement and exists in Polish only.
@@ -22,6 +23,7 @@ export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   kwestionariusz: LANGUAGES,
   prywatnosc: LANGUAGES,
   przetargi: ["pl"],
+  pobierz: LANGUAGES,
 }
 
 type Meta = { title: string; description: string }
@@ -243,6 +245,18 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
     en: {
       title: "Privacy policy",
       description: "What data dspace.iplweb.pl collects, why, and how long we keep it.",
+    },
+  },
+  pobierz: {
+    pl: {
+      title: "Pobierz: kompletny DSpace 10 i narzędzia open source",
+      description:
+        "dspace-iplweb: najprostszy sposób na gotowy DSpace 10, zgodny ze standardowym DSpace, z projektantem wyglądu. Uruchomienie w 3 krokach. Do tego serwery MCP dla repozytoriów.",
+    },
+    en: {
+      title: "Download: a complete DSpace 10 and open source tools",
+      description:
+        "dspace-iplweb: the simplest way to run a ready-made DSpace 10, compatible with standard DSpace, with an appearance designer. Three steps to start. Plus MCP servers for repositories.",
     },
   },
   przetargi: {

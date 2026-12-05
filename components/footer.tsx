@@ -5,6 +5,7 @@ import { translations } from "@/lib/translations"
 
 const FOOTER_LINKS = [
   { label: "iplweb.pl", href: "https://iplweb.pl" },
+  { label: "dspace-iplweb", href: "https://github.com/iplweb/dspace-iplweb" },
   { label: "dspace-installer", href: "https://github.com/mpasternak/dspace-installer" },
   { label: "dspace-angular", href: "https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1" },
   { label: "dspace-mcp", href: "https://pypi.org/project/dspace-mcp/" },
