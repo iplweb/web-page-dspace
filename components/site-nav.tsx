@@ -44,12 +44,14 @@ const GROUPS: NavGroup[] = [
     key: "groupAbout",
     items: [
       { key: "caseStudies", ids: ["case-studies"] },
-      { key: "experience", ids: ["experience"] },
       { key: "bio", ids: ["about"] },
       { key: "contact", ids: ["contact"] },
     ],
   },
 ]
+
+// Top-level links next to the groups.
+const LINKS: NavItem[] = [{ key: "download", path: "/pobierz" }]
 
 // Home-page sections in document order, for the scroll spy.
 const SECTION_IDS = [
@@ -252,6 +254,15 @@ export function SiteNav() {
               </div>
             )
           })}
+          {LINKS.map((item) =>
+            renderItem(
+              item,
+              (active) =>
+                `whitespace-nowrap px-3 py-1.5 text-sm font-medium underline-offset-8 transition-colors duration-200 ${
+                  active ? "text-cobalt underline decoration-2" : "text-ink-2 hover:text-ink"
+                }`,
+            ),
+          )}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -299,6 +310,17 @@ export function SiteNav() {
                 )}
               </div>
             ))}
+            <div className="border-b border-rule py-2">
+              {LINKS.map((item) =>
+                renderItem(
+                  item,
+                  (itemActive) =>
+                    `block min-h-11 w-full whitespace-nowrap px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 ${
+                      itemActive ? "text-cobalt" : "text-ink-2 hover:text-ink"
+                    }`,
+                ),
+              )}
+            </div>
             <a
               href={bookingUrl(googleLanguage(language))}
               target="_blank"

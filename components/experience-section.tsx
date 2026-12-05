@@ -1,85 +1,15 @@
 "use client"
 
+import Link from "next/link"
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
+import { OpenSourceProjects } from "./open-source-projects"
 import { Reveal } from "./scroll-animation"
 
 export function ExperienceSection() {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]?.experience ?? translations.en.experience
-
-  const projects: { name: string; description: string; links: { label: string; href: string }[]; older?: boolean }[] = [
-    {
-      name: "iplweb/dspace-mcp",
-      description: t.mcpRemoteDescription,
-      links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-mcp" }],
-    },
-    {
-      name: "dspace-mcp",
-      older: true,
-      description: t.mcpDescription,
-      links: [
-        { label: "PyPI", href: "https://pypi.org/project/dspace-mcp/" },
-        { label: "GitHub", href: "https://github.com/mpasternak/dspace-mcp" },
-      ],
-    },
-    {
-      name: "dspace-mcp-write",
-      older: true,
-      description: t.mcpWriteDescription,
-      links: [
-        { label: "PyPI", href: "https://pypi.org/project/dspace-mcp-write/" },
-        { label: "GitHub", href: "https://github.com/mpasternak/dspace-mcp-write" },
-      ],
-    },
-    {
-      name: "dspace-installer",
-      older: true,
-      description: t.description,
-      links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-installer/" }],
-    },
-    {
-      name: "dspace-angular",
-      description: t.angularDescription,
-      links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1" }],
-    },
-    {
-      name: "oai-pmh-mcp",
-      description: t.oaiPmhDescription,
-      links: [
-        { label: "PyPI", href: "https://pypi.org/project/oai-pmh-mcp/" },
-        { label: "GitHub", href: "https://github.com/mpasternak/oai-pmh-mcp" },
-      ],
-    },
-  ]
-
-  const current = projects.filter((project) => !project.older)
-  const older = projects.filter((project) => project.older)
-
-  const renderProject = (project: (typeof projects)[number]) => (
-    <li
-      key={project.name}
-      className="grid gap-3 border-b border-rule py-7 first:border-t md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8"
-    >
-      <h3 className="font-mono text-sm font-medium text-ink">{project.name}</h3>
-      <div>
-        <p className="max-w-[70ch] text-sm leading-relaxed text-ink-2">{project.description}</p>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="label-mono link-quiet whitespace-nowrap"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </li>
-  )
+  const text = (key: string): string => t[key] ?? translations.en.experience[key]
 
   return (
     <section id="experience" className="border-t border-rule py-20 sm:py-28">
@@ -88,18 +18,33 @@ export function ExperienceSection() {
           <h2 className="text-3xl font-semibold text-ink sm:text-4xl">{t.title}</h2>
         </Reveal>
 
+        {/* The main project, presented in full on /pobierz. */}
         <Reveal>
-          <ul className="mt-12">{current.map(renderProject)}</ul>
-          {/* Earlier tools stay listed but folded away under the current ones. */}
-          <details className="group mt-8">
-            <summary className="label-mono cursor-pointer list-none text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
-              <span className="inline-block transition-transform group-open:rotate-90" aria-hidden="true">
-                ›
-              </span>{" "}
-              {t.olderProjects} ({older.length})
-            </summary>
-            <ul className="mt-4">{older.map(renderProject)}</ul>
-          </details>
+          <Link
+            href={href("/pobierz")}
+            className="mt-12 grid gap-6 rounded-card border border-rule bg-card p-6 shadow-sm transition-shadow duration-200 hover:shadow-md md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-center md:p-8"
+          >
+            <div>
+              <h3 className="font-mono text-sm font-medium text-cobalt">dspace-iplweb</h3>
+              <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink">{text("downloadTeaser")}</p>
+              <p className="label-mono mt-4 text-cobalt">{text("downloadMore")} →</p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dspace-iplweb/designer-sets.webp"
+              alt=""
+              width={1600}
+              height={950}
+              loading="lazy"
+              className="w-full rounded-card border border-rule"
+            />
+          </Link>
+        </Reveal>
+
+        <Reveal>
+          <div className="mt-12">
+            <OpenSourceProjects />
+          </div>
         </Reveal>
       </div>
     </section>
