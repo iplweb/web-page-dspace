@@ -66,7 +66,7 @@ const pl: Content = {
     },
     {
       title: "AI w zestawie",
-      text: "Z serwerem MCP: asystent AI (np. Claude) wyszukuje, poprawia metadane i deponuje pliki jako zalogowany użytkownik DSpace, z jego uprawnieniami i niczym więcej. Każdą zmianę najpierw pokazuje do akceptacji.",
+      text: "Z serwerem MCP: asystent AI (np. Claude) wyszukuje, poprawia metadane i deponuje pliki jako zalogowany użytkownik DSpace, z jego uprawnieniami i niczym więcej. Każdą zmianę najpierw pokazuje do akceptacji. Wystarczy podłączyć AI i poprosić: „wstaw ten PDF do repozytorium”, a asystent sam przeczyta dokument i zaproponuje tytuł, autorów, streszczenie i słowa kluczowe.",
     },
   ],
   featuresTitle: "Co dodaje do DSpace",
@@ -158,7 +158,7 @@ const en: Content = {
     },
     {
       title: "Comes with AI included",
-      text: "An MCP server is part of the stack: an AI assistant (such as Claude) searches, fixes metadata and deposits files as the logged-in DSpace user, with that user's permissions and nothing more. Every change is shown for approval first.",
+      text: "An MCP server is part of the stack: an AI assistant (such as Claude) searches, fixes metadata and deposits files as the logged-in DSpace user, with that user's permissions and nothing more. Every change is shown for approval first. Just connect the AI and ask: “put this PDF in the repository”; the assistant reads the document itself and proposes the title, authors, abstract and keywords.",
     },
   ],
   featuresTitle: "What it adds to DSpace",
