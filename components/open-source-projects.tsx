@@ -3,7 +3,7 @@
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
-type Project = { name: string; description: string; links: { label: string; href: string }[]; older?: boolean }
+type Project = { id: string; name: string; description: string; links: { label: string; href: string }[]; older?: boolean }
 
 // The open source projects other than dspace-iplweb (which /pobierz presents on
 // its own), shown on the home page and on /pobierz. Descriptions missing in a
@@ -15,11 +15,13 @@ export function OpenSourceProjects() {
 
   const projects: Project[] = [
     {
+      id: "dspace-mcp",
       name: "iplweb/dspace-mcp",
       description: text("mcpRemoteDescription"),
       links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-mcp" }],
     },
     {
+      id: "dspace-mcp-pypi",
       name: "dspace-mcp",
       older: true,
       description: text("mcpDescription"),
@@ -29,6 +31,7 @@ export function OpenSourceProjects() {
       ],
     },
     {
+      id: "dspace-mcp-write",
       name: "dspace-mcp-write",
       older: true,
       description: text("mcpWriteDescription"),
@@ -38,17 +41,20 @@ export function OpenSourceProjects() {
       ],
     },
     {
+      id: "dspace-installer",
       name: "dspace-installer",
       older: true,
       description: text("description"),
       links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-installer/" }],
     },
     {
+      id: "dspace-angular",
       name: "dspace-angular",
       description: text("angularDescription"),
       links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-angular-wsbnlu/tree/wsbnlu-9.1" }],
     },
     {
+      id: "oai-pmh-mcp",
       name: "oai-pmh-mcp",
       description: text("oaiPmhDescription"),
       links: [
@@ -57,11 +63,13 @@ export function OpenSourceProjects() {
       ],
     },
     {
+      id: "dspace-skills",
       name: "dspace-skills",
       description: text("skillsDescription"),
       links: [{ label: "GitHub", href: "https://github.com/mpasternak/dspace-skills" }],
     },
     {
+      id: "z3950-mcp",
       name: "z3950-mcp",
       description: text("z3950Description"),
       links: [
@@ -70,6 +78,7 @@ export function OpenSourceProjects() {
       ],
     },
     {
+      id: "ojs-mcp",
       name: "ojs-mcp",
       description: text("ojsDescription"),
       links: [
@@ -85,7 +94,8 @@ export function OpenSourceProjects() {
   const renderProject = (project: Project) => (
     <li
       key={project.name}
-      className="grid gap-3 border-b border-rule py-7 first:border-t md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8"
+      id={project.id}
+      className="scroll-mt-24 grid gap-3 border-b border-rule py-7 first:border-t md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8"
     >
       <h3 className="font-mono text-sm font-medium text-ink">{project.name}</h3>
       <div>

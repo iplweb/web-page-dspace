@@ -65,7 +65,7 @@ export default function PobierzPage() {
             <p className="mt-4 text-lg leading-relaxed text-ink-2">{t.lead}</p>
           </header>
 
-          <section className="mt-14">
+          <section id="dspace-iplweb" className="mt-14 scroll-mt-24">
             <p className="label-mono text-cobalt">
               {t.featuredLabel} · <span className="font-mono">dspace-iplweb</span>
             </p>
