@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE, localePath, negotiate } from "@/lib/i18n"
+import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE, LOCAL_PATHS, localePath, negotiate, routePath } from "@/lib/i18n"
 
 // Polish pages live at the root (/cennik) and are served from app/[lang] with
 // lang=pl; other languages have a prefix (/fr/cennik) that maps to it directly.
@@ -32,7 +32,22 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308)
   }
 
-  if (isLanguage(first)) return NextResponse.next()
+  if (isLanguage(first)) {
+    // Pages with their own address outside Polish (LOCAL_PATHS): /en/pobierz goes
+    // to /en/download, which is served from the route (app/[lang]/pobierz).
+    const rest = pathname.slice(first.length + 1) || "/"
+    if (LOCAL_PATHS[rest]) {
+      const url = request.nextUrl.clone()
+      url.pathname = localePath(first, rest)
+      return NextResponse.redirect(url, 308)
+    }
+    if (routePath(rest) !== rest) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/${first}${routePath(rest)}`
+      return NextResponse.rewrite(url)
+    }
+    return NextResponse.next()
+  }
 
   // Pages that exist only in Polish (Polish public procurement) are not redirected.
   const polishOnly = POLISH_ONLY.some((path) => pathname === path || pathname.startsWith(`${path}/`))
@@ -53,6 +68,13 @@ export function middleware(request: NextRequest) {
     const response = NextResponse.redirect(url, 307)
     response.headers.set("Vary", "Accept-Language, Cookie")
     return response
+  }
+
+  // /download in Polish is /pobierz.
+  if (routePath(pathname) !== pathname) {
+    const url = request.nextUrl.clone()
+    url.pathname = routePath(pathname)
+    return NextResponse.redirect(url, 308)
   }
 
   const url = request.nextUrl.clone()

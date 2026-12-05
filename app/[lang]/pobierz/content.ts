@@ -19,6 +19,8 @@ export type Content = {
   featuresTitle: string
   features: Feature[]
   stepsTitle: string
+  copy: string
+  copied: string
   steps: Step[]
   requirements: string
   requirementsLink: string
@@ -52,7 +54,7 @@ const pl: Content = {
   featuredLabel: "Główny projekt",
   title: "Kompletny DSpace 10, gotowy do uruchomienia",
   intro:
-    "dspace-iplweb to najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10. Interfejs, API, wyszukiwarka, statystyki, HTTPS, kopie zapasowe i zadania okresowe startują razem, z gotowych obrazów Dockera. Niczego nie trzeba kompilować.",
+    "dspace-iplweb to najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10. Interfejs, API, wyszukiwarka, statystyki, HTTPS, kopie zapasowe i zadania okresowe startują razem, z gotowych obrazów Dockera. Niczego nie trzeba kompilować, a AI jest w zestawie.",
   aims: [
     {
       title: "Zgodny ze standardowym DSpace",
@@ -61,6 +63,10 @@ const pl: Content = {
     {
       title: "Proste, wygodne funkcje",
       text: "Dodaje to, o co instytucje prowadzące repozytorium proszą na co dzień. Bez programisty i bez przebudowy obrazów.",
+    },
+    {
+      title: "AI w zestawie",
+      text: "Z serwerem MCP: asystent AI (np. Claude) wyszukuje, poprawia metadane i deponuje pliki jako zalogowany użytkownik DSpace, z jego uprawnieniami i niczym więcej. Każdą zmianę najpierw pokazuje do akceptacji.",
     },
   ],
   featuresTitle: "Co dodaje do DSpace",
@@ -99,6 +105,8 @@ const pl: Content = {
     },
   ],
   stepsTitle: "Uruchomienie w 3 krokach",
+  copy: "Kopiuj",
+  copied: "Skopiowano",
   steps: [
     { title: "Pobierz", code: CLONE },
     {
@@ -138,7 +146,7 @@ const en: Content = {
   featuredLabel: "Main project",
   title: "A complete DSpace 10, ready to run",
   intro:
-    "dspace-iplweb is the simplest way to run a complete, ready-made DSpace 10. The user interface, REST API, search, statistics, HTTPS, backups and scheduled tasks come up together, from ready-made Docker images. Nothing to compile.",
+    "dspace-iplweb is the simplest way to run a complete, ready-made DSpace 10. The user interface, REST API, search, statistics, HTTPS, backups and scheduled tasks come up together, from ready-made Docker images. Nothing to compile, and it comes with AI included.",
   aims: [
     {
       title: "Compatible with standard DSpace",
@@ -147,6 +155,10 @@ const en: Content = {
     {
       title: "Simple, convenient features",
       text: "It adds what institutions running a repository ask for every day. No programmer, no image rebuilds.",
+    },
+    {
+      title: "Comes with AI included",
+      text: "An MCP server is part of the stack: an AI assistant (such as Claude) searches, fixes metadata and deposits files as the logged-in DSpace user, with that user's permissions and nothing more. Every change is shown for approval first.",
     },
   ],
   featuresTitle: "What it adds to DSpace",
@@ -185,6 +197,8 @@ const en: Content = {
     },
   ],
   stepsTitle: "Up and running in 3 steps",
+  copy: "Copy",
+  copied: "Copied",
   steps: [
     { title: "Download", code: CLONE },
     {

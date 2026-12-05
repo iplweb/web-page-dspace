@@ -1,11 +1,38 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
+import { Check, Copy } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
 import { OpenSourceProjects } from "@/components/open-source-projects"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { CONTENT, DOCS_URL, GITHUB_URL } from "./content"
+
+// A command block with a copy button; each command on its own line, never wrapped.
+function CopyCode({ code, copy, copied }: { code: string; copy: string; copied: string }) {
+  const [done, setDone] = useState(false)
+  const onCopy = async () => {
+    await navigator.clipboard.writeText(code)
+    setDone(true)
+    setTimeout(() => setDone(false), 2000)
+  }
+  return (
+    <div className="relative">
+      <pre className="overflow-x-auto rounded-[var(--radius-btn)] bg-ink py-3 pr-28 pl-4 text-sm leading-relaxed text-paper">
+        <code>{code}</code>
+      </pre>
+      <button
+        type="button"
+        onClick={onCopy}
+        className="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-[var(--radius-btn)] border border-white/25 bg-ink px-2.5 py-1.5 text-xs font-medium text-paper transition-colors duration-200 hover:bg-white/10"
+      >
+        {done ? <Check aria-hidden className="h-3.5 w-3.5" /> : <Copy aria-hidden className="h-3.5 w-3.5" />}
+        <span aria-live="polite">{done ? copied : copy}</span>
+      </button>
+    </div>
+  )
+}
 
 const sectionClass = "mt-20 border-t border-rule pt-16"
 const h2Class = "text-2xl font-semibold text-ink sm:text-3xl"
@@ -74,16 +101,18 @@ export default function PobierzPage() {
 
           <section className={sectionClass}>
             <h2 className={h2Class}>{t.stepsTitle}</h2>
-            <ol className="mt-8 grid gap-6 lg:grid-cols-3">
+            <ol className="mt-8 space-y-4">
               {t.steps.map((step, index) => (
-                <li key={step.title} className="flex flex-col rounded-card border border-rule bg-card p-6">
-                  <p className="label-mono text-cobalt">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-2 text-lg font-semibold text-ink">{step.title}</h3>
-                  {step.text && <p className="mt-2 mb-4 text-sm leading-relaxed text-ink-2">{step.text}</p>}
-                  {!step.text && <div className="mb-4" />}
-                  <pre className="mt-auto overflow-x-auto rounded-[var(--radius-btn)] bg-ink px-4 py-3 text-sm leading-relaxed break-all whitespace-pre-wrap text-paper">
-                    <code>{step.code}</code>
-                  </pre>
+                <li
+                  key={step.title}
+                  className="grid gap-4 rounded-card border border-rule bg-card p-6 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:items-center md:gap-8"
+                >
+                  <div>
+                    <p className="label-mono text-cobalt">{String(index + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-1 text-lg font-semibold text-ink">{step.title}</h3>
+                    {step.text && <p className="mt-2 text-sm leading-relaxed text-ink-2">{step.text}</p>}
+                  </div>
+                  <CopyCode code={step.code} copy={t.copy} copied={t.copied} />
                 </li>
               ))}
             </ol>

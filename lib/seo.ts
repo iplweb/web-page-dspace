@@ -251,12 +251,12 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
     pl: {
       title: "Pobierz: kompletny DSpace 10 i narzędzia open source",
       description:
-        "dspace-iplweb: najprostszy sposób na gotowy DSpace 10, zgodny ze standardowym DSpace, z projektantem wyglądu. Uruchomienie w 3 krokach. Do tego serwery MCP dla repozytoriów.",
+        "dspace-iplweb: najprostszy sposób na gotowy DSpace 10, zgodny ze standardowym DSpace, z projektantem wyglądu i AI w zestawie. Uruchomienie w 3 krokach. Do tego serwery MCP dla repozytoriów.",
     },
     en: {
       title: "Download: a complete DSpace 10 and open source tools",
       description:
-        "dspace-iplweb: the simplest way to run a ready-made DSpace 10, compatible with standard DSpace, with an appearance designer. Three steps to start. Plus MCP servers for repositories.",
+        "dspace-iplweb: the simplest way to run a ready-made DSpace 10, compatible with standard DSpace, with an appearance designer and AI included. Three steps to start. Plus MCP servers for repositories.",
     },
   },
   przetargi: {

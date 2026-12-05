@@ -13,17 +13,30 @@ export const LANGUAGE_COOKIE = "lang"
 export const isLanguage = (value: string | undefined): value is Language =>
   (LANGUAGES as readonly string[]).includes(value ?? "")
 
+// Pages whose address is not Polish in the other languages: the Polish path
+// (= the app route, app/[lang]/pobierz) → the path in every other language.
+// middleware.ts serves the local path from the route and redirects the other.
+export const LOCAL_PATHS: Record<string, string> = { "/pobierz": "/download" }
+const ROUTE_PATHS: Record<string, string> = Object.fromEntries(
+  Object.entries(LOCAL_PATHS).map(([route, local]) => [local, route]),
+)
+
+// "/download" → "/pobierz": the app route of a page, whatever language the path is in.
+export const routePath = (path: string) => ROUTE_PATHS[path] ?? path
+
 // "/cennik" in a language → the URL path of that page.
 export function localePath(language: string, path: string) {
-  if (language === DEFAULT_LANGUAGE || !isLanguage(language)) return path
-  return path === "/" ? `/${language}` : `/${language}${path}`
+  const route = routePath(path)
+  if (language === DEFAULT_LANGUAGE || !isLanguage(language)) return route
+  const local = LOCAL_PATHS[route] ?? route
+  return local === "/" ? `/${language}` : `/${language}${local}`
 }
 
-// A browser URL path → its language and the path without the prefix.
+// A browser URL path → its language and the page's route path, without the prefix.
 export function splitLocale(pathname: string): { language: Language; path: string } {
   const [, first, ...rest] = pathname.split("/")
-  if (isLanguage(first) && first !== DEFAULT_LANGUAGE) return { language: first, path: `/${rest.join("/")}` }
-  return { language: DEFAULT_LANGUAGE, path: pathname || "/" }
+  if (isLanguage(first) && first !== DEFAULT_LANGUAGE) return { language: first, path: routePath(`/${rest.join("/")}`) }
+  return { language: DEFAULT_LANGUAGE, path: routePath(pathname || "/") }
 }
 
 export const absoluteUrl = (language: string, path: string) => {
