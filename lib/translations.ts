@@ -26,6 +26,7 @@ export const translations: Record<string, any> = {
       caseStudies: "Case studies",
       experience: "Open source",
       download: "Download",
+      toolTurbo: "Experimental “turbo” frontend",
       toolDspace: "DSpace 10, ready to run, with AI",
       toolMcp: "AI in your DSpace repository",
       toolOaiPmh: "AI for any OAI-PMH repository",
@@ -160,6 +161,8 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
       olderProjects: "Older projects",
+      turboDescription:
+        "dspace-turbo-frontend — an experimental, fast, read-only frontend for DSpace 10, rendered on the server (Django + HTMX). It shows the public part of a repository — item pages, search, browse, file downloads — as one HTML page of a few KB: content appears in tens of milliseconds instead of about a second, and search engines see it at once. Logging in, depositing and administration stay in the standard Angular interface.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — a remote MCP server that runs next to a DSpace 7+ repository (Docker). Staff and depositors connect their AI assistant once with their usual DSpace login (OAuth 2.1) and then search, edit metadata and deposit files with their own DSpace permissions — nothing more. Every change is previewed first and logged; nothing can be deleted.",
       mcpWriteDescription:
@@ -231,6 +234,7 @@ export const translations: Record<string, any> = {
       caseStudies: "Realizacje",
       experience: "Open source",
       download: "Pobierz",
+      toolTurbo: "Eksperymentalny front-end „turbo”",
       toolDspace: "DSpace 10, gotowy do uruchomienia, z AI",
       toolMcp: "AI w Twoim repozytorium DSpace",
       toolOaiPmh: "AI w dowolnym repozytorium OAI-PMH",
@@ -366,6 +370,8 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
       olderProjects: "Starsze projekty",
+      turboDescription:
+        "dspace-turbo-frontend — eksperymentalny, szybki front-end DSpace 10 tylko do odczytu, renderowany na serwerze (Django + HTMX). Publiczną część repozytorium — strony pozycji, wyszukiwanie, przeglądanie, pobieranie plików — wysyła jako jedną stronę HTML o wielkości kilku KB: treść pojawia się w kilkadziesiąt milisekund zamiast po około sekundzie, a wyszukiwarki widzą ją od razu. Logowanie, deponowanie i administracja zostają w standardowym interfejsie Angular.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — zdalny serwer MCP uruchamiany obok repozytorium DSpace 7+ (Docker). Bibliotekarze i deponujący raz łączą asystenta AI zwykłym logowaniem do DSpace (OAuth 2.1), a potem wyszukują, poprawiają metadane i deponują pliki z własnymi uprawnieniami w DSpace — i niczym więcej. Każda zmiana jest najpierw pokazywana do akceptacji i zapisywana w dzienniku; usuwać nie można niczego.",
       mcpWriteDescription:
@@ -437,6 +443,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Projektbeispiele",
       experience: "Open Source",
       download: "Download",
+      toolDspace: "DSpace 10, startbereit, mit KI",
+      toolMcp: "KI in Ihrem DSpace-Repository",
+      toolOaiPmh: "KI für jedes OAI-PMH-Repository",
+      toolSkills: "KI liest jedes DSpace (Claude Code)",
+      toolZ3950: "KI in Bibliothekskatalogen (Z39.50)",
+      toolOjs: "KI in Ihrer OJS-Zeitschrift",
+      toolTurbo: "Experimentelles „Turbo“-Frontend",
       about: "Über mich",
       contact: "Kontakt",
     },
@@ -568,6 +581,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — ein MCP-Server, mit dem KI-Assistenten jedes DSpace-7+-Repository in natürlicher Sprache abfragen können: Items suchen, Sammlungen durchstöbern, Statistiken zählen und PDF-Texte lesen. Konstruktionsbedingt schreibgeschützt: keine Zugangsdaten, ausschließlich GET-Anfragen.",
       olderProjects: "Ältere Projekte",
+      downloadTeaser:
+        "Der einfachste Weg, ein komplettes, fertiges DSpace 10 zu betreiben: kompatibel mit Standard-DSpace, mit Design-Editor und praktischen Funktionen, und KI ist inklusive. Drei Schritte bis zum Start.",
+      downloadMore:
+        "Mehr und erste Schritte",
+      skillsDescription:
+        "dspace-skills — Skills für Claude Code, die einem KI-Assistenten beibringen, jedes DSpace-7+-Repository über seine öffentliche REST API zu lesen: Suche, Items, Dateien, Statistiken. Auf dem Server muss nichts installiert werden; nur lesend und anonym. Wird als Claude-Code-Plugin installiert.",
+      z3950Description:
+        "z3950-mcp — ein MCP-Server, mit dem ein KI-Assistent Bibliothekskataloge über Z39.50 durchsucht und strukturierte MARC 21-Datensätze zurückerhält: standardisierte bibliografische Daten statt ausgelesener Webseiten.",
+      ojsDescription:
+        "ojs-mcp — ein MCP-Server für die REST API von Open Journal Systems (OJS 3.5/3.6): Der Assistent sieht Einreichungen, Begutachtungen, Ausgaben und redaktionelle Statistiken einer Zeitschrift und trifft, wenn Schreibzugriff ausdrücklich aktiviert ist, redaktionelle Entscheidungen, veröffentlicht und bearbeitet Metadaten.",
+      turboDescription:
+        "dspace-turbo-frontend — ein experimentelles, schnelles, rein lesendes Frontend für DSpace 10, serverseitig gerendert (Django + HTMX). Es zeigt den öffentlichen Teil eines Repositoriums — Datensatzseiten, Suche, Browsen, Datei-Downloads — als eine HTML-Seite von wenigen KB: Inhalte erscheinen in Dutzenden Millisekunden statt nach etwa einer Sekunde, und Suchmaschinen sehen sie sofort. Anmeldung, Einreichung und Administration bleiben in der Standard-Angular-Oberfläche.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — ein entfernter MCP-Server, der neben einem DSpace-7+-Repositorium läuft (Docker). Mitarbeitende und Einreichende verbinden ihren KI-Assistenten einmal mit dem gewohnten DSpace-Login (OAuth 2.1) und suchen, bearbeiten Metadaten und reichen Dateien ein — mit genau ihren DSpace-Rechten. Jede Änderung wird erst als Vorschau gezeigt und protokolliert; löschen lässt sich nichts.",
       mcpWriteDescription:
@@ -629,6 +654,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Réalisations",
       experience: "Open source",
       download: "Télécharger",
+      toolDspace: "DSpace 10, prêt à l'emploi, avec l'IA",
+      toolMcp: "L'IA dans votre dépôt DSpace",
+      toolOaiPmh: "L'IA pour tout dépôt OAI-PMH",
+      toolSkills: "L'IA lit n'importe quel DSpace (Claude Code)",
+      toolZ3950: "L'IA dans les catalogues de bibliothèques (Z39.50)",
+      toolOjs: "L'IA dans votre revue OJS",
+      toolTurbo: "Frontend expérimental « turbo »",
       about: "À propos",
       contact: "Contact",
     },
@@ -760,6 +792,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — un serveur MCP qui permet aux assistants IA d'interroger n'importe quel dépôt DSpace 7+ en langage naturel : recherche d'items, parcours des collections, statistiques et lecture du texte des PDF. En lecture seule par conception : aucun identifiant stocké, uniquement des requêtes GET.",
       olderProjects: "Projets plus anciens",
+      downloadTeaser:
+        "Le moyen le plus simple de faire tourner un DSpace 10 complet et prêt à l'emploi : compatible avec DSpace standard, avec un éditeur d'apparence et des fonctions pratiques, et l'IA incluse. Trois étapes pour démarrer.",
+      downloadMore:
+        "En savoir plus et démarrer",
+      skillsDescription:
+        "dspace-skills — des skills pour Claude Code qui apprennent à un assistant IA à lire n'importe quel dépôt DSpace 7+ via sa REST API publique : recherche, items, fichiers, statistiques. Rien à installer sur le serveur ; en lecture seule et anonyme. S'installe comme plugin Claude Code.",
+      z3950Description:
+        "z3950-mcp — un serveur MCP qui permet à un assistant IA d'interroger les catalogues de bibliothèques via Z39.50 et d'obtenir des notices MARC 21 structurées : des données bibliographiques standard plutôt que des pages web extraites.",
+      ojsDescription:
+        "ojs-mcp — un serveur MCP pour la REST API d'Open Journal Systems (OJS 3.5/3.6) : l'assistant voit les soumissions, les évaluations, les numéros et les statistiques éditoriales d'une revue et, lorsque l'écriture est explicitement activée, prend des décisions éditoriales, publie et modifie les métadonnées.",
+      turboDescription:
+        "dspace-turbo-frontend — un frontend expérimental, rapide et en lecture seule pour DSpace 10, rendu côté serveur (Django + HTMX). Il affiche la partie publique d’un dépôt — pages de notices, recherche, navigation, téléchargement de fichiers — sous la forme d’une seule page HTML de quelques Ko : le contenu apparaît en quelques dizaines de millisecondes au lieu d’environ une seconde, et les moteurs de recherche le voient immédiatement. La connexion, le dépôt et l’administration restent dans l’interface Angular standard.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — un serveur MCP distant installé à côté d'un dépôt DSpace 7+ (Docker). Le personnel et les déposants connectent une fois leur assistant IA avec leur identifiant DSpace habituel (OAuth 2.1), puis recherchent, corrigent les métadonnées et déposent des fichiers avec leurs propres droits DSpace, sans plus. Chaque modification est d'abord présentée pour validation et journalisée ; rien ne peut être supprimé.",
       mcpWriteDescription:
@@ -821,6 +865,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Realizované projekty",
       experience: "Open source",
       download: "Ke stažení",
+      toolDspace: "DSpace 10 připravený ke spuštění, s AI",
+      toolMcp: "AI ve vašem repozitáři DSpace",
+      toolOaiPmh: "AI pro jakýkoli repozitář OAI-PMH",
+      toolSkills: "AI čte jakýkoli DSpace (Claude Code)",
+      toolZ3950: "AI v knihovních katalozích (Z39.50)",
+      toolOjs: "AI ve vašem časopise OJS",
+      toolTurbo: "Experimentální frontend „turbo“",
       about: "O mně",
       contact: "Kontakt",
     },
@@ -951,6 +1002,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — MCP server, který umožňuje AI asistentům dotazovat se na libovolný repozitář DSpace 7+ běžným jazykem: vyhledávání záznamů, procházení kolekcí, statistiky a čtení textu PDF. Pouze pro čtení už ze své podstaty: neuchovává žádné přihlašovací údaje a posílá výhradně požadavky GET.",
       olderProjects: "Starší projekty",
+      downloadTeaser:
+        "Nejjednodušší způsob, jak spustit kompletní, hotový DSpace 10: kompatibilní se standardním DSpace, s návrhářem vzhledu a praktickými funkcemi, a AI je součástí balení. Tři kroky ke spuštění.",
+      downloadMore:
+        "Více a jak začít",
+      skillsDescription:
+        "dspace-skills — dovednosti (skills) pro Claude Code, které naučí asistenta AI číst jakýkoli repozitář DSpace 7+ přes jeho veřejné REST API: vyhledávání, záznamy, soubory, statistiky. Na server není třeba nic instalovat; pouze pro čtení a anonymně. Instaluje se jako plugin Claude Code.",
+      z3950Description:
+        "z3950-mcp — MCP server, díky kterému asistent AI prohledává knihovní katalogy přes Z39.50 a dostává zpět strukturované záznamy MARC 21: standardní bibliografická data místo vytěžených webových stránek.",
+      ojsDescription:
+        "ojs-mcp — MCP server pro REST API Open Journal Systems (OJS 3.5/3.6): asistent vidí příspěvky, recenze, čísla a redakční statistiky časopisu a po výslovném zapnutí zápisu přijímá redakční rozhodnutí, publikuje a upravuje metadata.",
+      turboDescription:
+        "dspace-turbo-frontend — experimentální, rychlý frontend pro DSpace 10 pouze pro čtení, vykreslovaný na serveru (Django + HTMX). Veřejnou část repozitáře — stránky záznamů, vyhledávání, procházení, stahování souborů — posílá jako jednu stránku HTML o velikosti několika KB: obsah se objeví za desítky milisekund místo zhruba za sekundu a vyhledávače ho vidí hned. Přihlášení, vkládání a správa zůstávají ve standardním rozhraní Angular.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — vzdálený MCP server běžící vedle repozitáře DSpace 7+ (Docker). Knihovníci a vkladatelé jednou připojí svého AI asistenta běžným přihlášením do DSpace (OAuth 2.1) a pak vyhledávají, upravují metadata a vkládají soubory se svými vlastními oprávněními v DSpace — nic víc. Každá změna se nejprve zobrazí ke schválení a zapíše do protokolu; mazat nelze nic.",
       mcpWriteDescription:
@@ -1011,6 +1074,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Realizované projekty",
       experience: "Open source",
       download: "Na stiahnutie",
+      toolDspace: "DSpace 10 pripravený na spustenie, s AI",
+      toolMcp: "AI vo vašom repozitári DSpace",
+      toolOaiPmh: "AI pre akýkoľvek repozitár OAI-PMH",
+      toolSkills: "AI číta akýkoľvek DSpace (Claude Code)",
+      toolZ3950: "AI v knižničných katalógoch (Z39.50)",
+      toolOjs: "AI vo vašom časopise OJS",
+      toolTurbo: "Experimentálny frontend „turbo“",
       about: "O mne",
       contact: "Kontakt",
     },
@@ -1141,6 +1211,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — MCP server, ktorý umožňuje AI asistentom dopytovať sa na ľubovoľný repozitár DSpace 7+ bežným jazykom: vyhľadávanie záznamov, prehliadanie kolekcií, štatistiky a čítanie textu PDF. Iba na čítanie už zo svojej podstaty: neuchováva žiadne prihlasovacie údaje a posiela výhradne požiadavky GET.",
       olderProjects: "Staršie projekty",
+      downloadTeaser:
+        "Najjednoduchší spôsob, ako spustiť kompletný, hotový DSpace 10: kompatibilný so štandardným DSpace, s návrhárom vzhľadu a praktickými funkciami, a AI je súčasťou balenia. Tri kroky na spustenie.",
+      downloadMore:
+        "Viac a ako začať",
+      skillsDescription:
+        "dspace-skills — zručnosti (skills) pre Claude Code, ktoré naučia asistenta AI čítať akýkoľvek repozitár DSpace 7+ cez jeho verejné REST API: vyhľadávanie, záznamy, súbory, štatistiky. Na server netreba nič inštalovať; iba na čítanie a anonymne. Inštaluje sa ako plugin Claude Code.",
+      z3950Description:
+        "z3950-mcp — MCP server, vďaka ktorému asistent AI prehľadáva knižničné katalógy cez Z39.50 a dostáva späť štruktúrované záznamy MARC 21: štandardné bibliografické dáta namiesto vyťažených webových stránok.",
+      ojsDescription:
+        "ojs-mcp — MCP server pre REST API Open Journal Systems (OJS 3.5/3.6): asistent vidí príspevky, recenzie, čísla a redakčné štatistiky časopisu a po výslovnom zapnutí zápisu prijíma redakčné rozhodnutia, publikuje a upravuje metadáta.",
+      turboDescription:
+        "dspace-turbo-frontend — experimentálny, rýchly frontend pre DSpace 10 iba na čítanie, vykresľovaný na serveri (Django + HTMX). Verejnú časť repozitára — stránky záznamov, vyhľadávanie, prehliadanie, sťahovanie súborov — posiela ako jednu stránku HTML s veľkosťou niekoľkých KB: obsah sa zobrazí za desiatky milisekúnd namiesto približne sekundy a vyhľadávače ho vidia hneď. Prihlásenie, vkladanie a správa zostávajú v štandardnom rozhraní Angular.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — vzdialený MCP server bežiaci vedľa repozitára DSpace 7+ (Docker). Knihovníci a vkladatelia raz pripoja svojho AI asistenta bežným prihlásením do DSpace (OAuth 2.1) a potom vyhľadávajú, upravujú metadáta a vkladajú súbory so svojimi vlastnými oprávneniami v DSpace — nič viac. Každá zmena sa najprv zobrazí na schválenie a zapíše do protokolu; mazať nemožno nič.",
       mcpWriteDescription:
@@ -1201,6 +1283,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Реалізації",
       experience: "Відкритий код",
       download: "Завантажити",
+      toolDspace: "DSpace 10, готовий до запуску, з ШІ",
+      toolMcp: "ШІ у вашому репозиторії DSpace",
+      toolOaiPmh: "ШІ для будь-якого репозиторію OAI-PMH",
+      toolSkills: "ШІ читає будь-який DSpace (Claude Code)",
+      toolZ3950: "ШІ в бібліотечних каталогах (Z39.50)",
+      toolOjs: "ШІ у вашому журналі OJS",
+      toolTurbo: "Експериментальний фронтенд «turbo»",
       about: "Про мене",
       contact: "Контакти",
     },
@@ -1332,6 +1421,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — MCP-сервер, який дозволяє ШІ-асистентам звертатися до будь-якого репозитарію DSpace 7+ звичайною мовою: пошук записів, перегляд колекцій, статистика та читання тексту PDF. Лише для читання за самою будовою: не зберігає жодних облікових даних і надсилає виключно GET-запити.",
       olderProjects: "Старіші проєкти",
+      downloadTeaser:
+        "Найпростіший спосіб запустити повний, готовий DSpace 10: сумісний зі стандартним DSpace, з конструктором вигляду та зручними функціями, а ШІ входить до комплекту. Три кроки до запуску.",
+      downloadMore:
+        "Докладніше та як почати",
+      skillsDescription:
+        "dspace-skills — навички для Claude Code, які вчать асистента ШІ читати будь-який репозиторій DSpace 7+ через його публічний REST API: пошук, записи, файли, статистика. На сервері нічого не треба встановлювати; лише читання, анонімно. Встановлюється як плагін Claude Code.",
+      z3950Description:
+        "z3950-mcp — сервер MCP, який дає асистентові ШІ змогу шукати в бібліотечних каталогах через Z39.50 й отримувати структуровані записи MARC 21: стандартні бібліографічні дані замість зчитаних вебсторінок.",
+      ojsDescription:
+        "ojs-mcp — сервер MCP для REST API Open Journal Systems (OJS 3.5/3.6): асистент бачить подання, рецензії, випуски та редакційну статистику журналу, а коли запис явно ввімкнено — ухвалює редакційні рішення, публікує й редагує метадані.",
+      turboDescription:
+        "dspace-turbo-frontend — експериментальний швидкий фронтенд для DSpace 10 лише для читання, що рендериться на сервері (Django + HTMX). Публічну частину репозитарію — сторінки записів, пошук, перегляд, завантаження файлів — він надсилає однією HTML-сторінкою розміром кілька КБ: вміст з’являється за десятки мілісекунд замість приблизно секунди, а пошукові системи бачать його одразу. Вхід, депонування й адміністрування залишаються у стандартному інтерфейсі Angular.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — віддалений MCP-сервер, що працює поруч із репозитарієм DSpace 7+ (Docker). Бібліотекарі та автори один раз підключають свого ШІ-асистента звичайним входом до DSpace (OAuth 2.1), а потім шукають, виправляють метадані й депонують файли з власними правами в DSpace — і нічим більше. Кожна зміна спершу показується для підтвердження й записується в журнал; видаляти нічого не можна.",
       mcpWriteDescription:
@@ -1393,6 +1494,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Īstenotie projekti",
       experience: "Atvērtais kods",
       download: "Lejupielāde",
+      toolDspace: "DSpace 10, gatavs palaišanai, ar MI",
+      toolMcp: "MI jūsu DSpace krātuvē",
+      toolOaiPmh: "MI jebkurai OAI-PMH krātuvei",
+      toolSkills: "MI lasa jebkuru DSpace (Claude Code)",
+      toolZ3950: "MI bibliotēku katalogos (Z39.50)",
+      toolOjs: "MI jūsu OJS žurnālā",
+      toolTurbo: "Eksperimentāls „turbo” priekšgals",
       about: "Par mani",
       contact: "Kontakti",
     },
@@ -1523,6 +1631,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — MCP serveris, kas ļauj MI asistentiem vaicāt jebkuram DSpace 7+ repozitorijam ikdienas valodā: meklēt vienumus, pārlūkot kolekcijas, iegūt statistiku un lasīt PDF tekstu. Pēc uzbūves tikai lasāms: neglabā nekādus piekļuves datus un sūta tikai GET pieprasījumus.",
       olderProjects: "Vecāki projekti",
+      downloadTeaser:
+        "Vienkāršākais veids, kā palaist pilnīgu, gatavu DSpace 10: saderīgs ar standarta DSpace, ar izskata veidotāju un ērtām funkcijām, un MI ir iekļauts komplektā. Trīs soļi līdz palaišanai.",
+      downloadMore:
+        "Vairāk un kā sākt",
+      skillsDescription:
+        "dspace-skills — prasmes Claude Code, kas māca MI asistentam lasīt jebkuru DSpace 7+ krātuvi caur tās publisko REST API: meklēšana, vienumi, faili, statistika. Serverī nekas nav jāinstalē; tikai lasīšana, anonīmi. Instalē kā Claude Code spraudni.",
+      z3950Description:
+        "z3950-mcp — MCP serveris, kas ļauj MI asistentam meklēt bibliotēku katalogos, izmantojot Z39.50, un saņemt strukturētus MARC 21 ierakstus: standarta bibliogrāfiskos datus, nevis no tīmekļa lapām nolasītu saturu.",
+      ojsDescription:
+        "ojs-mcp — MCP serveris Open Journal Systems REST API (OJS 3.5/3.6): asistents redz žurnāla iesniegtos manuskriptus, recenzijas, numurus un redakcijas statistiku, bet, ja rakstīšana ir skaidri ieslēgta, pieņem redakcijas lēmumus, publicē un rediģē metadatus.",
+      turboDescription:
+        "dspace-turbo-frontend — eksperimentāls, ātrs tikai lasāms priekšgals DSpace 10, kas tiek renderēts serverī (Django + HTMX). Repozitorija publisko daļu — ierakstu lapas, meklēšanu, pārlūkošanu, failu lejupielādi — tas nosūta kā vienu dažus KB lielu HTML lapu: saturs parādās desmitos milisekunžu, nevis aptuveni pēc sekundes, un meklētājprogrammas to redz uzreiz. Pieteikšanās, iesniegšana un administrēšana paliek standarta Angular saskarnē.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — attāls MCP serveris, kas darbojas blakus DSpace 7+ repozitorijam (Docker). Darbinieki un deponētāji vienreiz pievieno savu MI asistentu ar parasto DSpace pieteikšanos (OAuth 2.1) un pēc tam meklē, labo metadatus un deponē failus ar savām DSpace tiesībām — ne vairāk. Katra izmaiņa vispirms tiek parādīta apstiprināšanai un reģistrēta žurnālā; neko nevar dzēst.",
       mcpWriteDescription:
@@ -1584,6 +1704,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Proyectos",
       experience: "Código abierto",
       download: "Descargar",
+      toolDspace: "DSpace 10 listo para funcionar, con IA",
+      toolMcp: "IA en su repositorio DSpace",
+      toolOaiPmh: "IA para cualquier repositorio OAI-PMH",
+      toolSkills: "La IA lee cualquier DSpace (Claude Code)",
+      toolZ3950: "IA en catálogos de bibliotecas (Z39.50)",
+      toolOjs: "IA en su revista OJS",
+      toolTurbo: "Frontend experimental «turbo»",
       about: "Sobre mí",
       contact: "Contacto",
     },
@@ -1715,6 +1842,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — un servidor MCP que permite a los asistentes de IA consultar cualquier repositorio DSpace 7+ en lenguaje natural: buscar ítems, explorar colecciones, obtener estadísticas y leer el texto de los PDF. Solo lectura por diseño: no guarda credenciales y únicamente emite peticiones GET.",
       olderProjects: "Proyectos anteriores",
+      downloadTeaser:
+        "La forma más sencilla de poner en marcha un DSpace 10 completo y listo para usar: compatible con el DSpace estándar, con diseñador de apariencia y funciones prácticas, y con la IA incluida. Tres pasos para empezar.",
+      downloadMore:
+        "Más información y cómo empezar",
+      skillsDescription:
+        "dspace-skills — skills para Claude Code que enseñan a un asistente de IA a leer cualquier repositorio DSpace 7+ a través de su REST API pública: búsqueda, ítems, archivos, estadísticas. No hay que instalar nada en el servidor; solo lectura y anónimo. Se instala como plugin de Claude Code.",
+      z3950Description:
+        "z3950-mcp — un servidor MCP que permite a un asistente de IA buscar en catálogos de bibliotecas mediante Z39.50 y obtener registros MARC 21 estructurados: datos bibliográficos estándar en lugar de páginas web extraídas.",
+      ojsDescription:
+        "ojs-mcp — un servidor MCP para la REST API de Open Journal Systems (OJS 3.5/3.6): el asistente ve los envíos, las revisiones, los números y las estadísticas editoriales de una revista y, con la escritura activada expresamente, toma decisiones editoriales, publica y edita metadatos.",
+      turboDescription:
+        "dspace-turbo-frontend — un frontend experimental, rápido y de solo lectura para DSpace 10, generado en el servidor (Django + HTMX). Muestra la parte pública de un repositorio — páginas de registros, búsqueda, navegación, descarga de archivos — como una única página HTML de unos pocos KB: el contenido aparece en decenas de milisegundos en lugar de en torno a un segundo, y los buscadores lo ven de inmediato. El inicio de sesión, el depósito y la administración siguen en la interfaz Angular estándar.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — un servidor MCP remoto que se ejecuta junto a un repositorio DSpace 7+ (Docker). El personal y los depositantes conectan una vez su asistente de IA con su acceso habitual a DSpace (OAuth 2.1) y después buscan, corrigen metadatos y depositan archivos con sus propios permisos de DSpace, nada más. Cada cambio se muestra antes para su aprobación y queda registrado; no se puede borrar nada.",
       mcpWriteDescription:
@@ -1776,6 +1915,13 @@ export const translations: Record<string, any> = {
       caseStudies: "Projetos",
       experience: "Código aberto",
       download: "Transferir",
+      toolDspace: "DSpace 10 pronto a funcionar, com IA",
+      toolMcp: "IA no seu repositório DSpace",
+      toolOaiPmh: "IA para qualquer repositório OAI-PMH",
+      toolSkills: "A IA lê qualquer DSpace (Claude Code)",
+      toolZ3950: "IA em catálogos de bibliotecas (Z39.50)",
+      toolOjs: "IA na sua revista OJS",
+      toolTurbo: "Frontend experimental «turbo»",
       about: "Sobre mim",
       contact: "Contacto",
     },
@@ -1906,6 +2052,18 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — um servidor MCP que permite a assistentes de IA consultar qualquer repositório DSpace 7+ em linguagem natural: pesquisar itens, navegar por coleções, obter estatísticas e ler o texto dos PDF. Somente leitura por concepção: não guarda credenciais e emite apenas pedidos GET.",
       olderProjects: "Projetos anteriores",
+      downloadTeaser:
+        "A forma mais simples de pôr a funcionar um DSpace 10 completo e pronto a usar: compatível com o DSpace padrão, com editor de aparência e funcionalidades práticas, e com a IA incluída. Três passos para começar.",
+      downloadMore:
+        "Saiba mais e como começar",
+      skillsDescription:
+        "dspace-skills — skills para o Claude Code que ensinam um assistente de IA a ler qualquer repositório DSpace 7+ através da sua REST API pública: pesquisa, itens, ficheiros, estatísticas. Nada a instalar no servidor; apenas leitura e anónimo. Instala-se como plugin do Claude Code.",
+      z3950Description:
+        "z3950-mcp — um servidor MCP que permite a um assistente de IA pesquisar catálogos de bibliotecas via Z39.50 e obter registos MARC 21 estruturados: dados bibliográficos normalizados em vez de páginas web extraídas.",
+      ojsDescription:
+        "ojs-mcp — um servidor MCP para a REST API do Open Journal Systems (OJS 3.5/3.6): o assistente vê as submissões, as revisões, os números e as estatísticas editoriais de uma revista e, com a escrita ativada explicitamente, toma decisões editoriais, publica e edita metadados.",
+      turboDescription:
+        "dspace-turbo-frontend — um frontend experimental, rápido e só de leitura para o DSpace 10, gerado no servidor (Django + HTMX). Mostra a parte pública de um repositório — páginas de registos, pesquisa, navegação, transferência de ficheiros — como uma única página HTML de poucos KB: o conteúdo aparece em dezenas de milissegundos em vez de cerca de um segundo, e os motores de pesquisa veem-no de imediato. O início de sessão, o depósito e a administração ficam na interface Angular padrão.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — um servidor MCP remoto que corre ao lado de um repositório DSpace 7+ (Docker). Os funcionários e depositantes ligam uma vez o seu assistente de IA com o acesso habitual ao DSpace (OAuth 2.1) e depois pesquisam, corrigem metadados e depositam ficheiros com as suas próprias permissões no DSpace, nada mais. Cada alteração é mostrada antes para aprovação e fica registada; nada pode ser apagado.",
       mcpWriteDescription:

@@ -54,6 +54,7 @@ const GROUPS: NavGroup[] = [
     key: "download",
     items: [
       { key: "toolDspace", path: "/pobierz" },
+      { key: "toolTurbo", path: "/pobierz", hash: "dspace-turbo-frontend" },
       { key: "toolMcp", path: "/pobierz", hash: "dspace-mcp" },
       { key: "toolOaiPmh", path: "/pobierz", hash: "oai-pmh-mcp" },
       { key: "toolSkills", path: "/pobierz", hash: "dspace-skills" },

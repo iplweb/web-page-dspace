@@ -258,6 +258,46 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "dspace-iplweb: the simplest way to run a ready-made DSpace 10, compatible with standard DSpace, with an appearance designer and AI included. Three steps to start. Plus MCP servers for repositories.",
     },
+    de: {
+      title: "Download: ein komplettes DSpace 10 und Open-Source-Werkzeuge",
+      description:
+        "dspace-iplweb: der einfachste Weg zu einem fertigen DSpace 10, kompatibel mit Standard-DSpace, mit Design-Editor und KI. Dazu MCP-Server für Repositorys.",
+    },
+    fr: {
+      title: "Télécharger : un DSpace 10 complet et des outils open source",
+      description:
+        "dspace-iplweb : le plus simple pour lancer un DSpace 10 prêt à l'emploi, compatible avec DSpace standard, éditeur d'apparence et IA inclus. Et des serveurs MCP.",
+    },
+    cs: {
+      title: "Ke stažení: kompletní DSpace 10 a open-source nástroje",
+      description:
+        "dspace-iplweb: nejsnazší cesta k hotovému DSpace 10, kompatibilnímu se standardním DSpace, s návrhářem vzhledu a AI. Start ve 3 krocích. Plus servery MCP.",
+    },
+    sk: {
+      title: "Na stiahnutie: kompletný DSpace 10 a open-source nástroje",
+      description:
+        "dspace-iplweb: najľahšia cesta k hotovému DSpace 10, kompatibilnému so štandardným DSpace, s návrhárom vzhľadu a AI. Štart v 3 krokoch. Plus servery MCP.",
+    },
+    uk: {
+      title: "Завантажити: повний DSpace 10 та інструменти з відкритим кодом",
+      description:
+        "dspace-iplweb: найпростіший спосіб запустити готовий DSpace 10, сумісний зі стандартним, з конструктором вигляду й ШІ. Запуск у три кроки. Плюс сервери MCP.",
+    },
+    lv: {
+      title: "Lejupielāde: pilnīgs DSpace 10 un atvērtā koda rīki",
+      description:
+        "dspace-iplweb: vienkāršākais veids, kā palaist gatavu DSpace 10, saderīgu ar standarta DSpace, ar izskata veidotāju un MI komplektā. Trīs soļi. Un MCP serveri.",
+    },
+    es: {
+      title: "Descargar: DSpace 10 completo y herramientas de código abierto",
+      description:
+        "dspace-iplweb: la forma más sencilla de poner en marcha DSpace 10, compatible con el DSpace estándar, con diseñador de apariencia e IA. Tres pasos para empezar.",
+    },
+    pt: {
+      title: "Transferir: DSpace 10 completo e ferramentas de código aberto",
+      description:
+        "dspace-iplweb: a forma mais simples de pôr a funcionar o DSpace 10, compatível com o DSpace padrão, com editor de aparência e IA. Três passos para começar.",
+    },
   },
   przetargi: {
     pl: {

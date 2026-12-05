@@ -18,6 +18,13 @@ export function OpenSourceProjects() {
 
   const projects: Project[] = [
     {
+      id: "dspace-turbo-frontend",
+      title: title("toolTurbo"),
+      name: "dspace-turbo-frontend",
+      description: text("turboDescription"),
+      links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-turbo-frontend" }],
+    },
+    {
       id: "dspace-mcp",
       title: title("toolMcp"),
       name: "iplweb/dspace-mcp",
