@@ -70,6 +70,16 @@ export default function PobierzPage() {
               {t.featuredLabel} · <span className="font-mono">dspace-iplweb</span>
             </p>
             <h2 className="mt-3 text-3xl font-semibold text-ink text-balance sm:text-4xl">{t.title}</h2>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-sm font-semibold text-cobalt">{t.plusLabel}</span>
+              <ul className="contents">
+                {t.plus.map((feature) => (
+                  <li key={feature} className="rounded-full border border-rule bg-card px-3 py-1 text-sm text-ink-2">
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start">
               <div>
                 <p className="max-w-[65ch] text-lg leading-relaxed text-ink-2">{t.intro}</p>
