@@ -15,6 +15,8 @@ export type Content = {
   featuredLabel: string
   title: string
   intro: string
+  plusLabel: string
+  plus: string[]
   aims: Feature[]
   featuresTitle: string
   features: Feature[]
@@ -55,6 +57,20 @@ const pl: Content = {
   title: "Kompletny DSpace 10, gotowy do uruchomienia",
   intro:
     "dspace-iplweb to najprostszy sposób, żeby uruchomić gotowy, kompletny DSpace 10. Interfejs, API, wyszukiwarka, statystyki, HTTPS, kopie zapasowe i zadania okresowe startują razem, z gotowych obrazów Dockera. Niczego nie trzeba kompilować, a AI jest w zestawie.",
+  plusLabel: "DSpace 10 +",
+  plus: [
+    "projektant wyglądu",
+    "tryb jasny i ciemny",
+    "szybkie globalne wyszukiwanie",
+    "cytowanie rekordów",
+    "udostępnianie",
+    "obserwowanie kolekcji (e-mail, RSS)",
+    "aktualności",
+    "sztuczna inteligencja (MCP)",
+    "konfigurator w przeglądarce",
+    "HTTPS, kopie zapasowe, zadania okresowe",
+    "przejęcie istniejącego DSpace",
+  ],
   aims: [
     {
       title: "Zgodny ze standardowym DSpace",
@@ -147,6 +163,20 @@ const en: Content = {
   title: "A complete DSpace 10, ready to run",
   intro:
     "dspace-iplweb is the simplest way to run a complete, ready-made DSpace 10. The user interface, REST API, search, statistics, HTTPS, backups and scheduled tasks come up together, from ready-made Docker images. Nothing to compile, and it comes with AI included.",
+  plusLabel: "DSpace 10 +",
+  plus: [
+    "appearance designer",
+    "light and dark mode",
+    "quick global search",
+    "record citations",
+    "sharing",
+    "follow collections (e-mail, RSS)",
+    "news",
+    "artificial intelligence (MCP)",
+    "configurator in the browser",
+    "HTTPS, backups, scheduled tasks",
+    "takeover of an existing DSpace",
+  ],
   aims: [
     {
       title: "Compatible with standard DSpace",
