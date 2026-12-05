@@ -1,8 +1,11 @@
 // Questionnaire structure, shared by all languages. Labels live in content.ts.
 
+// `when`: the field is asked only if another field's answer is one of `is`.
+export type When = { field: string; is: string[] }
+
 export type Field =
-  | { id: string; kind: "text" | "email" | "tel" | "textarea"; required?: boolean }
-  | { id: string; kind: "radio" | "checkbox"; options: string[]; required?: never }
+  | { id: string; kind: "text" | "email" | "tel" | "textarea"; required?: boolean; when?: When }
+  | { id: string; kind: "radio" | "checkbox"; options: string[]; required?: never; when?: When }
 
 export type Section = { id: string; fields: Field[] }
 
@@ -23,10 +26,10 @@ export const SECTIONS: Section[] = [
     id: "current",
     fields: [
       { id: "hasRepo", kind: "radio", options: ["none", "dspace", "otherSystem"] },
-      { id: "currentSystem", kind: "text" },
-      { id: "currentUrl", kind: "text" },
-      { id: "items", kind: "radio", options: ["lt1k", "k1to10", "k10to50", "gt50k", "unknown"] },
-      { id: "files", kind: "radio", options: ["lt50", "g50to500", "gt500", "unknown"] },
+      { id: "currentSystem", kind: "text", when: { field: "hasRepo", is: ["dspace", "otherSystem"] } },
+      { id: "currentUrl", kind: "text", when: { field: "hasRepo", is: ["dspace", "otherSystem"] } },
+      { id: "items", kind: "radio", options: ["lt1k", "k1to10", "k10to50", "gt50k", "unknown"], when: { field: "hasRepo", is: ["dspace", "otherSystem"] } },
+      { id: "files", kind: "radio", options: ["lt50", "g50to500", "gt500", "unknown"], when: { field: "hasRepo", is: ["dspace", "otherSystem"] } },
     ],
   },
   {
@@ -78,3 +81,6 @@ export const SECTIONS: Section[] = [
 ]
 
 export type Answers = Record<string, string | string[]>
+
+export const isAsked = (field: Field, answers: Answers) =>
+  !field.when || field.when.is.includes(String(answers[field.when.field] ?? ""))
