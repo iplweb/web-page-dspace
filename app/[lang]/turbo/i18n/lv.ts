@@ -136,57 +136,5 @@ make serwer          # gunicorn, 4 procesi`,
       "Kādreiz DSpace Turbo Frontend varētu pārrakstīt kaut kā vēl ātrākā. Runa nav par konkrētu tehnoloģiju.",
       "Tas ir priekšlikums koriģēt vienu pieņēmumu: krātuves publiskās lapas labāk sagatavot serverī, nevis salikt pārlūkā. Viss pārējais paliek tā, kā to izstrādājuši DSpace autori, ar pilnu cieņu pret viņu darbu: tā pati datubāze, tas pats Solr, tas pats DSpace pamatā.",
     ],
-    rewriteTitle: "Kādā valodā to varētu pārrakstīt",
-    rewrite: [
-      {
-        title: "Go",
-        text: "Programmā iekompilētas veidnes (html/template vai templ), pgx draiveris, viens izpildāmais fails. Daudz pavedienu bez Python interpretatora ierobežojumiem, tāpēc tas pats serveris vienlaikus apkalpo vairākkārt vairāk lasītāju. Vienkāršākais solis, ja mērķis ir caurlaidspēja.",
-      },
-      {
-        title: "Rust",
-        text: "axum, kompilēšanas laikā pārbaudītas veidnes (askama) un sqlx. Viszemākais latentums un atmiņas patēriņš, par to maksājot ar lēnāku izstrādi un mazāku cilvēku skaitu, kas var uzturēt kodu.",
-      },
-      {
-        title: "Python ar Jinja2",
-        text: "Bez valodas maiņas: Jinja2 veidnes Django veidņu vietā. Renderēšana ir manāmi ātrāka, un pārējais kods paliek. Lētākais no šiem soļiem.",
-      },
-    ],
-    rewriteNote:
-      "Godīgi sakot: bez kešatmiņas ieraksta lapa šodien tiek izveidota aptuveni 11 ms. Aptuveni 4 ms no tā aizņem 8 datubāzes vaicājumi, aptuveni 10 ms pie 8 vienlaicīgiem pieprasījumiem — Signposting galveņu iegūšana no REST API, bet pārējo — veidne. Jauna valoda saīsinātu galvenokārt šo pēdējo daļu. Lasītājs pamanītu maz, jo lielāko daļu laika, ko viņš redz, aizņem tīkls un pārlūks. Ieguvums būtu caurlaidspēja: mazāk aparatūras tai pašai datplūsmai.",
-    fasterTitle: "Kas vēl paātrinātu vietni",
-    fasterLead: "Neskaitot kešatmiņu, kas Turbo jau ir, es redzu šādus virzienus:",
-    faster: [
-      {
-        title: "Serveris",
-        items: [
-          "Signposting galvenes, veidotas no datubāzes, nevis no REST API: šodien tā ir lielākā atsevišķā ieraksta lapas izmaksa.",
-          "Vaicājumi PostgreSQL un Solr, sūtīti paralēli, kur lapai vajag abus.",
-          "HTML straumēšana: lapas sākums ar saitēm uz stiliem un fontiem nonāk pārlūkā uzreiz, pirms vaicājumi ir pabeigti.",
-        ],
-      },
-      {
-        title: "Tīkls",
-        items: [
-          "HTTP/3, kas labāk tiek galā ar vājiem mobilajiem tīkliem.",
-          "103 Early Hints: pārlūks sāk ielādēt stilus un fontus, pirms serveris ir atbildējis.",
-          "Brotli vai zstd saspiešana gzip vietā: mazāk baitu katrā lapā.",
-        ],
-      },
-      {
-        title: "Pārlūks",
-        items: [
-          "Speculation Rules: pārlūks sagatavo nākamo lapu, tiklīdz lasītājs novieto kursoru virs saites. Lapa pēc klikšķa parādās praktiski uzreiz. Lielākais ieguvums, ko lasītājs patiešām sajutīs.",
-          "Svarīgākie stili iegulti lapā, fonti apgriezti līdz izmantotajām rakstzīmēm.",
-          "Attēli AVIF formātā, mazāki par pašreizējo WebP.",
-        ],
-      },
-    ],
-    startTitle: "Ar ko es sāktu",
-    start: [
-      "Speculation Rules: dažas rindas un vispamanāmākā atšķirība.",
-      "Signposting no datubāzes: lielākā izmaksa servera pusē.",
-      "Early Hints un Brotli: tīmekļa servera konfigurācijas izmaiņa, kods netiek aizskarts.",
-      "Pārrakstīšana Go vai Rust tikai tad, kad caurlaidspēja kļūs par reālu problēmu.",
-    ],
   },
 }

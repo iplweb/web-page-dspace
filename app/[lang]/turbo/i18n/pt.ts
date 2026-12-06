@@ -136,57 +136,5 @@ make serwer          # gunicorn, 4 processos`,
       "Um dia, o DSpace Turbo Frontend poderá ser reescrito em algo ainda mais rápido. Não se trata de uma tecnologia em particular.",
       "É uma proposta de correção de um único pressuposto: as páginas públicas de um repositório são mais bem preparadas no servidor do que montadas no navegador. Tudo o resto fica tal como os autores do DSpace o conceberam, com todo o respeito pelo seu trabalho: a mesma base de dados, o mesmo Solr, o mesmo DSpace por baixo.",
     ],
-    rewriteTitle: "Em que poderia ser reescrito",
-    rewrite: [
-      {
-        title: "Go",
-        text: "Templates compilados juntamente com o programa (html/template ou templ), o driver pgx, um único executável. Muitas threads sem as limitações do interpretador de Python, pelo que o mesmo servidor atende várias vezes mais leitores em simultâneo. O passo mais simples se o objetivo for o débito.",
-      },
-      {
-        title: "Rust",
-        text: "axum, templates verificados logo na compilação (askama) e sqlx. A latência e o consumo de memória mais baixos, à custa de um desenvolvimento mais lento e de menos pessoas capazes de manter o código.",
-      },
-      {
-        title: "Python, com Jinja2",
-        text: "Sem mudar de linguagem: templates Jinja2 em vez dos do Django. A geração das páginas é claramente mais rápida e o resto do código mantém-se. O mais barato destes passos.",
-      },
-    ],
-    rewriteNote:
-      "Para ser honesto: sem a cache, hoje uma página de item é gerada em cerca de 11 ms. Desse tempo, cerca de 4 ms são 8 consultas à base de dados, cerca de 10 ms com 8 pedidos em simultâneo são a obtenção dos cabeçalhos Signposting da REST API, e o template ocupa o resto. Uma nova linguagem encurtaria sobretudo esta última parte. O leitor notaria pouco, porque a maior parte do tempo que ele vê é passada na rede e no navegador. O ganho estaria no débito: menos hardware para o mesmo tráfego.",
-    fasterTitle: "O que mais tornaria o site mais rápido",
-    fasterLead: "Deixando de lado a cache, que o Turbo já tem, vejo estas direções:",
-    faster: [
-      {
-        title: "Servidor",
-        items: [
-          "Cabeçalhos Signposting construídos a partir da base de dados em vez da REST API: hoje é o maior custo individual de uma página de item.",
-          "Consultas ao PostgreSQL e ao Solr enviadas em paralelo quando uma página precisa de ambos.",
-          "HTML em streaming: o início da página, com as ligações para estilos e tipos de letra, segue de imediato para o navegador, antes de as consultas terminarem.",
-        ],
-      },
-      {
-        title: "Rede",
-        items: [
-          "HTTP/3, que lida melhor com redes móveis fracas.",
-          "103 Early Hints: o navegador começa a obter estilos e tipos de letra antes de o servidor responder.",
-          "Compressão Brotli ou zstd em vez de gzip: menos bytes em cada página.",
-        ],
-      },
-      {
-        title: "Navegador",
-        items: [
-          "Speculation Rules: o navegador prepara a página seguinte assim que o leitor passa o cursor sobre uma ligação. Depois do clique, a página aparece praticamente de imediato. É o maior ganho que o leitor vai realmente sentir.",
-          "Os estilos mais importantes incorporados na página e os tipos de letra reduzidos aos caracteres utilizados.",
-          "Imagens em AVIF, mais pequenas do que as WebP atuais.",
-        ],
-      },
-    ],
-    startTitle: "Por onde começaria",
-    start: [
-      "Speculation Rules: umas poucas linhas e a diferença mais percetível.",
-      "Signposting a partir da base de dados: o maior custo do lado do servidor.",
-      "Early Hints e Brotli: uma alteração na configuração do servidor web, sem mexer no código.",
-      "Uma reescrita em Go ou Rust apenas quando o débito se tornar um problema real.",
-    ],
   },
 }

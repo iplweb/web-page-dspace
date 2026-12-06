@@ -136,57 +136,5 @@ make serwer          # gunicorn, 4 Prozesse`,
       "DSpace Turbo Frontend ließe sich eines Tages in etwas noch Schnellerem neu schreiben. Es geht nicht um eine bestimmte Technologie.",
       "Es ist der Vorschlag, eine einzige Annahme zu korrigieren: Die öffentlichen Seiten eines Repositoriums werden besser auf dem Server vorbereitet als im Browser zusammengesetzt. Alles andere bleibt so, wie die DSpace-Autoren es entworfen haben, mit vollem Respekt für ihre Arbeit: dieselbe Datenbank, dasselbe Solr, dasselbe DSpace darunter.",
     ],
-    rewriteTitle: "Worin man es neu schreiben könnte",
-    rewrite: [
-      {
-        title: "Go",
-        text: "In das Programm kompilierte Templates (html/template oder templ), der Treiber pgx, eine einzige ausführbare Datei. Viele Threads ohne die Grenzen des Python-Interpreters, sodass derselbe Server ein Mehrfaches an Lesern gleichzeitig bedient. Der einfachste Schritt, wenn Durchsatz das Ziel ist.",
-      },
-      {
-        title: "Rust",
-        text: "axum, bereits beim Kompilieren geprüfte Templates (askama) und sqlx. Die geringste Latenz und der geringste Speicherbedarf, um den Preis langsamerer Entwicklung und weniger Menschen, die solchen Code pflegen können.",
-      },
-      {
-        title: "Python, aber mit Jinja2",
-        text: "Ohne Sprachwechsel: Jinja2-Templates statt Django-Templates. Das Rendern ist deutlich schneller, und der restliche Code bleibt. Der günstigste dieser Schritte.",
-      },
-    ],
-    rewriteNote:
-      "Ehrlich gesagt: Ohne Cache entsteht eine Datensatzseite heute in etwa 11 ms. Davon sind etwa 4 ms 8 Datenbankabfragen, etwa 10 ms bei 8 gleichzeitigen Anfragen das Abrufen der Signposting-Header aus der REST API, den Rest braucht das Template. Eine andere Sprache würde vor allem diesen letzten Teil verkürzen. Ein Leser würde wenig davon merken, denn den Großteil der Zeit, die er wahrnimmt, beanspruchen Netzwerk und Browser. Der Gewinn läge vor allem im Durchsatz: weniger Hardware für denselben Verkehr.",
-    fasterTitle: "Was die Website sonst noch beschleunigen würde",
-    fasterLead: "Abgesehen vom Cache, den Turbo bereits hat, sehe ich diese Richtungen:",
-    faster: [
-      {
-        title: "Server",
-        items: [
-          "Signposting-Header aus der Datenbank statt aus der REST API: heute der größte einzelne Kostenfaktor einer Datensatzseite.",
-          "Abfragen an PostgreSQL und Solr parallel senden, wo eine Seite beides braucht.",
-          "HTML-Streaming: Der Anfang der Seite mit den Verweisen auf Styles und Schriften geht sofort an den Browser, noch bevor die Abfragen fertig sind.",
-        ],
-      },
-      {
-        title: "Netzwerk",
-        items: [
-          "HTTP/3, das schwache Mobilfunknetze besser verkraftet.",
-          "103 Early Hints: Der Browser beginnt Styles und Schriften zu laden, bevor der Server antwortet.",
-          "Brotli- oder zstd-Kompression statt gzip: weniger Bytes auf jeder Seite.",
-        ],
-      },
-      {
-        title: "Browser",
-        items: [
-          "Speculation Rules: Der Browser bereitet die nächste Seite schon vor, wenn der Leser mit der Maus über einen Link fährt. Der Seitenwechsel nach dem Klick erfolgt praktisch sofort. Der größte Gewinn, den ein Leser wirklich spürt.",
-          "Die wichtigsten Styles direkt in die Seite eingebettet, Schriften auf die verwendeten Zeichen reduziert.",
-          "Bilder im AVIF-Format, kleiner als das heutige WebP.",
-        ],
-      },
-    ],
-    startTitle: "Womit ich anfangen würde",
-    start: [
-      "Speculation Rules: ein paar Zeilen und der spürbarste Unterschied.",
-      "Signposting aus der Datenbank: der größte Kostenfaktor auf der Serverseite.",
-      "Early Hints und Brotli: eine Änderung in der Webserver-Konfiguration, ohne den Code anzufassen.",
-      "Eine Neufassung in Go oder Rust erst dann, wenn der Durchsatz zu einem echten Problem wird.",
-    ],
   },
 }

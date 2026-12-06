@@ -50,18 +50,7 @@ export type Content = {
     method: string
   }
   run: { title: string; text: string; code: string; docker: string }
-  closing: {
-    title: string
-    text: string[]
-    rewriteTitle: string
-    rewrite: Block[]
-    rewriteNote: string
-    fasterTitle: string
-    fasterLead: string
-    faster: Block[]
-    startTitle: string
-    start: string[]
-  }
+  closing: { title: string; text: string[] }
 }
 
 const CODE = `uv sync
@@ -213,58 +202,6 @@ const pl: Content = {
       "DSpace Turbo Frontend da się kiedyś przepisać w czymś jeszcze szybszym. Nie chodzi tu o konkretną technologię.",
       "To propozycja korekty jednego założenia: publiczne strony repozytorium lepiej przygotować na serwerze, niż składać je w przeglądarce. Cała reszta zostaje tak, jak zaprojektowali ją autorzy DSpace, z pełnym szacunkiem dla ich pracy: ta sama baza danych, ten sam Solr, ten sam DSpace pod spodem.",
     ],
-    rewriteTitle: "W czym można by to przepisać",
-    rewrite: [
-      {
-        title: "Go",
-        text: "Szablony kompilowane razem z programem (html/template albo templ), sterownik pgx, jeden plik wykonywalny. Wiele wątków bez ograniczeń interpretera Pythona, więc ten sam serwer obsłuży kilka razy więcej czytelników naraz. Najprostszy krok, jeśli celem jest przepustowość.",
-      },
-      {
-        title: "Rust",
-        text: "axum, szablony sprawdzane już podczas kompilacji (askama) i sqlx. Najniższe opóźnienia i zużycie pamięci, za cenę wolniejszego rozwoju i mniejszej liczby osób, które potrafią taki kod utrzymać.",
-      },
-      {
-        title: "Python, ale z Jinja2",
-        text: "Bez zmiany języka: szablony Jinja2 zamiast szablonów Django. Renderowanie jest wyraźnie szybsze, a reszta kodu zostaje. Najtańszy z tych kroków.",
-      },
-    ],
-    rewriteNote:
-      "Uczciwie: bez pamięci podręcznej strona pozycji powstaje dziś w około 11 ms. Z tego ok. 4 ms to 8 zapytań do bazy, ok. 10 ms przy 8 równoczesnych zapytaniach to pobranie nagłówków Signposting z REST API, resztę zajmuje szablon. Zmiana języka skróci głównie ten ostatni kawałek. Czytelnik zauważy niewiele, bo większość czasu, który widzi, zajmują sieć i przeglądarka. Zyskiem byłaby przede wszystkim przepustowość: mniej sprzętu na ten sam ruch.",
-    fasterTitle: "Co jeszcze by przyspieszyło serwis",
-    fasterLead: "Pomijając pamięć podręczną, którą Turbo już ma, widzę te kierunki:",
-    faster: [
-      {
-        title: "Serwer",
-        items: [
-          "Nagłówki Signposting budowane z bazy danych zamiast z REST API: dziś to największy pojedynczy koszt strony pozycji.",
-          "Zapytania do PostgreSQL i Solr wysyłane równolegle tam, gdzie strona potrzebuje obu.",
-          "Strumieniowanie HTML: początek strony z odnośnikami do stylów i czcionek idzie do przeglądarki od razu, zanim skończą się zapytania.",
-        ],
-      },
-      {
-        title: "Sieć",
-        items: [
-          "HTTP/3, które lepiej znosi słabe sieci komórkowe.",
-          "103 Early Hints: przeglądarka zaczyna pobierać style i czcionki, zanim serwer odpowie.",
-          "Kompresja Brotli albo zstd zamiast gzip: mniej bajtów na każdej stronie.",
-        ],
-      },
-      {
-        title: "Przeglądarka",
-        items: [
-          "Speculation Rules: przeglądarka przygotowuje następną stronę już wtedy, gdy czytelnik najedzie na link. Przejście po kliknięciu jest praktycznie natychmiastowe. To największy zysk, jaki czytelnik naprawdę odczuje.",
-          "Najważniejsze style wbudowane w stronę, czcionki przycięte do używanych znaków.",
-          "Obrazy w formacie AVIF, mniejsze niż obecne WebP.",
-        ],
-      },
-    ],
-    startTitle: "Od czego bym zaczął",
-    start: [
-      "Speculation Rules: kilka linii, a najbardziej odczuwalna różnica.",
-      "Signposting z bazy danych: największy koszt po stronie serwera.",
-      "Early Hints i Brotli: zmiana w konfiguracji serwera WWW, bez ruszania kodu.",
-      "Przepisanie w Go albo Ruście dopiero wtedy, gdy przepustowość stanie się realnym problemem.",
-    ],
   },
 }
 
@@ -386,58 +323,6 @@ const en: Content = {
     text: [
       "DSpace Turbo Frontend could one day be rewritten in something faster still. It is not about a particular technology.",
       "It proposes a correction to one assumption: the public pages of a repository are better prepared on the server than assembled in the browser. Everything else stays as the DSpace authors designed it, with full respect for their work: the same database, the same Solr, the same DSpace underneath.",
-    ],
-    rewriteTitle: "What it could be rewritten in",
-    rewrite: [
-      {
-        title: "Go",
-        text: "Templates compiled into the program (html/template or templ), the pgx driver, one executable. Many threads without Python's interpreter limits, so the same server handles several times more readers at once. The simplest step if throughput is the goal.",
-      },
-      {
-        title: "Rust",
-        text: "axum, templates checked at compile time (askama) and sqlx. The lowest latency and memory use, at the cost of slower development and fewer people who can maintain the code.",
-      },
-      {
-        title: "Python, with Jinja2",
-        text: "No change of language: Jinja2 templates instead of Django's. Rendering is clearly faster and the rest of the code stays. The cheapest of these steps.",
-      },
-    ],
-    rewriteNote:
-      "To be fair: without the cache an item page is built in about 11 ms today. About 4 ms of that is 8 database queries, about 10 ms with 8 concurrent requests is fetching the Signposting headers from the REST API, and the template takes the rest. A new language would shorten mainly that last part. A reader would notice little, because most of the time they see is the network and the browser. The gain would be throughput: less hardware for the same traffic.",
-    fasterTitle: "What else would make the site faster",
-    fasterLead: "Leaving aside the cache, which Turbo already has, I see these directions:",
-    faster: [
-      {
-        title: "Server",
-        items: [
-          "Signposting headers built from the database instead of the REST API: today the largest single cost of an item page.",
-          "Queries to PostgreSQL and Solr sent in parallel where a page needs both.",
-          "Streaming HTML: the start of the page, with links to styles and fonts, goes to the browser at once, before the queries finish.",
-        ],
-      },
-      {
-        title: "Network",
-        items: [
-          "HTTP/3, which copes better with weak mobile networks.",
-          "103 Early Hints: the browser starts fetching styles and fonts before the server answers.",
-          "Brotli or zstd compression instead of gzip: fewer bytes on every page.",
-        ],
-      },
-      {
-        title: "Browser",
-        items: [
-          "Speculation Rules: the browser prepares the next page as soon as the reader hovers over a link. The page after the click appears practically at once. The biggest gain a reader will actually feel.",
-          "The most important styles inlined in the page, fonts subset to the characters used.",
-          "Images in AVIF, smaller than the current WebP.",
-        ],
-      },
-    ],
-    startTitle: "Where I would start",
-    start: [
-      "Speculation Rules: a few lines, and the most noticeable difference.",
-      "Signposting from the database: the largest cost on the server side.",
-      "Early Hints and Brotli: a web server configuration change, no code touched.",
-      "A rewrite in Go or Rust only when throughput becomes a real problem.",
     ],
   },
 }

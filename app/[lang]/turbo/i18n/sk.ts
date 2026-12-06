@@ -136,57 +136,5 @@ make serwer          # gunicorn, 4 procesy`,
       "DSpace Turbo Frontend sa dá raz prepísať v niečom ešte rýchlejšom. Nejde o konkrétnu technológiu.",
       "Je to návrh na opravu jedného predpokladu: verejné stránky repozitára je lepšie pripraviť na serveri, než ich skladať v prehliadači. Všetko ostatné zostáva tak, ako to navrhli autori DSpace, s plným rešpektom k ich práci: tá istá databáza, ten istý Solr, ten istý DSpace pod tým.",
     ],
-    rewriteTitle: "V čom by sa dal prepísať",
-    rewrite: [
-      {
-        title: "Go",
-        text: "Šablóny skompilované do programu (html/template alebo templ), ovládač pgx, jeden spustiteľný súbor. Veľa vlákien bez obmedzení interpretera Pythonu, takže ten istý server obslúži naraz niekoľkonásobne viac čitateľov. Najjednoduchší krok, ak je cieľom priepustnosť.",
-      },
-      {
-        title: "Rust",
-        text: "axum, šablóny kontrolované pri kompilácii (askama) a sqlx. Najnižšia latencia a spotreba pamäte, za cenu pomalšieho vývoja a menšieho počtu ľudí, ktorí vedia kód udržiavať.",
-      },
-      {
-        title: "Python s Jinja2",
-        text: "Bez zmeny jazyka: šablóny Jinja2 namiesto šablón Djanga. Vykresľovanie je citeľne rýchlejšie a zvyšok kódu zostáva. Najlacnejší z týchto krokov.",
-      },
-    ],
-    rewriteNote:
-      "Aby som bol férový: bez cache sa dnes stránka záznamu zostaví približne za 11 ms. Asi 4 ms z toho tvorí 8 dopytov do databázy, asi 10 ms pri 8 súbežných požiadavkách zaberie načítanie hlavičiek Signposting z REST API a zvyšok pripadá na šablónu. Nový jazyk by skrátil hlavne túto poslednú časť. Čitateľ by to spoznal len málo, pretože väčšinu času, ktorý vníma, zaberá sieť a prehliadač. Prínosom by bola priepustnosť: menej hardvéru pre rovnakú prevádzku.",
-    fasterTitle: "Čo ďalšie by web zrýchlilo",
-    fasterLead: "Ak nechám bokom cache, ktorú Turbo už má, vidím tieto smery:",
-    faster: [
-      {
-        title: "Server",
-        items: [
-          "Hlavičky Signposting zostavované z databázy namiesto z REST API: dnes najväčšia samostatná položka nákladov stránky záznamu.",
-          "Dopyty do PostgreSQL a Solru odosielané súbežne tam, kde stránka potrebuje oboje.",
-          "Streamovanie HTML: začiatok stránky s odkazmi na štýly a písma ide do prehliadača hneď, ešte predtým, než dopyty dobehnú.",
-        ],
-      },
-      {
-        title: "Sieť",
-        items: [
-          "HTTP/3, ktorý si lepšie poradí so slabými mobilnými sieťami.",
-          "103 Early Hints: prehliadač začne sťahovať štýly a písma skôr, než server odpovie.",
-          "Kompresia Brotli alebo zstd namiesto gzip: menej bajtov na každej stránke.",
-        ],
-      },
-      {
-        title: "Prehliadač",
-        items: [
-          "Speculation Rules: prehliadač pripraví ďalšiu stránku, len čo čitateľ prejde myšou nad odkaz. Stránka sa po kliknutí zobrazí prakticky okamžite. Najväčší prínos, ktorý čitateľ naozaj pocíti.",
-          "Najdôležitejšie štýly vložené priamo do stránky, písma orezané na použité znaky.",
-          "Obrázky vo formáte AVIF, menšie ako súčasný WebP.",
-        ],
-      },
-    ],
-    startTitle: "Čím by som začal",
-    start: [
-      "Speculation Rules: pár riadkov a najviac badateľný rozdiel.",
-      "Signposting z databázy: najväčší náklad na strane servera.",
-      "Early Hints a Brotli: zmena konfigurácie webového servera, bez zásahu do kódu.",
-      "Prepis do Go alebo Rustu až vtedy, keď sa priepustnosť stane skutočným problémom.",
-    ],
   },
 }

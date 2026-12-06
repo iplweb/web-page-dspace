@@ -136,57 +136,5 @@ make serwer          # gunicorn, 4 processus`,
       "DSpace Turbo Frontend pourrait un jour être réécrit dans quelque chose d'encore plus rapide. Il ne s'agit pas d'une technologie en particulier.",
       "C'est une proposition de corriger une seule hypothèse : les pages publiques d'un dépôt gagnent à être préparées sur le serveur plutôt qu'assemblées dans le navigateur. Tout le reste demeure tel que les auteurs de DSpace l'ont conçu, dans le plein respect de leur travail : la même base de données, le même Solr, le même DSpace en dessous.",
     ],
-    rewriteTitle: "Dans quoi on pourrait le réécrire",
-    rewrite: [
-      {
-        title: "Go",
-        text: "Des templates compilés dans le programme (html/template ou templ), le pilote pgx, un seul exécutable. De nombreux threads sans les limites de l'interpréteur Python : le même serveur pourrait servir plusieurs fois plus de lecteurs à la fois. L'étape la plus simple si l'objectif est le débit.",
-      },
-      {
-        title: "Rust",
-        text: "axum, des templates vérifiés dès la compilation (askama) et sqlx. La latence et la consommation mémoire les plus faibles, au prix d'un développement plus lent et de moins de personnes capables de maintenir ce code.",
-      },
-      {
-        title: "Python, mais avec Jinja2",
-        text: "Sans changer de langage : des templates Jinja2 au lieu de ceux de Django. Le rendu est nettement plus rapide et le reste du code ne change pas. La moins coûteuse de ces étapes.",
-      },
-    ],
-    rewriteNote:
-      "Pour être honnête : sans cache, une page de notice est aujourd'hui produite en environ 11 ms. Environ 4 ms correspondent à 8 requêtes à la base de données, environ 10 ms avec 8 requêtes simultanées à la récupération des en-têtes Signposting depuis la REST API, et le template prend le reste. Un autre langage raccourcirait surtout cette dernière partie. Le lecteur ne verrait pas grande différence, car l'essentiel du temps qu'il perçoit est pris par le réseau et le navigateur. Le gain porterait avant tout sur le débit : moins de matériel pour le même trafic.",
-    fasterTitle: "Ce qui pourrait encore accélérer le site",
-    fasterLead: "En dehors du cache, dont Turbo dispose déjà, je vois ces pistes :",
-    faster: [
-      {
-        title: "Serveur",
-        items: [
-          "Des en-têtes Signposting construits à partir de la base de données plutôt que de la REST API : c'est aujourd'hui le coût le plus important d'une page de notice.",
-          "Des requêtes à PostgreSQL et à Solr envoyées en parallèle lorsqu'une page a besoin des deux.",
-          "Le streaming HTML : le début de la page, avec les liens vers les styles et les polices, part immédiatement vers le navigateur, avant la fin des requêtes.",
-        ],
-      },
-      {
-        title: "Réseau",
-        items: [
-          "HTTP/3, qui supporte mieux les réseaux mobiles de faible qualité.",
-          "103 Early Hints : le navigateur commence à charger les styles et les polices avant que le serveur ne réponde.",
-          "La compression Brotli ou zstd au lieu de gzip : moins d'octets sur chaque page.",
-        ],
-      },
-      {
-        title: "Navigateur",
-        items: [
-          "Speculation Rules : le navigateur prépare la page suivante dès que le lecteur survole un lien. Après le clic, la page s'affiche pratiquement aussitôt. C'est le gain le plus important que le lecteur ressentira réellement.",
-          "Les styles essentiels intégrés à la page, des polices réduites aux caractères utilisés.",
-          "Des images au format AVIF, plus légères que les WebP actuels.",
-        ],
-      },
-    ],
-    startTitle: "Par quoi je commencerais",
-    start: [
-      "Speculation Rules : quelques lignes, pour la différence la plus perceptible.",
-      "Signposting à partir de la base de données : le coût le plus important côté serveur.",
-      "Early Hints et Brotli : une modification de la configuration du serveur web, sans toucher au code.",
-      "Une réécriture en Go ou en Rust seulement lorsque le débit deviendra un véritable problème.",
-    ],
   },
 }
