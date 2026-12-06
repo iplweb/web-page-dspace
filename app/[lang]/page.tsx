@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { isLanguage } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
+import { ShowcaseBanner } from "@/components/showcase-banner"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
 import { TimelineSection } from "@/components/timeline-section"
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
+      <ShowcaseBanner />
       <HeroSection />
       <ServicesSection />
       <TimelineSection />

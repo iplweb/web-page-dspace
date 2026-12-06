@@ -220,3 +220,13 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Home banner: the active tab's progress bar; its end advances the slide. */
+@keyframes showcase-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
