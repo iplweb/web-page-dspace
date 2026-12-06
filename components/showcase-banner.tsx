@@ -5,8 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, FileText, Pause, Play } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { smoothScrollTo } from "@/lib/scroll-utils"
-import { showcaseContent, type ShowcaseContent } from "@/components/showcase-content"
+import { showcaseContent, type Chart, type ShowcaseContent } from "@/components/showcase-content"
 
 // Seconds each slide stays. The progress bar's CSS animation drives the
 // rotation: when it ends, the next slide comes; pausing it pauses the rotation.
@@ -37,8 +36,8 @@ export function ShowcaseBanner() {
 
   const ctaHref: Record<Key, string> = {
     turbo: href("/pobierz") + "#dspace-turbo-frontend",
-    ai: "#ai-connection",
-    design: href("/pobierz"),
+    ai: href("/pobierz") + "#dspace-iplweb",
+    design: href("/pobierz") + "#dspace-iplweb",
   }
 
   return (
@@ -66,7 +65,7 @@ export function ShowcaseBanner() {
                   aria-label={`${i + 1} / ${KEYS.length}: ${s.label}`}
                   aria-hidden={!on}
                   inert={!on ? true : undefined}
-                  className="col-start-1 row-start-1 grid items-center gap-10 px-6 pt-10 pb-6 transition-opacity duration-700 sm:px-10 sm:pt-14 lg:grid-cols-12 lg:gap-14 lg:px-14"
+                  className="col-start-1 row-start-1 grid items-center gap-10 px-6 pt-12 pb-8 transition-opacity duration-700 sm:px-10 sm:pt-16 lg:min-h-[600px] lg:grid-cols-12 lg:gap-14 lg:px-14 lg:pt-20 lg:pb-12"
                   style={{ opacity: on ? 1 : 0, zIndex: on ? 1 : 0 }}
                 >
                   <div className="lg:col-span-5">
@@ -78,29 +77,15 @@ export function ShowcaseBanner() {
                       {s.title}
                     </h2>
                     <p className="mt-5 max-w-[52ch] leading-relaxed text-[var(--color-graphite-muted)]">{s.text}</p>
-                    {key === "ai" ? (
-                      <a
-                        href={ctaHref[key]}
-                        onClick={(e) => {
-                          e.preventDefault()
-                          smoothScrollTo("ai-connection")
-                        }}
-                        className="btn-cobalt mt-8 px-5 py-2.5 text-sm"
-                      >
-                        {s.cta}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <Link href={ctaHref[key]} className="btn-cobalt mt-8 px-5 py-2.5 text-sm">
-                        {s.cta}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    )}
+                    <Link href={ctaHref[key]} className="btn-cobalt mt-8 px-5 py-2.5 text-sm">
+                      {s.cta}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                   <div className="lg:col-span-7">
-                    {key === "turbo" && <TurboVisual c={c.turbo} language={language} />}
+                    {key === "turbo" && <TurboVisual c={c.turbo} language={language} running={running && on} />}
                     {key === "ai" && <AiVisual c={c.ai} />}
-                    {key === "design" && <DesignVisual alt={c.design.alt} />}
+                    {key === "design" && <DesignVisual shots={c.design.shots} running={running && on} />}
                   </div>
                 </div>
               )
@@ -168,55 +153,119 @@ export function ShowcaseBanner() {
   )
 }
 
-function TurboVisual({ c, language }: { c: ShowcaseContent["turbo"]; language: string }) {
-  const max = Math.max(...c.rows.map((r) => r.angular))
+// Seconds each chart stays on the Turbo slide (three charts per slide turn).
+const CHART_SECONDS = 5
+
+function TurboVisual({ c, language, running }: { c: ShowcaseContent["turbo"]; language: string; running: boolean }) {
+  const current = useCycle(c.charts.length, CHART_SECONDS, running)
   const nf = new Intl.NumberFormat(language)
   return (
     <div className="rounded-[var(--radius-card)] border border-white/10 p-6 sm:p-8" style={{ background: "var(--color-graphite-deep)" }}>
-      <div className="flex justify-end">
+      <div className="flex items-start justify-between gap-4">
+        <Dots count={c.charts.length} current={current} />
         <span className="label-mono rounded border border-white/15 px-2 py-0.5 text-[0.65rem] text-[var(--color-graphite-muted)]">
           {c.badge}
         </span>
       </div>
-      <dl className="mt-2 space-y-7 [font-variant-numeric:tabular-nums]">
-        {c.rows.map((r) => (
-          <div key={r.page}>
-            <dt className="flex items-baseline justify-between text-sm text-white">
-              <span>{r.page}</span>
-              <span className="font-display text-2xl font-semibold text-[var(--color-accent-on-dark)]">
-                {Math.round(r.angular / r.turbo)}×
-              </span>
-            </dt>
-            <dd className="mt-3 space-y-2">
-              <Bar label="Turbo" ms={r.turbo} max={max} nf={nf} accent />
-              <Bar label="Angular" ms={r.angular} max={max} nf={nf} />
-            </dd>
+      {/* Charts share one grid cell and cross-fade. */}
+      <div className="mt-4 grid">
+        {c.charts.map((chart, i) => (
+          <div
+            key={chart.title}
+            className="col-start-1 row-start-1 transition-opacity duration-700"
+            style={{ opacity: i === current ? 1 : 0 }}
+            aria-hidden={i !== current}
+          >
+            <ChartView chart={chart} nf={nf} />
           </div>
         ))}
-      </dl>
-      <p className="mt-6 text-xs text-[var(--color-graphite-muted)]">{c.note}</p>
+      </div>
     </div>
   )
 }
 
-function Bar({ label, ms, max, nf, accent = false }: { label: string; ms: number; max: number; nf: Intl.NumberFormat; accent?: boolean }) {
+function ChartView({ chart, nf }: { chart: Chart; nf: Intl.NumberFormat }) {
+  const max = Math.max(...chart.groups.flatMap((g) => g.bars.map((b) => b.value)))
+  return (
+    <figure>
+      <figcaption className="text-lg font-medium text-white">{chart.title}</figcaption>
+      <dl className="mt-5 space-y-6 [font-variant-numeric:tabular-nums]">
+        {chart.groups.map((g) => {
+          const values = g.bars.map((b) => b.value)
+          const times = Math.round(Math.max(...values) / Math.min(...values))
+          return (
+            <div key={g.name}>
+              <dt className="flex items-baseline justify-between text-sm text-[var(--color-graphite-ink)]">
+                <span>{g.name}</span>
+                <span className="font-display text-2xl font-semibold text-[var(--color-accent-on-dark)]">{times}×</span>
+              </dt>
+              <dd className="mt-3 space-y-2">
+                {g.bars.map((bar) => (
+                  <Bar key={bar.label} bar={bar} max={max} unit={chart.unit} nf={nf} />
+                ))}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+      <p className="mt-6 text-xs text-[var(--color-graphite-muted)]">{chart.note}</p>
+    </figure>
+  )
+}
+
+function Bar({
+  bar,
+  max,
+  unit,
+  nf,
+}: {
+  bar: Chart["groups"][number]["bars"][number]
+  max: number
+  unit: string
+  nf: Intl.NumberFormat
+}) {
   return (
     <div className="flex items-center gap-3 text-sm">
-      <span className="w-16 shrink-0 text-[var(--color-graphite-muted)]">{label}</span>
+      <span className="w-28 shrink-0 text-[var(--color-graphite-muted)]">{bar.label}</span>
       <span className="relative h-3 flex-1 rounded-full bg-white/5">
         <span
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
-            width: `max(6px, ${(ms / max) * 100}%)`,
-            background: accent ? "var(--color-accent-on-dark)" : "var(--color-graphite-muted)",
-            opacity: accent ? 1 : 0.5,
+            width: `max(6px, ${(bar.value / max) * 100}%)`,
+            background: bar.turbo ? "var(--color-accent-on-dark)" : "var(--color-graphite-muted)",
+            opacity: bar.turbo ? 1 : 0.5,
           }}
         />
       </span>
-      <span className={`w-20 shrink-0 text-right ${accent ? "font-medium text-[var(--color-accent-on-dark)]" : ""}`}>
-        {nf.format(ms)} ms
+      <span className={`w-32 shrink-0 text-right ${bar.turbo ? "font-medium text-[var(--color-accent-on-dark)]" : ""}`}>
+        {nf.format(bar.value)} {unit}
       </span>
     </div>
+  )
+}
+
+// Index that advances every `seconds` while `running`.
+function useCycle(length: number, seconds: number, running: boolean) {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (!running) return
+    const id = window.setInterval(() => setI((n) => (n + 1) % length), seconds * 1000)
+    return () => window.clearInterval(id)
+  }, [running, length, seconds])
+  return i
+}
+
+function Dots({ count, current }: { count: number; current: number }) {
+  return (
+    <span className="flex gap-1.5 pt-1.5" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <span
+          key={i}
+          className="h-1.5 w-1.5 rounded-full transition-colors"
+          style={{ background: i === current ? "var(--color-accent-on-dark)" : "rgb(255 255 255 / 0.2)" }}
+        />
+      ))}
+    </span>
   )
 }
 
@@ -251,22 +300,40 @@ function AiVisual({ c }: { c: ShowcaseContent["ai"] }) {
   )
 }
 
-function DesignVisual({ alt }: { alt: string }) {
+// Seconds each screenshot stays on the appearance slide.
+const SHOT_SECONDS = 3.5
+
+function DesignVisual({ shots, running }: { shots: ShowcaseContent["design"]["shots"]; running: boolean }) {
+  const shot = useCycle(shots.length, SHOT_SECONDS, running)
+
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/5 shadow-2xl">
-      <div className="flex gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+    <figure>
+      <div className="overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/5 shadow-2xl">
+        <div className="flex gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+        </div>
+        {/* One fixed frame; screenshots of other proportions are cropped from the top. */}
+        <div className="relative aspect-[16/10]">
+          {shots.map((s, i) => (
+            <Image
+              key={s.src}
+              src={`/images/dspace-iplweb/${s.src}.webp`}
+              alt={s.caption}
+              fill
+              sizes="(min-width: 1024px) 700px, 100vw"
+              className="object-cover object-top transition-opacity duration-700"
+              style={{ opacity: i === shot ? 1 : 0 }}
+              aria-hidden={i !== shot}
+            />
+          ))}
+        </div>
       </div>
-      <Image
-        src="/images/dspace-iplweb/designer-sets.webp"
-        alt={alt}
-        width={1600}
-        height={950}
-        className="block h-auto w-full"
-        sizes="(min-width: 1024px) 700px, 100vw"
-      />
-    </div>
+      <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-[var(--color-graphite-muted)]">
+        <span>{shots[shot].caption}</span>
+        <Dots count={shots.length} current={shot} />
+      </figcaption>
+    </figure>
   )
 }
