@@ -199,6 +199,45 @@ export default function TurboPage() {
                 {p}
               </p>
             ))}
+
+            <h3 className="mt-12 text-xl font-semibold text-ink">{t.closing.rewriteTitle}</h3>
+            <div className="mt-6 grid max-w-5xl gap-4 md:grid-cols-3">
+              {t.closing.rewrite.map((r) => (
+                <div key={r.title} className="rounded-card border border-rule bg-card p-5">
+                  <p className="font-mono text-sm font-medium text-cobalt">{r.title}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-2">{r.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 max-w-[75ch] rounded-card border border-rule bg-[var(--color-paper-2)] px-4 py-3 text-sm leading-relaxed text-ink-2">
+              {t.closing.rewriteNote}
+            </p>
+
+            <h3 className="mt-12 text-xl font-semibold text-ink">{t.closing.fasterTitle}</h3>
+            <p className="mt-3 max-w-[75ch] leading-relaxed text-ink-2">{t.closing.fasterLead}</p>
+            <div className="mt-6 grid max-w-5xl gap-8 md:grid-cols-3">
+              {t.closing.faster.map((g) => (
+                <div key={g.title}>
+                  <p className="label-mono text-ink-muted">{g.title}</p>
+                  <ul className="mt-3 list-disc space-y-3 pl-5 marker:text-cobalt">
+                    {g.items!.map((item) => (
+                      <li key={item} className="text-sm leading-relaxed text-ink-2">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="mt-12 text-xl font-semibold text-ink">{t.closing.startTitle}</h3>
+            <ol className="mt-4 max-w-[75ch] list-decimal space-y-2 pl-5 marker:font-semibold marker:text-cobalt">
+              {t.closing.start.map((item) => (
+                <li key={item} className="leading-relaxed text-ink-2">
+                  {item}
+                </li>
+              ))}
+            </ol>
             <div className="mt-8 flex flex-wrap gap-3">
               {bookButton("btn-cobalt px-4 py-3 text-sm")}
               {githubButton}
