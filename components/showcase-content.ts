@@ -28,6 +28,7 @@ export type ShowcaseContent = {
   turbo: Slide & {
     badge: string
     charts: Chart[]
+    method: string
   }
   ai: Slide & {
     prompt: string
@@ -42,12 +43,18 @@ export type ShowcaseContent = {
   }
 }
 
-// README "Benchmark": time until content visible (ms), server throughput on the
-// item page (ApacheBench, 8 concurrent clients; Angular SSR as a regular
-// visitor gets it, i.e. without its bot-only cache), and bytes the browser loads.
-const MS = { item: [23, 436], search: [26, 1144] }
-const RPS = { turboCache: 2444, turbo: 294, angular: 7 }
+// README "Benchmark" (DSpace 10.1 demo data ×100 = 48,700 items; Chromium,
+// empty cache, median of 5). Pairs are [Turbo, Angular].
+// Time until the content is visible (ms):
+const MS = { item: [23, 436], person: [24, 392], search: [26, 1144], browse: [22, 938] }
+// Requests the browser makes for one page:
+const REQ = { item: [4, 57], person: [2, 86], search: [2, 85] }
+// Data the browser downloads (KB):
 const KB = { item: [62, 1278], search: [56, 1227] }
+// Server throughput on the item page, req/s (ApacheBench, 8 concurrent clients).
+// Compared like with like: no cache on either side, and each side's own cache
+// (Angular SSR caches only for search-engine bots).
+const RPS = { plain: [294, 7], cached: [2444, 739] }
 
 const pair = (name: string, [t, a]: number[]) => ({
   name,
@@ -69,36 +76,42 @@ const pl: ShowcaseContent = {
     badge: "wersja eksperymentalna",
     charts: [
       {
-        title: "Czas do pojawienia się treści",
+        title: "Czas do pojawienia się treści: pozycja i osoba",
         unit: "ms",
         better: "lower",
-        groups: [pair("Strona pozycji", MS.item), pair("Wyszukiwanie", MS.search)],
-        note: "Przeglądarka bez pamięci podręcznej · DSpace 10.1 · 48 700 pozycji",
+        groups: [pair("Strona pozycji", MS.item), pair("Osoba ze 190 publikacjami", MS.person)],
+        note: "Przeglądarka bez pamięci podręcznej · mediana z 5 pomiarów",
+      },
+      {
+        title: "Czas do pojawienia się treści: wyszukiwanie i przeglądanie",
+        unit: "ms",
+        better: "lower",
+        groups: [pair("Wyszukiwanie (11 300 wyników)", MS.search), pair("Przeglądanie wg tytułu, strona 50", MS.browse)],
+        note: "Przeglądarka bez pamięci podręcznej · mediana z 5 pomiarów",
       },
       {
         title: "Ile zapytań na sekundę obsłuży serwer",
         unit: "zapytań/s",
         better: "higher",
-        groups: [
-          {
-            name: "Strona pozycji",
-            bars: [
-              { label: "Turbo z cache", value: RPS.turboCache, turbo: true },
-              { label: "Turbo", value: RPS.turbo, turbo: true },
-              { label: "Angular", value: RPS.angular, turbo: false },
-            ],
-          },
-        ],
-        note: "8 równoczesnych klientów, jeden serwer · Angular dla zwykłego odwiedzającego (SSR, domyślnie bez cache)",
+        groups: [pair("Bez pamięci podręcznej", RPS.plain), pair("Z pamięcią podręczną", RPS.cached)],
+        note: "Strona pozycji, 8 równoczesnych klientów · cache Angulara działa tylko dla robotów wyszukiwarek",
       },
       {
-        title: "Ile pobiera przeglądarka",
+        title: "Ile zapytań wysyła przeglądarka",
+        unit: "",
+        better: "lower",
+        groups: [pair("Strona pozycji", REQ.item), pair("Wyszukiwanie", REQ.search)],
+        note: "Liczba zapytań HTTP potrzebnych do wyświetlenia jednej strony",
+      },
+      {
+        title: "Ile danych pobiera przeglądarka",
         unit: "KB",
         better: "lower",
         groups: [pair("Strona pozycji", KB.item), pair("Wyszukiwanie", KB.search)],
-        note: "Turbo: 2–4 zapytania na stronę · Angular: 55–85 zapytań",
+        note: "Przeglądarka bez pamięci podręcznej",
       },
     ],
+    method: "DSpace 10.1, 48 700 pozycji, wspólna baza danych i Solr · metodologia i surowe dane",
   },
   ai: {
     label: "Sztuczna inteligencja",
@@ -138,36 +151,42 @@ const en: ShowcaseContent = {
     badge: "experimental",
     charts: [
       {
-        title: "Time until the content is visible",
+        title: "Time until content is visible: item and person",
         unit: "ms",
         better: "lower",
-        groups: [pair("Item page", MS.item), pair("Search", MS.search)],
-        note: "Empty browser cache · DSpace 10.1 · 48,700 items",
+        groups: [pair("Item page", MS.item), pair("Person with 190 publications", MS.person)],
+        note: "Empty browser cache · median of 5 runs",
+      },
+      {
+        title: "Time until content is visible: search and browse",
+        unit: "ms",
+        better: "lower",
+        groups: [pair("Search (11,300 hits)", MS.search), pair("Browse by title, page 50", MS.browse)],
+        note: "Empty browser cache · median of 5 runs",
       },
       {
         title: "Requests per second the server handles",
         unit: "req/s",
         better: "higher",
-        groups: [
-          {
-            name: "Item page",
-            bars: [
-              { label: "Turbo, cached", value: RPS.turboCache, turbo: true },
-              { label: "Turbo", value: RPS.turbo, turbo: true },
-              { label: "Angular", value: RPS.angular, turbo: false },
-            ],
-          },
-        ],
-        note: "8 concurrent clients, one server · Angular for a regular visitor (SSR, no cache by default)",
+        groups: [pair("No cache", RPS.plain), pair("With cache", RPS.cached)],
+        note: "Item page, 8 concurrent clients · Angular's cache serves search-engine bots only",
       },
       {
-        title: "What the browser downloads",
+        title: "Requests the browser makes",
+        unit: "",
+        better: "lower",
+        groups: [pair("Item page", REQ.item), pair("Search", REQ.search)],
+        note: "HTTP requests needed to show one page",
+      },
+      {
+        title: "Data the browser downloads",
         unit: "KB",
         better: "lower",
         groups: [pair("Item page", KB.item), pair("Search", KB.search)],
-        note: "Turbo: 2–4 requests per page · Angular: 55–85 requests",
+        note: "Empty browser cache",
       },
     ],
+    method: "DSpace 10.1, 48,700 items, shared database and Solr · method and raw data",
   },
   ai: {
     label: "Artificial intelligence",

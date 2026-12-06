@@ -7,9 +7,15 @@ import { ArrowRight, Check, FileText, Pause, Play } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { showcaseContent, type Chart, type ShowcaseContent } from "@/components/showcase-content"
 
-// Seconds each slide stays. The progress bar's CSS animation drives the
-// rotation: when it ends, the next slide comes; pausing it pauses the rotation.
-const SLIDE_SECONDS = 15
+// One clock drives the banner: `elapsed` ms on the active slide. It moves the
+// progress bar, picks the chart or screenshot inside the slide, and moves on to
+// the next slide at the end. A slide with N charts/screenshots lasts N steps,
+// so every one of them is seen.
+const CHART_SECONDS = 4
+const SHOT_SECONDS = 3.5
+const AI_SECONDS = 12
+const TICK_MS = 100
+const BENCH_URL = "https://github.com/iplweb/dspace-turbo-frontend/tree/main/bench"
 
 type Key = "turbo" | "ai" | "design"
 const KEYS: Key[] = ["turbo", "ai", "design"]
@@ -18,7 +24,7 @@ export function ShowcaseBanner() {
   const { language, href } = useLanguage()
   const c = showcaseContent[language] ?? showcaseContent.en
   const [active, setActive] = useState(0)
-  const [hovered, setHovered] = useState(false)
+  const [elapsed, setElapsed] = useState(0)
   const [stopped, setStopped] = useState(false)
   const [reduced, setReduced] = useState(false)
 
@@ -30,9 +36,36 @@ export function ShowcaseBanner() {
     return () => mq.removeEventListener("change", onChange)
   }, [])
 
-  const autoplay = !reduced && !stopped
-  const running = autoplay && !hovered
-  const next = () => setActive((i) => (i + 1) % KEYS.length)
+  const running = !reduced && !stopped
+  const step: Record<Key, number> = { turbo: CHART_SECONDS, ai: AI_SECONDS, design: SHOT_SECONDS }
+  const steps: Record<Key, number> = { turbo: c.turbo.charts.length, ai: 1, design: c.design.shots.length }
+  const durationOf = (k: Key) => step[k] * steps[k] * 1000
+  const key = KEYS[active]
+  const duration = durationOf(key)
+  const sub = Math.min(Math.floor(elapsed / (step[key] * 1000)), steps[key] - 1)
+
+  const go = (i: number) => {
+    setActive(i)
+    setElapsed(0)
+  }
+  // Show item `i` inside the active slide, restarting its clock there.
+  const pick = (i: number) => setElapsed(i * step[key] * 1000)
+
+  useEffect(() => {
+    if (!running) return
+    let last = performance.now()
+    const id = window.setInterval(() => {
+      const now = performance.now()
+      const dt = now - last
+      last = now
+      setElapsed((e) => e + dt)
+    }, TICK_MS)
+    return () => window.clearInterval(id)
+  }, [running])
+
+  useEffect(() => {
+    if (elapsed >= duration) go((active + 1) % KEYS.length)
+  }, [elapsed, duration, active])
 
   const ctaHref: Record<Key, string> = {
     turbo: href("/pobierz") + "#dspace-turbo-frontend",
@@ -46,10 +79,6 @@ export function ShowcaseBanner() {
         <div
           className="relative overflow-hidden rounded-[var(--radius-card)] text-[var(--color-graphite-ink)]"
           style={{ background: "var(--color-graphite)" }}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocus={() => setHovered(true)}
-          onBlur={() => setHovered(false)}
         >
           {/* All slides share one grid cell, so the banner keeps the tallest height. */}
           <div className="grid">
@@ -83,9 +112,9 @@ export function ShowcaseBanner() {
                     </Link>
                   </div>
                   <div className="lg:col-span-7">
-                    {key === "turbo" && <TurboVisual c={c.turbo} language={language} running={running && on} />}
+                    {key === "turbo" && <TurboVisual c={c.turbo} language={language} current={on ? sub : 0} onPick={pick} />}
                     {key === "ai" && <AiVisual c={c.ai} />}
-                    {key === "design" && <DesignVisual shots={c.design.shots} running={running && on} />}
+                    {key === "design" && <DesignVisual shots={c.design.shots} current={on ? sub : 0} onPick={pick} />}
                   </div>
                 </div>
               )
@@ -103,25 +132,14 @@ export function ShowcaseBanner() {
                     role="tab"
                     aria-selected={on}
                     aria-controls={`showcase-${key}`}
-                    onClick={() => setActive(i)}
+                    onClick={() => go(i)}
                     className="group text-left"
                   >
                     <span className="relative block h-0.5 overflow-hidden rounded-full bg-white/15">
                       {on && (
                         <span
-                          key={`${active}-${autoplay}`}
                           className="absolute inset-y-0 left-0 rounded-full bg-[var(--color-accent-on-dark)]"
-                          style={
-                            autoplay
-                              ? {
-                                  width: "100%",
-                                  transformOrigin: "left",
-                                  animation: `showcase-progress ${SLIDE_SECONDS}s linear forwards`,
-                                  animationPlayState: running ? "running" : "paused",
-                                }
-                              : { width: "100%" }
-                          }
-                          onAnimationEnd={autoplay ? next : undefined}
+                          style={{ width: reduced ? "100%" : `${Math.min(100, (elapsed / duration) * 100)}%` }}
                         />
                       )}
                     </span>
@@ -153,16 +171,22 @@ export function ShowcaseBanner() {
   )
 }
 
-// Seconds each chart stays on the Turbo slide (three charts per slide turn).
-const CHART_SECONDS = 5
-
-function TurboVisual({ c, language, running }: { c: ShowcaseContent["turbo"]; language: string; running: boolean }) {
-  const current = useCycle(c.charts.length, CHART_SECONDS, running)
+function TurboVisual({
+  c,
+  language,
+  current,
+  onPick,
+}: {
+  c: ShowcaseContent["turbo"]
+  language: string
+  current: number
+  onPick: (i: number) => void
+}) {
   const nf = new Intl.NumberFormat(language)
   return (
     <div className="rounded-[var(--radius-card)] border border-white/10 p-6 sm:p-8" style={{ background: "var(--color-graphite-deep)" }}>
       <div className="flex items-start justify-between gap-4">
-        <Dots count={c.charts.length} current={current} />
+        <Dots count={c.charts.length} current={current} onPick={onPick} labels={c.charts.map((ch) => ch.title)} />
         <span className="label-mono rounded border border-white/15 px-2 py-0.5 text-[0.65rem] text-[var(--color-graphite-muted)]">
           {c.badge}
         </span>
@@ -180,6 +204,14 @@ function TurboVisual({ c, language, running }: { c: ShowcaseContent["turbo"]; la
           </div>
         ))}
       </div>
+      <a
+        href={BENCH_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-block text-xs text-[var(--color-graphite-muted)] underline decoration-white/20 underline-offset-4 hover:text-white"
+      >
+        {c.method}
+      </a>
     </div>
   )
 }
@@ -192,7 +224,10 @@ function ChartView({ chart, nf }: { chart: Chart; nf: Intl.NumberFormat }) {
       <dl className="mt-5 space-y-6 [font-variant-numeric:tabular-nums]">
         {chart.groups.map((g) => {
           const values = g.bars.map((b) => b.value)
-          const times = Math.round(Math.max(...values) / Math.min(...values))
+          const ratio = Math.max(...values) / Math.min(...values)
+          const times = new Intl.NumberFormat(nf.resolvedOptions().locale, {
+            maximumFractionDigits: ratio < 10 ? 1 : 0,
+          }).format(ratio < 10 ? ratio : Math.round(ratio))
           return (
             <div key={g.name}>
               <dt className="flex items-baseline justify-between text-sm text-[var(--color-graphite-ink)]">
@@ -244,26 +279,29 @@ function Bar({
   )
 }
 
-// Index that advances every `seconds` while `running`.
-function useCycle(length: number, seconds: number, running: boolean) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (!running) return
-    const id = window.setInterval(() => setI((n) => (n + 1) % length), seconds * 1000)
-    return () => window.clearInterval(id)
-  }, [running, length, seconds])
-  return i
-}
-
-function Dots({ count, current }: { count: number; current: number }) {
+function Dots({
+  count,
+  current,
+  onPick,
+  labels,
+}: {
+  count: number
+  current: number
+  onPick: (i: number) => void
+  labels: string[]
+}) {
   return (
-    <span className="flex gap-1.5 pt-1.5" aria-hidden="true">
+    <span className="flex gap-1">
       {Array.from({ length: count }, (_, i) => (
-        <span
-          key={i}
-          className="h-1.5 w-1.5 rounded-full transition-colors"
-          style={{ background: i === current ? "var(--color-accent-on-dark)" : "rgb(255 255 255 / 0.2)" }}
-        />
+        <button key={i} onClick={() => onPick(i)} aria-label={labels[i]} aria-current={i === current} className="p-1">
+          <span
+            className="block h-1.5 rounded-full transition-all"
+            style={{
+              width: i === current ? "1rem" : "0.375rem",
+              background: i === current ? "var(--color-accent-on-dark)" : "rgb(255 255 255 / 0.25)",
+            }}
+          />
+        </button>
       ))}
     </span>
   )
@@ -300,12 +338,15 @@ function AiVisual({ c }: { c: ShowcaseContent["ai"] }) {
   )
 }
 
-// Seconds each screenshot stays on the appearance slide.
-const SHOT_SECONDS = 3.5
-
-function DesignVisual({ shots, running }: { shots: ShowcaseContent["design"]["shots"]; running: boolean }) {
-  const shot = useCycle(shots.length, SHOT_SECONDS, running)
-
+function DesignVisual({
+  shots,
+  current: shot,
+  onPick,
+}: {
+  shots: ShowcaseContent["design"]["shots"]
+  current: number
+  onPick: (i: number) => void
+}) {
   return (
     <figure>
       <div className="overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/5 shadow-2xl">
@@ -332,7 +373,7 @@ function DesignVisual({ shots, running }: { shots: ShowcaseContent["design"]["sh
       </div>
       <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-[var(--color-graphite-muted)]">
         <span>{shots[shot].caption}</span>
-        <Dots count={shots.length} current={shot} />
+        <Dots count={shots.length} current={shot} onPick={onPick} labels={shots.map((x) => x.caption)} />
       </figcaption>
     </figure>
   )
