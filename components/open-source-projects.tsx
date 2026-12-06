@@ -3,6 +3,19 @@
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
+const TURBO_LINK: Record<string, string> = {
+  pl: "Opis techniczny",
+  en: "Technical overview",
+  de: "Technische Beschreibung",
+  fr: "Description technique",
+  cs: "Technický popis",
+  sk: "Technický popis",
+  uk: "Технічний опис",
+  lv: "Tehniskais apraksts",
+  es: "Descripción técnica",
+  pt: "Descrição técnica",
+}
+
 type Project = { id: string; title?: string; name: string; description: string; links: { label: string; href: string }[]; older?: boolean }
 
 // The open source projects other than dspace-iplweb (which /pobierz presents on
@@ -23,8 +36,8 @@ export function OpenSourceProjects() {
       name: "dspace-turbo-frontend",
       description: text("turboDescription"),
       links: [
-        // The page /turbo describes it in full (Polish and English so far).
-        { label: language === "pl" ? "Opis techniczny" : "Technical overview", href: href("/turbo") },
+        // The page /turbo describes it in full.
+        { label: TURBO_LINK[language] ?? TURBO_LINK.en, href: href("/turbo") },
         { label: "GitHub", href: "https://github.com/iplweb/dspace-turbo-frontend" },
       ],
     },

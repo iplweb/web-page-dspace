@@ -1,6 +1,14 @@
 // Page titles and descriptions for search results, per language, and the
 // metadata (canonical, hreflang alternates, Open Graph) built from them.
 import type { Metadata } from "next"
+import { meta as turbo_de } from "@/app/[lang]/turbo/i18n/de"
+import { meta as turbo_fr } from "@/app/[lang]/turbo/i18n/fr"
+import { meta as turbo_cs } from "@/app/[lang]/turbo/i18n/cs"
+import { meta as turbo_sk } from "@/app/[lang]/turbo/i18n/sk"
+import { meta as turbo_uk } from "@/app/[lang]/turbo/i18n/uk"
+import { meta as turbo_lv } from "@/app/[lang]/turbo/i18n/lv"
+import { meta as turbo_es } from "@/app/[lang]/turbo/i18n/es"
+import { meta as turbo_pt } from "@/app/[lang]/turbo/i18n/pt"
 import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, type Language } from "./i18n"
 
 export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "turbo"
@@ -25,8 +33,7 @@ export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   prywatnosc: LANGUAGES,
   przetargi: ["pl"],
   pobierz: LANGUAGES,
-  // Content in Polish and English only so far.
-  turbo: ["pl", "en"],
+  turbo: LANGUAGES,
 }
 
 type Meta = { title: string; description: string }
@@ -43,6 +50,14 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "Technical overview of DSpace Turbo Frontend: the public part of DSpace 10 rendered on the server (Django, HTMX), read-only data access, caching, DSpace compatibility and measurements against dspace-angular.",
     },
+    de: turbo_de,
+    fr: turbo_fr,
+    cs: turbo_cs,
+    sk: turbo_sk,
+    uk: turbo_uk,
+    lv: turbo_lv,
+    es: turbo_es,
+    pt: turbo_pt,
   },
   home: {
     pl: {

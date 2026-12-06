@@ -4,6 +4,15 @@
 // keep them in step when the project changes.
 // A language without content here shows English.
 
+import { content as de } from "./i18n/de"
+import { content as fr } from "./i18n/fr"
+import { content as cs } from "./i18n/cs"
+import { content as sk } from "./i18n/sk"
+import { content as uk } from "./i18n/uk"
+import { content as lv } from "./i18n/lv"
+import { content as es } from "./i18n/es"
+import { content as pt } from "./i18n/pt"
+
 export const GITHUB_URL = "https://github.com/iplweb/dspace-turbo-frontend"
 export const BENCH_URL = "https://github.com/iplweb/dspace-turbo-frontend/tree/main/bench"
 
@@ -433,4 +442,4 @@ const en: Content = {
   },
 }
 
-export const CONTENT: Record<string, Content> = { pl, en }
+export const CONTENT: Record<string, Content> = { pl, en, de, fr, cs, sk, uk, lv, es, pt }
