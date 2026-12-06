@@ -75,7 +75,7 @@ export function ShowcaseBanner() {
   }, [elapsed, duration, active])
 
   const ctaHref: Record<Key, string> = {
-    turbo: href("/pobierz") + "#dspace-turbo-frontend",
+    turbo: href("/turbo"),
     ai: href("/pobierz") + "#dspace-iplweb",
     design: href("/pobierz") + "#dspace-iplweb",
     reports: "#reports",

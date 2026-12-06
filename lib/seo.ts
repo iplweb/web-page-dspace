@@ -3,7 +3,7 @@
 import type { Metadata } from "next"
 import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, type Language } from "./i18n"
 
-export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz"
+export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "turbo"
 
 export const PAGE_PATH: Record<PageId, string> = {
   home: "/",
@@ -13,6 +13,7 @@ export const PAGE_PATH: Record<PageId, string> = {
   prywatnosc: "/prywatnosc",
   przetargi: "/przetargi",
   pobierz: "/pobierz",
+  turbo: "/turbo",
 }
 
 // The tenders page is about Polish public procurement and exists in Polish only.
@@ -24,11 +25,25 @@ export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   prywatnosc: LANGUAGES,
   przetargi: ["pl"],
   pobierz: LANGUAGES,
+  // Content in Polish and English only so far.
+  turbo: ["pl", "en"],
 }
 
 type Meta = { title: string; description: string }
 
 const META: Record<PageId, Partial<Record<Language, Meta>>> = {
+  turbo: {
+    pl: {
+      title: "DSpace Turbo Frontend: szybki interfejs DSpace 10",
+      description:
+        "Opis techniczny DSpace Turbo Frontend: publiczna część DSpace 10 renderowana na serwerze (Django, HTMX), dostęp tylko do odczytu, pamięć podręczna, zgodność z DSpace i pomiary względem dspace-angular.",
+    },
+    en: {
+      title: "DSpace Turbo Frontend: a fast DSpace 10 interface",
+      description:
+        "Technical overview of DSpace Turbo Frontend: the public part of DSpace 10 rendered on the server (Django, HTMX), read-only data access, caching, DSpace compatibility and measurements against dspace-angular.",
+    },
+  },
   home: {
     pl: {
       title: "Wdrożenia i opieka nad repozytoriami DSpace",

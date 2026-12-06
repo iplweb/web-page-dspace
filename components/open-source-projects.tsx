@@ -9,7 +9,7 @@ type Project = { id: string; title?: string; name: string; description: string; 
 // its own), shown on the home page and on /pobierz. Descriptions missing in a
 // language fall back to English.
 export function OpenSourceProjects() {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const t = translations[language]?.experience ?? translations.en.experience
   const text = (key: string): string => t[key] ?? translations.en.experience[key]
   // The plain-language names, shared with the "Download" menu.
@@ -22,7 +22,11 @@ export function OpenSourceProjects() {
       title: title("toolTurbo"),
       name: "dspace-turbo-frontend",
       description: text("turboDescription"),
-      links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-turbo-frontend" }],
+      links: [
+        // The page /turbo describes it in full (Polish and English so far).
+        { label: language === "pl" ? "Opis techniczny" : "Technical overview", href: href("/turbo") },
+        { label: "GitHub", href: "https://github.com/iplweb/dspace-turbo-frontend" },
+      ],
     },
     {
       id: "dspace-mcp",
@@ -128,8 +132,7 @@ export function OpenSourceProjects() {
             <a
               key={link.href}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="label-mono link-quiet whitespace-nowrap"
             >
               {link.label}
