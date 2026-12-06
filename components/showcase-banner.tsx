@@ -84,9 +84,6 @@ export function ShowcaseBanner() {
   return (
     <section className="pt-4 pb-12 sm:pb-16" aria-roledescription="carousel" aria-label={c.region}>
       <div className="container mx-auto px-4">
-        <h2 className="mb-6 font-semibold text-ink" style={{ fontSize: "var(--text-display-s)", lineHeight: 1.1 }}>
-          {c.region}
-        </h2>
         <div
           className="relative overflow-hidden rounded-[var(--radius-card)] border border-rule text-ink shadow-[var(--shadow-whisper)]"
           style={{ background: "var(--color-paper-0)" }}
