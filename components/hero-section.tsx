@@ -3,8 +3,6 @@
 import { BookingLink } from "@/components/booking-link"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
-import Image from "next/image"
-import { Heart } from "lucide-react"
 import { smoothScrollTo } from "@/lib/scroll-utils"
 import { VersionClimb } from "@/components/version-climb"
 
@@ -18,7 +16,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="pt-32 pb-12 sm:pt-40 sm:pb-16">
+    <section className="pt-8 pb-12 sm:pt-12 sm:pb-16">
       <div className="container mx-auto px-4">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Text half — left-biased, 7/12 */}
@@ -43,18 +41,6 @@ export function HeroSection() {
               </button>
             </div>
 
-            {/* ipl ♥ DSpace — the brand lockup, sized to be seen */}
-            <div className="mt-10 flex items-center gap-5">
-              <Image
-                src="/images/design-mode/ipl_only_ipl_logo_ifirma_male.png"
-                alt="iplweb"
-                width={180}
-                height={72}
-                className="h-12 w-auto sm:h-14"
-              />
-              <Heart className="h-6 w-6 text-cobalt" fill="currentColor" aria-hidden="true" />
-              <Image src="/dspace-logo.png" alt="DSpace" width={180} height={180} className="h-12 w-auto sm:h-14" />
-            </div>
           </div>
 
           {/* Proof half — the version upgrade, 5/12: DSpace 3 counts up to 10. */}

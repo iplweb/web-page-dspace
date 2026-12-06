@@ -82,11 +82,11 @@ export function ShowcaseBanner() {
   }
 
   return (
-    <section className="pt-4 pb-12 sm:pb-16" aria-roledescription="carousel" aria-label={c.region}>
+    <section className="pb-4" aria-roledescription="carousel" aria-label={c.region}>
       <div className="container mx-auto px-4">
         <div
-          className="relative overflow-hidden rounded-[var(--radius-card)] border border-rule text-ink shadow-[var(--shadow-whisper)]"
-          style={{ background: "var(--color-paper-0)" }}
+          className="relative overflow-hidden rounded-[var(--radius-card)] text-[var(--color-graphite-ink)]"
+          style={{ background: "var(--color-graphite)" }}
         >
           {/* All slides share one grid cell, so the banner keeps the tallest height. */}
           <div className="grid">
@@ -106,14 +106,14 @@ export function ShowcaseBanner() {
                   style={{ opacity: on ? 1 : 0, zIndex: on ? 1 : 0 }}
                 >
                   <div className="lg:col-span-5">
-                    <p className="label-mono text-[var(--color-accent)]">{s.label}</p>
+                    <p className="label-mono text-[var(--color-accent-on-dark)]">{s.label}</p>
                     <h2
-                      className="mt-4 font-semibold text-balance text-ink"
+                      className="mt-4 font-semibold text-balance text-white"
                       style={{ fontSize: "var(--text-display-s)", lineHeight: 1.1 }}
                     >
                       {s.title}
                     </h2>
-                    <p className="mt-5 max-w-[52ch] leading-relaxed text-[var(--color-ink-muted)]">{s.text}</p>
+                    <p className="mt-5 max-w-[52ch] leading-relaxed text-[var(--color-graphite-muted)]">{s.text}</p>
                     <Link href={ctaHref[key]} className="btn-cobalt mt-8 px-5 py-2.5 text-sm">
                       {s.cta}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -144,17 +144,17 @@ export function ShowcaseBanner() {
                     onClick={() => go(i)}
                     className="group text-left"
                   >
-                    <span className="relative block h-0.5 overflow-hidden rounded-full bg-[var(--color-rule)]">
+                    <span className="relative block h-0.5 overflow-hidden rounded-full bg-white/15">
                       {on && (
                         <span
-                          className="absolute inset-y-0 left-0 rounded-full bg-[var(--color-accent)]"
+                          className="absolute inset-y-0 left-0 rounded-full bg-[var(--color-accent-on-dark)]"
                           style={{ width: reduced ? "100%" : `${Math.min(100, (elapsed / duration) * 100)}%` }}
                         />
                       )}
                     </span>
                     <span
                       className={`label-mono mt-3 block text-[0.7rem] transition-colors ${
-                        on ? "text-ink" : "text-[var(--color-ink-muted)] group-hover:text-ink"
+                        on ? "text-white" : "text-[var(--color-graphite-muted)] group-hover:text-white"
                       }`}
                     >
                       {c[key].label}
@@ -168,7 +168,7 @@ export function ShowcaseBanner() {
                 onClick={() => setStopped((v) => !v)}
                 aria-label={stopped ? c.play : c.pause}
                 title={stopped ? c.play : c.pause}
-                className="ml-2 -mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--color-ink-muted)] hover:text-ink"
+                className="ml-2 -mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--color-graphite-muted)] hover:text-white"
               >
                 {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
               </button>
@@ -193,7 +193,7 @@ function TurboVisual({
 }) {
   const nf = new Intl.NumberFormat(language)
   return (
-    <div className="rounded-[var(--radius-card)] border border-rule p-6 sm:p-8" style={{ background: "var(--color-paper)" }}>
+    <div className="rounded-[var(--radius-card)] border border-white/10 p-6 sm:p-8" style={{ background: "var(--color-graphite-deep)" }}>
       <div className="flex items-start justify-between gap-4">
         <Dots
           count={c.charts.length + 1}
@@ -201,7 +201,7 @@ function TurboVisual({
           onPick={onPick}
           labels={[...c.charts.map((ch) => ch.title), c.closing.title]}
         />
-        <span className="label-mono rounded border border-rule-2 px-2 py-0.5 text-[0.65rem] text-[var(--color-ink-muted)]">
+        <span className="label-mono rounded border border-white/15 px-2 py-0.5 text-[0.65rem] text-[var(--color-graphite-muted)]">
           {c.badge}
         </span>
       </div>
@@ -223,9 +223,9 @@ function TurboVisual({
           style={{ opacity: current === c.charts.length ? 1 : 0 }}
           aria-hidden={current !== c.charts.length}
         >
-          <p className="font-display text-2xl font-semibold text-ink">{c.closing.title}</p>
+          <p className="font-display text-2xl font-semibold text-white">{c.closing.title}</p>
           {c.closing.text.map((t) => (
-            <p key={t} className="mt-4 leading-relaxed text-[var(--color-ink-muted)]">
+            <p key={t} className="mt-4 leading-relaxed text-[var(--color-graphite-muted)]">
               {t}
             </p>
           ))}
@@ -235,7 +235,7 @@ function TurboVisual({
         href={BENCH_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 inline-block text-xs text-[var(--color-ink-muted)] underline decoration-[var(--color-rule-2)] underline-offset-4 hover:text-ink"
+        className="mt-4 inline-block text-xs text-[var(--color-graphite-muted)] underline decoration-white/20 underline-offset-4 hover:text-white"
       >
         {c.method}
       </a>
@@ -247,7 +247,7 @@ function ChartView({ chart, nf }: { chart: Chart; nf: Intl.NumberFormat }) {
   const max = Math.max(...chart.groups.flatMap((g) => g.bars.map((b) => b.value)))
   return (
     <figure>
-      <figcaption className="text-lg font-medium text-ink">{chart.title}</figcaption>
+      <figcaption className="text-lg font-medium text-white">{chart.title}</figcaption>
       <dl className="mt-5 space-y-6 [font-variant-numeric:tabular-nums]">
         {chart.groups.map((g) => {
           const values = g.bars.map((b) => b.value)
@@ -257,9 +257,9 @@ function ChartView({ chart, nf }: { chart: Chart; nf: Intl.NumberFormat }) {
           }).format(ratio < 10 ? ratio : Math.round(ratio))
           return (
             <div key={g.name}>
-              <dt className="flex items-baseline justify-between text-sm text-[var(--color-ink-2)]">
+              <dt className="flex items-baseline justify-between text-sm text-[var(--color-graphite-ink)]">
                 <span>{g.name}</span>
-                <span className="font-display text-2xl font-semibold text-[var(--color-accent)]">{times}×</span>
+                <span className="font-display text-2xl font-semibold text-[var(--color-accent-on-dark)]">{times}×</span>
               </dt>
               <dd className="mt-3 space-y-2">
                 {g.bars.map((bar) => (
@@ -270,7 +270,7 @@ function ChartView({ chart, nf }: { chart: Chart; nf: Intl.NumberFormat }) {
           )
         })}
       </dl>
-      <p className="mt-6 text-xs text-[var(--color-ink-muted)]">{chart.note}</p>
+      <p className="mt-6 text-xs text-[var(--color-graphite-muted)]">{chart.note}</p>
     </figure>
   )
 }
@@ -288,18 +288,18 @@ function Bar({
 }) {
   return (
     <div className="flex items-center gap-3 text-sm">
-      <span className="w-28 shrink-0 text-[var(--color-ink-muted)]">{bar.label}</span>
-      <span className="relative h-3 flex-1 rounded-full bg-[var(--color-paper-2)]">
+      <span className="w-28 shrink-0 text-[var(--color-graphite-muted)]">{bar.label}</span>
+      <span className="relative h-3 flex-1 rounded-full bg-white/5">
         <span
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
             width: `max(6px, ${(bar.value / max) * 100}%)`,
-            background: bar.turbo ? "var(--color-accent)" : "var(--color-ink-muted)",
+            background: bar.turbo ? "var(--color-accent-on-dark)" : "var(--color-graphite-muted)",
             opacity: bar.turbo ? 1 : 0.5,
           }}
         />
       </span>
-      <span className={`w-32 shrink-0 text-right ${bar.turbo ? "font-medium text-[var(--color-accent)]" : ""}`}>
+      <span className={`w-32 shrink-0 text-right ${bar.turbo ? "font-medium text-[var(--color-accent-on-dark)]" : ""}`}>
         {nf.format(bar.value)} {unit}
       </span>
     </div>
@@ -325,7 +325,7 @@ function Dots({
             className="block h-1.5 rounded-full transition-all"
             style={{
               width: i === current ? "1rem" : "0.375rem",
-              background: i === current ? "var(--color-accent)" : "var(--color-rule-2)",
+              background: i === current ? "var(--color-accent-on-dark)" : "rgb(255 255 255 / 0.25)",
             }}
           />
         </button>
@@ -336,27 +336,27 @@ function Dots({
 
 function AiVisual({ c }: { c: ShowcaseContent["ai"] }) {
   return (
-    <div className="space-y-4 rounded-[var(--radius-card)] border border-rule p-6 sm:p-8" style={{ background: "var(--color-paper)" }}>
+    <div className="space-y-4 rounded-[var(--radius-card)] border border-white/10 p-6 sm:p-8" style={{ background: "var(--color-graphite-deep)" }}>
       {/* The user's message, with the attached PDF */}
-      <div className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-[var(--color-paper-2)] px-4 py-3 text-sm text-ink">
-        <span className="mb-2 flex w-fit items-center gap-2 rounded-md bg-[var(--color-paper-2)] px-2.5 py-1.5 text-xs text-[var(--color-ink-muted)]">
+      <div className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-white/10 px-4 py-3 text-sm text-white">
+        <span className="mb-2 flex w-fit items-center gap-2 rounded-md bg-white/10 px-2.5 py-1.5 text-xs text-[var(--color-graphite-muted)]">
           <FileText className="h-4 w-4" aria-hidden="true" />
           {c.file}
         </span>
         {c.prompt}
       </div>
       {/* The assistant's proposal: fields filled in, waiting for approval */}
-      <div className="max-w-[90%] rounded-xl rounded-bl-sm border border-rule px-4 py-3 text-sm">
-        <p className="text-ink">{c.reply}</p>
+      <div className="max-w-[90%] rounded-xl rounded-bl-sm border border-white/10 px-4 py-3 text-sm">
+        <p className="text-white">{c.reply}</p>
         <dl className="mt-3 space-y-2">
           {c.fields.map((f, i) => (
             <div key={f} className="flex items-center gap-3">
-              <dt className="w-28 shrink-0 text-xs text-[var(--color-ink-muted)]">{f}</dt>
-              <dd className="h-2 rounded-full bg-[var(--color-rule)]" style={{ width: `${[70, 45, 85, 55][i] ?? 60}%` }} />
+              <dt className="w-28 shrink-0 text-xs text-[var(--color-graphite-muted)]">{f}</dt>
+              <dd className="h-2 rounded-full bg-white/15" style={{ width: `${[70, 45, 85, 55][i] ?? 60}%` }} />
             </div>
           ))}
         </dl>
-        <span className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent)] px-3 py-1.5 text-xs font-medium text-[var(--color-accent-ink)]">
+        <span className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-on-dark)] px-3 py-1.5 text-xs font-medium text-[var(--color-graphite-deep)]">
           <Check className="h-3.5 w-3.5" aria-hidden="true" />
           {c.approve}
         </span>
@@ -378,7 +378,7 @@ function ReportsVisual({ c }: { c: ShowcaseContent["reports"] }) {
             width={1240}
             height={1754}
             sizes="(min-width: 1024px) 260px, 50vw"
-            className="absolute inset-0 h-full w-full rounded-md border border-rule object-cover shadow-lg"
+            className="absolute inset-0 h-full w-full rounded-md border border-white/10 object-cover shadow-2xl"
             style={{
               transform: i === 0 ? "rotate(-4deg) translateX(-8%)" : "rotate(3deg) translateX(10%) translateY(4%)",
               zIndex: i === 0 ? 1 : 0,
@@ -388,8 +388,8 @@ function ReportsVisual({ c }: { c: ShowcaseContent["reports"] }) {
       </div>
       <ul className="space-y-3">
         {c.points.map((pt) => (
-          <li key={pt} className="flex items-start gap-2.5 text-sm text-[var(--color-ink-2)]">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
+          <li key={pt} className="flex items-start gap-2.5 text-sm text-[var(--color-graphite-ink)]">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-on-dark)]" aria-hidden="true" />
             {pt}
           </li>
         ))}
@@ -409,11 +409,11 @@ function DesignVisual({
 }) {
   return (
     <figure>
-      <div className="overflow-hidden rounded-[var(--radius-card)] border border-rule bg-[var(--color-paper-2)] shadow-lg">
-        <div className="flex gap-1.5 border-b border-rule px-3 py-2" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-rule-2)]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-rule-2)]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-rule-2)]" />
+      <div className="overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/5 shadow-2xl">
+        <div className="flex gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         </div>
         {/* One fixed frame; screenshots of other proportions are cropped from the top. */}
         <div className="relative aspect-[16/10]">
@@ -431,7 +431,7 @@ function DesignVisual({
           ))}
         </div>
       </div>
-      <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-[var(--color-ink-muted)]">
+      <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-[var(--color-graphite-muted)]">
         <span>{shots[shot].caption}</span>
         <Dots count={shots.length} current={shot} onPick={onPick} labels={shots.map((x) => x.caption)} />
       </figcaption>
