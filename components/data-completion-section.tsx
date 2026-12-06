@@ -1,6 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/lib/language-context"
+import { GetAiNote } from "@/components/get-ai-note"
 import { translations } from "@/lib/translations"
 import { Reveal } from "./scroll-animation"
 
@@ -28,6 +29,7 @@ export function DataCompletionSection() {
             ))}
           </div>
         </Reveal>
+        <GetAiNote />
       </div>
     </section>
   )

@@ -1,6 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/lib/language-context"
+import { GetAiNote } from "@/components/get-ai-note"
 import { translations } from "@/lib/translations"
 import Image from "next/image"
 import { Reveal } from "./scroll-animation"
@@ -72,6 +73,7 @@ export function ReportsSection() {
             </div>
           </Reveal>
         </div>
+        <GetAiNote />
       </div>
     </section>
   )
