@@ -1,4 +1,5 @@
-// Home page banner: four rotating slides (Turbo, AI, appearance designer, AI reports).
+// Home page banner "The repository of the future": four rotating slides
+// (DSpace Turbo Frontend, AI deposits works, AI builds reports, appearance designer).
 // Turbo figures come from the benchmark in github.com/iplweb/dspace-turbo-frontend
 // (README, "Benchmark": DSpace 10.1 demo data ×100 = 48,700 items, Chromium,
 // empty cache, median of 5, time until the content is visible). Keep them in step.
@@ -66,20 +67,20 @@ const RPS = { plain: [294, 7], cached: [2444, 739] }
 const pair = (name: string, [t, a]: number[]) => ({
   name,
   bars: [
-    { label: "Turbo", value: t, turbo: true },
+    { label: "Turbo Frontend", value: t, turbo: true },
     { label: "Angular", value: a, turbo: false },
   ],
 })
 
 const pl: ShowcaseContent = {
-  region: "Możliwości",
+  region: "Repozytorium przyszłości",
   pause: "Zatrzymaj przewijanie",
   play: "Wznów przewijanie",
   turbo: {
-    label: "Turbo",
+    label: "DSpace Turbo Frontend",
     title: "Repozytorium do 44× szybsze",
-    text: "Turbo to nowy interfejs publicznej części DSpace 10. Zamiast ciężkiej aplikacji Angular wysyła gotową stronę o wielkości kilku KB: treść pojawia się w kilkadziesiąt milisekund, a wyszukiwarki widzą ją od razu. Logowanie, deponowanie i administracja zostają w standardowym interfejsie.",
-    cta: "Więcej o Turbo",
+    text: "DSpace Turbo Frontend to nowy interfejs publicznej części DSpace 10. Zamiast ciężkiej aplikacji Angular wysyła gotową stronę o wielkości kilku KB: treść pojawia się w kilkadziesiąt milisekund, a wyszukiwarki widzą ją od razu. Logowanie, deponowanie i administracja zostają w standardowym interfejsie.",
+    cta: "Więcej o DSpace Turbo Frontend",
     badge: "wersja eksperymentalna",
     charts: [
       {
@@ -122,15 +123,15 @@ const pl: ShowcaseContent = {
     closing: {
       title: "To nie jest moje ostatnie słowo",
       text: [
-        "Turbo da się kiedyś przepisać w czymś jeszcze szybszym. Nie chodzi tu o konkretną technologię.",
-        "Turbo to propozycja korekty jednego założenia: publiczne strony repozytorium lepiej przygotować na serwerze, niż składać je w przeglądarce. Cała reszta zostaje tak, jak zaprojektowali ją autorzy DSpace, z pełnym szacunkiem dla ich pracy: ta sama baza danych, ten sam Solr, ten sam DSpace pod spodem.",
+        "DSpace Turbo Frontend da się kiedyś przepisać w czymś jeszcze szybszym. Nie chodzi tu o konkretną technologię.",
+        "To propozycja korekty jednego założenia: publiczne strony repozytorium lepiej przygotować na serwerze, niż składać je w przeglądarce. Cała reszta zostaje tak, jak zaprojektowali ją autorzy DSpace, z pełnym szacunkiem dla ich pracy: ta sama baza danych, ten sam Solr, ten sam DSpace pod spodem.",
       ],
     },
   },
   ai: {
-    label: "Sztuczna inteligencja",
-    title: "Repozytorium podłączone do sztucznej inteligencji",
-    text: "Asystent AI, np. Claude, wyszukuje, poprawia metadane i deponuje pliki jako zalogowany użytkownik DSpace, z jego uprawnieniami i niczym więcej. Każdą zmianę najpierw pokazuje do akceptacji.",
+    label: "AI: wprowadzanie prac",
+    title: "AI doda pracę za Ciebie",
+    text: "Wystarczy dać asystentowi AI, np. Claude, plik PDF i poprosić o wstawienie go do repozytorium. Asystent sam przeczyta dokument, zaproponuje tytuł, autorów, streszczenie i słowa kluczowe, a pracę zdeponuje jako zalogowany użytkownik DSpace, z jego uprawnieniami i niczym więcej. Każdą zmianę najpierw pokazuje do akceptacji.",
     cta: "Podłącz do AI",
     prompt: "Wstaw ten PDF do repozytorium",
     file: "artykul.pdf",
@@ -139,8 +140,8 @@ const pl: ShowcaseContent = {
     approve: "Zatwierdź",
   },
   reports: {
-    label: "Raporty i dane",
-    title: "Sztuczna inteligencja przygotuje raporty i uzupełni prace",
+    label: "AI: raporty i dane",
+    title: "AI stworzy dowolny raport",
     text: "Z jednego polecenia asystent odpytuje całe repozytorium i składa raport przekrojowy. Uzupełnia też to, czego w rekordach brakuje. Każdą zmianę w repozytorium najpierw pokazuje do akceptacji.",
     cta: "Zobacz przykładowy raport",
     points: [
@@ -168,14 +169,14 @@ const pl: ShowcaseContent = {
 }
 
 const en: ShowcaseContent = {
-  region: "Features",
+  region: "The repository of the future",
   pause: "Pause rotation",
   play: "Resume rotation",
   turbo: {
-    label: "Turbo",
+    label: "DSpace Turbo Frontend",
     title: "A repository up to 44× faster",
-    text: "Turbo is a new interface for the public part of DSpace 10. Instead of a heavy Angular application it sends a ready page of a few KB: content appears in tens of milliseconds, and search engines see it at once. Logging in, depositing and administration stay in the standard interface.",
-    cta: "More about Turbo",
+    text: "DSpace Turbo Frontend is a new interface for the public part of DSpace 10. Instead of a heavy Angular application it sends a ready page of a few KB: content appears in tens of milliseconds, and search engines see it at once. Logging in, depositing and administration stay in the standard interface.",
+    cta: "More about DSpace Turbo Frontend",
     badge: "experimental",
     charts: [
       {
@@ -218,15 +219,15 @@ const en: ShowcaseContent = {
     closing: {
       title: "This is not my final word",
       text: [
-        "Turbo could one day be rewritten in something faster still. It is not about a particular technology.",
-        "Turbo proposes a correction to one assumption: the public pages of a repository are better prepared on the server than assembled in the browser. Everything else stays as the DSpace authors designed it, with full respect for their work: the same database, the same Solr, the same DSpace underneath.",
+        "DSpace Turbo Frontend could one day be rewritten in something faster still. It is not about a particular technology.",
+        "It proposes a correction to one assumption: the public pages of a repository are better prepared on the server than assembled in the browser. Everything else stays as the DSpace authors designed it, with full respect for their work: the same database, the same Solr, the same DSpace underneath.",
       ],
     },
   },
   ai: {
-    label: "Artificial intelligence",
-    title: "A repository connected to artificial intelligence",
-    text: "An AI assistant such as Claude searches, fixes metadata and deposits files as the logged-in DSpace user, with that user's permissions and nothing more. Every change is shown for approval first.",
+    label: "AI: depositing works",
+    title: "AI adds the work for you",
+    text: "Give an AI assistant such as Claude a PDF and ask it to put the file in the repository. The assistant reads the document itself, proposes the title, authors, abstract and keywords, and deposits the work as the logged-in DSpace user, with that user's permissions and nothing more. Every change is shown for approval first.",
     cta: "Connect to AI",
     prompt: "Put this PDF in the repository",
     file: "article.pdf",
@@ -235,8 +236,8 @@ const en: ShowcaseContent = {
     approve: "Approve",
   },
   reports: {
-    label: "Reports and data",
-    title: "Artificial intelligence prepares reports and completes records",
+    label: "AI: reports and data",
+    title: "AI builds any report you need",
     text: "From one prompt the assistant queries the whole repository and puts together a cross-cutting report. It also fills in what the records lack. Every change to the repository is shown for approval first.",
     cta: "See a sample report",
     points: [

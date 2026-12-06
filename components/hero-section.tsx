@@ -6,6 +6,7 @@ import { translations } from "@/lib/translations"
 import Image from "next/image"
 import { Heart } from "lucide-react"
 import { smoothScrollTo } from "@/lib/scroll-utils"
+import { VersionClimb } from "@/components/version-climb"
 
 export function HeroSection() {
   const { language } = useLanguage()
@@ -17,7 +18,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="pt-16 pb-12 sm:pt-20 sm:pb-16">
+    <section className="pt-32 pb-12 sm:pt-40 sm:pb-16">
       <div className="container mx-auto px-4">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Text half — left-biased, 7/12 */}
@@ -56,22 +57,10 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Proof half — the version jump, 5/12. The primary service as one
-              typographic statement: from versions as old as 3.x to DSpace 10. */}
+          {/* Proof half — the version upgrade, 5/12: DSpace 3 counts up to 10. */}
           <div className="lg:col-span-5">
             <figure>
-              <div className="flex items-end gap-4 [font-variant-numeric:tabular-nums]">
-                <span className="font-display text-4xl font-medium leading-none text-ink-muted">3.x</span>
-                <span className="relative mb-3 h-px flex-1 bg-rule-2" aria-hidden="true">
-                  <span className="absolute right-0 top-1/2 -translate-y-1/2 border-y-[5px] border-l-[9px] border-y-transparent border-l-rule-2" />
-                </span>
-                <span
-                  className="font-display font-semibold leading-none text-cobalt"
-                  style={{ fontSize: "clamp(4.5rem, 6vw, 6.5rem)" }}
-                >
-                  10
-                </span>
-              </div>
+              <VersionClimb />
               <figcaption className="mt-6 flex items-center justify-between gap-3 border-t border-rule pt-4">
                 <span className="label-mono text-ink-muted">{t.services.upgrade.title}</span>
                 <span className="label-mono text-cobalt">DSpace</span>

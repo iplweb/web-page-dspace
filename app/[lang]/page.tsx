@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-      <ShowcaseBanner />
       <HeroSection />
+      <ShowcaseBanner />
       <ServicesSection />
       <TimelineSection />
       <AiConnectionSection />
