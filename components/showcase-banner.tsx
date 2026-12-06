@@ -9,16 +9,17 @@ import { showcaseContent, type Chart, type ShowcaseContent } from "@/components/
 
 // One clock drives the banner: `elapsed` ms on the active slide. It moves the
 // progress bar, picks the chart or screenshot inside the slide, and moves on to
-// the next slide at the end. A slide with N charts/screenshots lasts N steps,
+// the next slide at the end. A slide lasts the sum of its items' times,
 // so every one of them is seen.
 const CHART_SECONDS = 4
+const CLOSING_SECONDS = 8 // the closing text card after the Turbo charts
 const SHOT_SECONDS = 3.5
 const AI_SECONDS = 12
 const TICK_MS = 100
 const BENCH_URL = "https://github.com/iplweb/dspace-turbo-frontend/tree/main/bench"
 
-type Key = "turbo" | "ai" | "design"
-const KEYS: Key[] = ["turbo", "ai", "design"]
+type Key = "turbo" | "ai" | "design" | "reports"
+const KEYS: Key[] = ["turbo", "ai", "design", "reports"]
 
 export function ShowcaseBanner() {
   const { language, href } = useLanguage()
@@ -37,19 +38,25 @@ export function ShowcaseBanner() {
   }, [])
 
   const running = !reduced && !stopped
-  const step: Record<Key, number> = { turbo: CHART_SECONDS, ai: AI_SECONDS, design: SHOT_SECONDS }
-  const steps: Record<Key, number> = { turbo: c.turbo.charts.length, ai: 1, design: c.design.shots.length }
-  const durationOf = (k: Key) => step[k] * steps[k] * 1000
+  // Seconds of each item inside a slide.
+  const items: Record<Key, number[]> = {
+    turbo: [...c.turbo.charts.map(() => CHART_SECONDS), CLOSING_SECONDS],
+    ai: [AI_SECONDS],
+    reports: [AI_SECONDS],
+    design: c.design.shots.map(() => SHOT_SECONDS),
+  }
+  const starts = (k: Key) => items[k].reduce<number[]>((acc, sec, i) => [...acc, (acc[i] ?? 0) + sec * 1000], [0])
+  const durationOf = (k: Key) => starts(k)[items[k].length]
   const key = KEYS[active]
   const duration = durationOf(key)
-  const sub = Math.min(Math.floor(elapsed / (step[key] * 1000)), steps[key] - 1)
+  const sub = Math.max(0, starts(key).findLastIndex((t, i) => i < items[key].length && elapsed >= t))
 
   const go = (i: number) => {
     setActive(i)
     setElapsed(0)
   }
   // Show item `i` inside the active slide, restarting its clock there.
-  const pick = (i: number) => setElapsed(i * step[key] * 1000)
+  const pick = (i: number) => setElapsed(starts(key)[i])
 
   useEffect(() => {
     if (!running) return
@@ -71,6 +78,7 @@ export function ShowcaseBanner() {
     turbo: href("/pobierz") + "#dspace-turbo-frontend",
     ai: href("/pobierz") + "#dspace-iplweb",
     design: href("/pobierz") + "#dspace-iplweb",
+    reports: "#reports",
   }
 
   return (
@@ -114,6 +122,7 @@ export function ShowcaseBanner() {
                   <div className="lg:col-span-7">
                     {key === "turbo" && <TurboVisual c={c.turbo} language={language} current={on ? sub : 0} onPick={pick} />}
                     {key === "ai" && <AiVisual c={c.ai} />}
+                    {key === "reports" && <ReportsVisual c={c.reports} />}
                     {key === "design" && <DesignVisual shots={c.design.shots} current={on ? sub : 0} onPick={pick} />}
                   </div>
                 </div>
@@ -123,7 +132,7 @@ export function ShowcaseBanner() {
 
           {/* Tabs with progress, and a pause button. */}
           <div className="relative z-10 flex items-stretch gap-2 px-6 pb-6 sm:px-10 lg:px-14">
-            <div className="grid flex-1 grid-cols-3 gap-2" role="tablist" aria-label={c.region}>
+            <div className="grid flex-1 grid-cols-4 gap-2" role="tablist" aria-label={c.region}>
               {KEYS.map((key, i) => {
                 const on = i === active
                 return (
@@ -186,7 +195,12 @@ function TurboVisual({
   return (
     <div className="rounded-[var(--radius-card)] border border-white/10 p-6 sm:p-8" style={{ background: "var(--color-graphite-deep)" }}>
       <div className="flex items-start justify-between gap-4">
-        <Dots count={c.charts.length} current={current} onPick={onPick} labels={c.charts.map((ch) => ch.title)} />
+        <Dots
+          count={c.charts.length + 1}
+          current={current}
+          onPick={onPick}
+          labels={[...c.charts.map((ch) => ch.title), c.closing.title]}
+        />
         <span className="label-mono rounded border border-white/15 px-2 py-0.5 text-[0.65rem] text-[var(--color-graphite-muted)]">
           {c.badge}
         </span>
@@ -203,6 +217,19 @@ function TurboVisual({
             <ChartView chart={chart} nf={nf} />
           </div>
         ))}
+        {/* Closing card: Turbo is a correction of one assumption, not the final word. */}
+        <div
+          className="col-start-1 row-start-1 flex flex-col justify-center transition-opacity duration-700"
+          style={{ opacity: current === c.charts.length ? 1 : 0 }}
+          aria-hidden={current !== c.charts.length}
+        >
+          <p className="font-display text-2xl font-semibold text-white">{c.closing.title}</p>
+          {c.closing.text.map((t) => (
+            <p key={t} className="mt-4 leading-relaxed text-[var(--color-graphite-muted)]">
+              {t}
+            </p>
+          ))}
+        </div>
       </div>
       <a
         href={BENCH_URL}
@@ -334,6 +361,39 @@ function AiVisual({ c }: { c: ShowcaseContent["ai"] }) {
           {c.approve}
         </span>
       </div>
+    </div>
+  )
+}
+
+function ReportsVisual({ c }: { c: ShowcaseContent["reports"] }) {
+  return (
+    <div className="grid items-center gap-8 sm:grid-cols-2">
+      {/* Two pages of the sample report, fanned */}
+      <div className="relative mx-auto aspect-[1240/1754] w-[62%] sm:w-[80%]">
+        {c.pages.map((src, i) => (
+          <Image
+            key={src}
+            src={src}
+            alt={i === 0 ? c.alt : ""}
+            width={1240}
+            height={1754}
+            sizes="(min-width: 1024px) 260px, 50vw"
+            className="absolute inset-0 h-full w-full rounded-md border border-white/10 object-cover shadow-2xl"
+            style={{
+              transform: i === 0 ? "rotate(-4deg) translateX(-8%)" : "rotate(3deg) translateX(10%) translateY(4%)",
+              zIndex: i === 0 ? 1 : 0,
+            }}
+          />
+        ))}
+      </div>
+      <ul className="space-y-3">
+        {c.points.map((pt) => (
+          <li key={pt} className="flex items-start gap-2.5 text-sm text-[var(--color-graphite-ink)]">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-on-dark)]" aria-hidden="true" />
+            {pt}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

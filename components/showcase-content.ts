@@ -1,4 +1,4 @@
-// Home page banner: three rotating slides (Turbo, AI, appearance designer).
+// Home page banner: four rotating slides (Turbo, AI, appearance designer, AI reports).
 // Turbo figures come from the benchmark in github.com/iplweb/dspace-turbo-frontend
 // (README, "Benchmark": DSpace 10.1 demo data ×100 = 48,700 items, Chromium,
 // empty cache, median of 5, time until the content is visible). Keep them in step.
@@ -29,6 +29,7 @@ export type ShowcaseContent = {
     badge: string
     charts: Chart[]
     method: string
+    closing: { title: string; text: string[] }
   }
   ai: Slide & {
     prompt: string
@@ -36,6 +37,12 @@ export type ShowcaseContent = {
     reply: string
     fields: string[]
     approve: string
+  }
+  reports: Slide & {
+    points: string[]
+    // Pages of the sample report (public/), first PL or EN by language.
+    pages: string[]
+    alt: string
   }
   design: Slide & {
     // Screenshots in public/images/dspace-iplweb/, shown one after another.
@@ -112,6 +119,13 @@ const pl: ShowcaseContent = {
       },
     ],
     method: "DSpace 10.1, 48 700 pozycji, wspólna baza danych i Solr · metodologia i surowe dane",
+    closing: {
+      title: "To nie jest moje ostatnie słowo",
+      text: [
+        "Turbo da się kiedyś przepisać w czymś jeszcze szybszym. Nie chodzi tu o konkretną technologię.",
+        "Turbo to propozycja korekty jednego założenia: publiczne strony repozytorium lepiej przygotować na serwerze, niż składać je w przeglądarce. Cała reszta zostaje tak, jak zaprojektowali ją autorzy DSpace, z pełnym szacunkiem dla ich pracy: ta sama baza danych, ten sam Solr, ten sam DSpace pod spodem.",
+      ],
+    },
   },
   ai: {
     label: "Sztuczna inteligencja",
@@ -123,6 +137,20 @@ const pl: ShowcaseContent = {
     reply: "Przeczytałem dokument. Proponuję opis:",
     fields: ["Tytuł", "Autorzy", "Streszczenie", "Słowa kluczowe"],
     approve: "Zatwierdź",
+  },
+  reports: {
+    label: "Raporty i dane",
+    title: "Sztuczna inteligencja przygotuje raporty i uzupełni prace",
+    text: "Z jednego polecenia asystent odpytuje całe repozytorium i składa raport przekrojowy. Uzupełnia też to, czego w rekordach brakuje. Każdą zmianę w repozytorium najpierw pokazuje do akceptacji.",
+    cta: "Zobacz przykładowy raport",
+    points: [
+      "raporty przekrojowe: kolekcje, trendy w czasie, jakość metadanych",
+      "sylwetka badacza na podstawie jego prac",
+      "streszczenia z pełnych tekstów",
+      "dopisywanie brakujących prac i danych",
+    ],
+    pages: ["/ai-report-pl-1.png", "/ai-report-pl-2.png"],
+    alt: "Raport przekrojowy przygotowany przez AI z repozytorium DSpace",
   },
   design: {
     label: "Wygląd",
@@ -187,6 +215,13 @@ const en: ShowcaseContent = {
       },
     ],
     method: "DSpace 10.1, 48,700 items, shared database and Solr · method and raw data",
+    closing: {
+      title: "This is not my final word",
+      text: [
+        "Turbo could one day be rewritten in something faster still. It is not about a particular technology.",
+        "Turbo proposes a correction to one assumption: the public pages of a repository are better prepared on the server than assembled in the browser. Everything else stays as the DSpace authors designed it, with full respect for their work: the same database, the same Solr, the same DSpace underneath.",
+      ],
+    },
   },
   ai: {
     label: "Artificial intelligence",
@@ -198,6 +233,20 @@ const en: ShowcaseContent = {
     reply: "I have read the document. Proposed description:",
     fields: ["Title", "Authors", "Abstract", "Keywords"],
     approve: "Approve",
+  },
+  reports: {
+    label: "Reports and data",
+    title: "Artificial intelligence prepares reports and completes records",
+    text: "From one prompt the assistant queries the whole repository and puts together a cross-cutting report. It also fills in what the records lack. Every change to the repository is shown for approval first.",
+    cta: "See a sample report",
+    points: [
+      "cross-cutting reports: collections, trends over time, metadata quality",
+      "a researcher profile built from their works",
+      "abstracts from full texts",
+      "adding missing works and data",
+    ],
+    pages: ["/ai-report-en-1.png", "/ai-report-en-2.png"],
+    alt: "A cross-cutting report prepared by AI from a DSpace repository",
   },
   design: {
     label: "Appearance",
