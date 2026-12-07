@@ -10,7 +10,10 @@ import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE, LOCAL_PATHS, localePath,
 // are and find the other versions through hreflang links.
 // Keep in step with PAGE_LANGUAGES in lib/seo.ts.
 const POLISH_ONLY = ["/przetargi"]
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i
+// Removed pages → the anchor on the projects list they redirect to.
+// /turbo described dspace-turbo-frontend, which is now only listed there.
+const RETIRED: [string, string][] = [["/turbo", "dspace-turbo-frontend"]]
+const BOT =/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i
 
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl
@@ -22,6 +25,19 @@ export function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.searchParams.delete("lang")
     url.pathname = isLanguage(legacy) ? localePath(legacy, pathname) : pathname
+    return NextResponse.redirect(url, 308)
+  }
+
+  // Pages taken down: their old links lead to the same language's entry on the
+  // open-source projects list (/pobierz, /en/download…), in one hop.
+  const prefixed = isLanguage(first)
+  const page = prefixed ? pathname.slice(first.length + 1) || "/" : pathname
+  const retired = RETIRED.find(([path]) => page === path || page.startsWith(`${path}/`))
+  if (retired) {
+    const url = request.nextUrl.clone()
+    url.pathname = localePath(prefixed ? first : DEFAULT_LANGUAGE, "/pobierz")
+    url.search = ""
+    url.hash = retired[1]
     return NextResponse.redirect(url, 308)
   }
 

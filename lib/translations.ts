@@ -26,7 +26,6 @@ export const translations: Record<string, any> = {
       caseStudies: "Case studies",
       experience: "Open source",
       download: "Download",
-      toolTurbo: "Turbo: a fast DSpace interface",
       toolDspace: "DSpace 10, ready to run, with AI",
       toolMcp: "AI in your DSpace repository",
       toolOaiPmh: "AI for any OAI-PMH repository",
@@ -161,8 +160,12 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — an MCP server that lets AI assistants query any DSpace 7+ repository in plain language: search items, browse collections, count statistics and read the text of PDFs. Read-only by construction: it holds no credentials and issues nothing but GET requests.",
       olderProjects: "Older projects",
+      plainTitle: "Plain JavaScript frontend for DSpace",
+      plainDescription:
+        "dspace-plain-frontend — under construction. A replacement for the Angular application, written in plain JavaScript: pages are rendered on the server, it talks to DSpace only through the REST API, and it is extended with plugins and themes.",
+      turboTitle: "Turbo: a speed experiment",
       turboDescription:
-        "dspace-turbo-frontend — an experimental, fast, read-only frontend for DSpace 10, rendered on the server (Django + HTMX). It shows the public part of a repository — item pages, search, browse, file downloads — as one HTML page of a few KB: content appears in tens of milliseconds instead of about a second, and search engines see it at once. Logging in, depositing and administration stay in the standard Angular interface.",
+        "dspace-turbo-frontend — a comparative experiment, not a product. A read-only frontend that reads the DSpace database directly, built to measure how fast the public pages of a repository can be.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — a remote MCP server that runs next to a DSpace 7+ repository (Docker). Staff and depositors connect their AI assistant once with their usual DSpace login (OAuth 2.1) and then search, edit metadata and deposit files with their own DSpace permissions — nothing more. Every change is previewed first and logged; nothing can be deleted.",
       mcpWriteDescription:
@@ -234,7 +237,6 @@ export const translations: Record<string, any> = {
       caseStudies: "Realizacje",
       experience: "Open source",
       download: "Pobierz",
-      toolTurbo: "Turbo: szybki interfejs DSpace",
       toolDspace: "DSpace 10, gotowy do uruchomienia, z AI",
       toolMcp: "AI w Twoim repozytorium DSpace",
       toolOaiPmh: "AI w dowolnym repozytorium OAI-PMH",
@@ -370,8 +372,12 @@ export const translations: Record<string, any> = {
       mcpDescription:
         "dspace-mcp — serwer MCP pozwalający asystentom AI odpytywać dowolne repozytorium DSpace 7+ zwykłym językiem: wyszukiwanie pozycji, przeglądanie kolekcji, statystyki i odczyt treści plików PDF. Tylko do odczytu z samej konstrukcji: nie przechowuje żadnych poświadczeń i wysyła wyłącznie żądania GET.",
       olderProjects: "Starsze projekty",
+      plainTitle: "Front-end DSpace w czystym JavaScripcie",
+      plainDescription:
+        "dspace-plain-frontend — w budowie. Zastępuje aplikację Angular front-endem napisanym w czystym JavaScripcie: strony są renderowane na serwerze, z DSpace rozmawia wyłącznie przez REST API, a rozszerza się go wtyczkami i motywami.",
+      turboTitle: "Turbo: eksperyment z szybkością",
       turboDescription:
-        "dspace-turbo-frontend — eksperymentalny, szybki front-end DSpace 10 tylko do odczytu, renderowany na serwerze (Django + HTMX). Publiczną część repozytorium — strony pozycji, wyszukiwanie, przeglądanie, pobieranie plików — wysyła jako jedną stronę HTML o wielkości kilku KB: treść pojawia się w kilkadziesiąt milisekund zamiast po około sekundzie, a wyszukiwarki widzą ją od razu. Logowanie, deponowanie i administracja zostają w standardowym interfejsie Angular.",
+        "dspace-turbo-frontend — eksperyment porównawczy, nie produkt. Front-end tylko do odczytu, który czyta bazę danych DSpace bezpośrednio; powstał, żeby zmierzyć, jak szybkie mogą być publiczne strony repozytorium.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — zdalny serwer MCP uruchamiany obok repozytorium DSpace 7+ (Docker). Bibliotekarze i deponujący raz łączą asystenta AI zwykłym logowaniem do DSpace (OAuth 2.1), a potem wyszukują, poprawiają metadane i deponują pliki z własnymi uprawnieniami w DSpace — i niczym więcej. Każda zmiana jest najpierw pokazywana do akceptacji i zapisywana w dzienniku; usuwać nie można niczego.",
       mcpWriteDescription:
@@ -449,7 +455,6 @@ export const translations: Record<string, any> = {
       toolSkills: "KI liest jedes DSpace (Claude Code)",
       toolZ3950: "KI in Bibliothekskatalogen (Z39.50)",
       toolOjs: "KI in Ihrer OJS-Zeitschrift",
-      toolTurbo: "Turbo: eine schnelle DSpace-Oberfläche",
       about: "Über mich",
       contact: "Kontakt",
     },
@@ -591,8 +596,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — ein MCP-Server, mit dem ein KI-Assistent Bibliothekskataloge über Z39.50 durchsucht und strukturierte MARC 21-Datensätze zurückerhält: standardisierte bibliografische Daten statt ausgelesener Webseiten.",
       ojsDescription:
         "ojs-mcp — ein MCP-Server für die REST API von Open Journal Systems (OJS 3.5/3.6): Der Assistent sieht Einreichungen, Begutachtungen, Ausgaben und redaktionelle Statistiken einer Zeitschrift und trifft, wenn Schreibzugriff ausdrücklich aktiviert ist, redaktionelle Entscheidungen, veröffentlicht und bearbeitet Metadaten.",
+      plainTitle: "DSpace-Frontend in reinem JavaScript",
+      plainDescription:
+        "dspace-plain-frontend — im Aufbau. Ersetzt die Angular-Anwendung durch ein Frontend in reinem JavaScript: Die Seiten werden auf dem Server gerendert, mit DSpace spricht es nur über die REST-API, erweitert wird es mit Plugins und Themes.",
+      turboTitle: "Turbo: ein Geschwindigkeitsexperiment",
       turboDescription:
-        "dspace-turbo-frontend — ein experimentelles, schnelles, rein lesendes Frontend für DSpace 10, serverseitig gerendert (Django + HTMX). Es zeigt den öffentlichen Teil eines Repositoriums — Datensatzseiten, Suche, Browsen, Datei-Downloads — als eine HTML-Seite von wenigen KB: Inhalte erscheinen in Dutzenden Millisekunden statt nach etwa einer Sekunde, und Suchmaschinen sehen sie sofort. Anmeldung, Einreichung und Administration bleiben in der Standard-Angular-Oberfläche.",
+        "dspace-turbo-frontend — ein Vergleichsexperiment, kein Produkt. Ein rein lesendes Frontend, das die DSpace-Datenbank direkt liest; gebaut, um zu messen, wie schnell die öffentlichen Seiten eines Repositoriums sein können.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — ein entfernter MCP-Server, der neben einem DSpace-7+-Repositorium läuft (Docker). Mitarbeitende und Einreichende verbinden ihren KI-Assistenten einmal mit dem gewohnten DSpace-Login (OAuth 2.1) und suchen, bearbeiten Metadaten und reichen Dateien ein — mit genau ihren DSpace-Rechten. Jede Änderung wird erst als Vorschau gezeigt und protokolliert; löschen lässt sich nichts.",
       mcpWriteDescription:
@@ -660,7 +669,6 @@ export const translations: Record<string, any> = {
       toolSkills: "L'IA lit n'importe quel DSpace (Claude Code)",
       toolZ3950: "L'IA dans les catalogues de bibliothèques (Z39.50)",
       toolOjs: "L'IA dans votre revue OJS",
-      toolTurbo: "Turbo : une interface DSpace rapide",
       about: "À propos",
       contact: "Contact",
     },
@@ -802,8 +810,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — un serveur MCP qui permet à un assistant IA d'interroger les catalogues de bibliothèques via Z39.50 et d'obtenir des notices MARC 21 structurées : des données bibliographiques standard plutôt que des pages web extraites.",
       ojsDescription:
         "ojs-mcp — un serveur MCP pour la REST API d'Open Journal Systems (OJS 3.5/3.6) : l'assistant voit les soumissions, les évaluations, les numéros et les statistiques éditoriales d'une revue et, lorsque l'écriture est explicitement activée, prend des décisions éditoriales, publie et modifie les métadonnées.",
+      plainTitle: "Frontend DSpace en JavaScript pur",
+      plainDescription:
+        "dspace-plain-frontend — en construction. Remplace l’application Angular par un frontend écrit en JavaScript pur : les pages sont rendues côté serveur, il ne communique avec DSpace que par l’API REST et s’étend par des plugins et des thèmes.",
+      turboTitle: "Turbo : une expérience sur la vitesse",
       turboDescription:
-        "dspace-turbo-frontend — un frontend expérimental, rapide et en lecture seule pour DSpace 10, rendu côté serveur (Django + HTMX). Il affiche la partie publique d’un dépôt — pages de notices, recherche, navigation, téléchargement de fichiers — sous la forme d’une seule page HTML de quelques Ko : le contenu apparaît en quelques dizaines de millisecondes au lieu d’environ une seconde, et les moteurs de recherche le voient immédiatement. La connexion, le dépôt et l’administration restent dans l’interface Angular standard.",
+        "dspace-turbo-frontend — une expérience comparative, pas un produit. Un frontend en lecture seule qui lit directement la base de données de DSpace, conçu pour mesurer à quel point les pages publiques d’un dépôt peuvent être rapides.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — un serveur MCP distant installé à côté d'un dépôt DSpace 7+ (Docker). Le personnel et les déposants connectent une fois leur assistant IA avec leur identifiant DSpace habituel (OAuth 2.1), puis recherchent, corrigent les métadonnées et déposent des fichiers avec leurs propres droits DSpace, sans plus. Chaque modification est d'abord présentée pour validation et journalisée ; rien ne peut être supprimé.",
       mcpWriteDescription:
@@ -871,7 +883,6 @@ export const translations: Record<string, any> = {
       toolSkills: "AI čte jakýkoli DSpace (Claude Code)",
       toolZ3950: "AI v knihovních katalozích (Z39.50)",
       toolOjs: "AI ve vašem časopise OJS",
-      toolTurbo: "Turbo: rychlé rozhraní DSpace",
       about: "O mně",
       contact: "Kontakt",
     },
@@ -1012,8 +1023,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — MCP server, díky kterému asistent AI prohledává knihovní katalogy přes Z39.50 a dostává zpět strukturované záznamy MARC 21: standardní bibliografická data místo vytěžených webových stránek.",
       ojsDescription:
         "ojs-mcp — MCP server pro REST API Open Journal Systems (OJS 3.5/3.6): asistent vidí příspěvky, recenze, čísla a redakční statistiky časopisu a po výslovném zapnutí zápisu přijímá redakční rozhodnutí, publikuje a upravuje metadata.",
+      plainTitle: "Frontend DSpace v čistém JavaScriptu",
+      plainDescription:
+        "dspace-plain-frontend — ve vývoji. Nahrazuje aplikaci Angular frontendem napsaným v čistém JavaScriptu: stránky se vykreslují na serveru, s DSpace komunikuje jen přes REST API a rozšiřuje se pomocí pluginů a motivů vzhledu.",
+      turboTitle: "Turbo: experiment s rychlostí",
       turboDescription:
-        "dspace-turbo-frontend — experimentální, rychlý frontend pro DSpace 10 pouze pro čtení, vykreslovaný na serveru (Django + HTMX). Veřejnou část repozitáře — stránky záznamů, vyhledávání, procházení, stahování souborů — posílá jako jednu stránku HTML o velikosti několika KB: obsah se objeví za desítky milisekund místo zhruba za sekundu a vyhledávače ho vidí hned. Přihlášení, vkládání a správa zůstávají ve standardním rozhraní Angular.",
+        "dspace-turbo-frontend — srovnávací experiment, ne produkt. Frontend pouze pro čtení, který čte databázi DSpace přímo; vznikl, aby změřil, jak rychlé mohou být veřejné stránky repozitáře.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — vzdálený MCP server běžící vedle repozitáře DSpace 7+ (Docker). Knihovníci a vkladatelé jednou připojí svého AI asistenta běžným přihlášením do DSpace (OAuth 2.1) a pak vyhledávají, upravují metadata a vkládají soubory se svými vlastními oprávněními v DSpace — nic víc. Každá změna se nejprve zobrazí ke schválení a zapíše do protokolu; mazat nelze nic.",
       mcpWriteDescription:
@@ -1080,7 +1095,6 @@ export const translations: Record<string, any> = {
       toolSkills: "AI číta akýkoľvek DSpace (Claude Code)",
       toolZ3950: "AI v knižničných katalógoch (Z39.50)",
       toolOjs: "AI vo vašom časopise OJS",
-      toolTurbo: "Turbo: rýchle rozhranie DSpace",
       about: "O mne",
       contact: "Kontakt",
     },
@@ -1221,8 +1235,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — MCP server, vďaka ktorému asistent AI prehľadáva knižničné katalógy cez Z39.50 a dostáva späť štruktúrované záznamy MARC 21: štandardné bibliografické dáta namiesto vyťažených webových stránok.",
       ojsDescription:
         "ojs-mcp — MCP server pre REST API Open Journal Systems (OJS 3.5/3.6): asistent vidí príspevky, recenzie, čísla a redakčné štatistiky časopisu a po výslovnom zapnutí zápisu prijíma redakčné rozhodnutia, publikuje a upravuje metadáta.",
+      plainTitle: "Frontend DSpace v čistom JavaScripte",
+      plainDescription:
+        "dspace-plain-frontend — vo vývoji. Nahrádza aplikáciu Angular frontendom napísaným v čistom JavaScripte: stránky sa vykresľujú na serveri, s DSpace komunikuje iba cez REST API a rozširuje sa pomocou pluginov a motívov vzhľadu.",
+      turboTitle: "Turbo: experiment s rýchlosťou",
       turboDescription:
-        "dspace-turbo-frontend — experimentálny, rýchly frontend pre DSpace 10 iba na čítanie, vykresľovaný na serveri (Django + HTMX). Verejnú časť repozitára — stránky záznamov, vyhľadávanie, prehliadanie, sťahovanie súborov — posiela ako jednu stránku HTML s veľkosťou niekoľkých KB: obsah sa zobrazí za desiatky milisekúnd namiesto približne sekundy a vyhľadávače ho vidia hneď. Prihlásenie, vkladanie a správa zostávajú v štandardnom rozhraní Angular.",
+        "dspace-turbo-frontend — porovnávací experiment, nie produkt. Frontend iba na čítanie, ktorý číta databázu DSpace priamo; vznikol, aby zmeral, aké rýchle môžu byť verejné stránky repozitára.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — vzdialený MCP server bežiaci vedľa repozitára DSpace 7+ (Docker). Knihovníci a vkladatelia raz pripoja svojho AI asistenta bežným prihlásením do DSpace (OAuth 2.1) a potom vyhľadávajú, upravujú metadáta a vkladajú súbory so svojimi vlastnými oprávneniami v DSpace — nič viac. Každá zmena sa najprv zobrazí na schválenie a zapíše do protokolu; mazať nemožno nič.",
       mcpWriteDescription:
@@ -1289,7 +1307,6 @@ export const translations: Record<string, any> = {
       toolSkills: "ШІ читає будь-який DSpace (Claude Code)",
       toolZ3950: "ШІ в бібліотечних каталогах (Z39.50)",
       toolOjs: "ШІ у вашому журналі OJS",
-      toolTurbo: "Turbo: швидкий інтерфейс DSpace",
       about: "Про мене",
       contact: "Контакти",
     },
@@ -1431,8 +1448,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — сервер MCP, який дає асистентові ШІ змогу шукати в бібліотечних каталогах через Z39.50 й отримувати структуровані записи MARC 21: стандартні бібліографічні дані замість зчитаних вебсторінок.",
       ojsDescription:
         "ojs-mcp — сервер MCP для REST API Open Journal Systems (OJS 3.5/3.6): асистент бачить подання, рецензії, випуски та редакційну статистику журналу, а коли запис явно ввімкнено — ухвалює редакційні рішення, публікує й редагує метадані.",
+      plainTitle: "Фронтенд DSpace на чистому JavaScript",
+      plainDescription:
+        "dspace-plain-frontend — у розробці. Замінює застосунок Angular фронтендом, написаним на чистому JavaScript: сторінки рендеряться на сервері, з DSpace він працює лише через REST API, а розширюється плагінами й темами оформлення.",
+      turboTitle: "Turbo: експеримент зі швидкістю",
       turboDescription:
-        "dspace-turbo-frontend — експериментальний швидкий фронтенд для DSpace 10 лише для читання, що рендериться на сервері (Django + HTMX). Публічну частину репозитарію — сторінки записів, пошук, перегляд, завантаження файлів — він надсилає однією HTML-сторінкою розміром кілька КБ: вміст з’являється за десятки мілісекунд замість приблизно секунди, а пошукові системи бачать його одразу. Вхід, депонування й адміністрування залишаються у стандартному інтерфейсі Angular.",
+        "dspace-turbo-frontend — порівняльний експеримент, а не продукт. Фронтенд лише для читання, який читає базу даних DSpace напряму; створений, щоб виміряти, наскільки швидкими можуть бути публічні сторінки репозитарію.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — віддалений MCP-сервер, що працює поруч із репозитарієм DSpace 7+ (Docker). Бібліотекарі та автори один раз підключають свого ШІ-асистента звичайним входом до DSpace (OAuth 2.1), а потім шукають, виправляють метадані й депонують файли з власними правами в DSpace — і нічим більше. Кожна зміна спершу показується для підтвердження й записується в журнал; видаляти нічого не можна.",
       mcpWriteDescription:
@@ -1500,7 +1521,6 @@ export const translations: Record<string, any> = {
       toolSkills: "MI lasa jebkuru DSpace (Claude Code)",
       toolZ3950: "MI bibliotēku katalogos (Z39.50)",
       toolOjs: "MI jūsu OJS žurnālā",
-      toolTurbo: "Turbo: ātra DSpace saskarne",
       about: "Par mani",
       contact: "Kontakti",
     },
@@ -1641,8 +1661,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — MCP serveris, kas ļauj MI asistentam meklēt bibliotēku katalogos, izmantojot Z39.50, un saņemt strukturētus MARC 21 ierakstus: standarta bibliogrāfiskos datus, nevis no tīmekļa lapām nolasītu saturu.",
       ojsDescription:
         "ojs-mcp — MCP serveris Open Journal Systems REST API (OJS 3.5/3.6): asistents redz žurnāla iesniegtos manuskriptus, recenzijas, numurus un redakcijas statistiku, bet, ja rakstīšana ir skaidri ieslēgta, pieņem redakcijas lēmumus, publicē un rediģē metadatus.",
+      plainTitle: "DSpace priekšgals tīrā JavaScript",
+      plainDescription:
+        "dspace-plain-frontend — izstrādes stadijā. Aizstāj Angular lietotni ar priekšgalu, kas rakstīts tīrā JavaScript: lapas tiek renderētas serverī, ar DSpace tas sazinās tikai caur REST API, un to paplašina ar spraudņiem un tēmām.",
+      turboTitle: "Turbo: ātruma eksperiments",
       turboDescription:
-        "dspace-turbo-frontend — eksperimentāls, ātrs tikai lasāms priekšgals DSpace 10, kas tiek renderēts serverī (Django + HTMX). Repozitorija publisko daļu — ierakstu lapas, meklēšanu, pārlūkošanu, failu lejupielādi — tas nosūta kā vienu dažus KB lielu HTML lapu: saturs parādās desmitos milisekunžu, nevis aptuveni pēc sekundes, un meklētājprogrammas to redz uzreiz. Pieteikšanās, iesniegšana un administrēšana paliek standarta Angular saskarnē.",
+        "dspace-turbo-frontend — salīdzinošs eksperiments, nevis produkts. Tikai lasāms priekšgals, kas tieši lasa DSpace datubāzi; izveidots, lai izmērītu, cik ātras var būt repozitorija publiskās lapas.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — attāls MCP serveris, kas darbojas blakus DSpace 7+ repozitorijam (Docker). Darbinieki un deponētāji vienreiz pievieno savu MI asistentu ar parasto DSpace pieteikšanos (OAuth 2.1) un pēc tam meklē, labo metadatus un deponē failus ar savām DSpace tiesībām — ne vairāk. Katra izmaiņa vispirms tiek parādīta apstiprināšanai un reģistrēta žurnālā; neko nevar dzēst.",
       mcpWriteDescription:
@@ -1710,7 +1734,6 @@ export const translations: Record<string, any> = {
       toolSkills: "La IA lee cualquier DSpace (Claude Code)",
       toolZ3950: "IA en catálogos de bibliotecas (Z39.50)",
       toolOjs: "IA en su revista OJS",
-      toolTurbo: "Turbo: una interfaz rápida de DSpace",
       about: "Sobre mí",
       contact: "Contacto",
     },
@@ -1852,8 +1875,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — un servidor MCP que permite a un asistente de IA buscar en catálogos de bibliotecas mediante Z39.50 y obtener registros MARC 21 estructurados: datos bibliográficos estándar en lugar de páginas web extraídas.",
       ojsDescription:
         "ojs-mcp — un servidor MCP para la REST API de Open Journal Systems (OJS 3.5/3.6): el asistente ve los envíos, las revisiones, los números y las estadísticas editoriales de una revista y, con la escritura activada expresamente, toma decisiones editoriales, publica y edita metadatos.",
+      plainTitle: "Frontend de DSpace en JavaScript puro",
+      plainDescription:
+        "dspace-plain-frontend — en desarrollo. Sustituye la aplicación Angular por un frontend escrito en JavaScript puro: las páginas se generan en el servidor, se comunica con DSpace solo a través de la API REST y se amplía con plugins y temas.",
+      turboTitle: "Turbo: un experimento de velocidad",
       turboDescription:
-        "dspace-turbo-frontend — un frontend experimental, rápido y de solo lectura para DSpace 10, generado en el servidor (Django + HTMX). Muestra la parte pública de un repositorio — páginas de registros, búsqueda, navegación, descarga de archivos — como una única página HTML de unos pocos KB: el contenido aparece en decenas de milisegundos en lugar de en torno a un segundo, y los buscadores lo ven de inmediato. El inicio de sesión, el depósito y la administración siguen en la interfaz Angular estándar.",
+        "dspace-turbo-frontend — un experimento comparativo, no un producto. Un frontend de solo lectura que lee directamente la base de datos de DSpace, creado para medir lo rápidas que pueden ser las páginas públicas de un repositorio.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — un servidor MCP remoto que se ejecuta junto a un repositorio DSpace 7+ (Docker). El personal y los depositantes conectan una vez su asistente de IA con su acceso habitual a DSpace (OAuth 2.1) y después buscan, corrigen metadatos y depositan archivos con sus propios permisos de DSpace, nada más. Cada cambio se muestra antes para su aprobación y queda registrado; no se puede borrar nada.",
       mcpWriteDescription:
@@ -1921,7 +1948,6 @@ export const translations: Record<string, any> = {
       toolSkills: "A IA lê qualquer DSpace (Claude Code)",
       toolZ3950: "IA em catálogos de bibliotecas (Z39.50)",
       toolOjs: "IA na sua revista OJS",
-      toolTurbo: "Turbo: uma interface rápida para o DSpace",
       about: "Sobre mim",
       contact: "Contacto",
     },
@@ -2062,8 +2088,12 @@ export const translations: Record<string, any> = {
         "z3950-mcp — um servidor MCP que permite a um assistente de IA pesquisar catálogos de bibliotecas via Z39.50 e obter registos MARC 21 estruturados: dados bibliográficos normalizados em vez de páginas web extraídas.",
       ojsDescription:
         "ojs-mcp — um servidor MCP para a REST API do Open Journal Systems (OJS 3.5/3.6): o assistente vê as submissões, as revisões, os números e as estatísticas editoriais de uma revista e, com a escrita ativada explicitamente, toma decisões editoriais, publica e edita metadados.",
+      plainTitle: "Frontend do DSpace em JavaScript puro",
+      plainDescription:
+        "dspace-plain-frontend — em desenvolvimento. Substitui a aplicação Angular por um frontend escrito em JavaScript puro: as páginas são geradas no servidor, comunica com o DSpace apenas através da API REST e é alargado com plugins e temas.",
+      turboTitle: "Turbo: uma experiência de velocidade",
       turboDescription:
-        "dspace-turbo-frontend — um frontend experimental, rápido e só de leitura para o DSpace 10, gerado no servidor (Django + HTMX). Mostra a parte pública de um repositório — páginas de registos, pesquisa, navegação, transferência de ficheiros — como uma única página HTML de poucos KB: o conteúdo aparece em dezenas de milissegundos em vez de cerca de um segundo, e os motores de pesquisa veem-no de imediato. O início de sessão, o depósito e a administração ficam na interface Angular padrão.",
+        "dspace-turbo-frontend — uma experiência comparativa, não um produto. Um frontend só de leitura que lê diretamente a base de dados do DSpace, criado para medir quão rápidas podem ser as páginas públicas de um repositório.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — um servidor MCP remoto que corre ao lado de um repositório DSpace 7+ (Docker). Os funcionários e depositantes ligam uma vez o seu assistente de IA com o acesso habitual ao DSpace (OAuth 2.1) e depois pesquisam, corrigem metadados e depositam ficheiros com as suas próprias permissões no DSpace, nada mais. Cada alteração é mostrada antes para aprovação e fica registada; nada pode ser apagado.",
       mcpWriteDescription:

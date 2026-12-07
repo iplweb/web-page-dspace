@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { isLanguage } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
 import { BrandLockup } from "@/components/brand-lockup"
-import { ShowcaseBanner } from "@/components/showcase-banner"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
 import { TimelineSection } from "@/components/timeline-section"
@@ -26,7 +25,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background">
       <BrandLockup />
-      <ShowcaseBanner />
       <HeroSection />
       <ServicesSection />
       <TimelineSection />
