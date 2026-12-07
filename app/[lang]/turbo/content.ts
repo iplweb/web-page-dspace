@@ -1,6 +1,6 @@
 // "DSpace Turbo Frontend" page: the technical description of
 // github.com/iplweb/dspace-turbo-frontend. Facts come from its README,
-// docs/specification.md and bench/README.md (results of 6 December 2026);
+// docs/specification.md and bench/README.md (results of 7 December 2026);
 // keep them in step when the project changes.
 // A language without content here shows English.
 
@@ -65,22 +65,22 @@ make serwer          # gunicorn, 4 workers`
 
 // [page, turbo ms, angular ms, turbo requests / KB, angular requests / KB]
 const ROWS_PL: Content["bench"]["rows"] = [
-  ["Strona główna", 27, 443, "42 / 94", "56 / 1426"],
-  ["Strona pozycji", 23, 436, "4 / 62", "57 / 1278"],
-  ["Osoba ze 190 publikacjami", 24, 392, "2 / 57", "86 / 1204"],
-  ["Wyszukiwanie „dengue” (11 300 wyników)", 26, 1144, "2 / 56", "85 / 1227"],
-  ["Wyszukiwanie, strona 40", 24, 992, "8 / 59", "86 / 1420"],
-  ["Wyszukiwanie z fasetą tematu", 27, 1001, "22 / 64", "84 / 1359"],
-  ["Przeglądanie wg tytułu, strona 50", 22, 938, "2 / 56", "55 / 1167"],
+  ["Strona główna", 43, 396, "13 / 74", "56 / 1348"],
+  ["Strona pozycji", 47, 399, "4 / 73", "58 / 1169"],
+  ["Osoba ze 190 publikacjami", 43, 476, "2 / 68", "86 / 1349"],
+  ["Wyszukiwanie „dengue” (11 300 wyników)", 52, 1042, "2 / 70", "85 / 1392"],
+  ["Wyszukiwanie, strona 40", 52, 924, "8 / 73", "86 / 1214"],
+  ["Wyszukiwanie z fasetą tematu", 56, 955, "22 / 76", "84 / 1408"],
+  ["Przeglądanie wg tytułu, strona 50", 47, 914, "2 / 67", "55 / 1124"],
 ]
 const ROWS_EN: Content["bench"]["rows"] = [
-  ["Home page", 27, 443, "42 / 94", "56 / 1,426"],
-  ["Item page", 23, 436, "4 / 62", "57 / 1,278"],
-  ["Person with 190 publications", 24, 392, "2 / 57", "86 / 1,204"],
-  ["Search “dengue” (11,300 hits)", 26, 1144, "2 / 56", "85 / 1,227"],
-  ["Search, page 40", 24, 992, "8 / 59", "86 / 1,420"],
-  ["Search with a subject facet", 27, 1001, "22 / 64", "84 / 1,359"],
-  ["Browse by title, page 50", 22, 938, "2 / 56", "55 / 1,167"],
+  ["Home page", 43, 396, "13 / 74", "56 / 1,348"],
+  ["Item page", 47, 399, "4 / 73", "58 / 1,169"],
+  ["Person with 190 publications", 43, 476, "2 / 68", "86 / 1,349"],
+  ["Search “dengue” (11,300 hits)", 52, 1042, "2 / 70", "85 / 1,392"],
+  ["Search, page 40", 52, 924, "8 / 73", "86 / 1,214"],
+  ["Search with a subject facet", 56, 955, "22 / 76", "84 / 1,408"],
+  ["Browse by title, page 50", 47, 914, "2 / 67", "55 / 1,124"],
 ]
 
 const pl: Content = {
@@ -174,20 +174,25 @@ const pl: Content = {
   ],
   bench: {
     title: "Pomiary",
-    lead: "Dane demonstracyjne DSpace 10.1 powielone 100 razy: 48 700 pozycji, 712 000 wartości metadanych, 74 100 relacji. Oba interfejsy na tym samym backendzie, Solr i PostgreSQL 17, na jednej maszynie.",
+    lead: "Dane demonstracyjne DSpace 10.1 powielone 100 razy: 48 700 pozycji, 712 000 wartości metadanych, 74 100 relacji. Oba interfejsy na tym samym backendzie, Solr i PostgreSQL 17, na jednej maszynie. Pomiar z 7 grudnia 2026.",
     head: ["Strona", "Turbo", "Angular", "Turbo: zapytania / KB", "Angular: zapytania / KB"],
     rows: ROWS_PL,
-    tpTitle: "Przepustowość serwera, strona pozycji (8 równoczesnych klientów)",
+    tpTitle: "Przepustowość serwera, strona pozycji (8 równoczesnych klientów, o ile nie podano inaczej)",
     tpHead: ["", "zapytań/s", "mediana"],
     tpRows: [
-      ["Turbo z pamięcią podręczną", "2444", "3 ms"],
-      ["Turbo bez pamięci podręcznej", "294", "27 ms"],
-      ["Angular SSR, zwykły czytelnik (domyślnie bez cache)", "7", "1217 ms"],
-      ["Angular SSR, Googlebot (cache dla robotów)", "739", "10 ms"],
+      ["Turbo z pamięcią podręczną (osobną w każdym procesie)", "8450", "1 ms"],
+      ["Turbo z pamięcią podręczną w memcached (wspólną dla procesów)", "6074", "1 ms"],
+      ["Turbo z pamięcią podręczną, 32 procesy i 32 klientów", "17 300", "2 ms"],
+      ["Turbo bez pamięci podręcznej", "1209", "7 ms"],
+      ["Turbo bez pamięci podręcznej, 32 procesy i 32 klientów", "4328", "7 ms"],
+      ["Angular SSR, zwykły czytelnik (domyślnie bez cache)", "7", "1052 ms"],
+      ["Angular SSR, Googlebot (cache dla robotów)", "769", "10 ms"],
+      ["Jak robot: Turbo, każda z 48 700 pozycji raz, pusta pamięć podręczna", "721", "11 ms"],
+      ["Jak robot: Angular SSR, 2000 losowych pozycji, każda raz (Googlebot)", "4,5", "1807 ms"],
     ],
     tpNote: "Angular renderuje wyszukiwanie i przeglądanie tylko w przeglądarce (serwer wysyła pustą skorupę 1 KB), więc tych stron nie ma w tabeli przepustowości.",
     method:
-      "Czas do pojawienia się treści: Chromium, za każdym razem pusta pamięć przeglądarki, mediana z 5 pomiarów; zegar staje, gdy widać tytuł pozycji, pierwszy wynik albo pierwszy wpis. Przepustowość: ApacheBench z kompresją gzip. Skrypty, SQL do powielenia danych i surowe wyniki są w repozytorium, żeby każdy mógł pomiar powtórzyć.",
+      "Czas do pojawienia się treści: Chromium, za każdym razem pusta pamięć przeglądarki, mediana z 5 pomiarów; zegar staje, gdy widać tytuł pozycji, pierwszy wynik albo pierwszy wpis. Turbo wypada tu wolniej niż w pomiarze z 6 grudnia (22–27 ms): wersja z 6 grudnia zmierzona dziś tą samą przeglądarką daje 35–36 ms, więc większość różnicy to środowisko testu, a reszta to cięższa strona (CSS motywu wizualnego wpisany w stronę). Przepustowość: ApacheBench z kompresją gzip; Turbo 5000 zapytań, średnia z dwóch przebiegów, Angular 400 zapytań; Turbo działa pod gunicornem z 4 procesami, chyba że podano 32. „Jak robot”: każda pozycja raz, w losowej kolejności, z pustą pamięcią podręczną i nagłówkiem User-Agent Googlebota. Obciążenie maszyny (32 wątki) na starcie pomiarów: 1,2–6,4. Skrypty, SQL do powielenia danych i surowe wyniki są w repozytorium, żeby każdy mógł pomiar powtórzyć.",
   },
   run: {
     title: "Uruchomienie",
@@ -296,20 +301,25 @@ const en: Content = {
   ],
   bench: {
     title: "Measurements",
-    lead: "DSpace 10.1 demo data multiplied ×100: 48,700 items, 712,000 metadata values, 74,100 relationships. Both interfaces on the same backend, Solr and PostgreSQL 17, on one machine.",
+    lead: "DSpace 10.1 demo data multiplied ×100: 48,700 items, 712,000 metadata values, 74,100 relationships. Both interfaces on the same backend, Solr and PostgreSQL 17, on one machine. Measured on 7 December 2026.",
     head: ["Page", "Turbo", "Angular", "Turbo: requests / KB", "Angular: requests / KB"],
     rows: ROWS_EN,
-    tpTitle: "Server throughput, item page (8 concurrent clients)",
+    tpTitle: "Server throughput, item page (8 concurrent clients unless stated otherwise)",
     tpHead: ["", "req/s", "median"],
     tpRows: [
-      ["Turbo with page cache", "2,444", "3 ms"],
-      ["Turbo without cache", "294", "27 ms"],
-      ["Angular SSR, regular reader (no cache by default)", "7", "1,217 ms"],
-      ["Angular SSR, Googlebot (bot cache)", "739", "10 ms"],
+      ["Turbo with page cache (per process)", "8,450", "1 ms"],
+      ["Turbo with page cache in memcached (shared by processes)", "6,074", "1 ms"],
+      ["Turbo with page cache, 32 processes and 32 clients", "17,300", "2 ms"],
+      ["Turbo without cache", "1,209", "7 ms"],
+      ["Turbo without cache, 32 processes and 32 clients", "4,328", "7 ms"],
+      ["Angular SSR, regular reader (no cache by default)", "7", "1,052 ms"],
+      ["Angular SSR, Googlebot (bot cache)", "769", "10 ms"],
+      ["Like a crawler: Turbo, each of the 48,700 items once, empty cache", "721", "11 ms"],
+      ["Like a crawler: Angular SSR, 2,000 random items, each once (Googlebot)", "4.5", "1,807 ms"],
     ],
     tpNote: "Angular renders search and browse pages in the browser only (the server sends an empty 1 KB shell), so they are not in the throughput table.",
     method:
-      "Time to content: Chromium with an empty browser cache for every load, median of 5; the clock stops when the item title, the first result or the first entry is visible. Throughput: ApacheBench with gzip. The scripts, the SQL that scales the data and the raw results are in the repository, so anyone can repeat the measurement.",
+      "Time to content: Chromium with an empty browser cache for every load, median of 5; the clock stops when the item title, the first result or the first entry is visible. Turbo is slower here than in the 6 December run (22–27 ms): the 6 December version measured today in the same browser gives 35–36 ms, so most of the difference is the test environment and the rest is the heavier page (the visual theme's CSS inside the page). Throughput: ApacheBench with gzip; Turbo 5,000 requests, mean of two runs, Angular 400 requests; Turbo runs under gunicorn with 4 processes unless 32 is stated. “Like a crawler”: every item once, in random order, with an empty cache and Googlebot's User-Agent. Machine load (32 threads) at the start of the runs: 1.2–6.4. The scripts, the SQL that scales the data and the raw results are in the repository, so anyone can repeat the measurement.",
   },
   run: {
     title: "Running it",

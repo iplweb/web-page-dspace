@@ -7,7 +7,7 @@ export const showcase: ShowcaseContent = {
   play: "Retomar a rotação",
   turbo: {
     label: "DSpace Turbo Frontend",
-    title: "Um repositório até 44 vezes mais rápido",
+    title: "Um repositório até 20 vezes mais rápido",
     text: "O DSpace Turbo Frontend é uma nova interface para a parte pública do DSpace 10. Em vez de uma aplicação Angular pesada, envia uma página já pronta com poucos KB: o conteúdo aparece em dezenas de milissegundos e os motores de pesquisa veem-no de imediato. O início de sessão, o depósito e a administração ficam na interface padrão.",
     cta: "Mais sobre o DSpace Turbo Frontend",
     badge: "experimental",

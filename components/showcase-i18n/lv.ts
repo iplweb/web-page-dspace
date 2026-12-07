@@ -7,7 +7,7 @@ export const showcase: ShowcaseContent = {
   play: "Atsākt pārslēgšanu",
   turbo: {
     label: "DSpace Turbo Frontend",
-    title: "Krātuve līdz 44× ātrāka",
+    title: "Krātuve līdz 20× ātrāka",
     text: "DSpace Turbo Frontend ir jauna saskarne DSpace 10 publiskajai daļai. Smagas Angular lietotnes vietā tā nosūta gatavu lapu, kuras izmērs ir daži KB: saturs parādās desmitos milisekunžu, un meklētājprogrammas to redz uzreiz. Pieteikšanās, deponēšana un administrēšana paliek standarta saskarnē.",
     cta: "Vairāk par DSpace Turbo Frontend",
     badge: "eksperimentāla versija",

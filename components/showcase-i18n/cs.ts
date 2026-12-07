@@ -7,7 +7,7 @@ export const showcase: ShowcaseContent = {
   play: "Pokračovat v přehrávání",
   turbo: {
     label: "DSpace Turbo Frontend",
-    title: "Repozitář až 44× rychlejší",
+    title: "Repozitář až 20× rychlejší",
     text: "DSpace Turbo Frontend je nové rozhraní pro veřejnou část DSpace 10. Místo těžkopádné aplikace v Angularu posílá hotovou stránku o velikosti několika KB: obsah se objeví za desítky milisekund a vyhledávače ho vidí hned. Přihlášení, vkládání a správa zůstávají ve standardním rozhraní.",
     cta: "Více o DSpace Turbo Frontend",
     badge: "experimentální verze",
