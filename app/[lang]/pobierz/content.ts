@@ -42,7 +42,7 @@ export type Content = {
 export const DOCS_URL = "https://iplweb.github.io/dspace-iplweb/"
 export const GITHUB_URL = "https://github.com/iplweb/dspace-iplweb"
 
-const CLONE = "git clone --branch v0.1.0 https://github.com/iplweb/dspace-iplweb.git\ncd dspace-iplweb"
+const CLONE = "git clone --branch v0.2.0 https://github.com/iplweb/dspace-iplweb.git\ncd dspace-iplweb"
 
 const shot = (name: string, caption: string, width = 1600, height = 950): Shot => ({
   src: `/images/dspace-iplweb/${name}.webp`,
@@ -99,6 +99,14 @@ const pl: Content = {
     {
       title: "Szybkie wyszukiwanie",
       text: "Klawisz / albo lupa na każdej stronie; wyniki pojawiają się w trakcie pisania, pogrupowane na publikacje, autorów, zbiory i tematy.",
+    },
+    {
+      title: "Wyszukiwanie bez polskich znaków",
+      text: "Wpisz „lodz”, a znajdziesz „Łódź”: wyszukiwanie w filtrach, podpowiedzi i przeglądanie od litery pomijają znaki diakrytyczne, także ł, ø i ß. Wyświetlane nazwy zostają bez zmian.",
+    },
+    {
+      title: "DOI, czasopismo i rekord w BPP",
+      text: "Formularz zgłoszenia ma pola na DOI pracy, czasopismo i adres jej rekordu w systemie BPP (bibliografia publikacji pracowników).",
     },
     {
       title: "Cytuj",
@@ -207,6 +215,14 @@ const en: Content = {
       text: "The / key or the magnifier on any page; results appear as you type, grouped into publications, authors, collections and subjects.",
     },
     {
+      title: "Search that ignores diacritics",
+      text: "Type “lodz” and find “Łódź”: filter search, suggestions and browsing by first letter ignore diacritics, including letters such as ł, ø and ß. Displayed names stay unchanged.",
+    },
+    {
+      title: "DOI, journal and BPP record",
+      text: "The submission form takes a work's DOI, its journal and the address of its record in BPP, the publication bibliography system.",
+    },
+    {
       title: "Cite",
       text: "A ready reference in APA, MLA, Chicago, Harvard, IEEE, Vancouver or ISO 690, and BibTeX and RIS files for Zotero, Mendeley and EndNote.",
     },
@@ -293,6 +309,8 @@ const de: Content = {
     { title: "Design-Editor", text: "16 fertige Designs (Hochschule, Museum, Zeitschrift, digitale Bibliothek und weitere), Seitenlayout und Farben getrennt wählbar, Vorschau auf Desktop, Tablet und Smartphone, Änderungsverlauf. Veröffentlicht mit einem Klick." },
     { title: "Heller und dunkler Modus", text: "Ein Umschalter im Seitenkopf für Besucher. Jede Farbpalette besteht die WCAG AA-Kontrastprüfungen in beiden Modi." },
     { title: "Schnellsuche", text: "Die Taste / oder die Lupe auf jeder Seite; Ergebnisse erscheinen schon beim Tippen, gruppiert nach Publikationen, Autoren, Sammlungen und Themen." },
+    { title: "Suche ohne diakritische Zeichen", text: "Wer „lodz“ tippt, findet „Łódź“: Filtersuche, Vorschläge und das Blättern nach Anfangsbuchstaben ignorieren diakritische Zeichen, auch Buchstaben wie ł, ø und ß. Angezeigte Namen bleiben unverändert." },
+    { title: "DOI, Zeitschrift und BPP-Datensatz", text: "Das Einreichungsformular nimmt die DOI einer Arbeit, ihre Zeitschrift und die Adresse ihres Datensatzes in BPP, dem Publikationsbibliografie-System, auf." },
     { title: "Zitieren", text: "Eine fertige Literaturangabe in APA, MLA, Chicago, Harvard, IEEE, Vancouver oder ISO 690 sowie BibTeX- und RIS-Dateien für Zotero, Mendeley und EndNote." },
     { title: "Teilen und Folgen", text: "Teilen ohne Skripte von Drittanbietern und ohne Tracking; E-Mail-Benachrichtigungen über neue Einträge in einer Sammlung und ein RSS-Feed." },
     { title: "Neuigkeiten", text: "Mitteilungen auf der Startseite und in einem Archiv, mit eigenen Vorschauen für soziale Medien, verfasst in einem visuellen Editor." },
@@ -360,6 +378,8 @@ const fr: Content = {
     { title: "Éditeur d'apparence", text: "16 apparences prêtes à l'emploi (université, musée, revue, bibliothèque numérique et autres), mise en page et couleurs choisies séparément, aperçu sur ordinateur, tablette et téléphone, historique des modifications. Publication en un clic." },
     { title: "Mode clair et sombre", text: "Un bouton dans l'en-tête pour les visiteurs. Chaque palette réussit les contrôles de contraste WCAG AA dans les deux modes." },
     { title: "Recherche rapide", text: "La touche / ou la loupe sur n'importe quelle page ; les résultats s'affichent pendant la saisie, regroupés en publications, auteurs, collections et sujets." },
+    { title: "Recherche insensible aux diacritiques", text: "Tapez « lodz » et trouvez « Łódź » : la recherche dans les filtres, les suggestions et la navigation par initiale ignorent les diacritiques, y compris des lettres comme ł, ø et ß. Les noms affichés restent inchangés." },
+    { title: "DOI, revue et notice BPP", text: "Le formulaire de dépôt accepte le DOI d'un travail, sa revue et l'adresse de sa notice dans BPP, le système de bibliographie des publications." },
     { title: "Citer", text: "Une référence prête à l'emploi en APA, MLA, Chicago, Harvard, IEEE, Vancouver ou ISO 690, ainsi que des fichiers BibTeX et RIS pour Zotero, Mendeley et EndNote." },
     { title: "Partager et Suivre", text: "Partage sans scripts tiers ni pistage ; notifications par e-mail des nouveaux documents d'une collection et flux RSS." },
     { title: "Actualités", text: "Annonces sur la page d'accueil et dans des archives, avec leurs propres aperçus pour les réseaux sociaux, rédigées dans un éditeur visuel." },
@@ -427,6 +447,8 @@ const cs: Content = {
     { title: "Návrhář vzhledu", text: "16 hotových vzhledů (univerzita, muzeum, časopis, digitální knihovna a další), rozvržení stránky a barvy volitelné zvlášť, náhled na počítači, tabletu i telefonu, historie změn. Zveřejnění jedním kliknutím." },
     { title: "Světlý a tmavý režim", text: "Přepínač v záhlaví pro návštěvníky. Každá paleta splňuje kontrolu kontrastu WCAG AA v obou režimech." },
     { title: "Rychlé vyhledávání", text: "Klávesa / nebo lupa na kterékoli stránce; výsledky se zobrazují už během psaní, seskupené na publikace, autory, kolekce a témata." },
+    { title: "Vyhledávání bez diakritiky", text: "Napište „lodz“ a najdete „Łódź“: hledání ve filtrech, našeptávání i procházení podle počátečního písmene ignorují diakritiku, včetně písmen jako ł, ø a ß. Zobrazené názvy zůstávají beze změny." },
+    { title: "DOI, časopis a záznam v BPP", text: "Formulář pro vložení přijímá DOI práce, její časopis a adresu jejího záznamu v BPP, systému bibliografie publikací." },
     { title: "Citovat", text: "Hotová citace ve stylu APA, MLA, Chicago, Harvard, IEEE, Vancouver nebo ISO 690 a soubory BibTeX a RIS pro Zotero, Mendeley a EndNote." },
     { title: "Sdílet a Sledovat", text: "Sdílení bez skriptů třetích stran a bez sledování; e-mailová upozornění na nové záznamy v kolekci a kanál RSS." },
     { title: "Aktuality", text: "Oznámení na úvodní stránce a v archivu, s vlastními náhledy pro sociální sítě, psaná ve vizuálním editoru." },
@@ -494,6 +516,8 @@ const sk: Content = {
     { title: "Návrhár vzhľadu", text: "16 hotových vzhľadov (univerzita, múzeum, časopis, digitálna knižnica a ďalšie), rozloženie stránky a farby voliteľné zvlášť, náhľad na počítači, tablete aj telefóne, história zmien. Zverejnenie jedným kliknutím." },
     { title: "Svetlý a tmavý režim", text: "Prepínač v hlavičke pre návštevníkov. Každá paleta spĺňa kontrolu kontrastu WCAG AA v oboch režimoch." },
     { title: "Rýchle vyhľadávanie", text: "Kláves / alebo lupa na ktorejkoľvek stránke; výsledky sa zobrazujú už počas písania, zoskupené na publikácie, autorov, kolekcie a témy." },
+    { title: "Vyhľadávanie bez diakritiky", text: "Napíšte „lodz“ a nájdete „Łódź“: hľadanie vo filtroch, našepkávanie aj prehliadanie podľa začiatočného písmena ignorujú diakritiku, vrátane písmen ako ł, ø a ß. Zobrazené názvy zostávajú bez zmeny." },
+    { title: "DOI, časopis a záznam v BPP", text: "Formulár na vloženie prijíma DOI práce, jej časopis a adresu jej záznamu v BPP, systéme bibliografie publikácií." },
     { title: "Citovať", text: "Hotová citácia v štýle APA, MLA, Chicago, Harvard, IEEE, Vancouver alebo ISO 690 a súbory BibTeX a RIS pre Zotero, Mendeley a EndNote." },
     { title: "Zdieľať a Sledovať", text: "Zdieľanie bez skriptov tretích strán a bez sledovania; e-mailové upozornenia na nové záznamy v kolekcii a kanál RSS." },
     { title: "Aktuality", text: "Oznámenia na úvodnej stránke a v archíve, s vlastnými náhľadmi pre sociálne siete, písané vo vizuálnom editore." },
@@ -561,6 +585,8 @@ const uk: Content = {
     { title: "Конструктор вигляду", text: "16 готових варіантів оформлення (університет, музей, журнал, цифрова бібліотека та інші), окремо макет сторінки й кольори, попередній перегляд на комп'ютері, планшеті й телефоні, історія змін. Публікація одним кліком." },
     { title: "Світлий і темний режим", text: "Перемикач у шапці сторінки для відвідувачів. Кожна палітра проходить перевірку контрасту WCAG AA в обох режимах." },
     { title: "Швидкий пошук", text: "Клавіша / або лупа на будь-якій сторінці; результати з'являються під час введення, згруповані за публікаціями, авторами, колекціями й темами." },
+    { title: "Пошук без діакритичних знаків", text: "Введіть «lodz» і знайдете «Łódź»: пошук у фільтрах, підказки та перегляд за першою літерою ігнорують діакритичні знаки, зокрема літери ł, ø і ß. Показані назви не змінюються." },
+    { title: "DOI, журнал і запис у BPP", text: "Форма подання приймає DOI роботи, її журнал і адресу її запису в BPP, системі бібліографії публікацій." },
     { title: "Цитувати", text: "Готовий бібліографічний опис у стилі APA, MLA, Chicago, Harvard, IEEE, Vancouver або ISO 690, а також файли BibTeX і RIS для Zotero, Mendeley та EndNote." },
     { title: "Поширити й Стежити", text: "Поширення без сторонніх скриптів і відстеження; сповіщення e-mail про нові записи в колекції та стрічка RSS." },
     { title: "Новини", text: "Оголошення на головній сторінці та в архіві, з власним попереднім переглядом у соцмережах, написані у візуальному редакторі." },
@@ -628,6 +654,8 @@ const lv: Content = {
     { title: "Izskata veidotājs", text: "16 gatavi izskati (universitāte, muzejs, žurnāls, digitālā bibliotēka un citi), lapas izkārtojums un krāsas izvēlami atsevišķi, priekšskatījums datorā, planšetē un tālrunī, izmaiņu vēsture. Publicēšana ar vienu klikšķi." },
     { title: "Gaišais un tumšais režīms", text: "Pārslēgs galvenē apmeklētājiem. Katra palete abos režīmos iztur WCAG AA kontrasta pārbaudes." },
     { title: "Ātrā meklēšana", text: "Taustiņš / vai lupa jebkurā lapā; rezultāti parādās rakstīšanas laikā, sagrupēti pa publikācijām, autoriem, kolekcijām un tēmām." },
+    { title: "Meklēšana bez diakritiskajām zīmēm", text: "Ierakstiet “lodz” un atradīsiet “Łódź”: meklēšana filtros, ieteikumi un pārlūkošana pēc sākuma burta ignorē diakritiskās zīmes, arī tādus burtus kā ł, ø un ß. Attēlotie nosaukumi paliek nemainīgi." },
+    { title: "DOI, žurnāls un ieraksts BPP", text: "Iesniegšanas veidlapā var norādīt darba DOI, tā žurnālu un tā ieraksta adresi BPP, publikāciju bibliogrāfijas sistēmā." },
     { title: "Citēt", text: "Gatava bibliogrāfiskā atsauce APA, MLA, Chicago, Harvard, IEEE, Vancouver vai ISO 690 stilā, kā arī BibTeX un RIS faili Zotero, Mendeley un EndNote." },
     { title: "Kopīgot un Sekot", text: "Kopīgošana bez trešo pušu skriptiem un izsekošanas; e-pasta paziņojumi par jauniem vienumiem kolekcijā un RSS plūsma." },
     { title: "Jaunumi", text: "Paziņojumi sākumlapā un arhīvā, ar saviem priekšskatījumiem sociālajos tīklos, rakstīti vizuālajā redaktorā." },
@@ -695,6 +723,8 @@ const es: Content = {
     { title: "Diseñador de apariencia", text: "16 apariencias predefinidas (universidad, museo, revista, biblioteca digital y otras), diseño de página y colores elegidos por separado, vista previa en ordenador, tableta y móvil, historial de cambios. Se publica con un clic." },
     { title: "Modo claro y oscuro", text: "Un interruptor en la cabecera para los visitantes. Todas las paletas superan las pruebas de contraste WCAG AA en ambos modos." },
     { title: "Búsqueda rápida", text: "La tecla / o la lupa en cualquier página; los resultados aparecen mientras escribe, agrupados en publicaciones, autores, colecciones y materias." },
+    { title: "Búsqueda que ignora los diacríticos", text: "Escriba «lodz» y encontrará «Łódź»: la búsqueda en los filtros, las sugerencias y la navegación por inicial ignoran los diacríticos, incluidas letras como ł, ø y ß. Los nombres mostrados no cambian." },
+    { title: "DOI, revista y registro en BPP", text: "El formulario de envío admite el DOI de un trabajo, su revista y la dirección de su registro en BPP, el sistema de bibliografía de publicaciones." },
     { title: "Citar", text: "Una referencia lista en APA, MLA, Chicago, Harvard, IEEE, Vancouver o ISO 690, y archivos BibTeX y RIS para Zotero, Mendeley y EndNote." },
     { title: "Compartir y Seguir", text: "Compartir sin scripts de terceros ni rastreo; avisos por correo electrónico de nuevos ítems en una colección y un canal RSS." },
     { title: "Noticias", text: "Avisos en la página de inicio y en un archivo, con sus propias vistas previas para redes sociales, redactados en un editor visual." },
@@ -762,6 +792,8 @@ const pt: Content = {
     { title: "Editor de aparência", text: "16 aparências predefinidas (universidade, museu, revista, biblioteca digital e outras), esquema da página e cores escolhidos em separado, pré-visualização em computador, tablet e telemóvel, histórico de alterações. Publicação com um clique." },
     { title: "Modo claro e escuro", text: "Um interruptor no cabeçalho para os visitantes. Todas as paletas passam os testes de contraste WCAG AA em ambos os modos." },
     { title: "Pesquisa rápida", text: "A tecla / ou a lupa em qualquer página; os resultados aparecem enquanto escreve, agrupados em publicações, autores, coleções e assuntos." },
+    { title: "Pesquisa que ignora diacríticos", text: "Escreva «lodz» e encontre «Łódź»: a pesquisa nos filtros, as sugestões e a navegação pela letra inicial ignoram os diacríticos, incluindo letras como ł, ø e ß. Os nomes apresentados ficam inalterados." },
+    { title: "DOI, revista e registo no BPP", text: "O formulário de depósito aceita o DOI de um trabalho, a sua revista e o endereço do seu registo no BPP, o sistema de bibliografia de publicações." },
     { title: "Citar", text: "Uma referência pronta em APA, MLA, Chicago, Harvard, IEEE, Vancouver ou ISO 690, e ficheiros BibTeX e RIS para Zotero, Mendeley e EndNote." },
     { title: "Partilhar e Seguir", text: "Partilha sem scripts de terceiros nem rastreamento; notificações por e-mail de novos itens numa coleção e um feed RSS." },
     { title: "Notícias", text: "Anúncios na página inicial e num arquivo, com pré-visualizações próprias para as redes sociais, escritos num editor visual." },
