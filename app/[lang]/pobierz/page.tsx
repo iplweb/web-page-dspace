@@ -117,6 +117,18 @@ export default function PobierzPage() {
           </section>
 
           <section className={sectionClass}>
+            <h2 className={h2Class}>{t.featuresTitle}</h2>
+            <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {t.features.map((feature) => (
+                <div key={feature.title}>
+                  <dt className="font-semibold text-ink">{feature.title}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-ink-2">{feature.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className={sectionClass}>
             <h2 className={h2Class}>{t.stepsTitle}</h2>
             <ol className="mt-8 space-y-4">
               {t.steps.map((step, index) => (
@@ -139,18 +151,6 @@ export default function PobierzPage() {
                 {t.requirementsLink} →
               </Link>
             </p>
-          </section>
-
-          <section className={sectionClass}>
-            <h2 className={h2Class}>{t.featuresTitle}</h2>
-            <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-              {t.features.map((feature) => (
-                <div key={feature.title}>
-                  <dt className="font-semibold text-ink">{feature.title}</dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-ink-2">{feature.text}</dd>
-                </div>
-              ))}
-            </dl>
           </section>
 
           <section className={sectionClass}>
