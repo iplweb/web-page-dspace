@@ -42,7 +42,7 @@ export type Content = {
 export const DOCS_URL = "https://iplweb.github.io/dspace-iplweb/"
 export const GITHUB_URL = "https://github.com/iplweb/dspace-iplweb"
 
-const CLONE = "git clone --branch v0.2.0 https://github.com/iplweb/dspace-iplweb.git\ncd dspace-iplweb"
+const CLONE = "git clone --branch v0.3.0 https://github.com/iplweb/dspace-iplweb.git\ncd dspace-iplweb"
 
 const shot = (name: string, caption: string, width = 1600, height = 950): Shot => ({
   src: `/images/dspace-iplweb/${name}.webp`,
@@ -88,6 +88,10 @@ const pl: Content = {
   ],
   featuresTitle: "Co dodaje do DSpace",
   features: [
+    {
+      title: "Szybki interfejs albo Angular",
+      text: "Do wyboru w konfiguratorze: lekki interfejs dspace-plain (domyślny; strony renderowane na serwerze, kilkukrotnie szybszy) albo standardowy Angular. Zmiana w dowolnym momencie, na tych samych danych.",
+    },
     {
       title: "Projektant wyglądu",
       text: "16 gotowych zestawów (uczelnia, muzeum, czasopismo, biblioteka cyfrowa i inne), osobno układ strony i kolorystyka, podgląd na komputerze, tablecie i telefonie, historia zmian. Publikacja jednym kliknięciem.",
@@ -203,6 +207,10 @@ const en: Content = {
   featuresTitle: "What it adds to DSpace",
   features: [
     {
+      title: "Fast interface or Angular",
+      text: "Chosen in the configurator: the lightweight dspace-plain interface (the default; pages rendered on the server, several times faster) or the standard Angular one. Switch at any time, on the same data.",
+    },
+    {
       title: "Appearance designer",
       text: "16 ready-made looks (university, museum, journal, digital library and more), page layout and colours chosen separately, preview on desktop, tablet and phone, history of changes. Published with one click.",
     },
@@ -306,6 +314,7 @@ const de: Content = {
   ],
   featuresTitle: "Was es DSpace hinzufügt",
   features: [
+    { title: "Schnelle Oberfläche oder Angular", text: "Wählbar im Konfigurator: die schlanke Oberfläche dspace-plain (Standard; serverseitig gerenderte Seiten, um ein Mehrfaches schneller) oder das Standard-Angular. Jederzeit umschaltbar, mit denselben Daten." },
     { title: "Design-Editor", text: "16 fertige Designs (Hochschule, Museum, Zeitschrift, digitale Bibliothek und weitere), Seitenlayout und Farben getrennt wählbar, Vorschau auf Desktop, Tablet und Smartphone, Änderungsverlauf. Veröffentlicht mit einem Klick." },
     { title: "Heller und dunkler Modus", text: "Ein Umschalter im Seitenkopf für Besucher. Jede Farbpalette besteht die WCAG AA-Kontrastprüfungen in beiden Modi." },
     { title: "Schnellsuche", text: "Die Taste / oder die Lupe auf jeder Seite; Ergebnisse erscheinen schon beim Tippen, gruppiert nach Publikationen, Autoren, Sammlungen und Themen." },
@@ -375,6 +384,7 @@ const fr: Content = {
   ],
   featuresTitle: "Ce qu'il ajoute à DSpace",
   features: [
+    { title: "Interface rapide ou Angular", text: "Au choix dans le configurateur : l’interface légère dspace-plain (par défaut ; pages rendues côté serveur, plusieurs fois plus rapide) ou l’Angular standard. Changement possible à tout moment, sur les mêmes données." },
     { title: "Éditeur d'apparence", text: "16 apparences prêtes à l'emploi (université, musée, revue, bibliothèque numérique et autres), mise en page et couleurs choisies séparément, aperçu sur ordinateur, tablette et téléphone, historique des modifications. Publication en un clic." },
     { title: "Mode clair et sombre", text: "Un bouton dans l'en-tête pour les visiteurs. Chaque palette réussit les contrôles de contraste WCAG AA dans les deux modes." },
     { title: "Recherche rapide", text: "La touche / ou la loupe sur n'importe quelle page ; les résultats s'affichent pendant la saisie, regroupés en publications, auteurs, collections et sujets." },
@@ -444,6 +454,7 @@ const cs: Content = {
   ],
   featuresTitle: "Co přidává do DSpace",
   features: [
+    { title: "Rychlé rozhraní, nebo Angular", text: "Volba v konfigurátoru: lehké rozhraní dspace-plain (výchozí; stránky vykreslované na serveru, několikanásobně rychlejší), nebo standardní Angular. Přepnout lze kdykoli, nad stejnými daty." },
     { title: "Návrhář vzhledu", text: "16 hotových vzhledů (univerzita, muzeum, časopis, digitální knihovna a další), rozvržení stránky a barvy volitelné zvlášť, náhled na počítači, tabletu i telefonu, historie změn. Zveřejnění jedním kliknutím." },
     { title: "Světlý a tmavý režim", text: "Přepínač v záhlaví pro návštěvníky. Každá paleta splňuje kontrolu kontrastu WCAG AA v obou režimech." },
     { title: "Rychlé vyhledávání", text: "Klávesa / nebo lupa na kterékoli stránce; výsledky se zobrazují už během psaní, seskupené na publikace, autory, kolekce a témata." },
@@ -513,6 +524,7 @@ const sk: Content = {
   ],
   featuresTitle: "Čo pridáva do DSpace",
   features: [
+    { title: "Rýchle rozhranie alebo Angular", text: "Voľba v konfigurátore: ľahké rozhranie dspace-plain (predvolené; stránky vykresľované na serveri, niekoľkonásobne rýchlejšie) alebo štandardný Angular. Prepnúť sa dá kedykoľvek, nad rovnakými dátami." },
     { title: "Návrhár vzhľadu", text: "16 hotových vzhľadov (univerzita, múzeum, časopis, digitálna knižnica a ďalšie), rozloženie stránky a farby voliteľné zvlášť, náhľad na počítači, tablete aj telefóne, história zmien. Zverejnenie jedným kliknutím." },
     { title: "Svetlý a tmavý režim", text: "Prepínač v hlavičke pre návštevníkov. Každá paleta spĺňa kontrolu kontrastu WCAG AA v oboch režimoch." },
     { title: "Rýchle vyhľadávanie", text: "Kláves / alebo lupa na ktorejkoľvek stránke; výsledky sa zobrazujú už počas písania, zoskupené na publikácie, autorov, kolekcie a témy." },
@@ -582,6 +594,7 @@ const uk: Content = {
   ],
   featuresTitle: "Що додає до DSpace",
   features: [
+    { title: "Швидкий інтерфейс або Angular", text: "Вибір у конфігураторі: легкий інтерфейс dspace-plain (типовий; сторінки рендеряться на сервері, у кілька разів швидший) або стандартний Angular. Перемкнути можна будь-коли, на тих самих даних." },
     { title: "Конструктор вигляду", text: "16 готових варіантів оформлення (університет, музей, журнал, цифрова бібліотека та інші), окремо макет сторінки й кольори, попередній перегляд на комп'ютері, планшеті й телефоні, історія змін. Публікація одним кліком." },
     { title: "Світлий і темний режим", text: "Перемикач у шапці сторінки для відвідувачів. Кожна палітра проходить перевірку контрасту WCAG AA в обох режимах." },
     { title: "Швидкий пошук", text: "Клавіша / або лупа на будь-якій сторінці; результати з'являються під час введення, згруповані за публікаціями, авторами, колекціями й темами." },
@@ -651,6 +664,7 @@ const lv: Content = {
   ],
   featuresTitle: "Ko tas pievieno DSpace",
   features: [
+    { title: "Ātra saskarne vai Angular", text: "Izvēle konfiguratorā: vieglā saskarne dspace-plain (noklusējums; lapas renderē serverī, vairākkārt ātrāka) vai standarta Angular. Pārslēgt var jebkurā brīdī, ar tiem pašiem datiem." },
     { title: "Izskata veidotājs", text: "16 gatavi izskati (universitāte, muzejs, žurnāls, digitālā bibliotēka un citi), lapas izkārtojums un krāsas izvēlami atsevišķi, priekšskatījums datorā, planšetē un tālrunī, izmaiņu vēsture. Publicēšana ar vienu klikšķi." },
     { title: "Gaišais un tumšais režīms", text: "Pārslēgs galvenē apmeklētājiem. Katra palete abos režīmos iztur WCAG AA kontrasta pārbaudes." },
     { title: "Ātrā meklēšana", text: "Taustiņš / vai lupa jebkurā lapā; rezultāti parādās rakstīšanas laikā, sagrupēti pa publikācijām, autoriem, kolekcijām un tēmām." },
@@ -720,6 +734,7 @@ const es: Content = {
   ],
   featuresTitle: "Qué añade a DSpace",
   features: [
+    { title: "Interfaz rápida o Angular", text: "A elegir en el configurador: la interfaz ligera dspace-plain (predeterminada; páginas generadas en el servidor, varias veces más rápida) o el Angular estándar. Se puede cambiar en cualquier momento, con los mismos datos." },
     { title: "Diseñador de apariencia", text: "16 apariencias predefinidas (universidad, museo, revista, biblioteca digital y otras), diseño de página y colores elegidos por separado, vista previa en ordenador, tableta y móvil, historial de cambios. Se publica con un clic." },
     { title: "Modo claro y oscuro", text: "Un interruptor en la cabecera para los visitantes. Todas las paletas superan las pruebas de contraste WCAG AA en ambos modos." },
     { title: "Búsqueda rápida", text: "La tecla / o la lupa en cualquier página; los resultados aparecen mientras escribe, agrupados en publicaciones, autores, colecciones y materias." },
@@ -789,6 +804,7 @@ const pt: Content = {
   ],
   featuresTitle: "O que acrescenta ao DSpace",
   features: [
+    { title: "Interface rápida ou Angular", text: "À escolha no configurador: a interface leve dspace-plain (predefinida; páginas geradas no servidor, várias vezes mais rápida) ou o Angular padrão. Pode mudar a qualquer momento, com os mesmos dados." },
     { title: "Editor de aparência", text: "16 aparências predefinidas (universidade, museu, revista, biblioteca digital e outras), esquema da página e cores escolhidos em separado, pré-visualização em computador, tablet e telemóvel, histórico de alterações. Publicação com um clique." },
     { title: "Modo claro e escuro", text: "Um interruptor no cabeçalho para os visitantes. Todas as paletas passam os testes de contraste WCAG AA em ambos os modos." },
     { title: "Pesquisa rápida", text: "A tecla / ou a lupa em qualquer página; os resultados aparecem enquanto escreve, agrupados em publicações, autores, coleções e assuntos." },

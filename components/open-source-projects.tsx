@@ -22,11 +22,15 @@ export function OpenSourceProjects() {
       title: text("plainTitle"),
       name: "dspace-plain-frontend",
       description: text("plainDescription"),
-      links: [{ label: "GitHub", href: "https://github.com/iplweb/dspace-plain-frontend" }],
+      links: [
+        { label: "GitHub", href: "https://github.com/iplweb/dspace-plain-frontend" },
+        { label: text("plainBenchmarks"), href: "https://github.com/iplweb/dspace-plain-frontend/blob/master/docs/benchmarks.md" },
+      ],
     },
     {
-      // A comparative experiment, not a product: it reads the database directly.
+      // A comparative experiment, not a product: it reads the database directly. Archived.
       id: "dspace-turbo-frontend",
+      older: true,
       title: text("turboTitle"),
       name: "dspace-turbo-frontend",
       description: text("turboDescription"),

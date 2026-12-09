@@ -162,10 +162,11 @@ export const translations: Record<string, any> = {
       olderProjects: "Older projects",
       plainTitle: "Plain JavaScript frontend for DSpace",
       plainDescription:
-        "dspace-plain-frontend — under construction. A replacement for the Angular application, written in plain JavaScript: pages are rendered on the server, it talks to DSpace only through the REST API, and it is extended with plugins and themes.",
+        "dspace-plain-frontend — the default web interface of dspace-iplweb since version 0.3.0. A replacement for the Angular application, written in plain JavaScript: pages are rendered on the server, it talks to DSpace only through the REST API, and it is extended with plugins and themes.",
       turboTitle: "Turbo: a speed experiment",
+      plainBenchmarks: "Benchmarks",
       turboDescription:
-        "dspace-turbo-frontend — a comparative experiment, not a product. A read-only frontend that reads the DSpace database directly, built to measure how fast the public pages of a repository can be.",
+        "dspace-turbo-frontend — a comparative experiment, not a product. A read-only frontend that reads the DSpace database directly, built to measure how fast the public pages of a repository can be. Archived.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — a remote MCP server that runs next to a DSpace 7+ repository (Docker). Staff and depositors connect their AI assistant once with their usual DSpace login (OAuth 2.1) and then search, edit metadata and deposit files with their own DSpace permissions — nothing more. Every change is previewed first and logged; nothing can be deleted.",
       mcpWriteDescription:
@@ -374,10 +375,11 @@ export const translations: Record<string, any> = {
       olderProjects: "Starsze projekty",
       plainTitle: "Front-end DSpace w czystym JavaScripcie",
       plainDescription:
-        "dspace-plain-frontend — w budowie. Zastępuje aplikację Angular front-endem napisanym w czystym JavaScripcie: strony są renderowane na serwerze, z DSpace rozmawia wyłącznie przez REST API, a rozszerza się go wtyczkami i motywami.",
+        "dspace-plain-frontend — domyślny interfejs dspace-iplweb od wersji 0.3.0. Zastępuje aplikację Angular front-endem napisanym w czystym JavaScripcie: strony są renderowane na serwerze, z DSpace rozmawia wyłącznie przez REST API, a rozszerza się go wtyczkami i motywami.",
       turboTitle: "Turbo: eksperyment z szybkością",
+      plainBenchmarks: "Pomiary szybkości",
       turboDescription:
-        "dspace-turbo-frontend — eksperyment porównawczy, nie produkt. Front-end tylko do odczytu, który czyta bazę danych DSpace bezpośrednio; powstał, żeby zmierzyć, jak szybkie mogą być publiczne strony repozytorium.",
+        "dspace-turbo-frontend — eksperyment porównawczy, nie produkt. Front-end tylko do odczytu, który czyta bazę danych DSpace bezpośrednio; powstał, żeby zmierzyć, jak szybkie mogą być publiczne strony repozytorium. Zarchiwizowany.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — zdalny serwer MCP uruchamiany obok repozytorium DSpace 7+ (Docker). Bibliotekarze i deponujący raz łączą asystenta AI zwykłym logowaniem do DSpace (OAuth 2.1), a potem wyszukują, poprawiają metadane i deponują pliki z własnymi uprawnieniami w DSpace — i niczym więcej. Każda zmiana jest najpierw pokazywana do akceptacji i zapisywana w dzienniku; usuwać nie można niczego.",
       mcpWriteDescription:
@@ -598,10 +600,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — ein MCP-Server für die REST API von Open Journal Systems (OJS 3.5/3.6): Der Assistent sieht Einreichungen, Begutachtungen, Ausgaben und redaktionelle Statistiken einer Zeitschrift und trifft, wenn Schreibzugriff ausdrücklich aktiviert ist, redaktionelle Entscheidungen, veröffentlicht und bearbeitet Metadaten.",
       plainTitle: "DSpace-Frontend in reinem JavaScript",
       plainDescription:
-        "dspace-plain-frontend — im Aufbau. Ersetzt die Angular-Anwendung durch ein Frontend in reinem JavaScript: Die Seiten werden auf dem Server gerendert, mit DSpace spricht es nur über die REST-API, erweitert wird es mit Plugins und Themes.",
+        "dspace-plain-frontend — seit Version 0.3.0 die Standardoberfläche von dspace-iplweb. Ersetzt die Angular-Anwendung durch ein Frontend in reinem JavaScript: Die Seiten werden auf dem Server gerendert, mit DSpace spricht es nur über die REST-API, erweitert wird es mit Plugins und Themes.",
       turboTitle: "Turbo: ein Geschwindigkeitsexperiment",
+      plainBenchmarks: "Messungen",
       turboDescription:
-        "dspace-turbo-frontend — ein Vergleichsexperiment, kein Produkt. Ein rein lesendes Frontend, das die DSpace-Datenbank direkt liest; gebaut, um zu messen, wie schnell die öffentlichen Seiten eines Repositoriums sein können.",
+        "dspace-turbo-frontend — ein Vergleichsexperiment, kein Produkt. Ein rein lesendes Frontend, das die DSpace-Datenbank direkt liest; gebaut, um zu messen, wie schnell die öffentlichen Seiten eines Repositoriums sein können. Archiviert.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — ein entfernter MCP-Server, der neben einem DSpace-7+-Repositorium läuft (Docker). Mitarbeitende und Einreichende verbinden ihren KI-Assistenten einmal mit dem gewohnten DSpace-Login (OAuth 2.1) und suchen, bearbeiten Metadaten und reichen Dateien ein — mit genau ihren DSpace-Rechten. Jede Änderung wird erst als Vorschau gezeigt und protokolliert; löschen lässt sich nichts.",
       mcpWriteDescription:
@@ -812,10 +815,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — un serveur MCP pour la REST API d'Open Journal Systems (OJS 3.5/3.6) : l'assistant voit les soumissions, les évaluations, les numéros et les statistiques éditoriales d'une revue et, lorsque l'écriture est explicitement activée, prend des décisions éditoriales, publie et modifie les métadonnées.",
       plainTitle: "Frontend DSpace en JavaScript pur",
       plainDescription:
-        "dspace-plain-frontend — en construction. Remplace l’application Angular par un frontend écrit en JavaScript pur : les pages sont rendues côté serveur, il ne communique avec DSpace que par l’API REST et s’étend par des plugins et des thèmes.",
+        "dspace-plain-frontend — l’interface par défaut de dspace-iplweb depuis la version 0.3.0. Remplace l’application Angular par un frontend écrit en JavaScript pur : les pages sont rendues côté serveur, il ne communique avec DSpace que par l’API REST et s’étend par des plugins et des thèmes.",
       turboTitle: "Turbo : une expérience sur la vitesse",
+      plainBenchmarks: "Mesures",
       turboDescription:
-        "dspace-turbo-frontend — une expérience comparative, pas un produit. Un frontend en lecture seule qui lit directement la base de données de DSpace, conçu pour mesurer à quel point les pages publiques d’un dépôt peuvent être rapides.",
+        "dspace-turbo-frontend — une expérience comparative, pas un produit. Un frontend en lecture seule qui lit directement la base de données de DSpace, conçu pour mesurer à quel point les pages publiques d’un dépôt peuvent être rapides. Archivé.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — un serveur MCP distant installé à côté d'un dépôt DSpace 7+ (Docker). Le personnel et les déposants connectent une fois leur assistant IA avec leur identifiant DSpace habituel (OAuth 2.1), puis recherchent, corrigent les métadonnées et déposent des fichiers avec leurs propres droits DSpace, sans plus. Chaque modification est d'abord présentée pour validation et journalisée ; rien ne peut être supprimé.",
       mcpWriteDescription:
@@ -1025,10 +1029,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — MCP server pro REST API Open Journal Systems (OJS 3.5/3.6): asistent vidí příspěvky, recenze, čísla a redakční statistiky časopisu a po výslovném zapnutí zápisu přijímá redakční rozhodnutí, publikuje a upravuje metadata.",
       plainTitle: "Frontend DSpace v čistém JavaScriptu",
       plainDescription:
-        "dspace-plain-frontend — ve vývoji. Nahrazuje aplikaci Angular frontendem napsaným v čistém JavaScriptu: stránky se vykreslují na serveru, s DSpace komunikuje jen přes REST API a rozšiřuje se pomocí pluginů a motivů vzhledu.",
+        "dspace-plain-frontend — výchozí rozhraní dspace-iplweb od verze 0.3.0. Nahrazuje aplikaci Angular frontendem napsaným v čistém JavaScriptu: stránky se vykreslují na serveru, s DSpace komunikuje jen přes REST API a rozšiřuje se pomocí pluginů a motivů vzhledu.",
       turboTitle: "Turbo: experiment s rychlostí",
+      plainBenchmarks: "Měření",
       turboDescription:
-        "dspace-turbo-frontend — srovnávací experiment, ne produkt. Frontend pouze pro čtení, který čte databázi DSpace přímo; vznikl, aby změřil, jak rychlé mohou být veřejné stránky repozitáře.",
+        "dspace-turbo-frontend — srovnávací experiment, ne produkt. Frontend pouze pro čtení, který čte databázi DSpace přímo; vznikl, aby změřil, jak rychlé mohou být veřejné stránky repozitáře. Archivováno.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — vzdálený MCP server běžící vedle repozitáře DSpace 7+ (Docker). Knihovníci a vkladatelé jednou připojí svého AI asistenta běžným přihlášením do DSpace (OAuth 2.1) a pak vyhledávají, upravují metadata a vkládají soubory se svými vlastními oprávněními v DSpace — nic víc. Každá změna se nejprve zobrazí ke schválení a zapíše do protokolu; mazat nelze nic.",
       mcpWriteDescription:
@@ -1237,10 +1242,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — MCP server pre REST API Open Journal Systems (OJS 3.5/3.6): asistent vidí príspevky, recenzie, čísla a redakčné štatistiky časopisu a po výslovnom zapnutí zápisu prijíma redakčné rozhodnutia, publikuje a upravuje metadáta.",
       plainTitle: "Frontend DSpace v čistom JavaScripte",
       plainDescription:
-        "dspace-plain-frontend — vo vývoji. Nahrádza aplikáciu Angular frontendom napísaným v čistom JavaScripte: stránky sa vykresľujú na serveri, s DSpace komunikuje iba cez REST API a rozširuje sa pomocou pluginov a motívov vzhľadu.",
+        "dspace-plain-frontend — predvolené rozhranie dspace-iplweb od verzie 0.3.0. Nahrádza aplikáciu Angular frontendom napísaným v čistom JavaScripte: stránky sa vykresľujú na serveri, s DSpace komunikuje iba cez REST API a rozširuje sa pomocou pluginov a motívov vzhľadu.",
       turboTitle: "Turbo: experiment s rýchlosťou",
+      plainBenchmarks: "Merania",
       turboDescription:
-        "dspace-turbo-frontend — porovnávací experiment, nie produkt. Frontend iba na čítanie, ktorý číta databázu DSpace priamo; vznikol, aby zmeral, aké rýchle môžu byť verejné stránky repozitára.",
+        "dspace-turbo-frontend — porovnávací experiment, nie produkt. Frontend iba na čítanie, ktorý číta databázu DSpace priamo; vznikol, aby zmeral, aké rýchle môžu byť verejné stránky repozitára. Archivované.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — vzdialený MCP server bežiaci vedľa repozitára DSpace 7+ (Docker). Knihovníci a vkladatelia raz pripoja svojho AI asistenta bežným prihlásením do DSpace (OAuth 2.1) a potom vyhľadávajú, upravujú metadáta a vkladajú súbory so svojimi vlastnými oprávneniami v DSpace — nič viac. Každá zmena sa najprv zobrazí na schválenie a zapíše do protokolu; mazať nemožno nič.",
       mcpWriteDescription:
@@ -1450,10 +1456,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — сервер MCP для REST API Open Journal Systems (OJS 3.5/3.6): асистент бачить подання, рецензії, випуски та редакційну статистику журналу, а коли запис явно ввімкнено — ухвалює редакційні рішення, публікує й редагує метадані.",
       plainTitle: "Фронтенд DSpace на чистому JavaScript",
       plainDescription:
-        "dspace-plain-frontend — у розробці. Замінює застосунок Angular фронтендом, написаним на чистому JavaScript: сторінки рендеряться на сервері, з DSpace він працює лише через REST API, а розширюється плагінами й темами оформлення.",
+        "dspace-plain-frontend — типовий інтерфейс dspace-iplweb з версії 0.3.0. Замінює застосунок Angular фронтендом, написаним на чистому JavaScript: сторінки рендеряться на сервері, з DSpace він працює лише через REST API, а розширюється плагінами й темами оформлення.",
       turboTitle: "Turbo: експеримент зі швидкістю",
+      plainBenchmarks: "Вимірювання",
       turboDescription:
-        "dspace-turbo-frontend — порівняльний експеримент, а не продукт. Фронтенд лише для читання, який читає базу даних DSpace напряму; створений, щоб виміряти, наскільки швидкими можуть бути публічні сторінки репозитарію.",
+        "dspace-turbo-frontend — порівняльний експеримент, а не продукт. Фронтенд лише для читання, який читає базу даних DSpace напряму; створений, щоб виміряти, наскільки швидкими можуть бути публічні сторінки репозитарію. Архівовано.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — віддалений MCP-сервер, що працює поруч із репозитарієм DSpace 7+ (Docker). Бібліотекарі та автори один раз підключають свого ШІ-асистента звичайним входом до DSpace (OAuth 2.1), а потім шукають, виправляють метадані й депонують файли з власними правами в DSpace — і нічим більше. Кожна зміна спершу показується для підтвердження й записується в журнал; видаляти нічого не можна.",
       mcpWriteDescription:
@@ -1663,10 +1670,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — MCP serveris Open Journal Systems REST API (OJS 3.5/3.6): asistents redz žurnāla iesniegtos manuskriptus, recenzijas, numurus un redakcijas statistiku, bet, ja rakstīšana ir skaidri ieslēgta, pieņem redakcijas lēmumus, publicē un rediģē metadatus.",
       plainTitle: "DSpace priekšgals tīrā JavaScript",
       plainDescription:
-        "dspace-plain-frontend — izstrādes stadijā. Aizstāj Angular lietotni ar priekšgalu, kas rakstīts tīrā JavaScript: lapas tiek renderētas serverī, ar DSpace tas sazinās tikai caur REST API, un to paplašina ar spraudņiem un tēmām.",
+        "dspace-plain-frontend — dspace-iplweb noklusējuma saskarne kopš versijas 0.3.0. Aizstāj Angular lietotni ar priekšgalu, kas rakstīts tīrā JavaScript: lapas tiek renderētas serverī, ar DSpace tas sazinās tikai caur REST API, un to paplašina ar spraudņiem un tēmām.",
       turboTitle: "Turbo: ātruma eksperiments",
+      plainBenchmarks: "Mērījumi",
       turboDescription:
-        "dspace-turbo-frontend — salīdzinošs eksperiments, nevis produkts. Tikai lasāms priekšgals, kas tieši lasa DSpace datubāzi; izveidots, lai izmērītu, cik ātras var būt repozitorija publiskās lapas.",
+        "dspace-turbo-frontend — salīdzinošs eksperiments, nevis produkts. Tikai lasāms priekšgals, kas tieši lasa DSpace datubāzi; izveidots, lai izmērītu, cik ātras var būt repozitorija publiskās lapas. Arhivēts.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — attāls MCP serveris, kas darbojas blakus DSpace 7+ repozitorijam (Docker). Darbinieki un deponētāji vienreiz pievieno savu MI asistentu ar parasto DSpace pieteikšanos (OAuth 2.1) un pēc tam meklē, labo metadatus un deponē failus ar savām DSpace tiesībām — ne vairāk. Katra izmaiņa vispirms tiek parādīta apstiprināšanai un reģistrēta žurnālā; neko nevar dzēst.",
       mcpWriteDescription:
@@ -1877,10 +1885,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — un servidor MCP para la REST API de Open Journal Systems (OJS 3.5/3.6): el asistente ve los envíos, las revisiones, los números y las estadísticas editoriales de una revista y, con la escritura activada expresamente, toma decisiones editoriales, publica y edita metadatos.",
       plainTitle: "Frontend de DSpace en JavaScript puro",
       plainDescription:
-        "dspace-plain-frontend — en desarrollo. Sustituye la aplicación Angular por un frontend escrito en JavaScript puro: las páginas se generan en el servidor, se comunica con DSpace solo a través de la API REST y se amplía con plugins y temas.",
+        "dspace-plain-frontend — la interfaz predeterminada de dspace-iplweb desde la versión 0.3.0. Sustituye la aplicación Angular por un frontend escrito en JavaScript puro: las páginas se generan en el servidor, se comunica con DSpace solo a través de la API REST y se amplía con plugins y temas.",
       turboTitle: "Turbo: un experimento de velocidad",
+      plainBenchmarks: "Mediciones",
       turboDescription:
-        "dspace-turbo-frontend — un experimento comparativo, no un producto. Un frontend de solo lectura que lee directamente la base de datos de DSpace, creado para medir lo rápidas que pueden ser las páginas públicas de un repositorio.",
+        "dspace-turbo-frontend — un experimento comparativo, no un producto. Un frontend de solo lectura que lee directamente la base de datos de DSpace, creado para medir lo rápidas que pueden ser las páginas públicas de un repositorio. Archivado.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — un servidor MCP remoto que se ejecuta junto a un repositorio DSpace 7+ (Docker). El personal y los depositantes conectan una vez su asistente de IA con su acceso habitual a DSpace (OAuth 2.1) y después buscan, corrigen metadatos y depositan archivos con sus propios permisos de DSpace, nada más. Cada cambio se muestra antes para su aprobación y queda registrado; no se puede borrar nada.",
       mcpWriteDescription:
@@ -2090,10 +2099,11 @@ export const translations: Record<string, any> = {
         "ojs-mcp — um servidor MCP para a REST API do Open Journal Systems (OJS 3.5/3.6): o assistente vê as submissões, as revisões, os números e as estatísticas editoriais de uma revista e, com a escrita ativada explicitamente, toma decisões editoriais, publica e edita metadados.",
       plainTitle: "Frontend do DSpace em JavaScript puro",
       plainDescription:
-        "dspace-plain-frontend — em desenvolvimento. Substitui a aplicação Angular por um frontend escrito em JavaScript puro: as páginas são geradas no servidor, comunica com o DSpace apenas através da API REST e é alargado com plugins e temas.",
+        "dspace-plain-frontend — a interface predefinida do dspace-iplweb desde a versão 0.3.0. Substitui a aplicação Angular por um frontend escrito em JavaScript puro: as páginas são geradas no servidor, comunica com o DSpace apenas através da API REST e é alargado com plugins e temas.",
       turboTitle: "Turbo: uma experiência de velocidade",
+      plainBenchmarks: "Medições",
       turboDescription:
-        "dspace-turbo-frontend — uma experiência comparativa, não um produto. Um frontend só de leitura que lê diretamente a base de dados do DSpace, criado para medir quão rápidas podem ser as páginas públicas de um repositório.",
+        "dspace-turbo-frontend — uma experiência comparativa, não um produto. Um frontend só de leitura que lê diretamente a base de dados do DSpace, criado para medir quão rápidas podem ser as páginas públicas de um repositório. Arquivado.",
       mcpRemoteDescription:
         "iplweb/dspace-mcp — um servidor MCP remoto que corre ao lado de um repositório DSpace 7+ (Docker). Os funcionários e depositantes ligam uma vez o seu assistente de IA com o acesso habitual ao DSpace (OAuth 2.1) e depois pesquisam, corrigem metadados e depositam ficheiros com as suas próprias permissões no DSpace, nada mais. Cada alteração é mostrada antes para aprovação e fica registada; nada pode ser apagado.",
       mcpWriteDescription:
