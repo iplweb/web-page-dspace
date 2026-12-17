@@ -167,8 +167,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Benchmarks",
       dbnTitle: "Descriptors of the National Library of Poland for DSpace",
       dbnDescription:
-        "An add-on for any DSpace 10: the submission form suggests the descriptors of the National Library of Poland (DBN), the subject headings of Polish library catalogues, best match first, from the whole vocabulary (about 103,000 headings, CC0 data). No change to the database or the interfaces. With an installation guide in Polish and English.",
-      dbnGuide: "Installation guide",
+        "An add-on for any DSpace 10: the submission form suggests the descriptors of the National Library of Poland (DBN), the subject headings of Polish library catalogues, best match first, from the whole vocabulary (about 103,000 headings, CC0 data). No change to the database or the interfaces. With an installation guide in Polish.",
+      dbnGuide: "Installation guide (Polish)",
       turboDescription:
         "dspace-turbo-frontend — a comparative experiment, not a product. A read-only frontend that reads the DSpace database directly, built to measure how fast the public pages of a repository can be. Archived.",
       mcpRemoteDescription:
@@ -384,7 +384,7 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Pomiary szybkości",
       dbnTitle: "Deskryptory Biblioteki Narodowej dla DSpace",
       dbnDescription:
-        "Dodatek do dowolnego DSpace 10: formularz wprowadzania pozycji podpowiada Deskryptory Biblioteki Narodowej (DBN), czyli hasła przedmiotowe polskich katalogów bibliotecznych, od najlepiej pasujących, z całego słownika (ok. 103 tys. haseł, dane na licencji CC0). Bez zmian w bazie danych i interfejsach. Z instrukcją instalacji po polsku.",
+        "Dodatek do dowolnego DSpace 10: formularz wprowadzania pozycji podpowiada Deskryptory Biblioteki Narodowej (DBN), czyli hasła przedmiotowe polskich katalogów bibliotecznych, od najlepiej pasujących, z całego słownika (ok. 103 tys. haseł, dane na licencji CC0). Bez zmian w bazie danych i interfejsach. Z instrukcją instalacji.",
       dbnGuide: "Instrukcja instalacji",
       turboDescription:
         "dspace-turbo-frontend — eksperyment porównawczy, nie produkt. Front-end tylko do odczytu, który czyta bazę danych DSpace bezpośrednio; powstał, żeby zmierzyć, jak szybkie mogą być publiczne strony repozytorium. Zarchiwizowany.",
@@ -613,8 +613,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Messungen",
       dbnTitle: "Deskriptoren der Polnischen Nationalbibliothek für DSpace",
       dbnDescription:
-        "Ein Add-on für jedes DSpace 10: Das Eingabeformular schlägt die Deskriptoren der Polnischen Nationalbibliothek (DBN) vor, die Schlagwörter polnischer Bibliothekskataloge, beste Treffer zuerst, aus dem gesamten Vokabular (etwa 103.000 Schlagwörter, CC0-Daten). Keine Änderung an Datenbank und Schnittstellen. Mit Installationsanleitung auf Polnisch und Englisch.",
-      dbnGuide: "Installationsanleitung",
+        "Ein Add-on für jedes DSpace 10: Das Eingabeformular schlägt die Deskriptoren der Polnischen Nationalbibliothek (DBN) vor, die Schlagwörter polnischer Bibliothekskataloge, beste Treffer zuerst, aus dem gesamten Vokabular (etwa 103.000 Schlagwörter, CC0-Daten). Keine Änderung an Datenbank und Schnittstellen. Mit Installationsanleitung auf Polnisch.",
+      dbnGuide: "Installationsanleitung (Polnisch)",
       turboDescription:
         "dspace-turbo-frontend — ein Vergleichsexperiment, kein Produkt. Ein rein lesendes Frontend, das die DSpace-Datenbank direkt liest; gebaut, um zu messen, wie schnell die öffentlichen Seiten eines Repositoriums sein können. Archiviert.",
       mcpRemoteDescription:
@@ -832,8 +832,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Mesures",
       dbnTitle: "Descripteurs de la Bibliothèque nationale de Pologne pour DSpace",
       dbnDescription:
-        "Un module pour tout DSpace 10 : le formulaire de dépôt propose les descripteurs de la Bibliothèque nationale de Pologne (DBN), les vedettes-matière des catalogues polonais, les meilleures correspondances d'abord, sur tout le vocabulaire (environ 103 000 vedettes, données CC0). Sans changement de la base de données ni des interfaces. Guide d'installation en polonais et en anglais.",
-      dbnGuide: "Guide d'installation",
+        "Un module pour tout DSpace 10 : le formulaire de dépôt propose les descripteurs de la Bibliothèque nationale de Pologne (DBN), les vedettes-matière des catalogues polonais, les meilleures correspondances d'abord, sur tout le vocabulaire (environ 103 000 vedettes, données CC0). Sans changement de la base de données ni des interfaces. Guide d'installation en polonais.",
+      dbnGuide: "Guide d'installation (polonais)",
       turboDescription:
         "dspace-turbo-frontend — une expérience comparative, pas un produit. Un frontend en lecture seule qui lit directement la base de données de DSpace, conçu pour mesurer à quel point les pages publiques d’un dépôt peuvent être rapides. Archivé.",
       mcpRemoteDescription:
@@ -1050,8 +1050,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Měření",
       dbnTitle: "Deskriptory Polské národní knihovny pro DSpace",
       dbnDescription:
-        "Doplněk pro jakýkoli DSpace 10: formulář pro vkládání záznamů nabízí deskriptory Polské národní knihovny (DBN), předmětová hesla polských knihovních katalogů, nejlepší shody jako první, z celého slovníku (asi 103 000 hesel, data CC0). Beze změn v databázi a rozhraních. S návodem k instalaci v polštině a angličtině.",
-      dbnGuide: "Návod k instalaci",
+        "Doplněk pro jakýkoli DSpace 10: formulář pro vkládání záznamů nabízí deskriptory Polské národní knihovny (DBN), předmětová hesla polských knihovních katalogů, nejlepší shody jako první, z celého slovníku (asi 103 000 hesel, data CC0). Beze změn v databázi a rozhraních. S návodem k instalaci v polštině.",
+      dbnGuide: "Návod k instalaci (polsky)",
       turboDescription:
         "dspace-turbo-frontend — srovnávací experiment, ne produkt. Frontend pouze pro čtení, který čte databázi DSpace přímo; vznikl, aby změřil, jak rychlé mohou být veřejné stránky repozitáře. Archivováno.",
       mcpRemoteDescription:
@@ -1267,8 +1267,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Merania",
       dbnTitle: "Deskriptory Poľskej národnej knižnice pre DSpace",
       dbnDescription:
-        "Doplnok pre akýkoľvek DSpace 10: formulár na vkladanie záznamov ponúka deskriptory Poľskej národnej knižnice (DBN), predmetové heslá poľských knižničných katalógov, najlepšie zhody ako prvé, z celého slovníka (asi 103 000 hesiel, dáta CC0). Bez zmien v databáze a rozhraniach. S návodom na inštaláciu v poľštine a angličtine.",
-      dbnGuide: "Návod na inštaláciu",
+        "Doplnok pre akýkoľvek DSpace 10: formulár na vkladanie záznamov ponúka deskriptory Poľskej národnej knižnice (DBN), predmetové heslá poľských knižničných katalógov, najlepšie zhody ako prvé, z celého slovníka (asi 103 000 hesiel, dáta CC0). Bez zmien v databáze a rozhraniach. S návodom na inštaláciu v poľštine.",
+      dbnGuide: "Návod na inštaláciu (poľsky)",
       turboDescription:
         "dspace-turbo-frontend — porovnávací experiment, nie produkt. Frontend iba na čítanie, ktorý číta databázu DSpace priamo; vznikol, aby zmeral, aké rýchle môžu byť verejné stránky repozitára. Archivované.",
       mcpRemoteDescription:
@@ -1485,8 +1485,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Вимірювання",
       dbnTitle: "Дескриптори Національної бібліотеки Польщі для DSpace",
       dbnDescription:
-        "Доповнення для будь-якого DSpace 10: форма введення пропонує дескриптори Національної бібліотеки Польщі (DBN), предметні рубрики польських бібліотечних каталогів, найкращі збіги першими, з усього словника (близько 103 000 рубрик, дані CC0). Без змін у базі даних та інтерфейсах. З інструкцією встановлення польською та англійською.",
-      dbnGuide: "Інструкція встановлення",
+        "Доповнення для будь-якого DSpace 10: форма введення пропонує дескриптори Національної бібліотеки Польщі (DBN), предметні рубрики польських бібліотечних каталогів, найкращі збіги першими, з усього словника (близько 103 000 рубрик, дані CC0). Без змін у базі даних та інтерфейсах. З інструкцією встановлення польською.",
+      dbnGuide: "Інструкція встановлення (польською)",
       turboDescription:
         "dspace-turbo-frontend — порівняльний експеримент, а не продукт. Фронтенд лише для читання, який читає базу даних DSpace напряму; створений, щоб виміряти, наскільки швидкими можуть бути публічні сторінки репозитарію. Архівовано.",
       mcpRemoteDescription:
@@ -1703,8 +1703,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Mērījumi",
       dbnTitle: "Polijas Nacionālās bibliotēkas deskriptori DSpace",
       dbnDescription:
-        "Papildinājums jebkuram DSpace 10: ievades veidlapa piedāvā Polijas Nacionālās bibliotēkas deskriptorus (DBN), Polijas bibliotēku katalogu priekšmetu šķirkļus, labākās atbilstības vispirms, no visas vārdnīcas (ap 103 000 šķirkļu, CC0 dati). Bez izmaiņām datubāzē un saskarnēs. Ar uzstādīšanas instrukciju poļu un angļu valodā.",
-      dbnGuide: "Uzstādīšanas instrukcija",
+        "Papildinājums jebkuram DSpace 10: ievades veidlapa piedāvā Polijas Nacionālās bibliotēkas deskriptorus (DBN), Polijas bibliotēku katalogu priekšmetu šķirkļus, labākās atbilstības vispirms, no visas vārdnīcas (ap 103 000 šķirkļu, CC0 dati). Bez izmaiņām datubāzē un saskarnēs. Ar uzstādīšanas instrukciju poļu valodā.",
+      dbnGuide: "Uzstādīšanas instrukcija (poļu val.)",
       turboDescription:
         "dspace-turbo-frontend — salīdzinošs eksperiments, nevis produkts. Tikai lasāms priekšgals, kas tieši lasa DSpace datubāzi; izveidots, lai izmērītu, cik ātras var būt repozitorija publiskās lapas. Arhivēts.",
       mcpRemoteDescription:
@@ -1922,8 +1922,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Mediciones",
       dbnTitle: "Descriptores de la Biblioteca Nacional de Polonia para DSpace",
       dbnDescription:
-        "Un complemento para cualquier DSpace 10: el formulario de envío sugiere los descriptores de la Biblioteca Nacional de Polonia (DBN), los encabezamientos de materia de los catálogos polacos, las mejores coincidencias primero, de todo el vocabulario (unos 103 000 encabezamientos, datos CC0). Sin cambios en la base de datos ni en las interfaces. Con guía de instalación en polaco e inglés.",
-      dbnGuide: "Guía de instalación",
+        "Un complemento para cualquier DSpace 10: el formulario de envío sugiere los descriptores de la Biblioteca Nacional de Polonia (DBN), los encabezamientos de materia de los catálogos polacos, las mejores coincidencias primero, de todo el vocabulario (unos 103 000 encabezamientos, datos CC0). Sin cambios en la base de datos ni en las interfaces. Con guía de instalación en polaco.",
+      dbnGuide: "Guía de instalación (polaco)",
       turboDescription:
         "dspace-turbo-frontend — un experimento comparativo, no un producto. Un frontend de solo lectura que lee directamente la base de datos de DSpace, creado para medir lo rápidas que pueden ser las páginas públicas de un repositorio. Archivado.",
       mcpRemoteDescription:
@@ -2140,8 +2140,8 @@ export const translations: Record<string, any> = {
       plainBenchmarks: "Medições",
       dbnTitle: "Descritores da Biblioteca Nacional da Polónia para DSpace",
       dbnDescription:
-        "Um complemento para qualquer DSpace 10: o formulário de depósito sugere os descritores da Biblioteca Nacional da Polónia (DBN), os cabeçalhos de assunto dos catálogos polacos, as melhores correspondências primeiro, de todo o vocabulário (cerca de 103 000 cabeçalhos, dados CC0). Sem alterações na base de dados nem nas interfaces. Com guia de instalação em polaco e inglês.",
-      dbnGuide: "Guia de instalação",
+        "Um complemento para qualquer DSpace 10: o formulário de depósito sugere os descritores da Biblioteca Nacional da Polónia (DBN), os cabeçalhos de assunto dos catálogos polacos, as melhores correspondências primeiro, de todo o vocabulário (cerca de 103 000 cabeçalhos, dados CC0). Sem alterações na base de dados nem nas interfaces. Com guia de instalação em polaco.",
+      dbnGuide: "Guia de instalação (polaco)",
       turboDescription:
         "dspace-turbo-frontend — uma experiência comparativa, não um produto. Um frontend só de leitura que lê diretamente a base de dados do DSpace, criado para medir quão rápidas podem ser as páginas públicas de um repositório. Arquivado.",
       mcpRemoteDescription:
