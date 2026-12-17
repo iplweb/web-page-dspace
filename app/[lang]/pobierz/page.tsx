@@ -99,6 +99,15 @@ export default function PobierzPage() {
                       <dd className="mt-1 leading-relaxed text-ink-2">{aim.text}</dd>
                     </div>
                   ))}
+                  <div id="bezpieczenstwo" className="scroll-mt-24 border-l-2 border-cobalt pl-4">
+                    <dt className="font-semibold text-ink">{security.title}</dt>
+                    <dd className="mt-1 leading-relaxed text-ink-2">
+                      {security.text}{" "}
+                      <a href={auditPdf} target="_blank" rel="noopener noreferrer" className="link-quiet text-cobalt">
+                        {security.pdf} →
+                      </a>
+                    </dd>
+                  </div>
                 </dl>
                 <div className="mt-8">{projectLinks}</div>
               </div>
@@ -128,14 +137,6 @@ export default function PobierzPage() {
                 </div>
               ))}
             </dl>
-          </section>
-
-          <section id="bezpieczenstwo" className={`${sectionClass} scroll-mt-24`}>
-            <h2 className={h2Class}>{security.title}</h2>
-            <p className="mt-4 mb-6 max-w-[75ch] leading-relaxed text-ink-2">{security.text}</p>
-            <a href={auditPdf} target="_blank" rel="noopener noreferrer" className="btn-hairline px-4 py-2.5 text-sm">
-              {security.pdf}
-            </a>
           </section>
 
           <section className={sectionClass}>

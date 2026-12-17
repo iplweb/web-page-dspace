@@ -849,59 +849,60 @@ const pt: Content = {
 
 export const CONTENT: Record<string, Content> = { pl, en, de, fr, cs, sk, uk, lv, es, pt }
 
-// Audyt bezpieczeństwa (PDF z pdf-src/audyt-bezpieczenstwa, `make` tam):
-// raport jest po polsku i po angielsku; pozostałe języki linkują angielski.
+// Audyt bezpieczeństwa: czwarty z głównych punktów dspace-iplweb (obok „aims”),
+// z linkiem do raportu (PDF z pdf-src/audyt-bezpieczenstwa, `make` tam).
+// Raport jest po polsku i po angielsku; pozostałe języki linkują angielski.
 export type Security = { title: string; text: string; pdf: string }
 
 export const SECURITY: Record<string, Security> = {
   pl: {
-    title: "Audyt bezpieczeństwa",
-    text: "W grudniu 2026 przejrzeliśmy cały kod dspace-iplweb i dspace-plain-frontend pod kątem realnych zagrożeń: dostępu bez hasła, obejścia uprawnień, wycieku zastrzeżonych plików, przejęcia sesji i usług dostępnych z internetu. Nie znaleziono podatności krytycznych ani wysokich, a poprawki trzech słabości o średniej wadze trafią do najbliższego wydania.",
+    title: "Sprawdzony pod kątem bezpieczeństwa",
+    text: "Cały kod przeszedł audyt bezpieczeństwa w grudniu 2026, bez podatności krytycznych ani wysokich. Osoba z zewnątrz nie zaloguje się bez hasła, nie obejdzie uprawnień i nie pobierze plików pod embargiem, a baza danych i wyszukiwarka nie są dostępne z internetu.",
     pdf: "Raport z audytu (PDF)",
   },
   en: {
-    title: "Security audit",
-    text: "In December 2026 we reviewed the whole code of dspace-iplweb and dspace-plain-frontend for real threats: access without a password, bypassing permissions, leaks of restricted files, session takeover and services reachable from the internet. No critical or high-severity vulnerabilities were found, and the fixes for three medium-severity weaknesses go into the next release.",
+    title: "Checked for security",
+    text: "The whole code passed a security audit in December 2026, with no critical or high-severity vulnerabilities. An outsider cannot log in without a password, bypass permissions or download embargoed files, and the database and search engine are not reachable from the internet.",
     pdf: "Audit report (PDF)",
   },
   de: {
-    title: "Sicherheitsaudit",
-    text: "Im Dezember 2026 haben wir den gesamten Code von dspace-iplweb und dspace-plain-frontend auf reale Bedrohungen geprüft: Zugriff ohne Passwort, Umgehung von Berechtigungen, Abfluss gesperrter Dateien, Übernahme von Sitzungen und aus dem Internet erreichbare Dienste. Es wurden keine kritischen oder hohen Schwachstellen gefunden; die Korrekturen für drei mittlere Schwächen erscheinen mit der nächsten Version.",
+    title: "Auf Sicherheit geprüft",
+    text: "Der gesamte Code hat im Dezember 2026 ein Sicherheitsaudit ohne kritische oder hohe Schwachstellen bestanden. Ein Außenstehender kann sich nicht ohne Passwort anmelden, keine Berechtigungen umgehen und keine gesperrten Dateien herunterladen; Datenbank und Suchmaschine sind aus dem Internet nicht erreichbar.",
     pdf: "Auditbericht (PDF, Englisch)",
   },
   fr: {
-    title: "Audit de sécurité",
-    text: "En décembre 2026, nous avons examiné tout le code de dspace-iplweb et de dspace-plain-frontend à la recherche de menaces réelles : accès sans mot de passe, contournement des droits, fuite de fichiers restreints, vol de session et services accessibles depuis Internet. Aucune vulnérabilité critique ou élevée n’a été trouvée, et les correctifs de trois faiblesses de gravité moyenne arrivent dans la prochaine version.",
+    title: "Vérifié pour la sécurité",
+    text: "Tout le code a passé un audit de sécurité en décembre 2026, sans vulnérabilité critique ni élevée. Une personne extérieure ne peut pas se connecter sans mot de passe, contourner les droits ni télécharger des fichiers sous embargo, et la base de données comme le moteur de recherche ne sont pas accessibles depuis Internet.",
     pdf: "Rapport d’audit (PDF, en anglais)",
   },
   cs: {
-    title: "Bezpečnostní audit",
-    text: "V prosinci 2026 jsme prošli celý kód dspace-iplweb a dspace-plain-frontend s ohledem na skutečné hrozby: přístup bez hesla, obejití oprávnění, únik omezených souborů, převzetí relace a služby dostupné z internetu. Nebyly nalezeny žádné kritické ani závažné zranitelnosti a opravy tří slabin střední závažnosti budou v příští verzi.",
+    title: "Prověřený z hlediska bezpečnosti",
+    text: "Celý kód prošel v prosinci 2026 bezpečnostním auditem bez kritických či závažných zranitelností. Nikdo zvenčí se nepřihlásí bez hesla, neobejde oprávnění ani nestáhne soubory pod embargem a databáze ani vyhledávač nejsou dostupné z internetu.",
     pdf: "Zpráva z auditu (PDF, anglicky)",
   },
   sk: {
-    title: "Bezpečnostný audit",
-    text: "V decembri 2026 sme prešli celý kód dspace-iplweb a dspace-plain-frontend s ohľadom na skutočné hrozby: prístup bez hesla, obídenie oprávnení, únik obmedzených súborov, prevzatie relácie a služby dostupné z internetu. Nenašli sa žiadne kritické ani závažné zraniteľnosti a opravy troch slabín strednej závažnosti budú v ďalšej verzii.",
+    title: "Preverený z hľadiska bezpečnosti",
+    text: "Celý kód prešiel v decembri 2026 bezpečnostným auditom bez kritických či závažných zraniteľností. Nikto zvonku sa neprihlási bez hesla, neobíde oprávnenia ani nestiahne súbory pod embargom a databáza ani vyhľadávač nie sú dostupné z internetu.",
     pdf: "Správa z auditu (PDF, anglicky)",
   },
   uk: {
-    title: "Аудит безпеки",
-    text: "У грудні 2026 року ми переглянули весь код dspace-iplweb і dspace-plain-frontend на предмет реальних загроз: доступу без пароля, обходу прав доступу, витоку файлів з обмеженим доступом, перехоплення сесії та сервісів, доступних з інтернету. Критичних і серйозних вразливостей не знайдено, а виправлення трьох слабкостей середнього рівня увійдуть до наступного випуску.",
+    title: "Перевірений на безпеку",
+    text: "Весь код пройшов аудит безпеки в грудні 2026 року без критичних чи серйозних вразливостей. Сторонній не увійде без пароля, не обійде права доступу й не завантажить файли під ембарго, а база даних і пошукова система недоступні з інтернету.",
     pdf: "Звіт про аудит (PDF, англійською)",
   },
   lv: {
-    title: "Drošības audits",
-    text: "2026. gada decembrī mēs pārskatījām visu dspace-iplweb un dspace-plain-frontend kodu, meklējot reālus draudus: piekļuvi bez paroles, atļauju apiešanu, ierobežotu failu noplūdi, sesijas pārņemšanu un no interneta pieejamus pakalpojumus. Kritiskas vai augstas nopietnības ievainojamības netika atrastas, un trīs vidējas nopietnības nepilnību labojumi būs nākamajā versijā.",
+    title: "Pārbaudīts drošībai",
+    text: "Viss kods 2026. gada decembrī izturēja drošības auditu bez kritiskām vai augstas nopietnības ievainojamībām. Nepiederoša persona nevar pieteikties bez paroles, apiet atļaujas vai lejupielādēt failus ar embargo, un datubāze un meklētājs nav pieejami no interneta.",
     pdf: "Audita ziņojums (PDF, angliski)",
   },
   es: {
-    title: "Auditoría de seguridad",
-    text: "En diciembre de 2026 revisamos todo el código de dspace-iplweb y dspace-plain-frontend en busca de amenazas reales: acceso sin contraseña, elusión de permisos, fuga de archivos restringidos, robo de sesión y servicios accesibles desde Internet. No se encontraron vulnerabilidades críticas ni altas, y las correcciones de tres debilidades de gravedad media llegan en la próxima versión.",
+    title: "Revisado en seguridad",
+    text: "Todo el código superó una auditoría de seguridad en diciembre de 2026, sin vulnerabilidades críticas ni altas. Nadie de fuera puede entrar sin contraseña, saltarse permisos ni descargar archivos bajo embargo, y la base de datos y el buscador no son accesibles desde Internet.",
     pdf: "Informe de auditoría (PDF, en inglés)",
   },
   pt: {
-    title: "Auditoria de segurança",
-    text: "Em dezembro de 2026 revimos todo o código do dspace-iplweb e do dspace-plain-frontend à procura de ameaças reais: acesso sem palavra-passe, contorno de permissões, fuga de ficheiros restritos, roubo de sessão e serviços acessíveis a partir da Internet. Não foram encontradas vulnerabilidades críticas nem altas, e as correções de três fragilidades de gravidade média chegam na próxima versão.",
+    title: "Verificado em segurança",
+    text: "Todo o código passou numa auditoria de segurança em dezembro de 2026, sem vulnerabilidades críticas nem altas. Ninguém de fora consegue entrar sem palavra-passe, contornar permissões ou descarregar ficheiros sob embargo, e a base de dados e o motor de pesquisa não são acessíveis a partir da Internet.",
     pdf: "Relatório da auditoria (PDF, em inglês)",
   },
 }

@@ -62,7 +62,7 @@ użytkownika do innych przez cache.
 
 = Ustalenia i poprawki
 
-Przegląd wykazał trzy słabości o średniej wadze. Poprawki są gotowe i trafią do najbliższego wydania dspace-iplweb:
+Przegląd wykazał trzy słabości o średniej wadze. Wszystkie trzy są poprawione w kodzie obu projektów (17 grudnia 2026) i trafią do najbliższego wydania dspace-iplweb:
 
 == Panel zadań okresowych przy niestandardowej konfiguracji
 Gdy instalację skonfigurowano ręcznie bez hasła panelu zadań okresowych
