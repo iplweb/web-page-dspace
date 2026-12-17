@@ -28,6 +28,17 @@ export function OpenSourceProjects() {
       ],
     },
     {
+      // DBN descriptors for any DSpace 10 (built into dspace-iplweb as SUBJECT_DBN)
+      id: "dspace-dbn",
+      title: text("dbnTitle"),
+      name: "dspace-dbn",
+      description: text("dbnDescription"),
+      links: [
+        { label: "GitHub", href: "https://github.com/iplweb/dspace-dbn" },
+        { label: text("dbnGuide"), href: language === "pl" ? "https://github.com/iplweb/dspace-dbn/blob/main/README.pl.md" : "https://github.com/iplweb/dspace-dbn#installation" },
+      ],
+    },
+    {
       // A comparative experiment, not a product: it reads the database directly. Archived.
       id: "dspace-turbo-frontend",
       older: true,

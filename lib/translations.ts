@@ -165,6 +165,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — the default web interface of dspace-iplweb since version 0.3.0. A replacement for the Angular application, written in plain JavaScript: pages are rendered on the server, it talks to DSpace only through the REST API, and it is extended with plugins and themes.",
       turboTitle: "Turbo: a speed experiment",
       plainBenchmarks: "Benchmarks",
+      dbnTitle: "Descriptors of the National Library of Poland for DSpace",
+      dbnDescription:
+        "An add-on for any DSpace 10: the submission form suggests the descriptors of the National Library of Poland (DBN), the subject headings of Polish library catalogues, best match first, from the whole vocabulary (about 103,000 headings, CC0 data). No change to the database or the interfaces. With an installation guide in Polish and English.",
+      dbnGuide: "Installation guide",
       turboDescription:
         "dspace-turbo-frontend — a comparative experiment, not a product. A read-only frontend that reads the DSpace database directly, built to measure how fast the public pages of a repository can be. Archived.",
       mcpRemoteDescription:
@@ -378,6 +382,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — domyślny interfejs dspace-iplweb od wersji 0.3.0. Zastępuje aplikację Angular front-endem napisanym w czystym JavaScripcie: strony są renderowane na serwerze, z DSpace rozmawia wyłącznie przez REST API, a rozszerza się go wtyczkami i motywami.",
       turboTitle: "Turbo: eksperyment z szybkością",
       plainBenchmarks: "Pomiary szybkości",
+      dbnTitle: "Deskryptory Biblioteki Narodowej dla DSpace",
+      dbnDescription:
+        "Dodatek do dowolnego DSpace 10: formularz wprowadzania pozycji podpowiada Deskryptory Biblioteki Narodowej (DBN), czyli hasła przedmiotowe polskich katalogów bibliotecznych, od najlepiej pasujących, z całego słownika (ok. 103 tys. haseł, dane na licencji CC0). Bez zmian w bazie danych i interfejsach. Z instrukcją instalacji po polsku.",
+      dbnGuide: "Instrukcja instalacji",
       turboDescription:
         "dspace-turbo-frontend — eksperyment porównawczy, nie produkt. Front-end tylko do odczytu, który czyta bazę danych DSpace bezpośrednio; powstał, żeby zmierzyć, jak szybkie mogą być publiczne strony repozytorium. Zarchiwizowany.",
       mcpRemoteDescription:
@@ -603,6 +611,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — seit Version 0.3.0 die Standardoberfläche von dspace-iplweb. Ersetzt die Angular-Anwendung durch ein Frontend in reinem JavaScript: Die Seiten werden auf dem Server gerendert, mit DSpace spricht es nur über die REST-API, erweitert wird es mit Plugins und Themes.",
       turboTitle: "Turbo: ein Geschwindigkeitsexperiment",
       plainBenchmarks: "Messungen",
+      dbnTitle: "Deskriptoren der Polnischen Nationalbibliothek für DSpace",
+      dbnDescription:
+        "Ein Add-on für jedes DSpace 10: Das Eingabeformular schlägt die Deskriptoren der Polnischen Nationalbibliothek (DBN) vor, die Schlagwörter polnischer Bibliothekskataloge, beste Treffer zuerst, aus dem gesamten Vokabular (etwa 103.000 Schlagwörter, CC0-Daten). Keine Änderung an Datenbank und Schnittstellen. Mit Installationsanleitung auf Polnisch und Englisch.",
+      dbnGuide: "Installationsanleitung",
       turboDescription:
         "dspace-turbo-frontend — ein Vergleichsexperiment, kein Produkt. Ein rein lesendes Frontend, das die DSpace-Datenbank direkt liest; gebaut, um zu messen, wie schnell die öffentlichen Seiten eines Repositoriums sein können. Archiviert.",
       mcpRemoteDescription:
@@ -818,6 +830,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — l’interface par défaut de dspace-iplweb depuis la version 0.3.0. Remplace l’application Angular par un frontend écrit en JavaScript pur : les pages sont rendues côté serveur, il ne communique avec DSpace que par l’API REST et s’étend par des plugins et des thèmes.",
       turboTitle: "Turbo : une expérience sur la vitesse",
       plainBenchmarks: "Mesures",
+      dbnTitle: "Descripteurs de la Bibliothèque nationale de Pologne pour DSpace",
+      dbnDescription:
+        "Un module pour tout DSpace 10 : le formulaire de dépôt propose les descripteurs de la Bibliothèque nationale de Pologne (DBN), les vedettes-matière des catalogues polonais, les meilleures correspondances d'abord, sur tout le vocabulaire (environ 103 000 vedettes, données CC0). Sans changement de la base de données ni des interfaces. Guide d'installation en polonais et en anglais.",
+      dbnGuide: "Guide d'installation",
       turboDescription:
         "dspace-turbo-frontend — une expérience comparative, pas un produit. Un frontend en lecture seule qui lit directement la base de données de DSpace, conçu pour mesurer à quel point les pages publiques d’un dépôt peuvent être rapides. Archivé.",
       mcpRemoteDescription:
@@ -1032,6 +1048,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — výchozí rozhraní dspace-iplweb od verze 0.3.0. Nahrazuje aplikaci Angular frontendem napsaným v čistém JavaScriptu: stránky se vykreslují na serveru, s DSpace komunikuje jen přes REST API a rozšiřuje se pomocí pluginů a motivů vzhledu.",
       turboTitle: "Turbo: experiment s rychlostí",
       plainBenchmarks: "Měření",
+      dbnTitle: "Deskriptory Polské národní knihovny pro DSpace",
+      dbnDescription:
+        "Doplněk pro jakýkoli DSpace 10: formulář pro vkládání záznamů nabízí deskriptory Polské národní knihovny (DBN), předmětová hesla polských knihovních katalogů, nejlepší shody jako první, z celého slovníku (asi 103 000 hesel, data CC0). Beze změn v databázi a rozhraních. S návodem k instalaci v polštině a angličtině.",
+      dbnGuide: "Návod k instalaci",
       turboDescription:
         "dspace-turbo-frontend — srovnávací experiment, ne produkt. Frontend pouze pro čtení, který čte databázi DSpace přímo; vznikl, aby změřil, jak rychlé mohou být veřejné stránky repozitáře. Archivováno.",
       mcpRemoteDescription:
@@ -1245,6 +1265,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — predvolené rozhranie dspace-iplweb od verzie 0.3.0. Nahrádza aplikáciu Angular frontendom napísaným v čistom JavaScripte: stránky sa vykresľujú na serveri, s DSpace komunikuje iba cez REST API a rozširuje sa pomocou pluginov a motívov vzhľadu.",
       turboTitle: "Turbo: experiment s rýchlosťou",
       plainBenchmarks: "Merania",
+      dbnTitle: "Deskriptory Poľskej národnej knižnice pre DSpace",
+      dbnDescription:
+        "Doplnok pre akýkoľvek DSpace 10: formulár na vkladanie záznamov ponúka deskriptory Poľskej národnej knižnice (DBN), predmetové heslá poľských knižničných katalógov, najlepšie zhody ako prvé, z celého slovníka (asi 103 000 hesiel, dáta CC0). Bez zmien v databáze a rozhraniach. S návodom na inštaláciu v poľštine a angličtine.",
+      dbnGuide: "Návod na inštaláciu",
       turboDescription:
         "dspace-turbo-frontend — porovnávací experiment, nie produkt. Frontend iba na čítanie, ktorý číta databázu DSpace priamo; vznikol, aby zmeral, aké rýchle môžu byť verejné stránky repozitára. Archivované.",
       mcpRemoteDescription:
@@ -1459,6 +1483,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — типовий інтерфейс dspace-iplweb з версії 0.3.0. Замінює застосунок Angular фронтендом, написаним на чистому JavaScript: сторінки рендеряться на сервері, з DSpace він працює лише через REST API, а розширюється плагінами й темами оформлення.",
       turboTitle: "Turbo: експеримент зі швидкістю",
       plainBenchmarks: "Вимірювання",
+      dbnTitle: "Дескриптори Національної бібліотеки Польщі для DSpace",
+      dbnDescription:
+        "Доповнення для будь-якого DSpace 10: форма введення пропонує дескриптори Національної бібліотеки Польщі (DBN), предметні рубрики польських бібліотечних каталогів, найкращі збіги першими, з усього словника (близько 103 000 рубрик, дані CC0). Без змін у базі даних та інтерфейсах. З інструкцією встановлення польською та англійською.",
+      dbnGuide: "Інструкція встановлення",
       turboDescription:
         "dspace-turbo-frontend — порівняльний експеримент, а не продукт. Фронтенд лише для читання, який читає базу даних DSpace напряму; створений, щоб виміряти, наскільки швидкими можуть бути публічні сторінки репозитарію. Архівовано.",
       mcpRemoteDescription:
@@ -1673,6 +1701,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — dspace-iplweb noklusējuma saskarne kopš versijas 0.3.0. Aizstāj Angular lietotni ar priekšgalu, kas rakstīts tīrā JavaScript: lapas tiek renderētas serverī, ar DSpace tas sazinās tikai caur REST API, un to paplašina ar spraudņiem un tēmām.",
       turboTitle: "Turbo: ātruma eksperiments",
       plainBenchmarks: "Mērījumi",
+      dbnTitle: "Polijas Nacionālās bibliotēkas deskriptori DSpace",
+      dbnDescription:
+        "Papildinājums jebkuram DSpace 10: ievades veidlapa piedāvā Polijas Nacionālās bibliotēkas deskriptorus (DBN), Polijas bibliotēku katalogu priekšmetu šķirkļus, labākās atbilstības vispirms, no visas vārdnīcas (ap 103 000 šķirkļu, CC0 dati). Bez izmaiņām datubāzē un saskarnēs. Ar uzstādīšanas instrukciju poļu un angļu valodā.",
+      dbnGuide: "Uzstādīšanas instrukcija",
       turboDescription:
         "dspace-turbo-frontend — salīdzinošs eksperiments, nevis produkts. Tikai lasāms priekšgals, kas tieši lasa DSpace datubāzi; izveidots, lai izmērītu, cik ātras var būt repozitorija publiskās lapas. Arhivēts.",
       mcpRemoteDescription:
@@ -1888,6 +1920,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — la interfaz predeterminada de dspace-iplweb desde la versión 0.3.0. Sustituye la aplicación Angular por un frontend escrito en JavaScript puro: las páginas se generan en el servidor, se comunica con DSpace solo a través de la API REST y se amplía con plugins y temas.",
       turboTitle: "Turbo: un experimento de velocidad",
       plainBenchmarks: "Mediciones",
+      dbnTitle: "Descriptores de la Biblioteca Nacional de Polonia para DSpace",
+      dbnDescription:
+        "Un complemento para cualquier DSpace 10: el formulario de envío sugiere los descriptores de la Biblioteca Nacional de Polonia (DBN), los encabezamientos de materia de los catálogos polacos, las mejores coincidencias primero, de todo el vocabulario (unos 103 000 encabezamientos, datos CC0). Sin cambios en la base de datos ni en las interfaces. Con guía de instalación en polaco e inglés.",
+      dbnGuide: "Guía de instalación",
       turboDescription:
         "dspace-turbo-frontend — un experimento comparativo, no un producto. Un frontend de solo lectura que lee directamente la base de datos de DSpace, creado para medir lo rápidas que pueden ser las páginas públicas de un repositorio. Archivado.",
       mcpRemoteDescription:
@@ -2102,6 +2138,10 @@ export const translations: Record<string, any> = {
         "dspace-plain-frontend — a interface predefinida do dspace-iplweb desde a versão 0.3.0. Substitui a aplicação Angular por um frontend escrito em JavaScript puro: as páginas são geradas no servidor, comunica com o DSpace apenas através da API REST e é alargado com plugins e temas.",
       turboTitle: "Turbo: uma experiência de velocidade",
       plainBenchmarks: "Medições",
+      dbnTitle: "Descritores da Biblioteca Nacional da Polónia para DSpace",
+      dbnDescription:
+        "Um complemento para qualquer DSpace 10: o formulário de depósito sugere os descritores da Biblioteca Nacional da Polónia (DBN), os cabeçalhos de assunto dos catálogos polacos, as melhores correspondências primeiro, de todo o vocabulário (cerca de 103 000 cabeçalhos, dados CC0). Sem alterações na base de dados nem nas interfaces. Com guia de instalação em polaco e inglês.",
+      dbnGuide: "Guia de instalação",
       turboDescription:
         "dspace-turbo-frontend — uma experiência comparativa, não um produto. Um frontend só de leitura que lê diretamente a base de dados do DSpace, criado para medir quão rápidas podem ser as páginas públicas de um repositório. Arquivado.",
       mcpRemoteDescription:
