@@ -7,7 +7,7 @@ import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
 import { OpenSourceProjects } from "@/components/open-source-projects"
 import { googleLanguage, useLanguage } from "@/lib/language-context"
-import { CONTENT, DOCS_URL, GITHUB_URL } from "./content"
+import { CONTENT, DOCS_URL, GITHUB_URL, SECURITY } from "./content"
 
 // A command block with a copy button; each command on its own line, never wrapped.
 function CopyCode({ code, copy, copied }: { code: string; copy: string; copied: string }) {
@@ -42,6 +42,8 @@ export default function PobierzPage() {
   const language = siteLanguage in CONTENT ? siteLanguage : "en"
   const t = CONTENT[language]
   const [hero, ...gallery] = t.gallery
+  const security = SECURITY[language] ?? SECURITY.en
+  const auditPdf = `/audyt-bezpieczenstwa-${language === "pl" ? "pl" : "en"}.pdf`
 
   const projectLinks = (
     <div className="flex flex-wrap gap-3">
@@ -126,6 +128,14 @@ export default function PobierzPage() {
                 </div>
               ))}
             </dl>
+          </section>
+
+          <section id="bezpieczenstwo" className={`${sectionClass} scroll-mt-24`}>
+            <h2 className={h2Class}>{security.title}</h2>
+            <p className="mt-4 mb-6 max-w-[75ch] leading-relaxed text-ink-2">{security.text}</p>
+            <a href={auditPdf} target="_blank" rel="noopener noreferrer" className="btn-hairline px-4 py-2.5 text-sm">
+              {security.pdf}
+            </a>
           </section>
 
           <section className={sectionClass}>
