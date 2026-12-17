@@ -63,7 +63,7 @@ leaking to others through a cache.
 
 = Findings and fixes
 
-The review found three medium-severity weaknesses, all fixed:
+The review found three medium-severity weaknesses. The fixes are ready and go into the next dspace-iplweb release:
 
 == Scheduled-tasks panel with a non-standard configuration
 When an installation was set up by hand without a password for the
