@@ -59,6 +59,7 @@ const GROUPS: NavGroup[] = [
       { key: "toolSkills", path: "/pobierz", hash: "dspace-skills" },
       { key: "toolZ3950", path: "/pobierz", hash: "z3950-mcp" },
       { key: "toolOjs", path: "/pobierz", hash: "ojs-mcp" },
+      { key: "toolDbn", path: "/pobierz", hash: "dspace-dbn" },
     ],
   },
 ]
