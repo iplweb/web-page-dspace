@@ -63,7 +63,7 @@ leaking to others through a cache.
 
 = Findings and fixes
 
-The review found three medium-severity weaknesses. All three are fixed in the code of both projects (17 December 2026) and go into the next dspace-iplweb release:
+The review found three medium-severity weaknesses. All three are fixed in dspace-iplweb 0.5.4 (with dspace-plain-frontend 0.1.31), released on 17 December 2026:
 
 == Scheduled-tasks panel with a non-standard configuration
 When an installation was set up by hand without a password for the
