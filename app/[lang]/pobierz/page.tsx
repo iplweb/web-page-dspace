@@ -53,6 +53,9 @@ export default function PobierzPage() {
       <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn-hairline px-4 py-2.5 text-sm">
         {t.github}
       </a>
+      <a href={auditPdf} target="_blank" rel="noopener noreferrer" className="btn-hairline px-4 py-2.5 text-sm">
+        {security.button}
+      </a>
     </div>
   )
 

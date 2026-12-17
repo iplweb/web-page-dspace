@@ -852,57 +852,67 @@ export const CONTENT: Record<string, Content> = { pl, en, de, fr, cs, sk, uk, lv
 // Audyt bezpieczeństwa: czwarty z głównych punktów dspace-iplweb (obok „aims”),
 // z linkiem do raportu (PDF z pdf-src/audyt-bezpieczenstwa, `make` tam).
 // Raport jest po polsku i po angielsku; pozostałe języki linkują angielski.
-export type Security = { title: string; text: string; pdf: string }
+export type Security = { title: string; text: string; pdf: string; button: string }
 
 export const SECURITY: Record<string, Security> = {
   pl: {
     title: "Sprawdzony pod kątem bezpieczeństwa",
-    text: "Cały kod przeszedł audyt bezpieczeństwa w grudniu 2026, bez podatności krytycznych ani wysokich. Osoba z zewnątrz nie zaloguje się bez hasła, nie obejdzie uprawnień i nie pobierze plików pod embargiem, a baza danych i wyszukiwarka nie są dostępne z internetu.",
+    text: "Cały kod przeszedł w grudniu 2026 audyt bezpieczeństwa za pomocą Codex Daybreak, bez podatności krytycznych ani wysokich. Osoba z zewnątrz nie zaloguje się bez hasła, nie obejdzie uprawnień i nie pobierze plików pod embargiem, a baza danych i wyszukiwarka nie są dostępne z internetu.",
     pdf: "Raport z audytu (PDF)",
+    button: "Raport z audytu",
   },
   en: {
     title: "Checked for security",
-    text: "The whole code passed a security audit in December 2026, with no critical or high-severity vulnerabilities. An outsider cannot log in without a password, bypass permissions or download embargoed files, and the database and search engine are not reachable from the internet.",
+    text: "The whole code passed a security audit with Codex Daybreak in December 2026, with no critical or high-severity vulnerabilities. An outsider cannot log in without a password, bypass permissions or download embargoed files, and the database and search engine are not reachable from the internet.",
     pdf: "Audit report (PDF)",
+    button: "Audit report",
   },
   de: {
     title: "Auf Sicherheit geprüft",
-    text: "Der gesamte Code hat im Dezember 2026 ein Sicherheitsaudit ohne kritische oder hohe Schwachstellen bestanden. Ein Außenstehender kann sich nicht ohne Passwort anmelden, keine Berechtigungen umgehen und keine gesperrten Dateien herunterladen; Datenbank und Suchmaschine sind aus dem Internet nicht erreichbar.",
+    text: "Der gesamte Code hat im Dezember 2026 ein Sicherheitsaudit mit Codex Daybreak ohne kritische oder hohe Schwachstellen bestanden. Ein Außenstehender kann sich nicht ohne Passwort anmelden, keine Berechtigungen umgehen und keine gesperrten Dateien herunterladen; Datenbank und Suchmaschine sind aus dem Internet nicht erreichbar.",
     pdf: "Auditbericht (PDF, Englisch)",
+    button: "Auditbericht",
   },
   fr: {
     title: "Vérifié pour la sécurité",
-    text: "Tout le code a passé un audit de sécurité en décembre 2026, sans vulnérabilité critique ni élevée. Une personne extérieure ne peut pas se connecter sans mot de passe, contourner les droits ni télécharger des fichiers sous embargo, et la base de données comme le moteur de recherche ne sont pas accessibles depuis Internet.",
+    text: "Tout le code a passé un audit de sécurité réalisé avec Codex Daybreak en décembre 2026, sans vulnérabilité critique ni élevée. Une personne extérieure ne peut pas se connecter sans mot de passe, contourner les droits ni télécharger des fichiers sous embargo, et la base de données comme le moteur de recherche ne sont pas accessibles depuis Internet.",
     pdf: "Rapport d’audit (PDF, en anglais)",
+    button: "Rapport d’audit",
   },
   cs: {
     title: "Prověřený z hlediska bezpečnosti",
-    text: "Celý kód prošel v prosinci 2026 bezpečnostním auditem bez kritických či závažných zranitelností. Nikdo zvenčí se nepřihlásí bez hesla, neobejde oprávnění ani nestáhne soubory pod embargem a databáze ani vyhledávač nejsou dostupné z internetu.",
+    text: "Celý kód prošel v prosinci 2026 bezpečnostním auditem pomocí Codex Daybreak bez kritických či závažných zranitelností. Nikdo zvenčí se nepřihlásí bez hesla, neobejde oprávnění ani nestáhne soubory pod embargem a databáze ani vyhledávač nejsou dostupné z internetu.",
     pdf: "Zpráva z auditu (PDF, anglicky)",
+    button: "Zpráva z auditu",
   },
   sk: {
     title: "Preverený z hľadiska bezpečnosti",
-    text: "Celý kód prešiel v decembri 2026 bezpečnostným auditom bez kritických či závažných zraniteľností. Nikto zvonku sa neprihlási bez hesla, neobíde oprávnenia ani nestiahne súbory pod embargom a databáza ani vyhľadávač nie sú dostupné z internetu.",
+    text: "Celý kód prešiel v decembri 2026 bezpečnostným auditom pomocou Codex Daybreak bez kritických či závažných zraniteľností. Nikto zvonku sa neprihlási bez hesla, neobíde oprávnenia ani nestiahne súbory pod embargom a databáza ani vyhľadávač nie sú dostupné z internetu.",
     pdf: "Správa z auditu (PDF, anglicky)",
+    button: "Správa z auditu",
   },
   uk: {
     title: "Перевірений на безпеку",
-    text: "Весь код пройшов аудит безпеки в грудні 2026 року без критичних чи серйозних вразливостей. Сторонній не увійде без пароля, не обійде права доступу й не завантажить файли під ембарго, а база даних і пошукова система недоступні з інтернету.",
+    text: "Весь код пройшов аудит безпеки за допомогою Codex Daybreak у грудні 2026 року без критичних чи серйозних вразливостей. Сторонній не увійде без пароля, не обійде права доступу й не завантажить файли під ембарго, а база даних і пошукова система недоступні з інтернету.",
     pdf: "Звіт про аудит (PDF, англійською)",
+    button: "Звіт про аудит",
   },
   lv: {
     title: "Pārbaudīts drošībai",
-    text: "Viss kods 2026. gada decembrī izturēja drošības auditu bez kritiskām vai augstas nopietnības ievainojamībām. Nepiederoša persona nevar pieteikties bez paroles, apiet atļaujas vai lejupielādēt failus ar embargo, un datubāze un meklētājs nav pieejami no interneta.",
+    text: "Viss kods 2026. gada decembrī izturēja drošības auditu ar Codex Daybreak bez kritiskām vai augstas nopietnības ievainojamībām. Nepiederoša persona nevar pieteikties bez paroles, apiet atļaujas vai lejupielādēt failus ar embargo, un datubāze un meklētājs nav pieejami no interneta.",
     pdf: "Audita ziņojums (PDF, angliski)",
+    button: "Audita ziņojums",
   },
   es: {
     title: "Revisado en seguridad",
-    text: "Todo el código superó una auditoría de seguridad en diciembre de 2026, sin vulnerabilidades críticas ni altas. Nadie de fuera puede entrar sin contraseña, saltarse permisos ni descargar archivos bajo embargo, y la base de datos y el buscador no son accesibles desde Internet.",
+    text: "Todo el código superó una auditoría de seguridad con Codex Daybreak en diciembre de 2026, sin vulnerabilidades críticas ni altas. Nadie de fuera puede entrar sin contraseña, saltarse permisos ni descargar archivos bajo embargo, y la base de datos y el buscador no son accesibles desde Internet.",
     pdf: "Informe de auditoría (PDF, en inglés)",
+    button: "Informe de auditoría",
   },
   pt: {
     title: "Verificado em segurança",
-    text: "Todo o código passou numa auditoria de segurança em dezembro de 2026, sem vulnerabilidades críticas nem altas. Ninguém de fora consegue entrar sem palavra-passe, contornar permissões ou descarregar ficheiros sob embargo, e a base de dados e o motor de pesquisa não são acessíveis a partir da Internet.",
+    text: "Todo o código passou numa auditoria de segurança com o Codex Daybreak em dezembro de 2026, sem vulnerabilidades críticas nem altas. Ninguém de fora consegue entrar sem palavra-passe, contornar permissões ou descarregar ficheiros sob embargo, e a base de dados e o motor de pesquisa não são acessíveis a partir da Internet.",
     pdf: "Relatório da auditoria (PDF, em inglês)",
+    button: "Relatório da auditoria",
   },
 }
