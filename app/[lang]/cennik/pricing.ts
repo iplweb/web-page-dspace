@@ -5,17 +5,31 @@
 import { fill, type Content } from "./content"
 import { absoluteUrl } from "@/lib/i18n"
 
-export const BASE_PRICE = 25_000
+// Starting point of the calculator: a new repository, or add-ons to a DSpace that already runs.
+export const STARTS = ["new", "existing"] as const
+export type StartId = (typeof STARTS)[number]
 
+// What the calculator always includes: the installation, or for a running DSpace its review.
+export const BASE_PRICE = 25_000
+export const REVIEW_PRICE = 1_500
+export const basePrice = (start: StartId) => (start === "existing" ? REVIEW_PRICE : BASE_PRICE)
+
+// `start` limits an entry to one starting point; without it the entry is offered for both.
 export const MIGRATIONS = [
   { id: "none", min: 0, max: 0 },
-  { id: "omeka", min: 7_000, max: 7_000 },
-  { id: "dspace", min: 5_000, max: 15_000 },
-  { id: "export", min: 15_000, max: 25_000 },
-  { id: "hard", min: 25_000, max: 35_000 },
+  { id: "omeka", min: 7_000, max: 7_000, start: "new" },
+  { id: "dspace", min: 5_000, max: 15_000, start: "new" },
+  { id: "export", min: 15_000, max: 25_000, start: "new" },
+  { id: "hard", min: 25_000, max: 35_000, start: "new" },
+  { id: "upgrade", min: 5_000, max: 15_000, start: "existing" },
 ] as const
 
+// The add-ons marked "existing" are part of the basic installation of a new repository.
 export const OPTIONS = [
+  { id: "mcp", price: 2_000, start: "existing" },
+  { id: "dbn", price: 3_000, start: "existing" },
+  { id: "downloads", price: 3_000, start: "existing" },
+  { id: "speed", price: 15_000, start: "existing" },
   { id: "wcag", price: 25_000 },
   { id: "m365", price: 5_000 },
   { id: "orcid", price: 3_000 },
@@ -44,6 +58,9 @@ export const DISCOUNTS: { percent: number; orMore?: boolean }[] = [
   { percent: 15, orMore: true },
 ]
 
+/** Whether a migration or an add-on is offered for the given starting point. */
+export const offered = (item: object, start: StartId) => !("start" in item) || item.start === start
+
 export type MigrationId = (typeof MIGRATIONS)[number]["id"]
 export type OptionId = (typeof OPTIONS)[number]["id"]
 export type CareId = (typeof CARE)[number]["id"]
@@ -70,6 +87,7 @@ export const convert = (pln: number, currency: Currency) =>
   currency === "PLN" ? pln : Math.round(pln / CURRENCIES[currency].rate / 10) * 10
 
 export type Selection = {
+  start: StartId
   migration: MigrationId
   options: OptionId[]
   trainingHours: number
@@ -113,12 +131,12 @@ export const migrationRange = (id: MigrationId, currency: Currency): Range => {
 export function calculate(selection: Selection, currency: Currency) {
   const migration = migrationRange(selection.migration, currency)
   const monthly = convert(byId(CARE, selection.care).monthly, currency)
-  const options = OPTIONS.filter(({ id }) => selection.options.includes(id)).map(({ id, price }) => ({
+  const options = OPTIONS.filter((option) => selection.options.includes(option.id) && offered(option, selection.start)).map(({ id, price }) => ({
     id,
     price: convert(price, currency),
   }))
   const training = selection.trainingHours * convert(TRAINING_RATE, currency)
-  const fixed = convert(BASE_PRICE, currency) + training + options.reduce((sum, { price }) => sum + price, 0)
+  const fixed = convert(basePrice(selection.start), currency) + training + options.reduce((sum, { price }) => sum + price, 0)
   const oneOff: Range = { min: fixed + migration.min, max: fixed + migration.max }
   const yearly = careYearly(monthly, selection.prepaid)
   const firstYear: Range = { min: oneOff.min + yearly, max: oneOff.max + yearly }
@@ -129,9 +147,15 @@ export function calculate(selection: Selection, currency: Currency) {
 export function estimateLines(selection: Selection, t: Content, language: string, currency: Currency) {
   const { migration, options, training, monthly, yearly } = calculate(selection, currency)
   const { money, range } = formatter(language, currency)
-  const lines = [{ label: t.baseTitle, value: money(convert(BASE_PRICE, currency)) }]
+  const existing = selection.start === "existing"
+  const lines = [
+    { label: existing ? t.reviewTitle : t.baseTitle, value: money(convert(basePrice(selection.start), currency)) },
+  ]
   if (selection.migration !== "none")
-    lines.push({ label: `${t.migrationTitle}: ${t.migrations[selection.migration][0]}`, value: range(migration) })
+    lines.push({
+      label: existing ? t.migrations[selection.migration][0] : `${t.migrationTitle}: ${t.migrations[selection.migration][0]}`,
+      value: range(migration),
+    })
   for (const { id, price } of options)
     lines.push(
       price > 0
@@ -157,12 +181,14 @@ export function rateNote(t: Content, language: string, currency: Currency) {
   })
 }
 
+export const estimateHeading = (selection: Selection) => (selection.start === "existing" ? "DSpace" : "DSpace 10")
+
 export function estimateText(selection: Selection, t: Content, language: string, currency: Currency) {
   const { oneOff, yearly, firstYear } = calculate(selection, currency)
   const { money, range } = formatter(language, currency)
   const note = rateNote(t, language, currency)
   return [
-    `DSpace 10: ${t.estimate}`,
+    `${estimateHeading(selection)}: ${t.estimate}`,
     "",
     ...estimateLines(selection, t, language, currency).map(({ label, value }) => `- ${label}: ${value}`),
     "",
@@ -179,12 +205,19 @@ export function estimateText(selection: Selection, t: Content, language: string,
 }
 
 // Initial state of the calculator and of the budget slider: the basic installation only.
-export const MINIMAL: Selection = { migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
+export const MINIMAL: Selection = { start: "new", migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
 const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }
 const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
 // Example scope: a university moving its repository, with all the integrations.
 const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
-const FULL: Selection = { ...EXAMPLE, options: OPTIONS.map(({ id }) => id), care: "extended" }
+const FULL: Selection = {
+  ...EXAMPLE,
+  options: OPTIONS.filter((option) => offered(option, "new")).map(({ id }) => id),
+  care: "extended",
+}
+// Example for a budget below the installation: AI assistant and National Library descriptors
+// added to a running DSpace.
+const ADD_ONS: Selection = { ...MINIMAL, start: "existing", options: ["mcp", "dbn"] }
 
 // Same order as `tiers` in content.ts.
 const TIER_SELECTIONS = [MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
@@ -195,7 +228,7 @@ export function tiers(currency: Currency): { from: number; selection?: Selection
   const { sliderStep, large } = CURRENCIES[currency]
   return [
     { from: 0 },
-    { from: sliderStep },
+    { from: sliderStep, selection: ADD_ONS },
     ...TIER_SELECTIONS.map((selection) => ({ from: calculate(selection, currency).firstYear.min, selection })),
     { from: large },
   ]

@@ -9,7 +9,6 @@ import { COMPANY, CONTENT, fill } from "./content"
 import { ExitPopup } from "./exit-popup"
 import { absoluteUrl } from "@/lib/i18n"
 import {
-  BASE_PRICE,
   CARE,
   CURRENCIES,
   CURRENCY_CODES,
@@ -20,19 +19,24 @@ import {
   OPTIONS,
   PREPAID_DISCOUNT_PERCENT,
   START_TIER,
+  STARTS,
   TRAINING_MAX,
   TRAINING_RATE,
+  basePrice,
   calculate,
   convert,
   defaultCurrency,
+  estimateHeading,
   estimateLines,
   estimateText,
   formatter,
   migrationRange,
+  offered,
   rateNote,
   tiers,
   type Currency,
   type Selection,
+  type StartId,
 } from "./pricing"
 
 const EMAIL = "m+dspace@iplweb.pl"
@@ -124,6 +128,15 @@ export default function CennikPage() {
         ? selection.options.filter((other) => other !== id)
         : [...selection.options, id],
     })
+
+  // Another starting point drops the migration and the add-ons it does not offer.
+  const setStart = (start: StartId) =>
+    change({
+      start,
+      migration: "none",
+      options: selection.options.filter((id) => offered(OPTIONS.find((option) => option.id === id)!, start)),
+    })
+  const existing = selection.start === "existing"
 
   const setTraining = (value: number) =>
     change({ trainingHours: Math.min(TRAINING_MAX, Math.max(0, Math.round(value) || 0)) })
@@ -263,16 +276,36 @@ export default function CennikPage() {
               {t.calcLead}
             </p>
 
+            <fieldset className="mt-8 min-w-0">
+              <legend className="font-display text-xl font-semibold text-ink">{t.startTitle}</legend>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {STARTS.map((start) => (
+                  <button
+                    key={start}
+                    type="button"
+                    aria-pressed={start === selection.start}
+                    onClick={() => setStart(start)}
+                    className={`${start === selection.start ? "btn-cobalt border border-transparent" : "btn-hairline"} flex-col !items-start !justify-start px-5 py-4 text-left !whitespace-normal`}
+                  >
+                    <span className="block font-medium">{t.starts[start][0]}</span>
+                    <span className="mt-1 block text-sm font-normal">{t.starts[start][1]}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
             <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
               <div className="min-w-0 space-y-12">
                 <div>
                   <h3 className="flex flex-wrap items-baseline justify-between gap-x-6 text-xl font-semibold text-ink">
-                    {t.baseTitle}
-                    <span className="text-base font-medium tabular-nums">{money(convert(BASE_PRICE, currency))}</span>
+                    {existing ? t.reviewTitle : t.baseTitle}
+                    <span className="text-base font-medium tabular-nums">
+                      {money(convert(basePrice(selection.start), currency))}
+                    </span>
                   </h3>
-                  <p className="mt-1 text-sm text-ink-muted">{t.baseNote}</p>
+                  <p className="mt-1 text-sm text-ink-muted">{existing ? t.reviewNote : t.baseNote}</p>
                   <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-                    {t.basePoints.map((point) => (
+                    {(existing ? t.reviewPoints : t.basePoints).map((point) => (
                       <li key={point} className="flex gap-2 text-sm leading-relaxed text-ink-2">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden />
                         {point}
@@ -282,17 +315,19 @@ export default function CennikPage() {
                 </div>
 
                 <fieldset className="min-w-0">
-                  <legend className="font-display text-xl font-semibold text-ink">{t.migrationTitle}</legend>
+                  <legend className="font-display text-xl font-semibold text-ink">
+                    {existing ? t.upgradeTitle : t.migrationTitle}
+                  </legend>
                   <div className="mt-3 border-t border-rule">
-                    {MIGRATIONS.map((migration) => (
+                    {MIGRATIONS.filter((migration) => offered(migration, selection.start)).map((migration) => (
                       <Row
                         key={migration.id}
                         type="radio"
                         name="migration"
                         checked={selection.migration === migration.id}
                         onChange={() => change({ migration: migration.id })}
-                        title={t.migrations[migration.id][0]}
-                        text={t.migrations[migration.id][1]}
+                        title={(existing && migration.id === "none" ? t.noUpgrade : t.migrations[migration.id])[0]}
+                        text={(existing && migration.id === "none" ? t.noUpgrade : t.migrations[migration.id])[1]}
                         price={range(migrationRange(migration.id, currency))}
                       />
                     ))}
@@ -302,7 +337,7 @@ export default function CennikPage() {
                 <fieldset className="min-w-0">
                   <legend className="font-display text-xl font-semibold text-ink">{t.servicesTitle}</legend>
                   <div className="mt-3 border-t border-rule">
-                    {OPTIONS.map((option) => (
+                    {OPTIONS.filter((option) => offered(option, selection.start)).map((option) => (
                       <Row
                         key={option.id}
                         type="checkbox"
@@ -525,7 +560,9 @@ export default function CennikPage() {
       </main>
       {/* What "Save as PDF" prints: the estimate alone, dated, with the seller and the disclaimers. */}
       <div lang={language} className="hidden p-8 text-sm text-black print:block">
-        <h1 className="text-2xl font-semibold">DSpace 10: {t.estimate}</h1>
+        <h1 className="text-2xl font-semibold">
+          {estimateHeading(selection)}: {t.estimate}
+        </h1>
         <p className="mt-1">
           {t.printedOn}: {new Date().toLocaleDateString(language)} · {COMPANY}
         </p>
