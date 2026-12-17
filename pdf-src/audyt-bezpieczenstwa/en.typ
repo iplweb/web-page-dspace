@@ -11,8 +11,10 @@
   ([Date], [17 December 2026]),
   ([Subject], [dspace-iplweb 0.5.3 (commit `25c1995`), the Docker stack around DSpace 10.2, \
     dspace-plain-frontend 0.1.30 (commit `4d598b5`), a lightweight server-rendered web interface]),
-  ([Method], [source code review in four independent sessions; every finding checked again in the code]),
-  ([Performed by], [IPLweb, with the help of AI security analysis tools]),
+  ([Method], [source code review in four independent sessions, each on a different part of the code]),
+  ([Audit], [*OpenAI Codex Daybreak*: the Daybreak Blue model (`gpt-daybreak-blue-latest`, as served on 17 Dec 2026), the `daybreak_blue` access programme for defensive use, Codex CLI 0.175.0, high reasoning effort, read-only mode]),
+  ([Verification], [*Claude Opus 5.5* (Anthropic), in Claude Code; every finding checked again in the code]),
+  ([Performed by], [IPLweb]),
 )
 
 #v(0.4cm)
@@ -61,7 +63,7 @@ leaking to others through a cache.
 
 = Findings and fixes
 
-The review found two medium-severity weaknesses, both fixed:
+The review found three medium-severity weaknesses, all fixed:
 
 == Scheduled-tasks panel with a non-standard configuration
 When an installation was set up by hand without a password for the
@@ -78,6 +80,16 @@ News items marked as hidden were left off the pages, but could be read
 through the REST API. *Fix:* hidden items are stored in a field that
 DSpace shows to administrators only.
 
+== Text of restricted files in search
+As in standard DSpace, the text extracted from files for search came
+from every file of a public record, restricted and embargoed ones
+included. Such a file could not be downloaded, but one could check
+whether it contained given words. *Fix:* by default search indexes only
+the text of files an anonymous visitor may download; when an editor
+hides a file, its text is removed from the index within minutes.
+Standard DSpace behaviour can be turned on deliberately in the
+configuration.
+
 == Earlier review (9 December 2026)
 An earlier review, with tests on a running installation, found a few
 places that needed hardening. All of them are fixed, which this audit
@@ -87,9 +99,8 @@ security headers (Content-Security-Policy) across the whole interface.
 
 = Limitations
 
-This audit is a source code review assisted by AI tools (OpenAI Codex in
-the Daybreak programme for defensive use; findings verified by Claude,
-Anthropic). It is not a penetration test or a certification. It applies
+This audit is a source code review assisted by AI tools (OpenAI Codex Daybreak, the
+Daybreak Blue model; findings verified by Claude Opus 5.5, Anthropic). It is not a penetration test or a certification. It applies
 to the versions listed. DSpace 10.2 itself was not audited as a whole:
 the review covered the places where both projects rely on it. The
 security of a given installation also depends on the server's

@@ -856,52 +856,52 @@ export type Security = { title: string; text: string; pdf: string }
 export const SECURITY: Record<string, Security> = {
   pl: {
     title: "Audyt bezpieczeństwa",
-    text: "W grudniu 2026 przejrzeliśmy cały kod dspace-iplweb i dspace-plain-frontend pod kątem realnych zagrożeń: dostępu bez hasła, obejścia uprawnień, wycieku zastrzeżonych plików, przejęcia sesji i usług dostępnych z internetu. Nie znaleziono podatności krytycznych ani wysokich, a dwie słabości o średniej wadze zostały poprawione.",
+    text: "W grudniu 2026 przejrzeliśmy cały kod dspace-iplweb i dspace-plain-frontend pod kątem realnych zagrożeń: dostępu bez hasła, obejścia uprawnień, wycieku zastrzeżonych plików, przejęcia sesji i usług dostępnych z internetu. Nie znaleziono podatności krytycznych ani wysokich, a trzy słabości o średniej wadze zostały poprawione.",
     pdf: "Raport z audytu (PDF)",
   },
   en: {
     title: "Security audit",
-    text: "In December 2026 we reviewed the whole code of dspace-iplweb and dspace-plain-frontend for real threats: access without a password, bypassing permissions, leaks of restricted files, session takeover and services reachable from the internet. No critical or high-severity vulnerabilities were found, and two medium-severity weaknesses were fixed.",
+    text: "In December 2026 we reviewed the whole code of dspace-iplweb and dspace-plain-frontend for real threats: access without a password, bypassing permissions, leaks of restricted files, session takeover and services reachable from the internet. No critical or high-severity vulnerabilities were found, and three medium-severity weaknesses were fixed.",
     pdf: "Audit report (PDF)",
   },
   de: {
     title: "Sicherheitsaudit",
-    text: "Im Dezember 2026 haben wir den gesamten Code von dspace-iplweb und dspace-plain-frontend auf reale Bedrohungen geprüft: Zugriff ohne Passwort, Umgehung von Berechtigungen, Abfluss gesperrter Dateien, Übernahme von Sitzungen und aus dem Internet erreichbare Dienste. Es wurden keine kritischen oder hohen Schwachstellen gefunden; zwei mittlere Schwächen wurden behoben.",
+    text: "Im Dezember 2026 haben wir den gesamten Code von dspace-iplweb und dspace-plain-frontend auf reale Bedrohungen geprüft: Zugriff ohne Passwort, Umgehung von Berechtigungen, Abfluss gesperrter Dateien, Übernahme von Sitzungen und aus dem Internet erreichbare Dienste. Es wurden keine kritischen oder hohen Schwachstellen gefunden; drei mittlere Schwächen wurden behoben.",
     pdf: "Auditbericht (PDF, Englisch)",
   },
   fr: {
     title: "Audit de sécurité",
-    text: "En décembre 2026, nous avons examiné tout le code de dspace-iplweb et de dspace-plain-frontend à la recherche de menaces réelles : accès sans mot de passe, contournement des droits, fuite de fichiers restreints, vol de session et services accessibles depuis Internet. Aucune vulnérabilité critique ou élevée n’a été trouvée, et deux faiblesses de gravité moyenne ont été corrigées.",
+    text: "En décembre 2026, nous avons examiné tout le code de dspace-iplweb et de dspace-plain-frontend à la recherche de menaces réelles : accès sans mot de passe, contournement des droits, fuite de fichiers restreints, vol de session et services accessibles depuis Internet. Aucune vulnérabilité critique ou élevée n’a été trouvée, et trois faiblesses de gravité moyenne ont été corrigées.",
     pdf: "Rapport d’audit (PDF, en anglais)",
   },
   cs: {
     title: "Bezpečnostní audit",
-    text: "V prosinci 2026 jsme prošli celý kód dspace-iplweb a dspace-plain-frontend s ohledem na skutečné hrozby: přístup bez hesla, obejití oprávnění, únik omezených souborů, převzetí relace a služby dostupné z internetu. Nebyly nalezeny žádné kritické ani závažné zranitelnosti a dvě slabiny střední závažnosti byly opraveny.",
+    text: "V prosinci 2026 jsme prošli celý kód dspace-iplweb a dspace-plain-frontend s ohledem na skutečné hrozby: přístup bez hesla, obejití oprávnění, únik omezených souborů, převzetí relace a služby dostupné z internetu. Nebyly nalezeny žádné kritické ani závažné zranitelnosti a tři slabiny střední závažnosti byly opraveny.",
     pdf: "Zpráva z auditu (PDF, anglicky)",
   },
   sk: {
     title: "Bezpečnostný audit",
-    text: "V decembri 2026 sme prešli celý kód dspace-iplweb a dspace-plain-frontend s ohľadom na skutočné hrozby: prístup bez hesla, obídenie oprávnení, únik obmedzených súborov, prevzatie relácie a služby dostupné z internetu. Nenašli sa žiadne kritické ani závažné zraniteľnosti a dve slabiny strednej závažnosti boli opravené.",
+    text: "V decembri 2026 sme prešli celý kód dspace-iplweb a dspace-plain-frontend s ohľadom na skutočné hrozby: prístup bez hesla, obídenie oprávnení, únik obmedzených súborov, prevzatie relácie a služby dostupné z internetu. Nenašli sa žiadne kritické ani závažné zraniteľnosti a tri slabiny strednej závažnosti boli opravené.",
     pdf: "Správa z auditu (PDF, anglicky)",
   },
   uk: {
     title: "Аудит безпеки",
-    text: "У грудні 2026 року ми переглянули весь код dspace-iplweb і dspace-plain-frontend на предмет реальних загроз: доступу без пароля, обходу прав доступу, витоку файлів з обмеженим доступом, перехоплення сесії та сервісів, доступних з інтернету. Критичних і серйозних вразливостей не знайдено, а дві слабкості середнього рівня виправлено.",
+    text: "У грудні 2026 року ми переглянули весь код dspace-iplweb і dspace-plain-frontend на предмет реальних загроз: доступу без пароля, обходу прав доступу, витоку файлів з обмеженим доступом, перехоплення сесії та сервісів, доступних з інтернету. Критичних і серйозних вразливостей не знайдено, а три слабкості середнього рівня виправлено.",
     pdf: "Звіт про аудит (PDF, англійською)",
   },
   lv: {
     title: "Drošības audits",
-    text: "2026. gada decembrī mēs pārskatījām visu dspace-iplweb un dspace-plain-frontend kodu, meklējot reālus draudus: piekļuvi bez paroles, atļauju apiešanu, ierobežotu failu noplūdi, sesijas pārņemšanu un no interneta pieejamus pakalpojumus. Kritiskas vai augstas nopietnības ievainojamības netika atrastas, un divas vidējas nopietnības nepilnības tika novērstas.",
+    text: "2026. gada decembrī mēs pārskatījām visu dspace-iplweb un dspace-plain-frontend kodu, meklējot reālus draudus: piekļuvi bez paroles, atļauju apiešanu, ierobežotu failu noplūdi, sesijas pārņemšanu un no interneta pieejamus pakalpojumus. Kritiskas vai augstas nopietnības ievainojamības netika atrastas, un trīs vidējas nopietnības nepilnības tika novērstas.",
     pdf: "Audita ziņojums (PDF, angliski)",
   },
   es: {
     title: "Auditoría de seguridad",
-    text: "En diciembre de 2026 revisamos todo el código de dspace-iplweb y dspace-plain-frontend en busca de amenazas reales: acceso sin contraseña, elusión de permisos, fuga de archivos restringidos, robo de sesión y servicios accesibles desde Internet. No se encontraron vulnerabilidades críticas ni altas, y se corrigieron dos debilidades de gravedad media.",
+    text: "En diciembre de 2026 revisamos todo el código de dspace-iplweb y dspace-plain-frontend en busca de amenazas reales: acceso sin contraseña, elusión de permisos, fuga de archivos restringidos, robo de sesión y servicios accesibles desde Internet. No se encontraron vulnerabilidades críticas ni altas, y se corrigieron tres debilidades de gravedad media.",
     pdf: "Informe de auditoría (PDF, en inglés)",
   },
   pt: {
     title: "Auditoria de segurança",
-    text: "Em dezembro de 2026 revimos todo o código do dspace-iplweb e do dspace-plain-frontend à procura de ameaças reais: acesso sem palavra-passe, contorno de permissões, fuga de ficheiros restritos, roubo de sessão e serviços acessíveis a partir da Internet. Não foram encontradas vulnerabilidades críticas nem altas, e duas fragilidades de gravidade média foram corrigidas.",
+    text: "Em dezembro de 2026 revimos todo o código do dspace-iplweb e do dspace-plain-frontend à procura de ameaças reais: acesso sem palavra-passe, contorno de permissões, fuga de ficheiros restritos, roubo de sessão e serviços acessíveis a partir da Internet. Não foram encontradas vulnerabilidades críticas nem altas, e três fragilidades de gravidade média foram corrigidas.",
     pdf: "Relatório da auditoria (PDF, em inglês)",
   },
 }

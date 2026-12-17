@@ -11,8 +11,10 @@
   ([Data], [17 grudnia 2026]),
   ([Przedmiot], [dspace-iplweb 0.5.3 (commit `25c1995`), stos Dockera wokół DSpace 10.2, \
     dspace-plain-frontend 0.1.30 (commit `4d598b5`), lekki interfejs WWW renderowany na serwerze]),
-  ([Metoda], [przegląd kodu źródłowego, cztery niezależne sesje, każde ustalenie sprawdzone ponownie w kodzie]),
-  ([Wykonał], [IPLweb, z pomocą narzędzi AI do analizy bezpieczeństwa]),
+  ([Metoda], [przegląd kodu źródłowego, cztery niezależne sesje, każda dla innej części kodu]),
+  ([Audyt], [*OpenAI Codex Daybreak*: model Daybreak Blue (`gpt-daybreak-blue-latest`, wersja z 17.12.2026), program dostępu `daybreak_blue` dla zastosowań obronnych, Codex CLI 0.175.0, wysoki poziom rozumowania, tryb tylko do odczytu]),
+  ([Weryfikacja], [*Claude Opus 5.5* (Anthropic), w Claude Code; każde ustalenie sprawdzone ponownie w kodzie]),
+  ([Wykonał], [IPLweb]),
 )
 
 #v(0.4cm)
@@ -60,7 +62,7 @@ użytkownika do innych przez cache.
 
 = Ustalenia i poprawki
 
-Przegląd wykazał dwie słabości o średniej wadze, obie poprawione:
+Przegląd wykazał trzy słabości o średniej wadze, wszystkie poprawione:
 
 == Panel zadań okresowych przy niestandardowej konfiguracji
 Gdy instalację skonfigurowano ręcznie bez hasła panelu zadań okresowych
@@ -76,6 +78,16 @@ Aktualności oznaczone jako ukryte nie były pokazywane na stronach, ale
 dało się je odczytać przez REST API. *Poprawka:* ukryte aktualności są
 przechowywane w polu, które DSpace pokazuje wyłącznie administratorom.
 
+== Tekst zastrzeżonych plików w wyszukiwarce
+Jak w standardowym DSpace, tekst wyodrębniany z plików na potrzeby
+wyszukiwania pochodził ze wszystkich plików publicznego rekordu, także
+ograniczonych lub objętych embargiem. Pliku nie dało się pobrać, ale
+dało się sprawdzić, czy zawiera dane słowa. *Poprawka:* domyślnie
+wyszukiwarka indeksuje tylko tekst plików, które może pobrać anonimowy
+odwiedzający; gdy redaktor ukryje plik, jego tekst jest usuwany
+z indeksu w ciągu kilku minut. Dotychczasowe zachowanie DSpace można
+włączyć świadomie w konfiguracji.
+
 == Wcześniejszy przegląd (9 grudnia 2026)
 Wcześniejszy przegląd, z testami na uruchomionej instalacji, wykazał
 kilka miejsc wymagających utwardzenia. Wszystkie są poprawione, co
@@ -87,8 +99,8 @@ na całym interfejsie.
 = Ograniczenia
 
 Audyt jest przeglądem kodu źródłowego wspomaganym narzędziami AI
-(OpenAI Codex w programie Daybreak dla zastosowań obronnych; ustalenia
-weryfikował Claude, Anthropic). Nie jest testem penetracyjnym ani
+(OpenAI Codex Daybreak, model Daybreak Blue; ustalenia weryfikował
+Claude Opus 5.5, Anthropic). Nie jest testem penetracyjnym ani
 certyfikacją. Dotyczy wymienionych wersji. Samego DSpace 10.2 nie
 audytowano w całości: sprawdzano miejsca, w których oba projekty na nim
 polegają. Bezpieczeństwo konkretnej instalacji zależy też od
