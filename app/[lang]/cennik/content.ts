@@ -110,7 +110,7 @@ const pl: Content = {
   needsDspace10: "wymaga DSpace 10",
   includes: "W zestawie",
   consultTitle: "Konsultacja online",
-  consultText: "Godzina rozmowy o Waszym DSpace: problem, aktualizacja albo plan rozwoju. Bez umowy, rozliczana jak szkolenie.",
+  consultText: "Płatna porada albo rozwiązanie konkretnego problemu z Waszym DSpace, rozliczana godzinowo jak szkolenie. Rozmowę o ofercie i współpracy można umówić bezpłatnie.",
   perHour: "{x} / godz.",
   examples: [
     { title: "Aktualizacja do DSpace 10", body: "Z DSpace 7, 8 lub 9, z danymi, plikami i kontami, razem z przeglądem instalacji przed zmianami." },
@@ -263,7 +263,7 @@ const en: Content = {
   needsDspace10: "requires DSpace 10",
   includes: "Included",
   consultTitle: "Online consultation",
-  consultText: "An hour's talk about your DSpace: a problem, an upgrade or a development plan. No contract needed, billed like training.",
+  consultText: "Paid advice on, or a fix for, a specific problem with your DSpace, billed by the hour like training. A call about our offer and working together is free to book.",
   perHour: "{x} / hour",
   examples: [
     { title: "Upgrade to DSpace 10", body: "From DSpace 7, 8 or 9, with data, files and accounts, together with a review of the installation before any change." },
@@ -416,7 +416,7 @@ const de: Content = {
   needsDspace10: "erfordert DSpace 10",
   includes: "Enthalten",
   consultTitle: "Online-Beratung",
-  consultText: "Eine Stunde Gespräch über Ihr DSpace: ein Problem, eine Aktualisierung oder ein Ausbauplan. Ohne Vertrag, abgerechnet wie eine Schulung.",
+  consultText: "Kostenpflichtige Beratung zu einem konkreten Problem mit Ihrem DSpace oder dessen Lösung, nach Stunden abgerechnet wie eine Schulung. Ein Gespräch über das Angebot und die Zusammenarbeit ist kostenlos.",
   perHour: "{x} / Std.",
   examples: [
     { title: "Aktualisierung auf DSpace 10", body: "Von DSpace 7, 8 oder 9, mit Daten, Dateien und Konten, zusammen mit einer Prüfung der Installation vor jeder Änderung." },
@@ -569,7 +569,7 @@ const fr: Content = {
   needsDspace10: "nécessite DSpace 10",
   includes: "Inclus",
   consultTitle: "Consultation en ligne",
-  consultText: "Une heure d'échange sur votre DSpace : un problème, une mise à niveau ou un plan d'évolution. Sans contrat, facturée comme la formation.",
+  consultText: "Conseil payant ou résolution d'un problème précis de votre DSpace, facturé à l'heure comme la formation. Un échange sur l'offre et la collaboration se réserve gratuitement.",
   perHour: "{x} / heure",
   examples: [
     { title: "Mise à niveau vers DSpace 10", body: "Depuis DSpace 7, 8 ou 9, avec les données, les fichiers et les comptes, ainsi qu'une revue de l'installation avant toute modification." },
@@ -708,7 +708,7 @@ const cs: Content = {
   needsDspace10: "vyžaduje DSpace 10",
   includes: "Obsahuje",
   consultTitle: "Online konzultace",
-  consultText: "Hodina rozhovoru o vašem DSpace: problém, aktualizace nebo plán rozvoje. Bez smlouvy, účtovaná jako školení.",
+  consultText: "Placená rada nebo vyřešení konkrétního problému s vaším DSpace, účtovaná po hodinách jako školení. Rozhovor o nabídce a spolupráci si domluvíte zdarma.",
   perHour: "{x} / hod.",
   examples: [
     { title: "Aktualizace na DSpace 10", body: "Z DSpace 7, 8 nebo 9, s daty, soubory a účty, spolu s kontrolou instalace před změnami." },
@@ -847,7 +847,7 @@ const sk: Content = {
   needsDspace10: "vyžaduje DSpace 10",
   includes: "Obsahuje",
   consultTitle: "Online konzultácia",
-  consultText: "Hodina rozhovoru o vašom DSpace: problém, aktualizácia alebo plán rozvoja. Bez zmluvy, účtovaná ako školenie.",
+  consultText: "Platená rada alebo vyriešenie konkrétneho problému s vaším DSpace, účtovaná po hodinách ako školenie. Rozhovor o ponuke a spolupráci si dohodnete zadarmo.",
   perHour: "{x} / hod.",
   examples: [
     { title: "Aktualizácia na DSpace 10", body: "Z DSpace 7, 8 alebo 9, s dátami, súbormi a účtami, spolu s kontrolou inštalácie pred zmenami." },
@@ -986,7 +986,7 @@ const uk: Content = {
   needsDspace10: "потрібен DSpace 10",
   includes: "У комплекті",
   consultTitle: "Онлайн-консультація",
-  consultText: "Година розмови про ваш DSpace: проблема, оновлення або план розвитку. Без договору, оплата як за навчання.",
+  consultText: "Платна порада або розв'язання конкретної проблеми з вашим DSpace, оплата погодинна, як за навчання. Розмову про пропозицію та співпрацю можна призначити безкоштовно.",
   perHour: "{x} / год.",
   examples: [
     { title: "Оновлення до DSpace 10", body: "З DSpace 7, 8 або 9, з даними, файлами й обліковими записами, разом із перевіркою встановлення перед змінами." },
@@ -1125,7 +1125,7 @@ const lv: Content = {
   needsDspace10: "nepieciešams DSpace 10",
   includes: "Iekļauts",
   consultTitle: "Tiešsaistes konsultācija",
-  consultText: "Stundu ilga saruna par jūsu DSpace: problēma, atjaunināšana vai attīstības plāns. Bez līguma, apmaksa kā par apmācību.",
+  consultText: "Maksas konsultācija vai konkrētas jūsu DSpace problēmas atrisināšana, apmaksa par stundu kā par apmācību. Sarunu par piedāvājumu un sadarbību var pieteikt bez maksas.",
   perHour: "{x} / st.",
   examples: [
     { title: "Atjaunināšana uz DSpace 10", body: "No DSpace 7, 8 vai 9, ar datiem, failiem un kontiem, kopā ar instalācijas pārbaudi pirms izmaiņām." },
@@ -1264,7 +1264,7 @@ const es: Content = {
   needsDspace10: "requiere DSpace 10",
   includes: "Incluye",
   consultTitle: "Consulta en línea",
-  consultText: "Una hora de conversación sobre su DSpace: un problema, una actualización o un plan de desarrollo. Sin contrato, se factura como la formación.",
+  consultText: "Asesoría de pago o solución de un problema concreto de su DSpace, facturada por horas como la formación. Una conversación sobre la oferta y la colaboración se reserva gratis.",
   perHour: "{x} / hora",
   examples: [
     { title: "Actualización a DSpace 10", body: "Desde DSpace 7, 8 o 9, con datos, archivos y cuentas, junto con una revisión de la instalación antes de cualquier cambio." },
@@ -1403,7 +1403,7 @@ const pt: Content = {
   needsDspace10: "requer o DSpace 10",
   includes: "Inclui",
   consultTitle: "Consulta online",
-  consultText: "Uma hora de conversa sobre o seu DSpace: um problema, uma atualização ou um plano de evolução. Sem contrato, faturada como a formação.",
+  consultText: "Aconselhamento pago ou resolução de um problema concreto do seu DSpace, faturado à hora como a formação. Uma conversa sobre a oferta e a colaboração marca-se gratuitamente.",
   perHour: "{x} / hora",
   examples: [
     { title: "Atualização para o DSpace 10", body: "A partir do DSpace 7, 8 ou 9, com dados, ficheiros e contas, juntamente com uma revisão da instalação antes de qualquer alteração." },
