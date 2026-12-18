@@ -8,11 +8,12 @@ import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { COMPANY, CONTENT, fill } from "./content"
 import { ExitPopup } from "./exit-popup"
 import { absoluteUrl } from "@/lib/i18n"
+import { translations } from "@/lib/translations"
 import {
   CARE,
   CURRENCY_CODES,
   DISCOUNTS,
-  DOWNLOADS,
+  PRODUCTS,
   EXAMPLES,
   MIGRATIONS,
   MINIMAL,
@@ -73,7 +74,7 @@ function Row({
 }
 
 export default function CennikPage() {
-  const { language: siteLanguage } = useLanguage()
+  const { language: siteLanguage, href } = useLanguage()
   const language = siteLanguage in CONTENT ? siteLanguage : "en"
   const t = CONTENT[language]
 
@@ -89,6 +90,11 @@ export default function CennikPage() {
   const calculatorRef = useRef<HTMLElement>(null)
 
   const sum = calculate(selection, currency)
+  // Product names as the "Download" menu and /pobierz give them; English when missing.
+  const productName = (key: string): string => {
+    const site = translations[language as keyof typeof translations] ?? translations.en
+    return site.nav[key] ?? site.experience[key] ?? translations.en.nav[key] ?? translations.en.experience[key]
+  }
   const text = estimateText(selection, t, language, currency)
   const note = rateNote(t, language, currency)
   const bookButton = (className: string) => (
@@ -204,11 +210,11 @@ export default function CennikPage() {
               <div>
                 <h3 className="font-semibold text-ink">{t.freeTitle}</h3>
                 <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink-2">{t.freeText}</p>
-                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                  {DOWNLOADS.map((link) => (
-                    <li key={link.href}>
-                      <a href={link.href} target="_blank" rel="noopener noreferrer" className="link-quiet font-mono text-sm">
-                        {link.name}
+                <ul className="mt-2 space-y-1">
+                  {PRODUCTS.map((product) => (
+                    <li key={product.id}>
+                      <a href={`${href("/pobierz")}#${product.id}`} className="link-quiet text-sm">
+                        {productName(product.name)}
                       </a>
                     </li>
                   ))}

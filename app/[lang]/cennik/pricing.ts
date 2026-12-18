@@ -226,11 +226,18 @@ const FULL: Selection = {
 // Add-ons to a running DSpace: AI assistant and National Library descriptors.
 const ADD_ONS: Selection = { ...MINIMAL, start: "existing", options: ["mcp", "dbn"] }
 
-/** Examples above the calculator, in the order of `examples` in content.ts. */
-export const EXAMPLES: Selection[] = [ADD_ONS, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
+// The dspace-plain interface in front of a running DSpace.
+const FASTER: Selection = { ...MINIMAL, start: "existing", options: ["speed"] }
 
-export const DOWNLOADS = [
-  { href: "https://github.com/mpasternak/dspace-installer", name: "dspace-installer" },
-  { href: "https://github.com/mpasternak/dspace-mcp", name: "dspace-mcp" },
-  { href: "https://github.com/mpasternak/dspace-mcp-write", name: "dspace-mcp-write" },
+/** Examples above the calculator, in the order of `examples` in content.ts. */
+export const EXAMPLES: Selection[] = [ADD_ONS, FASTER, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
+
+// Our free DSpace tools, in the order of the /pobierz page: the anchor of each one there and the
+// key of its name in translations (nav, else experience).
+export const PRODUCTS = [
+  { id: "dspace-iplweb", name: "toolDspace" },
+  { id: "dspace-plain-frontend", name: "plainTitle" },
+  { id: "dspace-dbn", name: "toolDbn" },
+  { id: "dspace-mcp", name: "toolMcp" },
+  { id: "dspace-skills", name: "toolSkills" },
 ]
