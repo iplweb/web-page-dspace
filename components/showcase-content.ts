@@ -42,12 +42,7 @@ export type ShowcaseContent = {
 
 import { showcase as de } from "./showcase-i18n/de"
 import { showcase as fr } from "./showcase-i18n/fr"
-import { showcase as cs } from "./showcase-i18n/cs"
-import { showcase as sk } from "./showcase-i18n/sk"
 import { showcase as uk } from "./showcase-i18n/uk"
-import { showcase as lv } from "./showcase-i18n/lv"
-import { showcase as es } from "./showcase-i18n/es"
-import { showcase as pt } from "./showcase-i18n/pt"
 
 const pl: ShowcaseContent = {
   region: "Repozytorium przyszłości",
@@ -153,4 +148,4 @@ const en: ShowcaseContent = {
   },
 }
 
-export const showcaseContent: Record<string, ShowcaseContent> = { pl, en, de, fr, cs, sk, uk, lv, es, pt }
+export const showcaseContent: Record<string, ShowcaseContent> = { pl, en, de, fr, uk }

@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import { Check } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { COMPANY, CONTENT, fill } from "./content"
 import { ExitPopup } from "./exit-popup"
 import { absoluteUrl } from "@/lib/i18n"
@@ -99,7 +99,7 @@ export default function CennikPage() {
   const text = estimateText(selection, t, language, currency)
   const note = rateNote(t, language, currency)
   const bookButton = (className: string) => (
-    <BookingLink labels={{ title: t.book, close: t.close, language: googleLanguage(language) }} className={className}>
+    <BookingLink labels={{ title: t.book, close: t.close, language: language }} className={className}>
       {t.book}
     </BookingLink>
   )
@@ -195,7 +195,7 @@ export default function CennikPage() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {/* Not a calculator selection: the calculator always adds the installation or its review. */}
               <BookingLink
-                labels={{ title: t.book, close: t.close, language: googleLanguage(language) }}
+                labels={{ title: t.book, close: t.close, language: language }}
                 className="flex flex-col rounded-card border border-rule bg-card p-5 text-left transition-colors duration-200 hover:border-cobalt"
               >
                 <span className="font-medium text-ink">{t.consultTitle}</span>

@@ -2,7 +2,7 @@
 
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { CONTENT } from "./content"
 
 const sectionClass = "mt-20 border-t border-rule pt-16"
@@ -14,7 +14,7 @@ export default function WymaganiaPage() {
   const t = CONTENT[language]
 
   const bookButton = (className: string) => (
-    <BookingLink labels={{ title: t.book, close: t.close, language: googleLanguage(language) }} className={className}>
+    <BookingLink labels={{ title: t.book, close: t.close, language: language }} className={className}>
       {t.book}
     </BookingLink>
   )

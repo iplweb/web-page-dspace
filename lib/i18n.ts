@@ -2,7 +2,7 @@
 // each one: Polish (the default) lives at the root (/cennik), the others under a
 // prefix (/fr/cennik). middleware.ts maps root URLs to app/[lang] with lang=pl.
 
-export const LANGUAGES = ["pl", "en", "de", "fr", "cs", "sk", "uk", "lv", "es", "pt"] as const
+export const LANGUAGES = ["pl", "en", "de", "fr", "uk"] as const
 export type Language = (typeof LANGUAGES)[number]
 export const DEFAULT_LANGUAGE: Language = "pl"
 export const SITE_URL = "https://dspace.iplweb.pl"
@@ -16,7 +16,10 @@ export const isLanguage = (value: string | undefined): value is Language =>
 // Pages whose address is not Polish in the other languages: the Polish path
 // (= the app route, app/[lang]/pobierz) → the path in every other language.
 // middleware.ts serves the local path from the route and redirects the other.
-export const LOCAL_PATHS: Record<string, string> = { "/pobierz": "/download" }
+export const LOCAL_PATHS: Record<string, string> = {
+  "/pobierz": "/download",
+  "/problemy": "/known-issues",
+}
 const ROUTE_PATHS: Record<string, string> = Object.fromEntries(
   Object.entries(LOCAL_PATHS).map(([route, local]) => [local, route]),
 )
@@ -50,19 +53,11 @@ export const OG_LOCALE: Record<Language, string> = {
   en: "en_GB",
   de: "de_DE",
   fr: "fr_FR",
-  cs: "cs_CZ",
-  sk: "sk_SK",
   uk: "uk_UA",
-  lv: "lv_LV",
-  es: "es_ES",
-  pt: "pt_PT",
 }
 
-// hreflang codes: plain "pt" would read as Brazilian to Google.
-export const HREFLANG: Record<Language, string> = { ...Object.fromEntries(LANGUAGES.map((l) => [l, l])), pt: "pt-PT" } as Record<
-  Language,
-  string
->
+// hreflang codes.
+export const HREFLANG = Object.fromEntries(LANGUAGES.map((l) => [l, l])) as Record<Language, string>
 
 // Pick the best supported language from an Accept-Language header.
 export function negotiate(header: string | null): Language {

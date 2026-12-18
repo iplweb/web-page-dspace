@@ -96,46 +96,6 @@ const fr: TimelineContent = {
   questionnaire: "Remplir le questionnaire de déploiement",
 }
 
-const cs: TimelineContent = {
-  title: "Jak probíhá zavedení",
-  intro: "Typický harmonogram nového repozitáře. Některé kroky běží souběžně a lhůty počítáme od chvíle, kdy máme od vás vše potřebné.",
-  weLabel: "My",
-  youLabel: "Vy",
-  steps: [
-    { title: "Rozhovor a dotazník", time: "1. týden", we: "Seznámíme se s vašimi potřebami, současným systémem a vzorkem dat.", you: "Vyplněný dotazník a při migraci vzorek asi 100 záznamů se soubory." },
-    { title: "Zadání a smlouva", time: "1–2 týdny", we: "Na požádání cenový odhad pro stanovení hodnoty zakázky; po výběru dodavatele smlouva s rozsahem, etapami a termíny.", you: "Zadávací postup podle vašich pravidel a rozhodnutí." },
-    { title: "Server a přístupy", time: "souběžně", we: "Předáme požadavky a zkontrolujeme připravený server.", you: "Linuxový server, doména, přístup SSH, poštovní účet SMTP." },
-    { title: "Instalace a konfigurace", time: "4–6 týdnů", we: "DSpace ve vašich jazycích, vzhled instituce, komunity a kolekce, formulář pro vkládání, licence, zálohy.", you: "Logo a barvy, struktura kolekcí, podmínky užívání a licence pro vkládání, kontaktní osoba v knihovně." },
-    { title: "Migrace dat", time: "2–4 týdny", we: "Převod záznamů, souborů a kolekcí se zachováním omezení přístupu, zpráva s počty před a po.", you: "Export ze starého systému, rozhodnutí o mapování polí." },
-    { title: "Testy a školení", time: "1–2 týdny", we: "Školení redaktorů a správců, dokumentace, opravy po testech.", you: "Testy na vlastních příkladech a seznam připomínek." },
-    { title: "Spuštění a předání", time: "1 den", we: "Přepnutí na cílovou adresu, registrace v Google Scholar, OpenAIRE a OpenDOAR.", you: "Změna DNS, předávací protokol." },
-    { title: "Záruka a péče", time: "3 měsíce, pak dle smlouvy", we: "Opravy v rámci záruky, poté aktualizace, zálohy a pomoc.", you: "Hlášení připomínek a potřeb." },
-  ],
-  optional: "jen při migraci",
-  total: "Samotná instalace trvá 4–6 týdnů od zpřístupnění serveru a dohody o struktuře kolekcí. Od prvního rozhovoru do spuštění obvykle uplynou 2–3 měsíce, protože přibude zadání zakázky, testy a školení. Migrace přidá 2–4 týdny od převzetí všech dat.",
-  questionnaire: "Vyplnit dotazník k zavedení",
-}
-
-const sk: TimelineContent = {
-  title: "Ako prebieha zavedenie",
-  intro: "Typický harmonogram nového repozitára. Niektoré kroky bežia súbežne a lehoty počítame od chvíle, keď máme od vás všetko potrebné.",
-  weLabel: "My",
-  youLabel: "Vy",
-  steps: [
-    { title: "Rozhovor a dotazník", time: "1. týždeň", we: "Spoznáme vaše potreby, súčasný systém a vzorku dát.", you: "Vyplnený dotazník a pri migrácii vzorka asi 100 záznamov so súbormi." },
-    { title: "Obstarávanie a zmluva", time: "1–2 týždne", we: "Na požiadanie cenový odhad na určenie hodnoty zákazky; po výbere dodávateľa zmluva s rozsahom, etapami a termínmi.", you: "Postup obstarávania podľa vašich pravidiel a rozhodnutie." },
-    { title: "Server a prístupy", time: "súbežne", we: "Odovzdáme požiadavky a skontrolujeme pripravený server.", you: "Linuxový server, doména, prístup SSH, poštový účet SMTP." },
-    { title: "Inštalácia a konfigurácia", time: "4–6 týždňov", we: "DSpace vo vašich jazykoch, vzhľad inštitúcie, komunity a kolekcie, formulár na vkladanie, licencie, zálohy.", you: "Logo a farby, štruktúra kolekcií, podmienky používania a licencia na vkladanie, kontaktná osoba v knižnici." },
-    { title: "Migrácia dát", time: "2–4 týždne", we: "Prevod záznamov, súborov a kolekcií so zachovaním obmedzení prístupu, správa s počtami pred a po.", you: "Export zo starého systému, rozhodnutia o mapovaní polí." },
-    { title: "Testy a školenia", time: "1–2 týždne", we: "Školenie redaktorov a správcov, dokumentácia, opravy po testoch.", you: "Testy na vlastných príkladoch a zoznam pripomienok." },
-    { title: "Spustenie a odovzdanie", time: "1 deň", we: "Prepnutie na cieľovú adresu, registrácia v Google Scholar, OpenAIRE a OpenDOAR.", you: "Zmena DNS, odovzdávací protokol." },
-    { title: "Záruka a starostlivosť", time: "3 mesiace, potom podľa zmluvy", we: "Opravy v rámci záruky, potom aktualizácie, zálohy a pomoc.", you: "Hlásenie pripomienok a potrieb." },
-  ],
-  optional: "len pri migrácii",
-  total: "Samotná inštalácia trvá 4–6 týždňov od sprístupnenia servera a dohody o štruktúre kolekcií. Od prvého rozhovoru po spustenie zvyčajne uplynú 2–3 mesiace, pretože pribudne obstarávanie, testy a školenia. Migrácia pridá 2–4 týždne od prevzatia všetkých dát.",
-  questionnaire: "Vyplniť dotazník k zavedeniu",
-}
-
 const uk: TimelineContent = {
   title: "Як проходить впровадження",
   intro: "Типовий графік нового репозитарію. Частина кроків іде паралельно, а строки рахуємо з моменту, коли маємо від вас усе потрібне.",
@@ -156,64 +116,4 @@ const uk: TimelineContent = {
   questionnaire: "Заповнити анкету впровадження",
 }
 
-const lv: TimelineContent = {
-  title: "Kā notiek ieviešana",
-  intro: "Tipisks jauna repozitorija grafiks. Daži soļi notiek paralēli, un termiņus skaitām no brīža, kad no jums ir saņemts viss vajadzīgais.",
-  weLabel: "Mēs",
-  youLabel: "Jūs",
-  steps: [
-    { title: "Saruna un anketa", time: "1. nedēļa", we: "Iepazīstam vajadzības, pašreizējo sistēmu un datu paraugu.", you: "Aizpildīta anketa un migrācijas gadījumā ap 100 ierakstu paraugs ar failiem." },
-    { title: "Iepirkums un līgums", time: "1–2 nedēļas", we: "Pēc pieprasījuma — tāme līguma vērtības noteikšanai; pēc izpildītāja izvēles — līgums ar apjomu, posmiem un termiņiem.", you: "Iepirkuma procedūra pēc jūsu noteikumiem un lēmums." },
-    { title: "Serveris un piekļuves", time: "paralēli", we: "Nosūtām prasības un pārbaudām sagatavoto serveri.", you: "Linux serveris, domēns, SSH piekļuve, SMTP pasta konts." },
-    { title: "Instalēšana un konfigurēšana", time: "4–6 nedēļas", we: "DSpace jūsu valodās, iestādes noformējums, kopienas un kolekcijas, iesniegšanas veidlapa, licences, rezerves kopijas.", you: "Logotips un krāsas, kolekciju struktūra, lietošanas noteikumi un deponēšanas licence, kontaktpersona bibliotēkā." },
-    { title: "Datu migrācija", time: "2–4 nedēļas", we: "Ierakstu, failu un kolekciju pārnešana, saglabājot piekļuves ierobežojumus, atskaite ar skaitļiem pirms un pēc.", you: "Eksports no vecās sistēmas, lēmumi par lauku atbilstību." },
-    { title: "Testi un apmācības", time: "1–2 nedēļas", we: "Redaktoru un administratoru apmācība, dokumentācija, labojumi pēc testiem.", you: "Testi ar saviem piemēriem un piezīmju saraksts." },
-    { title: "Palaišana un pieņemšana", time: "1 diena", we: "Pārslēgšana uz galīgo adresi, reģistrācija Google Scholar, OpenAIRE un OpenDOAR.", you: "DNS maiņa, pieņemšanas akts." },
-    { title: "Garantija un uzturēšana", time: "3 mēneši, pēc tam pēc līguma", we: "Labojumi garantijas ietvaros, pēc tam atjauninājumi, rezerves kopijas un palīdzība.", you: "Piezīmju un vajadzību paziņošana." },
-  ],
-  optional: "tikai migrācijas gadījumā",
-  total: "Pati instalēšana aizņem 4–6 nedēļas no piekļuves serverim un vienošanās par kolekciju struktūru. No pirmās sarunas līdz palaišanai parasti paiet 2–3 mēneši, jo nāk klāt iepirkums, testi un apmācības. Migrācija pievieno 2–4 nedēļas no visu datu saņemšanas.",
-  questionnaire: "Aizpildīt ieviešanas anketu",
-}
-
-const es: TimelineContent = {
-  title: "Cómo es una implantación",
-  intro: "El calendario típico de un repositorio nuevo. Algunos pasos van en paralelo, y los plazos cuentan desde que tenemos lo que necesitamos de ustedes.",
-  weLabel: "Nosotros",
-  youLabel: "Ustedes",
-  steps: [
-    { title: "Conversación y cuestionario", time: "semana 1", we: "Conocemos sus necesidades, el sistema actual y una muestra de datos.", you: "El cuestionario rellenado y, si hay migración, una muestra de unos 100 registros con archivos." },
-    { title: "Contratación y contrato", time: "1–2 semanas", we: "Si lo piden, un presupuesto para estimar el valor del contrato; una vez elegido el proveedor, un contrato con alcance, etapas y plazos.", you: "Un procedimiento de contratación según sus normas, y la decisión." },
-    { title: "Servidor y accesos", time: "en paralelo", we: "Les damos los requisitos y revisamos el servidor una vez listo.", you: "Un servidor Linux, un dominio, acceso SSH, una cuenta de correo SMTP." },
-    { title: "Instalación y configuración", time: "4–6 semanas", we: "DSpace en sus idiomas, imagen de la institución, comunidades y colecciones, formulario de envío, licencias, copias de seguridad.", you: "Logotipo y colores, estructura de colecciones, condiciones de uso y licencia de depósito, una persona de contacto en la biblioteca." },
-    { title: "Migración de datos", time: "2–4 semanas", we: "Traslado de registros, archivos y colecciones conservando las restricciones de acceso, con informe de recuentos antes y después.", you: "Una exportación del sistema antiguo, decisiones sobre la correspondencia de campos." },
-    { title: "Pruebas y formación", time: "1–2 semanas", we: "Formación de editores y administradores, documentación, correcciones tras las pruebas.", you: "Pruebas con sus propios ejemplos y una lista de observaciones." },
-    { title: "Puesta en marcha y recepción", time: "1 día", we: "Cambio a la dirección definitiva, registro en Google Scholar, OpenAIRE y OpenDOAR.", you: "Cambio de DNS, acta de recepción." },
-    { title: "Garantía y mantenimiento", time: "3 meses, después según contrato", we: "Correcciones en garantía, después actualizaciones, copias y ayuda.", you: "Comunicar observaciones y necesidades." },
-  ],
-  optional: "solo con migración",
-  total: "La instalación en sí lleva 4–6 semanas desde el acceso al servidor y el acuerdo sobre la estructura de colecciones. Desde la primera conversación hasta la puesta en marcha suelen pasar 2–3 meses, porque se suman la contratación, las pruebas y la formación. Una migración añade 2–4 semanas desde la recepción de todos los datos.",
-  questionnaire: "Rellenar el cuestionario de implantación",
-}
-
-const pt: TimelineContent = {
-  title: "Como decorre uma implementação",
-  intro: "O calendário típico de um novo repositório. Alguns passos decorrem em paralelo, e os prazos contam a partir do momento em que temos o que precisamos da vossa parte.",
-  weLabel: "Nós",
-  youLabel: "Vós",
-  steps: [
-    { title: "Conversa e questionário", time: "semana 1", we: "Conhecemos as necessidades, o sistema atual e uma amostra dos dados.", you: "O questionário preenchido e, havendo migração, uma amostra de cerca de 100 registos com ficheiros." },
-    { title: "Aquisição e contrato", time: "1–2 semanas", we: "A pedido, um orçamento para estimar o valor do contrato; depois de escolhido o fornecedor, um contrato com âmbito, fases e prazos.", you: "Um procedimento de aquisição segundo as vossas regras, e a decisão." },
-    { title: "Servidor e acessos", time: "em paralelo", we: "Indicamos os requisitos e verificamos o servidor quando estiver pronto.", you: "Um servidor Linux, um domínio, acesso SSH, uma conta de correio SMTP." },
-    { title: "Instalação e configuração", time: "4–6 semanas", we: "DSpace nas vossas línguas, imagem da instituição, comunidades e coleções, formulário de submissão, licenças, cópias de segurança.", you: "Logótipo e cores, estrutura das coleções, termos de utilização e licença de depósito, uma pessoa de contacto na biblioteca." },
-    { title: "Migração de dados", time: "2–4 semanas", we: "Transferência de registos, ficheiros e coleções mantendo as restrições de acesso, com relatório dos números antes e depois.", you: "Uma exportação do sistema antigo, decisões sobre a correspondência de campos." },
-    { title: "Testes e formação", time: "1–2 semanas", we: "Formação de editores e administradores, documentação, correções após os testes.", you: "Testes com os vossos próprios exemplos e uma lista de observações." },
-    { title: "Arranque e receção", time: "1 dia", we: "Mudança para o endereço definitivo, registo no Google Scholar, OpenAIRE e OpenDOAR.", you: "Alteração de DNS, auto de receção." },
-    { title: "Garantia e manutenção", time: "3 meses, depois conforme contrato", we: "Correções em garantia, depois atualizações, cópias e apoio.", you: "Comunicar observações e necessidades." },
-  ],
-  optional: "só com migração",
-  total: "A instalação em si demora 4–6 semanas a partir do acesso ao servidor e do acordo sobre a estrutura das coleções. Da primeira conversa ao arranque passam normalmente 2–3 meses, porque se somam a aquisição, os testes e a formação. Uma migração acrescenta 2–4 semanas a partir da receção de todos os dados.",
-  questionnaire: "Preencher o questionário de implementação",
-}
-
-export const TIMELINE: Record<string, TimelineContent> = { pl, en, de, fr, cs, sk, uk, lv, es, pt }
+export const TIMELINE: Record<string, TimelineContent> = { pl, en, de, fr, uk }

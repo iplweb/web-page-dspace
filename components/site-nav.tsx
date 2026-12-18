@@ -6,7 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ChevronDown, Menu, X } from "lucide-react"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { splitLocale } from "@/lib/i18n"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
@@ -21,6 +21,7 @@ import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking
 type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[]; section?: string }
 type NavGroup = { key: string; items: NavItem[] }
 
+// What we sell, the free tools to try, the downloads, then about me.
 const GROUPS: NavGroup[] = [
   {
     // What we do and what it costs, each part under its own heading.
@@ -36,11 +37,13 @@ const GROUPS: NavGroup[] = [
     ],
   },
   {
-    // Checks of a repository and the AI tools.
+    // Checks of a repository, the known DSpace issues and the AI tools.
     key: "groupTools",
     items: [
       { key: "scholarCheck", path: "/google-scholar", languages: ["pl"], section: "sectionCheck" },
       { key: "scholarRecordCheck", path: "/google-scholar/rekord", languages: ["pl"], section: "sectionCheck" },
+      // Written in four languages (ISSUES_LANGUAGES in lib/seo.ts).
+      { key: "knownIssues", path: "/problemy", languages: ["pl", "en", "de", "fr"], section: "sectionDspace" },
       { key: "connectAi", ids: ["ai-connection"], section: "groupAi" },
       { key: "reports", ids: ["reports", "researcher-profile"], section: "groupAi" },
       { key: "dataCompletion", ids: ["data-completion"], section: "groupAi" },
@@ -95,7 +98,7 @@ export function SiteNav() {
     (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
   // One dialog shared by the desktop and mobile buttons; it lives here (not in
   // the mobile menu) so closing the menu on click doesn't unmount it.
-  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall, language: googleLanguage(language) })
+  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall, language: language })
   const [activeId, setActiveId] = useState<string>("")
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -293,7 +296,7 @@ export function SiteNav() {
               otherwise override the `hidden` utility at equal specificity. */}
           <div className="hidden sm:block">
             <a
-              href={bookingUrl(googleLanguage(language))}
+              href={bookingUrl(language)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}
@@ -334,7 +337,7 @@ export function SiteNav() {
               </div>
             ))}
             <a
-              href={bookingUrl(googleLanguage(language))}
+              href={bookingUrl(language)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}

@@ -6,7 +6,7 @@ import { Check, Copy } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
 import { OpenSourceProjects } from "@/components/open-source-projects"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { CONTENT, DOCS_URL, GITHUB_URL, SECURITY } from "./content"
 
 // A command block with a copy button; each command on its own line, never wrapped.
@@ -195,7 +195,7 @@ export default function PobierzPage() {
               <h2 className={h2Class}>{t.helpTitle}</h2>
               <p className="mt-4 mb-6 max-w-[75ch] leading-relaxed text-ink-2">{t.helpText}</p>
               <BookingLink
-                labels={{ title: t.book, close: t.close, language: googleLanguage(language) }}
+                labels={{ title: t.book, close: t.close, language: language }}
                 className="btn-cobalt px-4 py-3 text-sm"
               >
                 {t.book}

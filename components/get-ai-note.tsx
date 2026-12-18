@@ -31,41 +31,11 @@ const TEXT: Record<string, { title: string; text: string; stack: string; mcp: st
     stack: "dspace-iplweb : DSpace 10 avec IA",
     mcp: "Serveur MCP pour un DSpace existant",
   },
-  cs: {
-    title: "Kde to získat?",
-    text: "Server MCP, přes který AI pracuje s repozitářem, je součástí dspace-iplweb: kompletního DSpace 10, který se spouští z hotových obrazů Dockeru, s AI v balení a pod otevřenou licencí. Už máte vlastní DSpace? Server MCP lze připojit i k němu.",
-    stack: "dspace-iplweb: DSpace 10 s AI",
-    mcp: "Server MCP pro existující DSpace",
-  },
-  sk: {
-    title: "Kde to získať?",
-    text: "Server MCP, cez ktorý AI pracuje s repozitárom, je súčasťou dspace-iplweb: kompletného DSpace 10, ktorý sa spúšťa z hotových obrazov Dockera, s AI v balení a pod otvorenou licenciou. Už máte vlastný DSpace? Server MCP sa dá pripojiť aj k nemu.",
-    stack: "dspace-iplweb: DSpace 10 s AI",
-    mcp: "Server MCP pre existujúci DSpace",
-  },
   uk: {
     title: "Де це взяти?",
     text: "Сервер MCP, через який ШІ працює з репозитарієм, входить до dspace-iplweb: повного DSpace 10, що запускається з готових образів Docker, зі ШІ в комплекті, під відкритою ліцензією. Уже маєте власний DSpace? Сервер MCP можна під’єднати й до нього.",
     stack: "dspace-iplweb: DSpace 10 зі ШІ",
     mcp: "Сервер MCP для наявного DSpace",
-  },
-  lv: {
-    title: "Kur to iegūt?",
-    text: "MCP serveris, ar kura palīdzību MI strādā ar repozitoriju, ir daļa no dspace-iplweb: pilnīga DSpace 10, kas palaižas no gataviem Docker attēliem, ar iekļautu MI un atvērtu licenci. Jums jau ir savs DSpace? MCP serveri var pievienot arī tam.",
-    stack: "dspace-iplweb: DSpace 10 ar MI",
-    mcp: "MCP serveris esošam DSpace",
-  },
-  es: {
-    title: "¿Dónde conseguirlo?",
-    text: "El servidor MCP con el que la IA trabaja con el repositorio forma parte de dspace-iplweb: un DSpace 10 completo que arranca desde imágenes Docker listas para usar, con IA incluida y licencia abierta. ¿Ya tiene su propio DSpace? El servidor MCP también se puede conectar a él.",
-    stack: "dspace-iplweb: DSpace 10 con IA",
-    mcp: "Servidor MCP para un DSpace existente",
-  },
-  pt: {
-    title: "Onde obter isto?",
-    text: "O servidor MCP através do qual a IA trabalha com o repositório faz parte do dspace-iplweb: um DSpace 10 completo que arranca a partir de imagens Docker prontas, com IA incluída e licença aberta. Já tem o seu próprio DSpace? O servidor MCP também pode ser ligado a ele.",
-    stack: "dspace-iplweb: DSpace 10 com IA",
-    mcp: "Servidor MCP para um DSpace existente",
   },
 }
 
