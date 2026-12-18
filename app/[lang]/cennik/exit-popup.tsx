@@ -52,7 +52,7 @@ export function ExitPopup({
   useEffect(() => {
     if (!active) return
     const onMouseOut = (event: MouseEvent) => {
-      // While a button is held the visitor is dragging the slider, not leaving.
+      // While a button is held the visitor is dragging (e.g. selecting text), not leaving.
       if (event.relatedTarget !== null || event.clientY > 0 || event.buttons !== 0) return
       if (shown.current || wasShown()) return
       // Don't cover the booking overlay.

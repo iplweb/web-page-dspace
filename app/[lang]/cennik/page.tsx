@@ -10,15 +10,14 @@ import { ExitPopup } from "./exit-popup"
 import { absoluteUrl } from "@/lib/i18n"
 import {
   CARE,
-  CURRENCIES,
   CURRENCY_CODES,
   DISCOUNTS,
   DOWNLOADS,
+  EXAMPLES,
   MIGRATIONS,
   MINIMAL,
   OPTIONS,
   PREPAID_DISCOUNT_PERCENT,
-  START_TIER,
   STARTS,
   TRAINING_MAX,
   TRAINING_RATE,
@@ -33,7 +32,6 @@ import {
   migrationRange,
   offered,
   rateNote,
-  tiers,
   type Currency,
   type Selection,
   type StartId,
@@ -80,32 +78,13 @@ export default function CennikPage() {
   // The choice holds for one language; changing the language brings back its default currency.
   const [pickedCurrency, setPickedCurrency] = useState<{ language: string; currency: Currency } | null>(null)
   const currency = pickedCurrency?.language === language ? pickedCurrency.currency : defaultCurrency(language)
-  const { sliderStep, sliderMax } = CURRENCIES[currency]
   const { money, range } = formatter(language, currency)
 
-  // The slider keeps its position only within one currency.
-  const [picked, setPicked] = useState<{ currency: Currency; budget: number } | null>(null)
   const [selection, setSelection] = useState<Selection>(MINIMAL)
   const [copyStatus, setCopyStatus] = useState<"" | "copied" | "copyFailed">("")
   // The visitor changed something and has not copied or e-mailed the result yet.
   const [unsaved, setUnsaved] = useState(false)
   const calculatorRef = useRef<HTMLElement>(null)
-
-  const thresholds = tiers(currency)
-  // Round up to the slider step so that the thumb lands inside the tier.
-  const snap = (amount: number) => Math.ceil(amount / sliderStep) * sliderStep
-  const budget = picked?.currency === currency ? picked.budget : snap(thresholds[START_TIER].from)
-  const setBudget = (value: number) => setPicked({ currency, budget: value })
-
-  const tierIndex = thresholds.findLastIndex(({ from }) => budget >= from)
-  const tier = t.tiers[tierIndex]
-  const tierSelection = thresholds[tierIndex].selection
-  const tierLabel = (index: number) =>
-    index === 0
-      ? money(0)
-      : index === 1
-        ? fill(t.below, { x: money(thresholds[2].from) })
-        : fill(t.from, { x: money(thresholds[index].from) })
 
   const sum = calculate(selection, currency)
   const text = estimateText(selection, t, language, currency)
@@ -195,78 +174,49 @@ export default function CennikPage() {
             </fieldset>
           </header>
 
-          <section aria-label={t.budgetLabel} className="mt-10">
-            <p className="font-display text-5xl font-semibold text-cobalt tabular-nums">
-              {money(budget)}
-              {budget === sliderMax && "+"}
-              <span className="ml-3 text-base font-normal text-ink-muted">{t.firstYear}</span>
-            </p>
-            <input
-              type="range"
-              min={0}
-              max={sliderMax}
-              step={sliderStep}
-              value={budget}
-              onChange={(event) => setBudget(Number(event.target.value))}
-              aria-label={t.budgetLabel}
-              aria-valuetext={money(budget)}
-              className="mt-4 h-10 w-full cursor-pointer accent-cobalt"
-            />
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {thresholds.map(({ from }, index) => (
+          <section aria-labelledby="przyklady" className="mt-12">
+            <h2 id="przyklady" className="text-2xl font-semibold text-ink sm:text-3xl">
+              {t.examplesTitle}
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {EXAMPLES.map((example, index) => (
                 <button
-                  key={index}
+                  key={t.examples[index].title}
                   type="button"
-                  aria-pressed={index === tierIndex}
-                  onClick={() => setBudget(snap(from))}
-                  className={`${index === tierIndex ? "btn-cobalt" : "btn-hairline"} min-h-11 px-2 py-2 text-sm tabular-nums`}
+                  onClick={() => {
+                    change(example)
+                    calculatorRef.current?.scrollIntoView()
+                  }}
+                  className="flex flex-col rounded-card border border-rule bg-card p-5 text-left transition-colors duration-200 hover:border-cobalt"
                 >
-                  {tierLabel(index)}
+                  <span className="font-medium text-ink">{t.examples[index].title}</span>
+                  <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{t.examples[index].body}</span>
+                  <span className="mt-4 font-display text-2xl font-semibold text-cobalt tabular-nums">
+                    {range(calculate(example, currency).firstYear)}
+                  </span>
+                  <span className="text-sm text-ink-muted">{t.firstYear}</span>
                 </button>
               ))}
             </div>
-          </section>
-
-          <p role="status" className="sr-only">
-            {tier.title}
-          </p>
-
-          <section className="mt-8 rounded-card border border-rule bg-card p-6 sm:p-8 md:min-h-[21rem]">
-            <h2 className="text-2xl font-semibold text-ink text-balance sm:text-3xl">{tier.title}</h2>
-            <p className="mt-4 max-w-[65ch] leading-relaxed text-ink-2">{tier.body}</p>
-            <ul className="mt-5 space-y-2">
-              {tier.points.map((point) => (
-                <li key={point} className="flex gap-3 text-ink-2">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-cobalt" aria-hidden />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-            {tierIndex === 0 && (
-              <ul className="mt-5 space-y-1">
-                {DOWNLOADS.map((link) => (
-                  <li key={link.href} className="text-ink-2">
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="link-quiet font-mono text-sm">
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="mt-6 flex flex-wrap gap-3">
-              {tierSelection && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (tierSelection) change(tierSelection)
-                    calculatorRef.current?.scrollIntoView()
-                  }}
-                  className="btn-cobalt px-6 py-3 text-sm"
-                >
-                  {t.load}
-                </button>
-              )}
-              {bookButton(`${tierSelection ? "btn-hairline" : "btn-cobalt"} px-6 py-3 text-sm`)}
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="font-semibold text-ink">{t.freeTitle}</h3>
+                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink-2">{t.freeText}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                  {DOWNLOADS.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className="link-quiet font-mono text-sm">
+                        {link.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-ink">{t.largeTitle}</h3>
+                <p className="mt-2 mb-4 max-w-[65ch] text-sm leading-relaxed text-ink-2">{t.largeText}</p>
+                {bookButton("btn-hairline px-4 py-2 text-sm")}
+              </div>
             </div>
           </section>
 

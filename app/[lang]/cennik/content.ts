@@ -11,11 +11,15 @@ export type Content = {
   // Spoken languages; not needed in the Polish version.
   spoken?: string
   firstYear: string
-  budgetLabel: string
+  examplesTitle: string
+  // Same order as EXAMPLES in pricing.ts.
+  examples: { title: string; body: string }[]
+  // Notes below the examples: free DSpace, and projects quoted after a call.
+  freeTitle: string
+  freeText: string
+  largeTitle: string
+  largeText: string
   currency: string
-  from: string
-  below: string
-  load: string
   book: string
   close: string
   calcTitle: string
@@ -74,8 +78,6 @@ export type Content = {
   discountsNote: string
   conditionsTitle: string
   conditions: string[]
-  // Same order as TIERS in pricing.ts.
-  tiers: { title: string; body: string; points: string[] }[]
   legalTitle: string
   legalShort: string
   legal: string[]
@@ -91,16 +93,25 @@ export const fill = (template: string, values: Record<string, string | number>) 
 export const COMPANY = "IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP/VAT ID: PL 946-228-27-76"
 
 const pl: Content = {
-  h1: "Jaki masz budżet na DSpace?",
-  lead: "Przesuń suwak albo od razu",
+  h1: "Ile kosztuje DSpace?",
+  lead: "Kliknij przykład, a kalkulator ustawi się sam. Możesz też od razu",
   leadLink: "policz w kalkulatorze",
   remote: "Wdrożenie, migrację, opiekę i szkolenia prowadzimy zdalnie. Wystarczy dostęp do serwera (SSH lub VPN). Przyjazd na miejsce wyceniamy osobno.",
   firstYear: "w pierwszym roku",
-  budgetLabel: "Budżet na DSpace w pierwszym roku",
+  examplesTitle: "Przykłady",
+  examples: [
+    { title: "Dodatki do działającego DSpace", body: "Asystent AI i deskryptory Biblioteki Narodowej w repozytorium, które już działa, także postawionym przez kogoś innego." },
+    { title: "Gotowe repozytorium", body: "Instalujemy, tłumaczymy, ubieramy w barwy uczelni i oddajemy z dokumentacją. Dalej prowadzi je Twój dział IT." },
+    { title: "Repozytorium z rokiem opieki", body: "Instalacja i rok opieki. Aktualizacje bezpieczeństwa i kopie zapasowe są po naszej stronie." },
+    { title: "Przeprowadzka ze starego systemu", body: "Do instalacji i opieki dochodzi przeniesienie rekordów, plików i kolekcji, z raportem i zachowaniem ograniczeń dostępu." },
+    { title: "Repozytorium podłączone do wszystkiego", body: "Przykładowy zakres dla uczelni, która przenosi repozytorium i od razu chce mieć komplet integracji." },
+    { title: "Komplet z audytem WCAG", body: "Wszystkie opcje z cennika oprócz szkoleń i opieka z codziennymi kopiami, monitoringiem i nowymi wersjami DSpace." },
+  ],
+  freeTitle: "Sam DSpace jest bezpłatny",
+  freeText: "Jeśli dział IT ma czas i chęci, pobierz DSpace, postaw go na swoim serwerze i używaj bez opłat licencyjnych. Instalator i serwery MCP, które robimy, też są bezpłatne.",
+  largeTitle: "Kilka repozytoriów albo trudna migracja?",
+  largeText: "Kilka instytucji, duże migracje danych albo integracje z systemami uczelni wyceniamy po rozmowie.",
   currency: "Waluta",
-  from: "od {x}",
-  below: "poniżej {x}",
-  load: "Wczytaj do kalkulatora",
   book: "Umów rozmowę",
   close: "Zamknij",
   calcTitle: "Kalkulator usług",
@@ -211,16 +222,7 @@ const pl: Content = {
     "Cenę migracji potwierdzamy po obejrzeniu próbki danych, np. 100 rekordów z plikami.",
     "Działający DSpace: potrzebny jest dostęp do serwera, tak jak przy wdrożeniu. Przed zmianami robimy kopię zapasową.",
   ],
-  tiers: [
-    { title: "Wystarczy na sam DSpace. Jest otwarty i bezpłatny.", body: "Jeśli dział IT ma czas i chęci, pobierz DSpace, postaw go na swoim serwerze i używaj bez opłat licencyjnych. Instalator i serwery MCP, które robimy, też są bezpłatne.", points: ["Pełny DSpace, bez ograniczeń", "Instalacja, aktualizacje i kopie zapasowe po Twojej stronie"] },
-    { title: "Na pełne wdrożenie za mało, na dobry początek może wystarczy.", body: "DSpace możesz postawić samodzielnie albo już go masz. Od nas weź pojedyncze dodatki.", points: ["Do działającego DSpace: asystent AI, deskryptory Biblioteki Narodowej, pobrania do Excela, przyspieszenie interfejsu", "ORCID, DOI, OpenAIRE, logowanie Microsoft 365 bez nowej instalacji", "Szkolenie online, rozliczane godzinowo"] },
-    { title: "Gotowe repozytorium na Twoim serwerze.", body: "Instalujemy, tłumaczymy, ubieramy w barwy uczelni i oddajemy z dokumentacją. Dalej prowadzi je Twój dział IT.", points: ["Instalacja podstawowa, cały zakres z kalkulatora", "Połączenie z asystentem AI w cenie"] },
-    { title: "Repozytorium, o które nie musisz dbać.", body: "Instalacja i rok opieki. Aktualizacje bezpieczeństwa i kopie zapasowe są po naszej stronie.", points: ["Instalacja podstawowa", "Opieka podstawowa na 12 miesięcy"] },
-    { title: "Przeprowadzka ze starego repozytorium.", body: "Do instalacji i opieki dochodzi przeniesienie rekordów, plików i kolekcji, z raportem i zachowaniem ograniczeń dostępu.", points: ["Instalacja podstawowa i roczna opieka", "Migracja z LoCloud Collections; dla innych systemów zajrzyj do kalkulatora"] },
-    { title: "Repozytorium podłączone do wszystkiego.", body: "Przykładowy zakres dla uczelni, która przenosi repozytorium i od razu chce mieć komplet integracji.", points: ["Instalacja, migracja i roczna opieka", "Logowanie Microsoft 365, ORCID, DOI, OpenAIRE", "Integracja z BPP bez opłat, w ramach umowy na opiekę nad BPP"] },
-    { title: "Komplet: z audytem WCAG i opieką rozszerzoną.", body: "Wszystkie opcje z cennika oprócz szkoleń i opieka z codziennymi kopiami, monitoringiem i nowymi wersjami DSpace.", points: ["Wszystko z poprzedniego progu", "Audyt i dostosowanie do WCAG 2.1 AA, statystyki z geolokalizacją", "Opieka rozszerzona, reakcja do 1 dnia roboczego"] },
-    { title: "Na jedno repozytorium zwykle tyle nie potrzeba.", body: "Co innego kilka repozytoriów, duże migracje albo nietypowe integracje. Wtedy umów rozmowę i opowiedz, o co chodzi.", points: ["Kilka instytucji lub repozytoriów", "Trudne migracje danych", "Integracje z systemami uczelni"] },
-  ],
+
   legalTitle: "Zastrzeżenia prawne: to nie jest oferta",
   legalShort: "To nie jest oferta. Wyliczenie jest orientacyjne i niewiążące (art. 66 § 1 i art. 71 Kodeksu cywilnego).",
   legal: [
@@ -235,17 +237,26 @@ const pl: Content = {
 }
 
 const en: Content = {
-  h1: "What is your DSpace budget?",
-  lead: "Move the slider, or go straight to",
+  h1: "What does DSpace cost?",
+  lead: "Click an example and the calculator sets itself up. Or go straight to",
   leadLink: "the calculator",
   remote: "Installation, migration, maintenance and training are all done remotely, for institutions in any country. Server access (SSH or VPN) is all we need.",
   spoken: "I speak English and Polish, and a little German.",
   firstYear: "in the first year",
-  budgetLabel: "DSpace budget for the first year",
+  examplesTitle: "Examples",
+  examples: [
+    { title: "Add-ons for a running DSpace", body: "AI assistant and National Library of Poland descriptors in a repository that already runs, also one set up by someone else." },
+    { title: "A ready repository", body: "We install, localise and brand it, and hand it over with documentation. Your IT team takes it from there." },
+    { title: "Repository with a year of support", body: "Installation and a year of support. Security updates and backups are on us." },
+    { title: "Moving from an old system", body: "On top of installation and support: records, files and collections moved over, with a report and access restrictions kept." },
+    { title: "Repository connected to everything", body: "A sample scope for a university that is moving its repository and wants all the integrations at once." },
+    { title: "The full set, with WCAG audit", body: "Every add-on except training, plus support with daily backups, monitoring and new DSpace versions." },
+  ],
+  freeTitle: "DSpace itself is free",
+  freeText: "If your IT team has the time, download DSpace, run it on your server and use it with no licence fees. Our installer and MCP servers are free too.",
+  largeTitle: "Several repositories or a difficult migration?",
+  largeText: "Several institutions, large data migrations or integrations with university systems are quoted after a call.",
   currency: "Currency",
-  from: "from {x}",
-  below: "below {x}",
-  load: "Load into the calculator",
   book: "Book a call",
   close: "Close",
   calcTitle: "Service calculator",
@@ -356,16 +367,7 @@ const en: Content = {
     "The migration price is confirmed after we see a data sample, e.g. 100 records with files.",
     "Running DSpace: we need server access, as for a new installation. We make a backup before any change.",
   ],
-  tiers: [
-    { title: "Enough for DSpace itself. It is open source and free to use.", body: "If your IT team has the time, download DSpace, run it on your server and use it with no licence fees. Our installer and MCP servers are free too.", points: ["Full DSpace, no limits", "Installation, updates and backups on your side"] },
-    { title: "Too little for a full rollout, perhaps enough for a good start.", body: "You can set up DSpace yourself, or you already have one. Order single add-ons from us.", points: ["For a running DSpace: AI assistant, National Library of Poland descriptors, downloads to Excel, faster interface", "ORCID, DOI, OpenAIRE, Microsoft 365 sign-in without a new installation", "Online training, billed by the hour"] },
-    { title: "A ready repository on your server.", body: "We install, localise and brand it, and hand it over with documentation. Your IT team takes it from there.", points: ["Basic installation, the full scope from the calculator", "AI assistant connection included"] },
-    { title: "A repository you don't have to look after.", body: "Installation and a year of support. Security updates and backups are on us.", points: ["Basic installation", "12 months of the basic support plan"] },
-    { title: "Moving out of your old repository.", body: "On top of installation and support: records, files and collections moved over, with a report and access restrictions kept.", points: ["Basic installation and a year of support", "Migration from LoCloud Collections; see the calculator for other systems"] },
-    { title: "A repository connected to everything.", body: "A sample scope for a university that is moving its repository and wants all the integrations at once.", points: ["Installation, migration and a year of support", "Microsoft 365 sign-in, ORCID, DOI, OpenAIRE", "BPP integration free with a BPP support contract"] },
-    { title: "The full set, with WCAG audit and extended support.", body: "Every add-on except training, plus support with daily backups, monitoring and new DSpace versions.", points: ["Everything from the previous level", "WCAG 2.1 AA audit and compliance, geolocated statistics", "Extended support plan, response within 1 working day"] },
-    { title: "One repository usually doesn't need that much.", body: "Several repositories, large migrations or unusual integrations are another matter. Book a call and tell us about it.", points: ["Several institutions or repositories", "Difficult data migrations", "Integrations with university systems"] },
-  ],
+
   legalTitle: "Legal notice: this is not an offer",
   legalShort: "This is not an offer. The estimate is indicative and non-binding (Articles 66 § 1 and 71 of the Polish Civil Code).",
   legal: [
@@ -380,17 +382,26 @@ const en: Content = {
 }
 
 const de: Content = {
-  h1: "Wie hoch ist Ihr Budget für DSpace?",
-  lead: "Bewegen Sie den Regler oder gehen Sie direkt",
+  h1: "Was kostet DSpace?",
+  lead: "Klicken Sie auf ein Beispiel, und der Rechner stellt sich selbst ein. Oder gehen Sie direkt",
   leadLink: "zum Rechner",
   remote: "Installation, Migration, Betreuung und Schulungen erfolgen für Einrichtungen weltweit vollständig aus der Ferne. Ein Serverzugang (SSH oder VPN) genügt.",
   spoken: "Ich spreche Englisch und Polnisch, Deutsch nur wenig.",
   firstYear: "im ersten Jahr",
-  budgetLabel: "DSpace-Budget für das erste Jahr",
+  examplesTitle: "Beispiele",
+  examples: [
+    { title: "Erweiterungen für ein laufendes DSpace", body: "KI-Assistent und Deskriptoren der Polnischen Nationalbibliothek in einem Repositorium, das bereits läuft, auch wenn es jemand anders aufgesetzt hat." },
+    { title: "Ein fertiges Repositorium", body: "Wir installieren, lokalisieren, gestalten und übergeben mit Dokumentation. Danach übernimmt Ihre IT." },
+    { title: "Repositorium mit einem Jahr Betreuung", body: "Installation und ein Jahr Betreuung. Sicherheitsupdates und Backups übernehmen wir." },
+    { title: "Umzug aus einem alten System", body: "Zu Installation und Betreuung kommt der Umzug von Datensätzen, Dateien und Sammlungen, mit Bericht und erhaltenen Zugriffsbeschränkungen." },
+    { title: "Repositorium, mit allem verbunden", body: "Beispielumfang für eine Hochschule, die ihr Repositorium migriert und gleich alle Integrationen möchte." },
+    { title: "Das Komplettpaket mit WCAG-Audit", body: "Alle Optionen außer Schulungen, dazu tägliche Backups, Monitoring und neue DSpace-Versionen." },
+  ],
+  freeTitle: "DSpace selbst ist kostenlos",
+  freeText: "Hat Ihre IT Zeit, laden Sie DSpace herunter und betreiben Sie es ohne Lizenzgebühren auf Ihrem Server. Auch unser Installer und unsere MCP-Server sind kostenlos.",
+  largeTitle: "Mehrere Repositorien oder eine schwierige Migration?",
+  largeText: "Mehrere Einrichtungen, große Datenmigrationen oder Integrationen mit Hochschulsystemen kalkulieren wir nach einem Gespräch.",
   currency: "Währung",
-  from: "ab {x}",
-  below: "unter {x}",
-  load: "In den Rechner laden",
   book: "Gespräch vereinbaren",
   close: "Schließen",
   calcTitle: "Leistungsrechner",
@@ -501,16 +512,7 @@ const de: Content = {
     "Den Migrationspreis bestätigen wir anhand einer Datenprobe, z. B. 100 Datensätze mit Dateien.",
     "Laufendes DSpace: Wir brauchen Serverzugang wie bei einer Neuinstallation. Vor jeder Änderung erstellen wir eine Datensicherung.",
   ],
-  tiers: [
-    { title: "Das reicht für DSpace selbst. Es ist offen und kostenlos.", body: "Hat Ihre IT Zeit, laden Sie DSpace herunter und betreiben Sie es ohne Lizenzgebühren auf Ihrem Server. Auch unser Installer und unsere MCP-Server sind kostenlos.", points: ["Volles DSpace, ohne Einschränkungen", "Installation, Updates und Backups auf Ihrer Seite"] },
-    { title: "Zu wenig für die volle Einführung, vielleicht genug für den Anfang.", body: "Sie können DSpace selbst aufsetzen, oder Sie haben es schon. Einzelne Erweiterungen bekommen Sie von uns.", points: ["Für ein laufendes DSpace: KI-Assistent, Deskriptoren der Polnischen Nationalbibliothek, Downloads nach Excel, schnellere Oberfläche", "ORCID, DOI, OpenAIRE, Anmeldung mit Microsoft 365 ohne Neuinstallation", "Online-Schulung nach Stunden"] },
-    { title: "Ein fertiges Repositorium auf Ihrem Server.", body: "Wir installieren, lokalisieren, gestalten und übergeben mit Dokumentation. Danach übernimmt Ihre IT.", points: ["Basisinstallation, voller Umfang aus dem Rechner", "Anbindung eines KI-Assistenten inklusive"] },
-    { title: "Ein Repositorium, um das Sie sich nicht kümmern müssen.", body: "Installation und ein Jahr Betreuung. Sicherheitsupdates und Backups übernehmen wir.", points: ["Basisinstallation", "12 Monate Basisbetreuung"] },
-    { title: "Umzug aus dem alten Repositorium.", body: "Zu Installation und Betreuung kommt der Umzug von Datensätzen, Dateien und Sammlungen, mit Bericht und erhaltenen Zugriffsbeschränkungen.", points: ["Basisinstallation und ein Jahr Betreuung", "Migration aus LoCloud Collections; andere Systeme im Rechner"] },
-    { title: "Ein Repositorium, das mit allem verbunden ist.", body: "Beispielumfang für eine Hochschule, die ihr Repositorium migriert und gleich alle Integrationen möchte.", points: ["Installation, Migration und ein Jahr Betreuung", "Anmeldung mit Microsoft 365, ORCID, DOI, OpenAIRE", "BPP-Integration kostenlos mit BPP-Betreuungsvertrag"] },
-    { title: "Alles, mit WCAG-Audit und erweiterter Betreuung.", body: "Alle Optionen außer Schulungen, dazu tägliche Backups, Monitoring und neue DSpace-Versionen.", points: ["Alles aus der vorigen Stufe", "WCAG-2.1-AA-Audit und Anpassung, Statistik mit Geolokalisierung", "Erweiterte Betreuung, Reaktion innerhalb eines Werktags"] },
-    { title: "Ein Repositorium braucht meist nicht so viel.", body: "Mehrere Repositorien, große Migrationen oder besondere Integrationen schon eher. Vereinbaren Sie ein Gespräch.", points: ["Mehrere Einrichtungen oder Repositorien", "Schwierige Datenmigrationen", "Integration mit Hochschulsystemen"] },
-  ],
+
   legalTitle: "Rechtlicher Hinweis: Dies ist kein Angebot",
   legalShort: "Dies ist kein Angebot. Die Schätzung ist unverbindlich (Art. 66 § 1 und Art. 71 des polnischen Zivilgesetzbuchs).",
   legal: [
@@ -525,17 +527,26 @@ const de: Content = {
 }
 
 const fr: Content = {
-  h1: "Quel est votre budget pour DSpace ?",
-  lead: "Déplacez le curseur ou passez directement",
+  h1: "Combien coûte DSpace ?",
+  lead: "Cliquez sur un exemple et le calculateur se règle tout seul. Ou passez directement",
   leadLink: "au calculateur",
   remote: "Installation, migration, maintenance et formation se font entièrement à distance, pour des institutions de tous pays. Un accès au serveur (SSH ou VPN) suffit.",
   spoken: "Je parle anglais et polonais, et un peu allemand.",
   firstYear: "la première année",
-  budgetLabel: "Budget DSpace pour la première année",
+  examplesTitle: "Exemples",
+  examples: [
+    { title: "Modules pour un DSpace en service", body: "Assistant IA et descripteurs de la Bibliothèque nationale de Pologne dans un dépôt déjà en service, même installé par quelqu'un d'autre." },
+    { title: "Un dépôt prêt à l'emploi", body: "Nous installons, traduisons, habillons et livrons avec la documentation. Votre service informatique prend la suite." },
+    { title: "Dépôt avec un an de maintenance", body: "Installation et un an de maintenance. Mises à jour de sécurité et sauvegardes par nos soins." },
+    { title: "Quitter un ancien système", body: "En plus : transfert des notices, fichiers et collections, avec rapport et restrictions d'accès conservées." },
+    { title: "Un dépôt connecté à tout", body: "Exemple pour une université qui migre et veut toutes les intégrations d'emblée." },
+    { title: "L'ensemble, avec audit WCAG", body: "Toutes les options sauf la formation, avec sauvegardes quotidiennes, supervision et nouvelles versions de DSpace." },
+  ],
+  freeTitle: "DSpace lui-même est gratuit",
+  freeText: "Si votre service informatique a le temps, installez DSpace sur votre serveur, sans frais de licence. Notre installateur et nos serveurs MCP sont aussi gratuits.",
+  largeTitle: "Plusieurs dépôts ou une migration difficile ?",
+  largeText: "Plusieurs institutions, de grosses migrations de données ou des intégrations aux systèmes universitaires sont chiffrées après un échange.",
   currency: "Devise",
-  from: "à partir de {x}",
-  below: "moins de {x}",
-  load: "Charger dans le calculateur",
   book: "Planifier un appel",
   close: "Fermer",
   calcTitle: "Calculateur de services",
@@ -627,16 +638,7 @@ const fr: Content = {
   discountsNote: "Les remises sur la maintenance ne se cumulent pas ; la plus élevée s'applique. La remise sur les intégrations peut être cumulée avec l'une d'elles. Les remises valent pour les nouveaux contrats et le prix convenu, hors migration, audit WCAG et formation. Le calculateur ne tient compte que de la remise pour paiement d'avance.",
   conditionsTitle: "Bon à savoir",
   conditions: ["Installation de base : en général 4 à 6 semaines après la commande, l'accès au serveur et l'accord sur la structure des collections. Migration : 2 à 4 semaines après réception de toutes les données.", "De votre côté : un serveur Linux (minimum 2 vCPU et 8 Go de RAM, conseillé 4 vCPU et 16 Go, détails sur dspace.iplweb.pl/fr/wymagania), un domaine, l'accès aux données actuelles.", "Les frais de tiers sont à votre charge : préfixe Handle, adhésion DataCite, abonnement IA, licence éventuelle du widget.", "En standard : garantie de 3 mois dès la réception, paiement à 14 jours à compter de la réception.", "Le prix de la migration est confirmé sur un échantillon, p. ex. 100 notices avec fichiers.", "DSpace en service : il nous faut un accès au serveur, comme pour une installation. Nous faisons une sauvegarde avant toute modification."],
-  tiers: [
-    { title: "Assez pour DSpace lui-même. Il est ouvert et gratuit.", body: "Si votre service informatique a le temps, installez DSpace sur votre serveur, sans frais de licence. Notre installateur et nos serveurs MCP sont aussi gratuits.", points: ["DSpace complet, sans limites", "Installation, mises à jour et sauvegardes de votre côté"] },
-    { title: "Trop peu pour un déploiement complet, peut-être assez pour bien commencer.", body: "Installez DSpace vous-même, ou vous l'avez déjà. Commandez-nous des modules à l'unité.", points: ["Pour un DSpace en service : assistant IA, descripteurs de la Bibliothèque nationale de Pologne, téléchargements vers Excel, interface plus rapide", "ORCID, DOI, OpenAIRE, connexion Microsoft 365 sans nouvelle installation", "Formation en ligne, facturée à l'heure"] },
-    { title: "Un dépôt prêt sur votre serveur.", body: "Nous installons, traduisons, habillons et livrons avec la documentation. Votre service informatique prend la suite.", points: ["Installation de base, tout le contenu du calculateur", "Connexion à un assistant IA incluse"] },
-    { title: "Un dépôt dont vous n'avez pas à vous occuper.", body: "Installation et un an de maintenance. Mises à jour de sécurité et sauvegardes par nos soins.", points: ["Installation de base", "12 mois de maintenance de base"] },
-    { title: "Quitter votre ancien dépôt.", body: "En plus : transfert des notices, fichiers et collections, avec rapport et restrictions d'accès conservées.", points: ["Installation de base et un an de maintenance", "Migration de LoCloud Collections ; autres systèmes dans le calculateur"] },
-    { title: "Un dépôt connecté à tout.", body: "Exemple pour une université qui migre et veut toutes les intégrations d'emblée.", points: ["Installation, migration et un an de maintenance", "Connexion avec Microsoft 365, ORCID, DOI, OpenAIRE", "Intégration BPP gratuite dans le cadre d'un contrat de maintenance de BPP"] },
-    { title: "L'ensemble, avec audit WCAG et maintenance étendue.", body: "Toutes les options sauf la formation, avec sauvegardes quotidiennes, supervision et nouvelles versions de DSpace.", points: ["Tout le niveau précédent", "Audit et mise en conformité avec les WCAG 2.1, niveau AA, statistiques géolocalisées", "Maintenance étendue, réponse sous 1 jour ouvré"] },
-    { title: "Un seul dépôt n'en demande pas tant.", body: "Plusieurs dépôts, de grosses migrations ou des intégrations particulières, si. Planifiez un appel.", points: ["Plusieurs institutions ou dépôts", "Migrations difficiles", "Intégrations aux systèmes universitaires"] },
-  ],
+
   legalTitle: "Mentions légales : ceci n'est pas une offre",
   legalShort: "Ceci n'est pas une offre. L'estimation est indicative et sans engagement (art. 66 § 1 et art. 71 du Code civil polonais).",
   legal: ["Le contenu de cette page, y compris les prix, descriptions et résultats du calculateur, est une information commerciale à titre purement informatif. Il ne constitue pas une offre au sens de l'art. 66 § 1 du Code civil polonais, mais une invitation à conclure un contrat au sens de l'art. 71.", "Le résultat est une estimation non contraignante, ni un devis ferme ni une promesse de contrat. Seule une offre individuelle ou un contrat fixe le périmètre, le prix, les délais, la garantie et les modalités de paiement, une fois les besoins convenus.", "Utiliser le calculateur, copier ou envoyer le résultat ou réserver un appel ne constitue pas une commande, ne forme pas de contrat et n'engage aucune partie.", "Les montants sont indicatifs et hors TVA. La TVA s'ajoute au taux applicable. En période d'exonération de TVA, le montant TTC est égal au montant HT. Prix et périmètre peuvent changer sans préavis. Malgré nos soins, des erreurs ou contenus périmés sont possibles.", "Cette information s'adresse aux institutions et aux entreprises, non aux consommateurs. Les noms et marques de tiers appartiennent à leurs titulaires et servent seulement à décrire les services.", `Information commerciale fournie par : ${COMPANY}.`],
@@ -644,17 +646,26 @@ const fr: Content = {
 }
 
 const cs: Content = {
-  h1: "Jaký máte rozpočet na DSpace?",
-  lead: "Posuňte jezdec, nebo přejděte rovnou",
+  h1: "Kolik stojí DSpace?",
+  lead: "Klikněte na příklad a kalkulačka se nastaví sama. Nebo přejděte rovnou",
   leadLink: "ke kalkulačce",
   remote: "Instalaci, migraci, péči i školení provádíme na dálku, pro instituce z kterékoli země. Stačí přístup k serveru (SSH nebo VPN).",
   spoken: "Mluvím anglicky a polsky, německy jen trochu.",
   firstYear: "v prvním roce",
-  budgetLabel: "Rozpočet na DSpace v prvním roce",
+  examplesTitle: "Příklady",
+  examples: [
+    { title: "Doplňky k běžícímu DSpace", body: "Asistent AI a deskriptory Polské národní knihovny v repozitáři, který už běží, i když ho postavil někdo jiný." },
+    { title: "Hotový repozitář", body: "Nainstalujeme, lokalizujeme, upravíme vzhled a předáme s dokumentací. Dál ho vede vaše IT." },
+    { title: "Repozitář s rokem péče", body: "Instalace a rok péče. Bezpečnostní aktualizace a zálohy jsou na nás." },
+    { title: "Stěhování ze starého systému", body: "Navíc přenos záznamů, souborů a kolekcí, se zprávou a zachováním omezení přístupu." },
+    { title: "Repozitář propojený se vším", body: "Příklad pro univerzitu, která migruje svůj repozitář a chce rovnou všechny integrace." },
+    { title: "Komplet s auditem WCAG", body: "Všechny možnosti kromě školení, denní zálohy, monitoring a nové verze DSpace." },
+  ],
+  freeTitle: "Samotný DSpace je zdarma",
+  freeText: "Pokud má vaše IT čas, nainstalujte si DSpace na vlastní server bez licenčních poplatků. Náš instalátor a servery MCP jsou také zdarma.",
+  largeTitle: "Několik repozitářů nebo náročná migrace?",
+  largeText: "Několik institucí, velké migrace dat nebo integrace se systémy univerzity naceníme po rozhovoru.",
   currency: "Měna",
-  from: "od {x}",
-  below: "pod {x}",
-  load: "Načíst do kalkulačky",
   book: "Domluvit hovor",
   close: "Zavřít",
   calcTitle: "Kalkulačka služeb",
@@ -746,16 +757,7 @@ const cs: Content = {
   discountsNote: "Slevy na péči nelze sčítat, platí nejvyšší. Slevu na integrace lze spojit s jednou z nich. Slevy platí pro nové smlouvy a dohodnutou cenu, ne pro migraci, audit WCAG a školení. Kalkulačka zahrnuje jen slevu za platbu předem.",
   conditionsTitle: "Dobré vědět",
   conditions: ["Základní instalace: obvykle 4–6 týdnů od objednávky, zpřístupnění serveru a dohody o struktuře kolekcí. Migrace: 2–4 týdny od převzetí všech dat.", "Na vaší straně: linuxový server (minimum 2 vCPU a 8 GB RAM, doporučeno 4 vCPU a 16 GB, podrobnosti na dspace.iplweb.pl/cs/wymagania), doména, přístup k současným datům.", "Poplatky třetím stranám hradíte vy: prefix Handle, členství v DataCite, předplatné AI, případná licence widgetu.", "Standardně: záruka 3 měsíce od převzetí, platba do 14 dnů po převzetí.", "Cenu migrace potvrdíme podle vzorku dat, např. 100 záznamů se soubory.", "Běžící DSpace: potřebujeme přístup k serveru jako při instalaci. Před změnami děláme zálohu."],
-  tiers: [
-    { title: "Stačí na samotný DSpace. Je otevřený a zdarma.", body: "Pokud má vaše IT čas, nainstalujte si DSpace na vlastní server bez licenčních poplatků. Náš instalátor a servery MCP jsou také zdarma.", points: ["Plný DSpace bez omezení", "Instalace, aktualizace a zálohy na vaší straně"] },
-    { title: "Na plné nasazení málo, na dobrý začátek možná dost.", body: "DSpace si můžete postavit sami, nebo ho už máte. Od nás si vezměte jednotlivé doplňky.", points: ["K běžícímu DSpace: asistent AI, deskriptory Polské národní knihovny, stažení do Excelu, rychlejší rozhraní", "ORCID, DOI, OpenAIRE, přihlášení Microsoft 365 bez nové instalace", "Online školení účtované po hodinách"] },
-    { title: "Hotový repozitář na vašem serveru.", body: "Nainstalujeme, lokalizujeme, upravíme vzhled a předáme s dokumentací. Dál ho vede vaše IT.", points: ["Základní instalace, celý rozsah z kalkulačky", "Připojení asistenta AI v ceně"] },
-    { title: "Repozitář, o který se nemusíte starat.", body: "Instalace a rok péče. Bezpečnostní aktualizace a zálohy jsou na nás.", points: ["Základní instalace", "Základní péče na 12 měsíců"] },
-    { title: "Stěhování ze starého repozitáře.", body: "Navíc přenos záznamů, souborů a kolekcí, se zprávou a zachováním omezení přístupu.", points: ["Základní instalace a rok péče", "Migrace z LoCloud Collections; ostatní systémy v kalkulačce"] },
-    { title: "Repozitář propojený se vším.", body: "Příklad pro univerzitu, která migruje svůj repozitář a chce rovnou všechny integrace.", points: ["Instalace, migrace a rok péče", "Přihlášení účtem Microsoft 365, ORCID, DOI, OpenAIRE", "Integrace s BPP zdarma se smlouvou na péči o BPP"] },
-    { title: "Komplet s auditem WCAG a rozšířenou péčí.", body: "Všechny možnosti kromě školení, denní zálohy, monitoring a nové verze DSpace.", points: ["Vše z předchozí úrovně", "Audit a úprava podle WCAG 2.1 AA, statistiky s geolokací", "Rozšířená péče, reakce do 1 pracovního dne"] },
-    { title: "Jeden repozitář obvykle tolik nepotřebuje.", body: "Několik repozitářů, velké migrace nebo neobvyklé integrace ano. Domluvte si hovor.", points: ["Více institucí nebo repozitářů", "Náročné migrace dat", "Integrace s univerzitními systémy"] },
-  ],
+
   legalTitle: "Právní upozornění: toto není nabídka",
   legalShort: "Toto není nabídka. Odhad je orientační a nezávazný (čl. 66 § 1 a čl. 71 polského občanského zákoníku).",
   legal: ["Obsah této stránky včetně cen, popisů služeb a výsledků kalkulačky je obchodním sdělením výhradně informativní povahy. Není nabídkou ve smyslu čl. 66 § 1 polského občanského zákoníku, ale výzvou k uzavření smlouvy ve smyslu čl. 71.", "Výsledek je nezávazný odhad, nikoli závazná kalkulace ani příslib uzavření smlouvy. Rozsah, cenu, termíny, záruku a platební podmínky stanoví výhradně individuální nabídka nebo smlouva po dohodě o vašich potřebách.", "Použití kalkulačky, zkopírování či odeslání výsledku nebo sjednání hovoru není objednávkou, nevede k uzavření smlouvy a nezavazuje žádnou stranu.", "Částky jsou orientační a bez DPH. DPH se připočítává v platné sazbě. V období osvobození od DPH se částka s DPH rovná částce bez DPH. Ceny a rozsah se mohou změnit bez upozornění. I přes péči může stránka obsahovat chyby či neaktuální údaje.", "Informace je určena institucím a podnikatelům, nikoli spotřebitelům. Názvy a ochranné známky třetích stran patří jejich vlastníkům a slouží jen k popisu služeb.", `Obchodní sdělení poskytuje: ${COMPANY}.`],
@@ -763,17 +765,26 @@ const cs: Content = {
 }
 
 const sk: Content = {
-  h1: "Aký máte rozpočet na DSpace?",
-  lead: "Posuňte jazdec alebo prejdite rovno",
+  h1: "Koľko stojí DSpace?",
+  lead: "Kliknite na príklad a kalkulačka sa nastaví sama. Alebo prejdite rovno",
   leadLink: "ku kalkulačke",
   remote: "Inštaláciu, migráciu, starostlivosť aj školenia robíme na diaľku, pre inštitúcie z ktorejkoľvek krajiny. Stačí prístup k serveru (SSH alebo VPN).",
   spoken: "Hovorím po anglicky a po poľsky, po nemecky len trochu.",
   firstYear: "v prvom roku",
-  budgetLabel: "Rozpočet na DSpace v prvom roku",
+  examplesTitle: "Príklady",
+  examples: [
+    { title: "Doplnky k bežiacemu DSpace", body: "Asistent AI a deskriptory Poľskej národnej knižnice v repozitári, ktorý už beží, aj keď ho postavil niekto iný." },
+    { title: "Hotový repozitár", body: "Nainštalujeme, lokalizujeme, upravíme vzhľad a odovzdáme s dokumentáciou. Ďalej ho vedie vaše IT." },
+    { title: "Repozitár s rokom starostlivosti", body: "Inštalácia a rok starostlivosti. Bezpečnostné aktualizácie a zálohy sú na nás." },
+    { title: "Sťahovanie zo starého systému", body: "Navyše prenos záznamov, súborov a kolekcií, so správou a zachovaním obmedzení prístupu." },
+    { title: "Repozitár prepojený so všetkým", body: "Príklad pre univerzitu, ktorá migruje svoj repozitár a chce hneď všetky integrácie." },
+    { title: "Komplet s auditom WCAG", body: "Všetky možnosti okrem školení, denné zálohy, monitoring a nové verzie DSpace." },
+  ],
+  freeTitle: "Samotný DSpace je zadarmo",
+  freeText: "Ak má vaše IT čas, nainštalujte si DSpace na vlastný server bez licenčných poplatkov. Náš inštalátor a servery MCP sú tiež zadarmo.",
+  largeTitle: "Niekoľko repozitárov alebo náročná migrácia?",
+  largeText: "Niekoľko inštitúcií, veľké migrácie dát alebo integrácie so systémami univerzity naceníme po rozhovore.",
   currency: "Mena",
-  from: "od {x}",
-  below: "pod {x}",
-  load: "Načítať do kalkulačky",
   book: "Dohodnúť hovor",
   close: "Zavrieť",
   calcTitle: "Kalkulačka služieb",
@@ -865,16 +876,7 @@ const sk: Content = {
   discountsNote: "Zľavy na starostlivosť nemožno sčítať, platí najvyššia. Zľavu na integrácie možno spojiť s jednou z nich. Zľavy platia pre nové zmluvy a dohodnutú cenu, nie pre migráciu, audit WCAG a školenia. Kalkulačka zahŕňa len zľavu za platbu vopred.",
   conditionsTitle: "Dobré vedieť",
   conditions: ["Základná inštalácia: zvyčajne 4–6 týždňov od objednávky, sprístupnenia servera a dohody o štruktúre kolekcií. Migrácia: 2–4 týždne od prevzatia všetkých dát.", "Na vašej strane: linuxový server (minimum 2 vCPU a 8 GB RAM, odporúčané 4 vCPU a 16 GB, podrobnosti na dspace.iplweb.pl/sk/wymagania), doména, prístup k súčasným dátam.", "Poplatky tretím stranám hradíte vy: prefix Handle, členstvo v DataCite, predplatné AI, prípadná licencia widgetu.", "Štandardne: záruka 3 mesiace od prevzatia, platba do 14 dní po prevzatí.", "Cenu migrácie potvrdíme podľa vzorky dát, napr. 100 záznamov so súbormi.", "Bežiaci DSpace: potrebujeme prístup k serveru ako pri inštalácii. Pred zmenami robíme zálohu."],
-  tiers: [
-    { title: "Stačí na samotný DSpace. Je otvorený a zadarmo.", body: "Ak má vaše IT čas, nainštalujte si DSpace na vlastný server bez licenčných poplatkov. Náš inštalátor a servery MCP sú tiež zadarmo.", points: ["Plný DSpace bez obmedzení", "Inštalácia, aktualizácie a zálohy na vašej strane"] },
-    { title: "Na plné nasadenie málo, na dobrý začiatok možno dosť.", body: "DSpace si môžete postaviť sami, alebo ho už máte. Od nás si vezmite jednotlivé doplnky.", points: ["K bežiacemu DSpace: asistent AI, deskriptory Poľskej národnej knižnice, stiahnutia do Excelu, rýchlejšie rozhranie", "ORCID, DOI, OpenAIRE, prihlásenie Microsoft 365 bez novej inštalácie", "Online školenie účtované po hodinách"] },
-    { title: "Hotový repozitár na vašom serveri.", body: "Nainštalujeme, lokalizujeme, upravíme vzhľad a odovzdáme s dokumentáciou. Ďalej ho vedie vaše IT.", points: ["Základná inštalácia, celý rozsah z kalkulačky", "Pripojenie asistenta AI v cene"] },
-    { title: "Repozitár, o ktorý sa nemusíte starať.", body: "Inštalácia a rok starostlivosti. Bezpečnostné aktualizácie a zálohy sú na nás.", points: ["Základná inštalácia", "Základná starostlivosť na 12 mesiacov"] },
-    { title: "Sťahovanie zo starého repozitára.", body: "Navyše prenos záznamov, súborov a kolekcií, so správou a zachovaním obmedzení prístupu.", points: ["Základná inštalácia a rok starostlivosti", "Migrácia z LoCloud Collections; ostatné systémy v kalkulačke"] },
-    { title: "Repozitár prepojený so všetkým.", body: "Príklad pre univerzitu, ktorá migruje svoj repozitár a chce hneď všetky integrácie.", points: ["Inštalácia, migrácia a rok starostlivosti", "Prihlásenie účtom Microsoft 365, ORCID, DOI, OpenAIRE", "Integrácia s BPP zadarmo so zmluvou na starostlivosť o BPP"] },
-    { title: "Komplet s auditom WCAG a rozšírenou starostlivosťou.", body: "Všetky možnosti okrem školení, denné zálohy, monitoring a nové verzie DSpace.", points: ["Všetko z predchádzajúcej úrovne", "Audit a úprava podľa WCAG 2.1 AA, štatistiky s geolokáciou", "Rozšírená starostlivosť, reakcia do 1 pracovného dňa"] },
-    { title: "Jeden repozitár zvyčajne toľko nepotrebuje.", body: "Viac repozitárov, veľké migrácie alebo nezvyčajné integrácie áno. Dohodnite si hovor.", points: ["Viac inštitúcií alebo repozitárov", "Náročné migrácie dát", "Integrácie s univerzitnými systémami"] },
-  ],
+
   legalTitle: "Právne upozornenie: toto nie je ponuka",
   legalShort: "Toto nie je ponuka. Odhad je orientačný a nezáväzný (čl. 66 § 1 a čl. 71 poľského občianskeho zákonníka).",
   legal: ["Obsah tejto stránky vrátane cien, opisov služieb a výsledkov kalkulačky je obchodnou informáciou výlučne informatívnej povahy. Nie je ponukou v zmysle čl. 66 § 1 poľského občianskeho zákonníka, ale výzvou na uzavretie zmluvy v zmysle čl. 71.", "Výsledok je nezáväzný odhad, nie záväzná kalkulácia ani prísľub uzavretia zmluvy. Rozsah, cenu, termíny, záruku a platobné podmienky určuje výlučne individuálna ponuka alebo zmluva po dohode o vašich potrebách.", "Použitie kalkulačky, skopírovanie či odoslanie výsledku alebo dohodnutie hovoru nie je objednávkou, nevedie k uzavretiu zmluvy a nezaväzuje žiadnu stranu.", "Sumy sú orientačné a bez DPH. DPH sa pripočíta v platnej sadzbe. V období oslobodenia od DPH sa suma s DPH rovná sume bez DPH. Ceny a rozsah sa môžu zmeniť bez upozornenia. Napriek starostlivosti môže stránka obsahovať chyby či neaktuálne údaje.", "Informácia je určená inštitúciám a podnikateľom, nie spotrebiteľom. Názvy a ochranné známky tretích strán patria ich vlastníkom a slúžia len na opis služieb.", `Obchodnú informáciu poskytuje: ${COMPANY}.`],
@@ -882,17 +884,26 @@ const sk: Content = {
 }
 
 const uk: Content = {
-  h1: "Який у вас бюджет на DSpace?",
-  lead: "Пересуньте повзунок або перейдіть одразу",
+  h1: "Скільки коштує DSpace?",
+  lead: "Натисніть на приклад, і калькулятор налаштується сам. Або перейдіть одразу",
   leadLink: "до калькулятора",
   remote: "Встановлення, міграцію, супровід і навчання виконуємо дистанційно, для установ із будь-якої країни. Достатньо доступу до сервера (SSH або VPN).",
   spoken: "Я розмовляю англійською та польською, а німецькою лише трохи.",
   firstYear: "у перший рік",
-  budgetLabel: "Бюджет на DSpace у перший рік",
+  examplesTitle: "Приклади",
+  examples: [
+    { title: "Доповнення до робочого DSpace", body: "AI-асистент і дескриптори Національної бібліотеки Польщі в репозитарії, який уже працює, навіть якщо його встановив хтось інший." },
+    { title: "Готовий репозитарій", body: "Встановимо, локалізуємо, оформимо й передамо з документацією. Далі працює ваш ІТ-відділ." },
+    { title: "Репозитарій із роком супроводу", body: "Встановлення та рік супроводу. Оновлення безпеки й копії за нами." },
+    { title: "Переїзд зі старої системи", body: "Додатково перенесення записів, файлів і колекцій, зі звітом і збереженням обмежень доступу." },
+    { title: "Репозитарій, підключений до всього", body: "Приклад для університету, який переносить свій репозитарій і одразу хоче всі інтеграції." },
+    { title: "Повний комплект з аудитом WCAG", body: "Усі опції, крім навчання, щоденні копії, моніторинг і нові версії DSpace." },
+  ],
+  freeTitle: "Сам DSpace безкоштовний",
+  freeText: "Якщо ваш ІТ-відділ має час, встановіть DSpace на своєму сервері без ліцензійних платежів. Наш інсталятор і сервери MCP теж безкоштовні.",
+  largeTitle: "Кілька репозитаріїв або складна міграція?",
+  largeText: "Кілька установ, великі міграції даних або інтеграції із системами університету оцінюємо після розмови.",
   currency: "Валюта",
-  from: "від {x}",
-  below: "менше {x}",
-  load: "Завантажити в калькулятор",
   book: "Домовитися про розмову",
   close: "Закрити",
   calcTitle: "Калькулятор послуг",
@@ -984,16 +995,7 @@ const uk: Content = {
   discountsNote: "Знижки на супровід не підсумовуються, діє найбільша. Знижку на інтеграції можна поєднати з однією з них. Знижки діють для нових договорів і узгодженої ціни, крім міграції, аудиту WCAG і навчання. Калькулятор враховує лише знижку за передоплату.",
   conditionsTitle: "Варто знати",
   conditions: ["Базове встановлення: зазвичай 4–6 тижнів від замовлення, надання доступу до сервера та узгодження структури колекцій. Міграція: 2–4 тижні від отримання всіх даних.", "З вашого боку: сервер з Linux (мінімум 2 vCPU і 8 ГБ RAM, рекомендовано 4 vCPU і 16 ГБ, докладніше на dspace.iplweb.pl/uk/wymagania), домен, доступ до наявних даних.", "Платежі третім сторонам сплачуєте ви: префікс Handle, членство в DataCite, підписка на ШІ, за потреби ліцензія віджета.", "Стандартно: гарантія 3 місяці від приймання, оплата протягом 14 днів після приймання.", "Ціну міграції підтверджуємо за зразком даних, напр. 100 записів із файлами.", "Робочий DSpace: потрібен доступ до сервера, як і для встановлення. Перед змінами ми робимо резервну копію."],
-  tiers: [
-    { title: "Вистачить на сам DSpace. Він відкритий і безкоштовний.", body: "Якщо ваш ІТ-відділ має час, встановіть DSpace на своєму сервері без ліцензійних платежів. Наш інсталятор і сервери MCP теж безкоштовні.", points: ["Повний DSpace без обмежень", "Встановлення, оновлення та копії з вашого боку"] },
-    { title: "Для повного впровадження замало, для доброго початку може вистачити.", body: "DSpace можна встановити самостійно, або він у вас уже є. У нас можна замовити окремі доповнення.", points: ["До робочого DSpace: AI-асистент, дескриптори Національної бібліотеки Польщі, завантаження в Excel, швидший інтерфейс", "ORCID, DOI, OpenAIRE, вхід через Microsoft 365 без нового встановлення", "Онлайн-навчання з погодинною оплатою"] },
-    { title: "Готовий репозитарій на вашому сервері.", body: "Встановимо, локалізуємо, оформимо й передамо з документацією. Далі працює ваш ІТ-відділ.", points: ["Базове встановлення, увесь обсяг із калькулятора", "Підключення асистента ШІ в ціні"] },
-    { title: "Репозитарій, про який не треба дбати.", body: "Встановлення та рік супроводу. Оновлення безпеки й копії за нами.", points: ["Базове встановлення", "Базовий супровід на 12 місяців"] },
-    { title: "Переїзд зі старого репозитарію.", body: "Додатково перенесення записів, файлів і колекцій, зі звітом і збереженням обмежень доступу.", points: ["Базове встановлення та рік супроводу", "Міграція з LoCloud Collections; інші системи в калькуляторі"] },
-    { title: "Репозитарій, підключений до всього.", body: "Приклад для університету, який переносить свій репозитарій і одразу хоче всі інтеграції.", points: ["Встановлення, міграція та рік супроводу", "Вхід через Microsoft 365, ORCID, DOI, OpenAIRE", "Інтеграція з BPP безкоштовно за договором на супровід BPP"] },
-    { title: "Повний комплект з аудитом WCAG і розширеним супроводом.", body: "Усі опції, крім навчання, щоденні копії, моніторинг і нові версії DSpace.", points: ["Усе з попереднього рівня", "Аудит і приведення у відповідність до WCAG 2.1, рівень AA, статистика з геолокацією", "Розширений супровід, реакція до 1 робочого дня"] },
-    { title: "Одному репозитарію стільки зазвичай не треба.", body: "Інша справа кілька репозитаріїв, великі міграції чи нетипові інтеграції. Домовтеся про розмову.", points: ["Кілька установ або репозитаріїв", "Складні міграції даних", "Інтеграції з університетськими системами"] },
-  ],
+
   legalTitle: "Правове застереження: це не оферта",
   legalShort: "Це не оферта. Розрахунок орієнтовний і не створює зобов'язань (ст. 66 § 1 і ст. 71 Цивільного кодексу Польщі).",
   legal: ["Вміст цієї сторінки, зокрема ціни, описи послуг і результати калькулятора, є комерційною інформацією виключно інформаційного характеру. Це не оферта в розумінні ст. 66 § 1 Цивільного кодексу Польщі, а запрошення до укладення договору в розумінні ст. 71.", "Результат є орієнтовним розрахунком, що не створює зобов'язань, а не твердою ціною чи обіцянкою укласти договір. Обсяг, ціну, строки, гарантію та умови оплати визначає лише індивідуальна пропозиція або договір після узгодження потреб.", "Користування калькулятором, копіювання чи надсилання результату або домовленість про розмову не є замовленням, не призводить до укладення договору й не зобов'язує жодну сторону.", "Суми орієнтовні й наведені без ПДВ. ПДВ додається за чинною ставкою. У період звільнення від ПДВ суми з ПДВ і без ПДВ збігаються. Ціни й обсяг можуть змінитися без попередження. Попри ретельність сторінка може містити помилки або застарілі дані.", "Інформація призначена для установ і підприємців, а не для споживачів. Назви й торговельні марки третіх сторін належать їхнім власникам і служать лише для опису послуг.", `Комерційну інформацію надає: ${COMPANY}.`],
@@ -1001,17 +1003,26 @@ const uk: Content = {
 }
 
 const lv: Content = {
-  h1: "Kāds ir jūsu DSpace budžets?",
-  lead: "Pārvietojiet slīdni vai dodieties uzreiz",
+  h1: "Cik maksā DSpace?",
+  lead: "Noklikšķiniet uz piemēra, un kalkulators iestatīsies pats. Vai dodieties uzreiz",
   leadLink: "uz kalkulatoru",
   remote: "Instalāciju, migrāciju, uzturēšanu un apmācību veicam attālināti, iestādēm jebkurā valstī. Pietiek ar piekļuvi serverim (SSH vai VPN).",
   spoken: "Es runāju angliski un poliski, nedaudz vāciski.",
   firstYear: "pirmajā gadā",
-  budgetLabel: "DSpace budžets pirmajam gadam",
+  examplesTitle: "Piemēri",
+  examples: [
+    { title: "Papildinājumi strādājošam DSpace", body: "MI asistents un Polijas Nacionālās bibliotēkas deskriptori repozitorijā, kas jau darbojas, arī ja to uzstādījis kāds cits." },
+    { title: "Gatavs repozitorijs", body: "Uzstādām, lokalizējam, noformējam un nododam ar dokumentāciju. Tālāk to vada jūsu IT." },
+    { title: "Repozitorijs ar gadu uzturēšanas", body: "Instalācija un gads uzturēšanas. Drošības atjauninājumi un kopijas ir mūsu ziņā." },
+    { title: "Pārcelšanās no vecas sistēmas", body: "Papildus ierakstu, failu un kolekciju pārnešana ar ziņojumu, saglabājot piekļuves ierobežojumus." },
+    { title: "Repozitorijs, kas savienots ar visu", body: "Piemērs universitātei, kas migrē savu repozitoriju un uzreiz vēlas visas integrācijas." },
+    { title: "Pilns komplekts ar WCAG auditu", body: "Visas iespējas, izņemot apmācību, ikdienas kopijas, uzraudzība un jaunas DSpace versijas." },
+  ],
+  freeTitle: "Pats DSpace ir bezmaksas",
+  freeText: "Ja jūsu IT ir laiks, uzstādiet DSpace savā serverī bez licences maksas. Mūsu instalators un MCP serveri arī ir bez maksas.",
+  largeTitle: "Vairāki repozitoriji vai sarežģīta migrācija?",
+  largeText: "Vairākas iestādes, lielas datu migrācijas vai integrācijas ar universitātes sistēmām novērtējam pēc sarunas.",
   currency: "Valūta",
-  from: "no {x}",
-  below: "mazāk par {x}",
-  load: "Ielādēt kalkulatorā",
   book: "Pieteikt sarunu",
   close: "Aizvērt",
   calcTitle: "Pakalpojumu kalkulators",
@@ -1103,16 +1114,7 @@ const lv: Content = {
   discountsNote: "Uzturēšanas atlaides nesummējas, piemēro lielāko. Integrāciju atlaidi var apvienot ar vienu no tām. Atlaides attiecas uz jauniem līgumiem un saskaņoto cenu, izņemot migrāciju, WCAG auditu un apmācību. Kalkulators ietver tikai priekšapmaksas atlaidi.",
   conditionsTitle: "Noderīgi zināt",
   conditions: ["Pamata instalācija: parasti 4–6 nedēļas pēc pasūtījuma saņemšanas, piekļuves nodrošināšanas serverim un vienošanās par kolekciju struktūru. Migrācija: 2–4 nedēļas no visu datu saņemšanas.", "Jūsu pusē: Linux serveris (minimums 2 vCPU un 8 GB RAM, ieteicams 4 vCPU un 16 GB, sīkāk dspace.iplweb.pl/lv/wymagania), domēns, piekļuve esošajiem datiem.", "Trešo pušu maksas sedzat jūs: Handle prefikss, DataCite dalība, MI abonements, logrīka licence, ja vajadzīga.", "Standarta noteikumi: 3 mēnešu garantija no pieņemšanas, apmaksa 14 dienu laikā pēc pieņemšanas.", "Migrācijas cenu apstiprinām pēc datu parauga, piem., 100 ierakstiem ar failiem.", "Strādājošs DSpace: nepieciešama piekļuve serverim, tāpat kā instalācijai. Pirms izmaiņām veidojam rezerves kopiju."],
-  tiers: [
-    { title: "Pietiek pašam DSpace. Tas ir atvērts un bez maksas.", body: "Ja jūsu IT ir laiks, uzstādiet DSpace savā serverī bez licences maksas. Mūsu instalators un MCP serveri arī ir bez maksas.", points: ["Pilns DSpace bez ierobežojumiem", "Instalācija, atjauninājumi un kopijas jūsu pusē"] },
-    { title: "Pilnai ieviešanai par maz, labam sākumam varbūt pietiks.", body: "DSpace varat uzstādīt paši, vai tas jums jau ir. No mums ņemiet atsevišķus papildinājumus.", points: ["Strādājošam DSpace: MI asistents, Polijas Nacionālās bibliotēkas deskriptori, lejupielādes uz Excel, ātrāka saskarne", "ORCID, DOI, OpenAIRE, pieteikšanās ar Microsoft 365 bez jaunas instalācijas", "Tiešsaistes apmācība ar stundas samaksu"] },
-    { title: "Gatavs repozitorijs jūsu serverī.", body: "Uzstādām, lokalizējam, noformējam un nododam ar dokumentāciju. Tālāk to vada jūsu IT.", points: ["Pamata instalācija, viss kalkulatora apjoms", "MI asistenta savienojums iekļauts cenā"] },
-    { title: "Repozitorijs, par kuru nav jārūpējas.", body: "Instalācija un gads uzturēšanas. Drošības atjauninājumi un kopijas ir mūsu ziņā.", points: ["Pamata instalācija", "Pamata uzturēšana 12 mēnešiem"] },
-    { title: "Pārcelšanās no vecā repozitorija.", body: "Papildus ierakstu, failu un kolekciju pārnešana ar ziņojumu, saglabājot piekļuves ierobežojumus.", points: ["Pamata instalācija un gads uzturēšanas", "Migrācija no LoCloud Collections; citas sistēmas kalkulatorā"] },
-    { title: "Ar visu savienots repozitorijs.", body: "Piemērs universitātei, kas migrē savu repozitoriju un uzreiz vēlas visas integrācijas.", points: ["Instalācija, migrācija un gads uzturēšanas", "Pieteikšanās ar Microsoft 365, ORCID, DOI, OpenAIRE", "BPP integrācija bez maksas ar BPP uzturēšanas līgumu"] },
-    { title: "Pilns komplekts ar WCAG auditu un paplašinātu uzturēšanu.", body: "Visas iespējas, izņemot apmācību, ikdienas kopijas, uzraudzība un jaunas DSpace versijas.", points: ["Viss no iepriekšējā līmeņa", "Audits un pielāgošana WCAG 2.1 AA līmeņa prasībām, statistika ar ģeolokāciju", "Paplašināta uzturēšana, reakcija 1 darbdienas laikā"] },
-    { title: "Vienam repozitorijam tik daudz parasti nevajag.", body: "Cita lieta ir vairāki repozitoriji, lielas migrācijas vai neparastas integrācijas. Piesakiet sarunu.", points: ["Vairākas iestādes vai repozitoriji", "Sarežģītas datu migrācijas", "Integrācijas ar universitātes sistēmām"] },
-  ],
+
   legalTitle: "Juridiska atruna: šis nav piedāvājums",
   legalShort: "Šis nav piedāvājums. Tāme ir orientējoša un nesaistoša (sk. Polijas Civilkodeksa 66. panta 1. paragrāfu un 71. pantu).",
   legal: ["Šīs lapas saturs, tostarp cenas, pakalpojumu apraksti un kalkulatora rezultāti, ir komerciāla informācija tikai informatīviem nolūkiem. Tas nav piedāvājums Polijas Civilkodeksa 66. panta 1. paragrāfa izpratnē, bet aicinājums slēgt līgumu 71. panta izpratnē.", "Rezultāts ir nesaistoša aplēse, nevis saistoša tāme vai solījums slēgt līgumu. Apjomu, cenu, termiņus, garantiju un apmaksas noteikumus nosaka tikai individuāls piedāvājums vai līgums pēc vienošanās par vajadzībām.", "Kalkulatora lietošana, rezultāta kopēšana vai sūtīšana vai sarunas pieteikšana nav pasūtījums, nerada līgumattiecības un nerada saistības nevienai pusei.", "Summas ir orientējošas un norādītas bez PVN. PVN pieskaita pēc piemērojamās likmes. PVN atbrīvojuma periodā bruto un neto summas sakrīt. Cenas un apjoms var mainīties bez brīdinājuma. Neraugoties uz rūpību, lapā var būt kļūdas vai novecojis saturs.", "Informācija paredzēta iestādēm un uzņēmumiem, nevis patērētājiem. Trešo pušu nosaukumi un preču zīmes pieder to īpašniekiem un tiek izmantoti vienīgi pakalpojumu aprakstīšanai.", `Komerciālo informāciju sniedz: ${COMPANY}.`],
@@ -1120,17 +1122,26 @@ const lv: Content = {
 }
 
 const es: Content = {
-  h1: "¿Cuál es su presupuesto para DSpace?",
-  lead: "Mueva el control deslizante o vaya directamente",
+  h1: "¿Cuánto cuesta DSpace?",
+  lead: "Haga clic en un ejemplo y la calculadora se ajusta sola. O vaya directamente",
   leadLink: "a la calculadora",
   remote: "La instalación, la migración, el mantenimiento y la formación se hacen a distancia, para instituciones de cualquier país. Basta con acceso al servidor (SSH o VPN).",
   spoken: "Hablo inglés y polaco, y un poco de alemán.",
   firstYear: "el primer año",
-  budgetLabel: "Presupuesto para DSpace el primer año",
+  examplesTitle: "Ejemplos",
+  examples: [
+    { title: "Complementos para un DSpace en marcha", body: "Asistente de IA y descriptores de la Biblioteca Nacional de Polonia en un repositorio que ya funciona, también si lo instaló otra persona." },
+    { title: "Un repositorio listo", body: "Instalamos, localizamos, diseñamos y entregamos con documentación. Después lo lleva su equipo informático." },
+    { title: "Repositorio con un año de mantenimiento", body: "Instalación y un año de mantenimiento. Las actualizaciones de seguridad y las copias son cosa nuestra." },
+    { title: "Mudanza desde un sistema antiguo", body: "Además, traslado de registros, archivos y colecciones, con informe y restricciones de acceso conservadas." },
+    { title: "Repositorio conectado a todo", body: "Ejemplo para una universidad que migra y quiere todas las integraciones desde el principio." },
+    { title: "El conjunto completo, con auditoría WCAG", body: "Todas las opciones salvo la formación, con copias diarias, supervisión y nuevas versiones de DSpace." },
+  ],
+  freeTitle: "DSpace en sí es gratuito",
+  freeText: "Si su equipo informático tiene tiempo, instale DSpace en su servidor sin pagar licencias. Nuestro instalador y los servidores MCP también son gratuitos.",
+  largeTitle: "¿Varios repositorios o una migración difícil?",
+  largeText: "Varias instituciones, grandes migraciones de datos o integraciones con los sistemas de la universidad se presupuestan tras una conversación.",
   currency: "Moneda",
-  from: "desde {x}",
-  below: "menos de {x}",
-  load: "Cargar en la calculadora",
   book: "Concertar una llamada",
   close: "Cerrar",
   calcTitle: "Calculadora de servicios",
@@ -1222,16 +1233,7 @@ const es: Content = {
   discountsNote: "Los descuentos de mantenimiento no se acumulan; se aplica el mayor. El de integraciones puede combinarse con uno de ellos. Se aplican a contratos nuevos y al precio acordado, sin incluir migración, auditoría WCAG ni formación. La calculadora solo incluye el descuento por pago adelantado.",
   conditionsTitle: "Conviene saber",
   conditions: ["Instalación básica: normalmente 4–6 semanas a partir de la recepción del pedido, la habilitación del acceso al servidor y el acuerdo sobre la estructura de las colecciones. Migración: 2–4 semanas desde la recepción de todos los datos.", "Por su parte: servidor Linux (mínimo 2 vCPU y 8 GB de RAM, recomendado 4 vCPU y 16 GB, detalles en dspace.iplweb.pl/es/wymagania), dominio, acceso a los datos actuales.", "Los costes de terceros corren por su cuenta: prefijo Handle, afiliación a DataCite, suscripción de IA, licencia del widget si procede.", "Condiciones estándar: 3 meses de garantía desde la aceptación, pago a 14 días de la aceptación.", "El precio de la migración se confirma con una muestra, p. ej. 100 registros con archivos.", "DSpace en marcha: necesitamos acceso al servidor, como para una instalación. Hacemos una copia de seguridad antes de cualquier cambio."],
-  tiers: [
-    { title: "Da para el propio DSpace. Es de código abierto y gratuito.", body: "Si su equipo informático tiene tiempo, instale DSpace en su servidor sin pagar licencias. Nuestro instalador y los servidores MCP también son gratuitos.", points: ["DSpace completo, sin límites", "Instalación, actualizaciones y copias por su parte"] },
-    { title: "Poco para una implantación completa, quizá suficiente para empezar bien.", body: "Puede instalar DSpace por su cuenta, o ya lo tiene. Pídanos complementos sueltos.", points: ["Para un DSpace en marcha: asistente de IA, descriptores de la Biblioteca Nacional de Polonia, descargas a Excel, interfaz más rápida", "ORCID, DOI, OpenAIRE, acceso con Microsoft 365 sin nueva instalación", "Formación en línea por horas"] },
-    { title: "Un repositorio listo en su servidor.", body: "Instalamos, localizamos, diseñamos y entregamos con documentación. Después lo lleva su equipo informático.", points: ["Instalación básica, todo lo de la calculadora", "Conexión con asistente de IA incluida"] },
-    { title: "Un repositorio del que no tiene que ocuparse.", body: "Instalación y un año de mantenimiento. Las actualizaciones de seguridad y las copias son cosa nuestra.", points: ["Instalación básica", "12 meses de mantenimiento básico"] },
-    { title: "Mudanza desde el repositorio antiguo.", body: "Además, traslado de registros, archivos y colecciones, con informe y restricciones de acceso conservadas.", points: ["Instalación básica y un año de mantenimiento", "Migración desde LoCloud Collections; otros sistemas en la calculadora"] },
-    { title: "Un repositorio conectado a todo.", body: "Ejemplo para una universidad que migra y quiere todas las integraciones desde el principio.", points: ["Instalación, migración y un año de mantenimiento", "Inicio de sesión con Microsoft 365, ORCID, DOI, OpenAIRE", "Integración con BPP gratis con un contrato de mantenimiento de BPP"] },
-    { title: "Todo, con auditoría WCAG y mantenimiento ampliado.", body: "Todas las opciones salvo la formación, con copias diarias, supervisión y nuevas versiones de DSpace.", points: ["Todo lo del nivel anterior", "Auditoría y adaptación a WCAG 2.1 AA, estadísticas geolocalizadas", "Mantenimiento ampliado, respuesta en un máximo de 1 día laborable"] },
-    { title: "Un solo repositorio no suele necesitar tanto.", body: "Otra cosa son varios repositorios, grandes migraciones o integraciones poco habituales. Concierte una llamada.", points: ["Varias instituciones o repositorios", "Migraciones difíciles", "Integraciones con sistemas universitarios"] },
-  ],
+
   legalTitle: "Aviso legal: esto no es una oferta",
   legalShort: "Esto no es una oferta. La estimación es orientativa y no vinculante (art. 66 § 1 y art. 71 del Código Civil polaco).",
   legal: ["El contenido de esta página, incluidos precios, descripciones y resultados de la calculadora, es información comercial con fines exclusivamente informativos. No constituye una oferta en el sentido del art. 66 § 1 del Código Civil polaco, sino una invitación a contratar en el sentido del art. 71.", "El resultado es una estimación no vinculante, no un presupuesto firme ni una promesa de contrato. El alcance, el precio, los plazos, la garantía y las condiciones de pago se fijan únicamente en una oferta individual o en un contrato, una vez acordadas las necesidades.", "Usar la calculadora, copiar o enviar el resultado o reservar una llamada no es un pedido, no da lugar a la celebración de un contrato ni obliga a ninguna de las partes.", "Los importes son orientativos y no incluyen el IVA. Se añadirá el IVA al tipo aplicable. Durante los periodos de exención del IVA, el importe bruto coincide con el neto. Precios y alcance pueden cambiar sin previo aviso. Pese al cuidado puesto, puede haber errores o contenido desactualizado.", "Esta información se dirige a instituciones y empresas, no a consumidores. Los nombres y marcas de terceros pertenecen a sus titulares y solo describen los servicios.", `Información comercial de: ${COMPANY}.`],
@@ -1239,17 +1241,26 @@ const es: Content = {
 }
 
 const pt: Content = {
-  h1: "Qual é o seu orçamento para o DSpace?",
-  lead: "Mova o cursor ou vá diretamente",
+  h1: "Quanto custa o DSpace?",
+  lead: "Clique num exemplo e a calculadora ajusta-se sozinha. Ou vá diretamente",
   leadLink: "para a calculadora",
   remote: "A instalação, a migração, a manutenção e a formação são feitas à distância, para instituições de qualquer país. Basta o acesso ao servidor (SSH ou VPN).",
   spoken: "Falo inglês e polaco, e um pouco de alemão.",
   firstYear: "no primeiro ano",
-  budgetLabel: "Orçamento para o DSpace no primeiro ano",
+  examplesTitle: "Exemplos",
+  examples: [
+    { title: "Complementos para um DSpace a funcionar", body: "Assistente de IA e descritores da Biblioteca Nacional da Polónia num repositório que já funciona, mesmo que instalado por outra pessoa." },
+    { title: "Um repositório pronto", body: "Instalamos, localizamos, personalizamos e entregamos com documentação. A partir daí, a sua equipa de TI assume a gestão do repositório." },
+    { title: "Repositório com um ano de manutenção", body: "Instalação e um ano de manutenção. As atualizações de segurança e as cópias ficam connosco." },
+    { title: "Mudança de um sistema antigo", body: "Acresce a transferência de registos, ficheiros e coleções, com relatório e restrições de acesso mantidas." },
+    { title: "Repositório ligado a tudo", body: "Exemplo para uma universidade que migra e quer logo todas as integrações." },
+    { title: "O conjunto completo, com auditoria WCAG", body: "Todas as opções exceto formação, com cópias diárias, monitorização e novas versões do DSpace." },
+  ],
+  freeTitle: "O DSpace em si é gratuito",
+  freeText: "Se a sua equipa de TI tiver tempo, instale o DSpace no seu servidor sem pagar licenças. O nosso instalador e os servidores MCP também são gratuitos.",
+  largeTitle: "Vários repositórios ou uma migração difícil?",
+  largeText: "Várias instituições, grandes migrações de dados ou integrações com os sistemas da universidade são orçamentadas após uma conversa.",
   currency: "Moeda",
-  from: "a partir de {x}",
-  below: "menos de {x}",
-  load: "Carregar na calculadora",
   book: "Marcar uma chamada",
   close: "Fechar",
   calcTitle: "Calculadora de serviços",
@@ -1341,16 +1352,7 @@ const pt: Content = {
   discountsNote: "Os descontos de manutenção não são acumuláveis; aplica-se o maior. O das integrações pode ser combinado com um deles. Aplicam-se a novos contratos e ao preço acordado, exceto migração, auditoria WCAG e formação. A calculadora inclui apenas o desconto por pagamento antecipado.",
   conditionsTitle: "Informações úteis",
   conditions: ["Instalação básica: normalmente 4–6 semanas após a receção da encomenda, a disponibilização do acesso ao servidor e o acordo sobre a estrutura das coleções. Migração: 2–4 semanas após a receção de todos os dados.", "Do seu lado: servidor Linux (mínimo 2 vCPU e 8 GB de RAM, recomendado 4 vCPU e 16 GB, detalhes em dspace.iplweb.pl/pt/wymagania), domínio, acesso aos dados atuais.", "Os custos de terceiros ficam a seu cargo: prefixo Handle, adesão à DataCite, subscrição de IA, licença do widget se necessária.", "Condições habituais: 3 meses de garantia após a aceitação, pagamento a 14 dias da aceitação.", "O preço da migração é confirmado com uma amostra, p. ex. 100 registos com ficheiros.", "DSpace a funcionar: precisamos de acesso ao servidor, como numa instalação. Fazemos uma cópia de segurança antes de qualquer alteração."],
-  tiers: [
-    { title: "Chega para o próprio DSpace. É aberto e gratuito.", body: "Se a sua equipa de TI tiver tempo, instale o DSpace no seu servidor sem pagar licenças. O nosso instalador e os servidores MCP também são gratuitos.", points: ["DSpace completo, sem limites", "Instalação, atualizações e cópias do seu lado"] },
-    { title: "Pouco para uma implementação completa, talvez suficiente para começar bem.", body: "Pode instalar o DSpace por si, ou já o tem. Peça-nos complementos avulsos.", points: ["Para um DSpace a funcionar: assistente de IA, descritores da Biblioteca Nacional da Polónia, transferências para Excel, interface mais rápida", "ORCID, DOI, OpenAIRE, início de sessão com Microsoft 365 sem nova instalação", "Formação online à hora"] },
-    { title: "Um repositório pronto no seu servidor.", body: "Instalamos, localizamos, personalizamos e entregamos com documentação. A partir daí, a sua equipa de TI assume a gestão do repositório.", points: ["Instalação básica, todo o âmbito da calculadora", "Ligação a assistente de IA incluída"] },
-    { title: "Um repositório com que não tem de se preocupar.", body: "Instalação e um ano de manutenção. As atualizações de segurança e as cópias ficam connosco.", points: ["Instalação básica", "12 meses de manutenção básica"] },
-    { title: "Mudança do repositório antigo.", body: "Acresce a transferência de registos, ficheiros e coleções, com relatório e restrições de acesso mantidas.", points: ["Instalação básica e um ano de manutenção", "Migração do LoCloud Collections; outros sistemas na calculadora"] },
-    { title: "Um repositório ligado a tudo.", body: "Exemplo para uma universidade que migra e quer logo todas as integrações.", points: ["Instalação, migração e um ano de manutenção", "Início de sessão com Microsoft 365, ORCID, DOI, OpenAIRE", "Integração com o BPP grátis ao abrigo de um contrato de manutenção do BPP"] },
-    { title: "Tudo, com auditoria WCAG e manutenção alargada.", body: "Todas as opções exceto formação, com cópias diárias, monitorização e novas versões do DSpace.", points: ["Tudo do nível anterior", "Auditoria e adaptação às WCAG 2.1 AA, estatísticas geolocalizadas", "Manutenção alargada, resposta no prazo máximo de 1 dia útil"] },
-    { title: "Um só repositório não costuma precisar de tanto.", body: "Vários repositórios, grandes migrações ou integrações invulgares são outra coisa. Marque uma chamada.", points: ["Várias instituições ou repositórios", "Migrações difíceis", "Integrações com sistemas universitários"] },
-  ],
+
   legalTitle: "Aviso legal: isto não é uma proposta contratual",
   legalShort: "Isto não é uma proposta contratual. A estimativa é indicativa e não vinculativa (art. 66 § 1 e art. 71 do Código Civil polaco).",
   legal: ["O conteúdo desta página, incluindo preços, descrições e resultados da calculadora, é informação comercial com fins exclusivamente informativos. Não constitui uma proposta contratual na aceção do art. 66 § 1 do Código Civil polaco, mas um convite a contratar na aceção do art. 71.", "O resultado é uma estimativa não vinculativa, não um orçamento firme nem uma promessa de contrato. O âmbito, o preço, os prazos, a garantia e as condições de pagamento são fixados apenas numa proposta individual ou num contrato, após acordo sobre as necessidades.", "Usar a calculadora, copiar ou enviar o resultado ou marcar uma chamada não é uma encomenda, não implica a celebração de um contrato nem obriga qualquer das partes.", "Os montantes são indicativos e apresentados sem IVA. Acresce IVA à taxa aplicável. Durante os períodos de isenção de IVA, o montante total é igual ao montante sem IVA. Preços e âmbito podem mudar sem aviso. Apesar do cuidado, pode haver erros ou conteúdo desatualizado.", "Esta informação destina-se a instituições e empresas, não a consumidores. Os nomes e marcas de terceiros pertencem aos respetivos titulares e servem apenas para descrever os serviços.", `Informação comercial de: ${COMPANY}.`],

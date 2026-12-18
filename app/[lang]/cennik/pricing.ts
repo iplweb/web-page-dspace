@@ -1,5 +1,5 @@
-// Single source of truth for prices (in PLN) and for the calculator. The budget slider
-// thresholds are computed from the same prices, so the two parts of the page cannot disagree.
+// Single source of truth for prices (in PLN) and for the calculator. The amounts of the examples
+// are computed from the same prices, so the two parts of the page cannot disagree.
 // All texts live in content.ts.
 
 import { fill, type Content } from "./content"
@@ -68,9 +68,9 @@ export type CareId = (typeof CARE)[number]["id"]
 // National Bank of Poland, table 231/A/NBP/2026. Update the rates and the date together.
 export const RATE_DATE = "2026-11-27"
 export const CURRENCIES = {
-  PLN: { rate: 1, sliderStep: 1_000, sliderMax: 150_000, large: 140_000 },
-  EUR: { rate: 4.4673, sliderStep: 250, sliderMax: 34_000, large: 31_500 },
-  USD: { rate: 4.0754, sliderStep: 250, sliderMax: 37_000, large: 34_500 },
+  PLN: { rate: 1 },
+  EUR: { rate: 4.4673 },
+  USD: { rate: 4.0754 },
 } as const
 export type Currency = keyof typeof CURRENCIES
 export const CURRENCY_CODES = Object.keys(CURRENCIES) as Currency[]
@@ -204,7 +204,7 @@ export function estimateText(selection: Selection, t: Content, language: string,
   ].join("\n")
 }
 
-// Initial state of the calculator and of the budget slider: the basic installation only.
+// Initial state of the calculator: the basic installation only.
 export const MINIMAL: Selection = { start: "new", migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
 const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }
 const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
@@ -215,24 +215,11 @@ const FULL: Selection = {
   options: OPTIONS.filter((option) => offered(option, "new")).map(({ id }) => id),
   care: "extended",
 }
-// Example for a budget below the installation: AI assistant and National Library descriptors
-// added to a running DSpace.
+// Add-ons to a running DSpace: AI assistant and National Library descriptors.
 const ADD_ONS: Selection = { ...MINIMAL, start: "existing", options: ["mcp", "dbn"] }
 
-// Same order as `tiers` in content.ts.
-const TIER_SELECTIONS = [MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
-export const START_TIER = 2 + TIER_SELECTIONS.indexOf(MINIMAL)
-
-/** Lowest budget of every tier, with the calculator selection it stands for. */
-export function tiers(currency: Currency): { from: number; selection?: Selection }[] {
-  const { sliderStep, large } = CURRENCIES[currency]
-  return [
-    { from: 0 },
-    { from: sliderStep, selection: ADD_ONS },
-    ...TIER_SELECTIONS.map((selection) => ({ from: calculate(selection, currency).firstYear.min, selection })),
-    { from: large },
-  ]
-}
+/** Examples above the calculator, in the order of `examples` in content.ts. */
+export const EXAMPLES: Selection[] = [ADD_ONS, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
 
 export const DOWNLOADS = [
   { href: "https://github.com/mpasternak/dspace-installer", name: "dspace-installer" },
