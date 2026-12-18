@@ -44,6 +44,8 @@ const GROUPS: NavGroup[] = [
   {
     key: "groupAbout",
     items: [
+      { key: "news", path: "/aktualnosci", languages: ["pl", "en", "de", "fr", "es"] },
+      { key: "knownIssues", path: "/problemy", languages: ["pl", "en", "de", "fr", "es"] },
       { key: "caseStudies", ids: ["case-studies"] },
       { key: "bio", ids: ["about"] },
       { key: "contact", ids: ["contact"] },

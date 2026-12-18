@@ -16,7 +16,11 @@ export const isLanguage = (value: string | undefined): value is Language =>
 // Pages whose address is not Polish in the other languages: the Polish path
 // (= the app route, app/[lang]/pobierz) → the path in every other language.
 // middleware.ts serves the local path from the route and redirects the other.
-export const LOCAL_PATHS: Record<string, string> = { "/pobierz": "/download" }
+export const LOCAL_PATHS: Record<string, string> = {
+  "/pobierz": "/download",
+  "/aktualnosci": "/news",
+  "/problemy": "/known-issues",
+}
 const ROUTE_PATHS: Record<string, string> = Object.fromEntries(
   Object.entries(LOCAL_PATHS).map(([route, local]) => [local, route]),
 )
