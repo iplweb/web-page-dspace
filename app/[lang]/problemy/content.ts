@@ -83,7 +83,7 @@ const S = {
 
 const pl: Content = {
   h1: "Znane problemy DSpace",
-  lead: "Problemy, na które trafiliśmy w działających repozytoriach, z objawami, przyczyną, sposobem sprawdzenia i obejściem. Każdy wpis ma źródła: zgłoszenia w DSpace, ogłoszenia bezpieczeństwa albo dokumentację Google. Gdy czegoś nie wiemy na pewno, piszemy to wprost.",
+  lead: "Problemy, na które trafiłem w działających repozytoriach, z objawami, przyczyną, sposobem sprawdzenia i obejściem. Każdy wpis ma źródła: zgłoszenia w DSpace, ogłoszenia bezpieczeństwa albo dokumentację Google. Gdy czegoś nie wiem na pewno, piszę to wprost.",
   contentsTitle: "Na tej stronie",
   labels: { versions: "Wersje", status: "Stan", updated: "Zaktualizowano", sources: "Źródła" },
   issues: [
@@ -137,9 +137,9 @@ const pl: Content = {
           ],
         },
         {
-          heading: "Czego nie wiemy",
+          heading: "Czego nie wiem",
           paragraphs: [
-            "Nie wiemy, ile to zmienia. Googlebot znajduje prace także przez mapę witryny i pobiera je bez błędów. Wytyczne Scholara o mapach witryny w ogóle nie wspominają, więc nie wiadomo, czy z nich korzysta. Efekt każdej zmiany widać w Scholarze po tygodniach albo miesiącach. Na liście dspace-tech w 2026 roku słabą widoczność w Scholarze zgłaszały m.in. repozytoria z Cambridge, Harvardu i Kioto.",
+            "Nie wiem, ile to zmienia. Googlebot znajduje prace także przez mapę witryny i pobiera je bez błędów. Wytyczne Scholara o mapach witryny w ogóle nie wspominają, więc nie wiadomo, czy z nich korzysta. Efekt każdej zmiany widać w Scholarze po tygodniach albo miesiącach. Na liście dspace-tech w 2026 roku słabą widoczność w Scholarze zgłaszały m.in. repozytoria z Cambridge, Harvardu i Kioto.",
           ],
         },
       ],
@@ -201,7 +201,7 @@ const pl: Content = {
           heading: "Przyczyna",
           items: [
             "Scholar sam pisze, że zmiany w pracach, które już ma, wprowadza zwykle po 6–9 miesiącach, a w dużych serwisach nawet po latach.",
-            "W naszych logach Google przez tygodnie pobierał starą mapę witryny, dostawał przekierowanie na nową domenę i nie szedł dalej. Nowej mapy nie znał, dopóki nie została zgłoszona w Search Console.",
+            "W logach, które przeglądałem, Google przez tygodnie pobierał starą mapę witryny, dostawał przekierowanie na nową domenę i nie szedł dalej. Nowej mapy nie znał, dopóki nie została zgłoszona w Search Console.",
             "Stare adresy interfejsów sprzed DSpace 7 (/xmlui/…, /jspui/…) łatwo przekierować na adres, który na nowym serwerze daje 404.",
           ],
         },
@@ -291,7 +291,7 @@ const pl: Content = {
 
 const en: Content = {
   h1: "Known DSpace issues",
-  lead: "Problems we ran into on production repositories, with symptoms, cause, how to check and a workaround. Every entry links its sources: DSpace issues, security advisories or Google documentation. Where we are not sure, we say so.",
+  lead: "Problems I ran into on production repositories, with symptoms, cause, how to check and a workaround. Every entry links its sources: DSpace issues, security advisories or Google documentation. Where I am not sure, I say so.",
   contentsTitle: "On this page",
   labels: { versions: "Versions", status: "Status", updated: "Updated", sources: "Sources" },
   issues: [
@@ -345,9 +345,9 @@ const en: Content = {
           ],
         },
         {
-          heading: "What we do not know",
+          heading: "What I do not know",
           paragraphs: [
-            "We do not know how much this changes. Googlebot also finds items through the sitemap and fetches them without errors. The Scholar guidelines do not mention sitemaps at all, so it is unclear whether Scholar uses them. Any change shows in Scholar only after weeks or months. On the dspace-tech list in 2026, repositories at Cambridge, Harvard and Kyoto, among others, reported poor Scholar coverage.",
+            "I do not know how much this changes. Googlebot also finds items through the sitemap and fetches them without errors. The Scholar guidelines do not mention sitemaps at all, so it is unclear whether Scholar uses them. Any change shows in Scholar only after weeks or months. On the dspace-tech list in 2026, repositories at Cambridge, Harvard and Kyoto, among others, reported poor Scholar coverage.",
           ],
         },
       ],
@@ -409,7 +409,7 @@ const en: Content = {
           heading: "Cause",
           items: [
             "Scholar itself says that updates to papers it already has usually take 6–9 months, and years for very large sites.",
-            "In our logs Google kept fetching the old sitemap for weeks, got a redirect to the new domain and went no further. It did not know the new sitemap until it was submitted in Search Console.",
+            "In the logs I reviewed, Google kept fetching the old sitemap for weeks, got a redirect to the new domain and went no further. It did not know the new sitemap until it was submitted in Search Console.",
             "Old addresses from pre-DSpace 7 interfaces (/xmlui/…, /jspui/…) are easy to redirect to a URL that returns 404 on the new server.",
           ],
         },
@@ -497,7 +497,7 @@ const en: Content = {
 
 const de: Content = {
   h1: "Bekannte DSpace-Probleme",
-  lead: "Probleme aus dem Betrieb echter Repositorien, mit Symptomen, Ursache, Prüfung und Abhilfe. Jeder Eintrag nennt seine Quellen: DSpace-Tickets, Sicherheitsmeldungen oder Google-Dokumentation. Wo wir etwas nicht sicher wissen, sagen wir es.",
+  lead: "Probleme aus dem Betrieb echter Repositorien, mit Symptomen, Ursache, Prüfung und Abhilfe. Jeder Eintrag nennt seine Quellen: DSpace-Tickets, Sicherheitsmeldungen oder Google-Dokumentation. Wo ich etwas nicht sicher weiß, sage ich es.",
   contentsTitle: "Auf dieser Seite",
   labels: { versions: "Versionen", status: "Stand", updated: "Aktualisiert", sources: "Quellen" },
   issues: [
@@ -551,9 +551,9 @@ const de: Content = {
           ],
         },
         {
-          heading: "Was wir nicht wissen",
+          heading: "Was ich nicht weiß",
           paragraphs: [
-            "Wir wissen nicht, wie viel das ändert. Googlebot findet Publikationen auch über die Sitemap und ruft sie fehlerfrei ab. Die Scholar-Richtlinien erwähnen Sitemaps gar nicht; ob Scholar sie nutzt, ist offen. Jede Änderung zeigt sich in Scholar erst nach Wochen oder Monaten. Auf der Liste dspace-tech meldeten 2026 unter anderem Repositorien aus Cambridge, Harvard und Kyoto eine schwache Abdeckung in Scholar.",
+            "Ich weiß nicht, wie viel das ändert. Googlebot findet Publikationen auch über die Sitemap und ruft sie fehlerfrei ab. Die Scholar-Richtlinien erwähnen Sitemaps gar nicht; ob Scholar sie nutzt, ist offen. Jede Änderung zeigt sich in Scholar erst nach Wochen oder Monaten. Auf der Liste dspace-tech meldeten 2026 unter anderem Repositorien aus Cambridge, Harvard und Kyoto eine schwache Abdeckung in Scholar.",
           ],
         },
       ],
@@ -615,7 +615,7 @@ const de: Content = {
           heading: "Ursache",
           items: [
             "Scholar schreibt selbst, dass Änderungen an bereits erfassten Arbeiten meist 6–9 Monate dauern, bei sehr großen Websites Jahre.",
-            "In unseren Logs rief Google wochenlang die alte Sitemap ab, erhielt eine Weiterleitung auf die neue Domain und ging nicht weiter. Die neue Sitemap kannte es erst nach der Einreichung in der Search Console.",
+            "In den Logs, die ich ausgewertet habe, rief Google wochenlang die alte Sitemap ab, erhielt eine Weiterleitung auf die neue Domain und ging nicht weiter. Die neue Sitemap kannte es erst nach der Einreichung in der Search Console.",
             "Alte Adressen der Oberflächen vor DSpace 7 (/xmlui/…, /jspui/…) landen leicht auf einer Adresse, die auf dem neuen Server 404 liefert.",
           ],
         },
@@ -703,7 +703,7 @@ const de: Content = {
 
 const fr: Content = {
   h1: "Problèmes connus de DSpace",
-  lead: "Des problèmes rencontrés sur des dépôts en production, avec symptômes, cause, vérification et contournement. Chaque entrée cite ses sources : tickets DSpace, avis de sécurité ou documentation Google. Quand nous ne sommes pas sûrs, nous le disons.",
+  lead: "Des problèmes que j'ai rencontrés sur des dépôts en production, avec symptômes, cause, vérification et contournement. Chaque entrée cite ses sources : tickets DSpace, avis de sécurité ou documentation Google. Quand je ne suis pas sûr, je le dis.",
   contentsTitle: "Sur cette page",
   labels: { versions: "Versions", status: "État", updated: "Mis à jour", sources: "Sources" },
   issues: [
@@ -757,9 +757,9 @@ const fr: Content = {
           ],
         },
         {
-          heading: "Ce que nous ne savons pas",
+          heading: "Ce que je ne sais pas",
           paragraphs: [
-            "Nous ne savons pas dans quelle mesure cela change les choses. Googlebot trouve aussi les documents par le plan du site et les récupère sans erreur. Les consignes de Scholar ne mentionnent pas du tout les plans de site ; on ignore s'il s'en sert. Tout changement ne se voit dans Scholar qu'après des semaines ou des mois. Sur la liste dspace-tech en 2026, des dépôts de Cambridge, Harvard et Kyoto, entre autres, ont signalé une faible couverture dans Scholar.",
+            "Je ne sais pas dans quelle mesure cela change les choses. Googlebot trouve aussi les documents par le plan du site et les récupère sans erreur. Les consignes de Scholar ne mentionnent pas du tout les plans de site ; on ignore s'il s'en sert. Tout changement ne se voit dans Scholar qu'après des semaines ou des mois. Sur la liste dspace-tech en 2026, des dépôts de Cambridge, Harvard et Kyoto, entre autres, ont signalé une faible couverture dans Scholar.",
           ],
         },
       ],
@@ -821,7 +821,7 @@ const fr: Content = {
           heading: "Cause",
           items: [
             "Scholar indique lui-même que les mises à jour des articles déjà indexés prennent en général 6 à 9 mois, et des années pour les très grands sites.",
-            "Dans nos journaux, Google a récupéré pendant des semaines l'ancien plan du site, reçu une redirection vers le nouveau domaine et n'est pas allé plus loin. Il n'a connu le nouveau plan qu'après sa soumission dans la Search Console.",
+            "Dans les journaux que j'ai examinés, Google a récupéré pendant des semaines l'ancien plan du site, reçu une redirection vers le nouveau domaine et n'est pas allé plus loin. Il n'a connu le nouveau plan qu'après sa soumission dans la Search Console.",
             "Les anciennes adresses des interfaces d'avant DSpace 7 (/xmlui/…, /jspui/…) se redirigent facilement vers une adresse qui renvoie 404 sur le nouveau serveur.",
           ],
         },
@@ -909,7 +909,7 @@ const fr: Content = {
 
 const es: Content = {
   h1: "Problemas conocidos de DSpace",
-  lead: "Problemas que encontramos en repositorios en producción, con síntomas, causa, cómo comprobarlo y una solución. Cada entrada enlaza sus fuentes: incidencias de DSpace, avisos de seguridad o documentación de Google. Cuando no estamos seguros, lo decimos.",
+  lead: "Problemas que encontré en repositorios en producción, con síntomas, causa, cómo comprobarlo y una solución. Cada entrada enlaza sus fuentes: incidencias de DSpace, avisos de seguridad o documentación de Google. Cuando no estoy seguro, lo digo.",
   contentsTitle: "En esta página",
   labels: { versions: "Versiones", status: "Estado", updated: "Actualizado", sources: "Fuentes" },
   issues: [
@@ -963,9 +963,9 @@ const es: Content = {
           ],
         },
         {
-          heading: "Lo que no sabemos",
+          heading: "Lo que no sé",
           paragraphs: [
-            "No sabemos cuánto cambia esto. Googlebot también encuentra los ítems por el mapa del sitio y los descarga sin errores. Las directrices de Scholar no mencionan los mapas del sitio, así que no se sabe si los usa. Cualquier cambio se nota en Scholar solo tras semanas o meses. En la lista dspace-tech, en 2026, repositorios de Cambridge, Harvard y Kioto, entre otros, informaron de una cobertura pobre en Scholar.",
+            "No sé cuánto cambia esto. Googlebot también encuentra los ítems por el mapa del sitio y los descarga sin errores. Las directrices de Scholar no mencionan los mapas del sitio, así que no se sabe si los usa. Cualquier cambio se nota en Scholar solo tras semanas o meses. En la lista dspace-tech, en 2026, repositorios de Cambridge, Harvard y Kioto, entre otros, informaron de una cobertura pobre en Scholar.",
           ],
         },
       ],
@@ -1027,7 +1027,7 @@ const es: Content = {
           heading: "Causa",
           items: [
             "El propio Scholar dice que las actualizaciones de trabajos ya incluidos suelen tardar 6–9 meses, y años en sitios muy grandes.",
-            "En nuestros registros, Google descargó durante semanas el mapa del sitio antiguo, recibió una redirección al dominio nuevo y no siguió. No conoció el mapa nuevo hasta que se envió en Search Console.",
+            "En los registros que revisé, Google descargó durante semanas el mapa del sitio antiguo, recibió una redirección al dominio nuevo y no siguió. No conoció el mapa nuevo hasta que se envió en Search Console.",
             "Las direcciones antiguas de las interfaces anteriores a DSpace 7 (/xmlui/…, /jspui/…) se redirigen fácilmente a una dirección que da 404 en el servidor nuevo.",
           ],
         },

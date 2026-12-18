@@ -18,7 +18,6 @@ export const isLanguage = (value: string | undefined): value is Language =>
 // middleware.ts serves the local path from the route and redirects the other.
 export const LOCAL_PATHS: Record<string, string> = {
   "/pobierz": "/download",
-  "/aktualnosci": "/news",
   "/problemy": "/known-issues",
 }
 const ROUTE_PATHS: Record<string, string> = Object.fromEntries(

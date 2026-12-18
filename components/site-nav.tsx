@@ -20,6 +20,7 @@ import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking
 type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[] }
 type NavGroup = { key: string; items: NavItem[] }
 
+// Paid work first, then the free open-source part, then AI, then about me.
 const GROUPS: NavGroup[] = [
   {
     key: "groupDeployment",
@@ -34,6 +35,22 @@ const GROUPS: NavGroup[] = [
     ],
   },
   {
+    // Open source: the tools by name, each opening its description on /pobierz
+    // (/download), and the known DSpace issues with their workarounds.
+    key: "experience",
+    items: [
+      { key: "toolDspace", path: "/pobierz" },
+      { key: "toolMcp", path: "/pobierz", hash: "dspace-mcp" },
+      { key: "toolOaiPmh", path: "/pobierz", hash: "oai-pmh-mcp" },
+      { key: "toolSkills", path: "/pobierz", hash: "dspace-skills" },
+      { key: "toolZ3950", path: "/pobierz", hash: "z3950-mcp" },
+      { key: "toolOjs", path: "/pobierz", hash: "ojs-mcp" },
+      { key: "toolDbn", path: "/pobierz", hash: "dspace-dbn" },
+      // Written in five languages (ISSUES_LANGUAGES in lib/seo.ts).
+      { key: "knownIssues", path: "/problemy", languages: ["pl", "en", "de", "fr", "es"] },
+    ],
+  },
+  {
     key: "groupAi",
     items: [
       { key: "connectAi", ids: ["ai-connection"] },
@@ -44,24 +61,9 @@ const GROUPS: NavGroup[] = [
   {
     key: "groupAbout",
     items: [
-      { key: "news", path: "/aktualnosci", languages: ["pl", "en", "de", "fr", "es"] },
-      { key: "knownIssues", path: "/problemy", languages: ["pl", "en", "de", "fr", "es"] },
       { key: "caseStudies", ids: ["case-studies"] },
       { key: "bio", ids: ["about"] },
       { key: "contact", ids: ["contact"] },
-    ],
-  },
-  {
-    // The tools by name; each opens its description on /pobierz (/download).
-    key: "download",
-    items: [
-      { key: "toolDspace", path: "/pobierz" },
-      { key: "toolMcp", path: "/pobierz", hash: "dspace-mcp" },
-      { key: "toolOaiPmh", path: "/pobierz", hash: "oai-pmh-mcp" },
-      { key: "toolSkills", path: "/pobierz", hash: "dspace-skills" },
-      { key: "toolZ3950", path: "/pobierz", hash: "z3950-mcp" },
-      { key: "toolOjs", path: "/pobierz", hash: "ojs-mcp" },
-      { key: "toolDbn", path: "/pobierz", hash: "dspace-dbn" },
     ],
   },
 ]

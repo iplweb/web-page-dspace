@@ -3,7 +3,7 @@
 import type { Metadata } from "next"
 import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, type Language } from "./i18n"
 
-export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "aktualnosci" | "problemy"
+export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "problemy"
 
 export const PAGE_PATH: Record<PageId, string> = {
   home: "/",
@@ -13,14 +13,13 @@ export const PAGE_PATH: Record<PageId, string> = {
   prywatnosc: "/prywatnosc",
   przetargi: "/przetargi",
   pobierz: "/pobierz",
-  aktualnosci: "/aktualnosci",
   problemy: "/problemy",
 }
 
 // The tenders page is about Polish public procurement and exists in Polish only.
-// News and known issues are written in five languages; the other languages
-// redirect to the English version (see their layout.tsx).
-export const NEWS_LANGUAGES: readonly Language[] = ["pl", "en", "de", "fr", "es"]
+// Known issues are written in five languages; the other languages redirect
+// to the English version (see app/[lang]/problemy/layout.tsx).
+export const ISSUES_LANGUAGES: readonly Language[] = ["pl", "en", "de", "fr", "es"]
 export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   home: LANGUAGES,
   cennik: LANGUAGES,
@@ -29,8 +28,7 @@ export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   prywatnosc: LANGUAGES,
   przetargi: ["pl"],
   pobierz: LANGUAGES,
-  aktualnosci: NEWS_LANGUAGES,
-  problemy: NEWS_LANGUAGES,
+  problemy: ISSUES_LANGUAGES,
 }
 
 type Meta = { title: string; description: string }
@@ -304,33 +302,6 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       title: "Transferir: DSpace 10 completo e ferramentas de código aberto",
       description:
         "dspace-iplweb: a forma mais simples de pôr a funcionar o DSpace 10, compatível com o DSpace padrão, com editor de aparência e IA. Três passos para começar.",
-    },
-  },
-  aktualnosci: {
-    pl: {
-      title: "Aktualności DSpace",
-      description:
-        "Nowe wersje DSpace, luki bezpieczeństwa, zmiany w konfiguracji i to, co zauważyłem przy wdrożeniach. Krótko, z datą i linkami do źródeł.",
-    },
-    en: {
-      title: "DSpace news",
-      description:
-        "New DSpace releases, security advisories, configuration changes and what I noticed while running repositories. Short, dated, with links to sources.",
-    },
-    de: {
-      title: "DSpace-Neuigkeiten",
-      description:
-        "Neue DSpace-Versionen, Sicherheitslücken, Konfigurationsänderungen und Beobachtungen aus dem Betrieb von Repositorien. Kurz, datiert, mit Quellen.",
-    },
-    fr: {
-      title: "Actualités DSpace",
-      description:
-        "Nouvelles versions de DSpace, failles de sécurité, changements de configuration et constats tirés de l'exploitation des dépôts. Court, daté, avec les sources.",
-    },
-    es: {
-      title: "Novedades de DSpace",
-      description:
-        "Nuevas versiones de DSpace, vulnerabilidades, cambios de configuración y lo que he observado al mantener repositorios. Breve, con fecha y fuentes.",
     },
   },
   problemy: {
