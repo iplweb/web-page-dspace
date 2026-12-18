@@ -30,11 +30,12 @@ export const OPTIONS = [
   { id: "mcp", price: 2_000, start: "existing" },
   { id: "dbn", price: 3_000 },
   { id: "speed", price: 15_000, start: "existing" },
-  { id: "bots", price: 4_000 },
   { id: "wcag", price: 25_000 },
   { id: "m365", price: 5_000 },
   { id: "orcid", price: 3_000 },
   { id: "doi", price: 7_000 },
+  // DOI through Crossref instead of DataCite: the calculator lets only one of them be ticked.
+  { id: "crossref", price: 7_000 },
   { id: "openaire", price: 5_000 },
   { id: "stats", price: 6_000 },
   { id: "bpp", price: 0 },
@@ -68,6 +69,9 @@ export const DISCOUNTS: { percent: number; orMore?: boolean }[] = [
 ]
 
 /** Whether a migration or an add-on is offered for the given starting point. */
+/** DOI providers: one repository uses one of them. */
+export const DOI_PROVIDERS: OptionId[] = ["doi", "crossref"]
+
 export const offered = (item: object, start: StartId) => !("start" in item) || item.start === start
 
 export type MigrationId = (typeof MIGRATIONS)[number]["id"]
@@ -221,7 +225,7 @@ const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
 const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
 const FULL: Selection = {
   ...EXAMPLE,
-  options: OPTIONS.filter((option) => offered(option, "new")).map(({ id }) => id),
+  options: OPTIONS.filter((option) => offered(option, "new") && option.id !== "crossref").map(({ id }) => id),
   care: "extended",
 }
 // Add-ons to a running DSpace: AI assistant and National Library descriptors.
@@ -230,11 +234,11 @@ const ADD_ONS: Selection = { ...MINIMAL, start: "existing", options: ["mcp", "db
 // The dspace-plain interface in front of a running DSpace.
 const FASTER: Selection = { ...MINIMAL, start: "existing", options: ["speed"] }
 
-// Protection against bots for a running DSpace.
-const BOTS: Selection = { ...MINIMAL, start: "existing", options: ["bots"] }
+// A running DSpace 7, 8 or 9 upgraded to DSpace 10.
+const UPGRADE: Selection = { ...MINIMAL, start: "existing", migration: "upgrade" }
 
 /** Examples above the calculator, in the order of `examples` in content.ts. */
-export const EXAMPLES: Selection[] = [BOTS, ADD_ONS, FASTER, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
+export const EXAMPLES: Selection[] = [UPGRADE, ADD_ONS, FASTER, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
 
 // Our free DSpace tools, in the order of the /pobierz page: the anchor of each one there and the
 // key of its name in translations (nav, else experience).

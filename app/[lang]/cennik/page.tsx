@@ -23,6 +23,7 @@ import {
   TRAINING_MAX,
   TRAINING_RATE,
   CARE_EXISTING_MARKUP_PERCENT,
+  DOI_PROVIDERS,
   basePrice,
   calculate,
   careMonthly,
@@ -109,11 +110,15 @@ export default function CennikPage() {
     setCopyStatus("")
   }
 
+  // Ticking one DOI provider unticks the other.
   const toggle = (id: Selection["options"][number]) =>
     change({
       options: selection.options.includes(id)
         ? selection.options.filter((other) => other !== id)
-        : [...selection.options, id],
+        : [
+            ...selection.options.filter((other) => !(DOI_PROVIDERS.includes(id) && DOI_PROVIDERS.includes(other))),
+            id,
+          ],
     })
 
   // Another starting point drops the migration and the add-ons it does not offer.
