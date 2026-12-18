@@ -123,6 +123,7 @@ export default function CennikPage() {
 
   // Another starting point drops the migration and the add-ons it does not offer.
   const setStart = (start: StartId) =>
+    start !== selection.start &&
     change({
       start,
       migration: "none",
@@ -215,7 +216,22 @@ export default function CennikPage() {
                   className="flex flex-col rounded-card border border-rule bg-card p-5 text-left transition-colors duration-200 hover:border-cobalt"
                 >
                   <span className="font-medium text-ink">{t.examples[index].title}</span>
-                  <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{t.examples[index].body}</span>
+                  <span className="mt-2 text-sm leading-relaxed text-ink-muted">{t.examples[index].body}</span>
+                  {/* What the amount stands for: the migration it counts and, for the big sets, the options. */}
+                  {example.migration !== "none" && example.migration !== "upgrade" && (
+                    <span className="mt-2 text-sm text-ink-2">
+                      {t.migrationTitle}: {t.migrations[example.migration][0]} ({t.migrations[example.migration][1]})
+                    </span>
+                  )}
+                  {example.options.length >= 3 && (
+                    <span className="mt-2 text-sm text-ink-2">
+                      {t.includes}:{" "}
+                      {OPTIONS.filter((option) => example.options.includes(option.id))
+                        .map((option) => (option.price === 0 ? `${t.options[option.id][0]} (${t.bppNote})` : t.options[option.id][0]))
+                        .join(", ")}
+                    </span>
+                  )}
+                  <span className="flex-1" />
                   <span className="mt-4 font-display text-2xl font-semibold text-cobalt tabular-nums">
                     {range(calculate(example, currency).firstYear)}
                   </span>
@@ -374,7 +390,7 @@ export default function CennikPage() {
                         type="radio"
                         name="care"
                         checked={selection.care === care.id}
-                        onChange={() => change({ care: care.id })}
+                        onChange={() => change({ care: care.id, prepaid: care.id !== "none" && selection.prepaid })}
                         title={t.care[care.id][0]}
                         text={t.care[care.id][1]}
                         price={

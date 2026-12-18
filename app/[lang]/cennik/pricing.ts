@@ -28,14 +28,14 @@ export const MIGRATIONS = [
 // Downloads to Excel need our backend, so they are not offered for a running DSpace.
 export const OPTIONS = [
   { id: "mcp", price: 2_000, start: "existing" },
-  { id: "dbn", price: 3_000 },
+  { id: "dbn", price: 3_000, needsDspace10: true },
   { id: "speed", price: 15_000, start: "existing" },
   { id: "wcag", price: 25_000 },
   { id: "m365", price: 5_000 },
   { id: "orcid", price: 3_000 },
   { id: "doi", price: 7_000 },
   // DOI through Crossref instead of DataCite: the calculator lets only one of them be ticked.
-  { id: "crossref", price: 7_000 },
+  { id: "crossref", price: 7_000, needsDspace10: true },
   { id: "openaire", price: 5_000 },
   { id: "stats", price: 6_000 },
   { id: "bpp", price: 0 },
@@ -68,10 +68,10 @@ export const DISCOUNTS: { percent: number; orMore?: boolean }[] = [
   { percent: 15, orMore: true },
 ]
 
-/** Whether a migration or an add-on is offered for the given starting point. */
 /** DOI providers: one repository uses one of them. */
 export const DOI_PROVIDERS: OptionId[] = ["doi", "crossref"]
 
+/** Whether a migration or an add-on is offered for the given starting point. */
 export const offered = (item: object, start: StartId) => !("start" in item) || item.start === start
 
 export type MigrationId = (typeof MIGRATIONS)[number]["id"]
@@ -169,10 +169,13 @@ export function estimateLines(selection: Selection, t: Content, language: string
       label: existing ? t.migrations[selection.migration][0] : `${t.migrationTitle}: ${t.migrations[selection.migration][0]}`,
       value: range(migration),
     })
+  // A running DSpace that is not upgraded may be older than DSpace 10.
+  const needsNote = (id: OptionId) =>
+    existing && selection.migration !== "upgrade" && OPTIONS.some((option) => option.id === id && "needsDspace10" in option)
   for (const { id, price } of options)
     lines.push(
       price > 0
-        ? { label: t.options[id][0], value: money(price) }
+        ? { label: needsNote(id) ? `${t.options[id][0]} (${t.needsDspace10})` : t.options[id][0], value: money(price) }
         : { label: `${t.options[id][0]} (${t.bppNote})`, value: t.free },
     )
   if (training > 0)
@@ -220,7 +223,8 @@ export function estimateText(selection: Selection, t: Content, language: string,
 // Initial state of the calculator: the basic installation only.
 export const MINIMAL: Selection = { start: "new", migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
 const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }
-const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
+// LoCloud Collections no longer runs, so the examples count a system with a data export.
+const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "export" }
 // Example scope: a university moving its repository, with all the integrations.
 const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
 const FULL: Selection = {
