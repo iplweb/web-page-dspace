@@ -1,7 +1,7 @@
 "use client"
 
 import { BookingLink } from "@/components/booking-link"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { Reveal } from "./scroll-animation"
 
@@ -59,7 +59,7 @@ export function ContactSection() {
               <h3 className="font-display text-xl font-medium text-ink">{t.contact.bookMeeting}</h3>
               <p className="mt-3 max-w-[55ch] leading-relaxed text-ink-2">{t.contact.bookMeetingDescription}</p>
               <BookingLink
-                labels={{ title: t.contact.bookMeeting, language: googleLanguage(language) }}
+                labels={{ title: t.contact.bookMeeting, language: language }}
                 className="btn-cobalt mt-6 px-6 py-3 text-sm"
               >
                 {t.contact.scheduleConsultation}

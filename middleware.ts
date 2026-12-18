@@ -13,11 +13,21 @@ const POLISH_ONLY = ["/przetargi"]
 // Removed pages → the anchor on the projects list they redirect to.
 // /turbo described dspace-turbo-frontend, which is now only listed there.
 const RETIRED: [string, string][] = [["/turbo", "dspace-turbo-frontend"]]
+// Languages the site no longer has (removed in December 2026). Their old URLs
+// are indexed, so they move permanently (301) to the same page in English:
+// /es/download → /en/download, /cs/cennik → /en/cennik, /pt → /en.
+const DROPPED_LANGUAGES = ["cs", "sk", "lv", "es", "pt"]
 const BOT =/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i
 
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl
   const first = pathname.split("/")[1]
+
+  if (DROPPED_LANGUAGES.includes(first)) {
+    const url = request.nextUrl.clone()
+    url.pathname = localePath("en", pathname.slice(first.length + 1) || "/")
+    return NextResponse.redirect(url, 301)
+  }
 
   // Old links: /?lang=fr from the earlier sitemap and shared URLs.
   const legacy = searchParams.get("lang")

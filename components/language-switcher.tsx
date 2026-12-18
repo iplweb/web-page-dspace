@@ -8,12 +8,7 @@ const languages = [
   { code: "pl", name: "Polski", flag: "🇵🇱" },
   { code: "de", name: "Deutsch", flag: "🇩🇪" },
   { code: "fr", name: "Français", flag: "🇫🇷" },
-  { code: "cs", name: "Čeština", flag: "🇨🇿" },
-  { code: "sk", name: "Slovenčina", flag: "🇸🇰" },
   { code: "uk", name: "Українська", flag: "🇺🇦" },
-  { code: "lv", name: "Latviešu", flag: "🇱🇻" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "pt", name: "Português", flag: "🇵🇹" },
 ]
 
 export function LanguageSwitcher() {

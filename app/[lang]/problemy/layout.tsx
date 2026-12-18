@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
 
 export default async function ProblemyLayout({ params, children }: Props) {
   const { lang } = await params
-  // Written in five languages only; the others read the English version.
+  // Written in four languages only; the others read the English version.
   if (!isLanguage(lang) || !ISSUES_LANGUAGES.includes(lang)) redirect(localePath("en", "/problemy"))
   return children
 }

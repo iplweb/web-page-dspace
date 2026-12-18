@@ -17,9 +17,6 @@ type LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-// Google treats plain "pt" as Brazilian; the site uses European Portuguese.
-export const googleLanguage = (language: string) => (language === "pt" ? "pt-PT" : language)
-
 export function LanguageProvider({ language, children }: { language: string; children: ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()

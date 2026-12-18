@@ -6,7 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ChevronDown, Menu, X } from "lucide-react"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { splitLocale } from "@/lib/i18n"
 import { translations } from "@/lib/translations"
 import { LanguageSwitcher } from "@/components/language-switcher"
@@ -46,8 +46,8 @@ const GROUPS: NavGroup[] = [
       { key: "toolZ3950", path: "/pobierz", hash: "z3950-mcp" },
       { key: "toolOjs", path: "/pobierz", hash: "ojs-mcp" },
       { key: "toolDbn", path: "/pobierz", hash: "dspace-dbn" },
-      // Written in five languages (ISSUES_LANGUAGES in lib/seo.ts).
-      { key: "knownIssues", path: "/problemy", languages: ["pl", "en", "de", "fr", "es"] },
+      // Written in four languages (ISSUES_LANGUAGES in lib/seo.ts).
+      { key: "knownIssues", path: "/problemy", languages: ["pl", "en", "de", "fr"] },
     ],
   },
   {
@@ -95,7 +95,7 @@ export function SiteNav() {
     (translations[language] ?? translations.en).contact?.bookMeeting ?? translations.en.contact.bookMeeting
   // One dialog shared by the desktop and mobile buttons; it lives here (not in
   // the mobile menu) so closing the menu on click doesn't unmount it.
-  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall, language: googleLanguage(language) })
+  const [openBooking, bookingDialog] = useBookingDialog({ title: bookCall, language: language })
   const [activeId, setActiveId] = useState<string>("")
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -277,7 +277,7 @@ export function SiteNav() {
               otherwise override the `hidden` utility at equal specificity. */}
           <div className="hidden sm:block">
             <a
-              href={bookingUrl(googleLanguage(language))}
+              href={bookingUrl(language)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}
@@ -318,7 +318,7 @@ export function SiteNav() {
               </div>
             ))}
             <a
-              href={bookingUrl(googleLanguage(language))}
+              href={bookingUrl(language)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}

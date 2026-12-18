@@ -2,7 +2,7 @@
 
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
-import { googleLanguage, useLanguage } from "@/lib/language-context"
+import { useLanguage } from "@/lib/language-context"
 import { CONTENT, type Part } from "./content"
 
 const sectionClass = "mt-16 border-t border-rule pt-12 scroll-mt-28"
@@ -102,7 +102,7 @@ export default function ProblemyPage() {
           <section className={sectionClass}>
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{t.ctaTitle}</h2>
             <p className="mt-4 mb-6 max-w-[75ch] leading-relaxed text-ink-2">{t.ctaText}</p>
-            <BookingLink labels={{ title: t.book, close: t.close, language: googleLanguage(language) }} className="btn-cobalt px-4 py-3 text-sm">
+            <BookingLink labels={{ title: t.book, close: t.close, language: language }} className="btn-cobalt px-4 py-3 text-sm">
               {t.book}
             </BookingLink>
           </section>

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Next.js 14 website showcasing DSpace consulting and development services. It's a multilingual single-page application with internationalization support for 10+ languages (en, pl, de, fr, cs, sk, uk, lv, es, pt).
+This is a Next.js 14 website showcasing DSpace consulting and development services. It's a multilingual single-page application with internationalization support for 5 languages (pl, en, de, fr, uk). Czech, Slovak, Latvian, Spanish and Portuguese were removed; middleware.ts redirects their old URLs (301) to English.
 
 **Tech Stack:**
 - Next.js 14 with App Router
@@ -100,6 +100,6 @@ Two analytics systems are configured:
 
 When adding content that needs translation:
 1. Add the English version to `/lib/translations.ts` under `en` object
-2. Add corresponding translations to ALL language objects (pl, de, fr, cs, sk, uk, lv, es, pt)
+2. Add corresponding translations to ALL language objects (pl, en, de, fr, uk)
 3. Use the `useLanguage()` hook in components: `const { language } = useLanguage()`
 4. Access via: `translations[language].section.key`

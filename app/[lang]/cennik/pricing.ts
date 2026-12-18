@@ -111,7 +111,7 @@ export type Selection = {
 export type Range = { min: number; max: number }
 
 export function formatter(language: string, currency: Currency) {
-  const format = new Intl.NumberFormat(language === "pt" ? "pt-PT" : language, {
+  const format = new Intl.NumberFormat(language, {
     style: "currency",
     currency,
     currencyDisplay: "narrowSymbol",

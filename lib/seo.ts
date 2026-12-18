@@ -17,9 +17,9 @@ export const PAGE_PATH: Record<PageId, string> = {
 }
 
 // The tenders page is about Polish public procurement and exists in Polish only.
-// Known issues are written in five languages; the other languages redirect
+// Known issues are written in four languages; the other languages redirect
 // to the English version (see app/[lang]/problemy/layout.tsx).
-export const ISSUES_LANGUAGES: readonly Language[] = ["pl", "en", "de", "fr", "es"]
+export const ISSUES_LANGUAGES: readonly Language[] = ["pl", "en", "de", "fr"]
 export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   home: LANGUAGES,
   cennik: LANGUAGES,
@@ -55,35 +55,10 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "Installation de DSpace 10, migration depuis d'anciennes versions et d'autres systèmes, charte de l'établissement, WCAG, intégrations et maintenance continue du dépôt.",
     },
-    cs: {
-      title: "DSpace: zavedení, migrace a správa repozitáře",
-      description:
-        "Instalace DSpace 10, migrace ze starších verzí a jiných systémů, vzhled instituce, WCAG, integrace a průběžná správa repozitáře.",
-    },
-    sk: {
-      title: "DSpace: zavedenie, migrácia a správa repozitára",
-      description:
-        "Inštalácia DSpace 10, migrácia zo starších verzií a iných systémov, vzhľad inštitúcie, WCAG, integrácie a priebežná správa repozitára.",
-    },
     uk: {
       title: "DSpace: впровадження, міграція та супровід",
       description:
         "Встановлення DSpace 10, міграція зі старіших версій та інших систем, стиль установи, WCAG, інтеграції та постійний супровід репозитарію.",
-    },
-    lv: {
-      title: "DSpace ieviešana, migrācija un uzturēšana",
-      description:
-        "DSpace 10 instalēšana, migrācija no vecākām versijām un citām sistēmām, iestādes noformējums, WCAG, integrācijas un pastāvīga repozitorija uzturēšana.",
-    },
-    es: {
-      title: "DSpace: implantación, migración y mantenimiento",
-      description:
-        "Instalación de DSpace 10, migración desde versiones anteriores y otros sistemas, imagen de la institución, WCAG, integraciones y mantenimiento continuo del repositorio.",
-    },
-    pt: {
-      title: "DSpace: implementação, migração e manutenção",
-      description:
-        "Instalação do DSpace 10, migração de versões anteriores e de outros sistemas, imagem da instituição, WCAG, integrações e manutenção contínua do repositório.",
     },
   },
   cennik: {
@@ -107,35 +82,10 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "Combien coûte un dépôt DSpace ? Cliquez sur un exemple ou cochez les services pour voir le total : installation, migration, intégrations, maintenance, modules pour un DSpace en service.",
     },
-    cs: {
-      title: "Ceník DSpace",
-      description:
-        "Kolik stojí repozitář DSpace? Klikněte na příklad nebo zaškrtněte služby a uvidíte součet: instalace, migrace, integrace, správa, doplňky k běžícímu DSpace.",
-    },
-    sk: {
-      title: "Cenník DSpace",
-      description:
-        "Koľko stojí repozitár DSpace? Kliknite na príklad alebo zaškrtnite služby a uvidíte súčet: inštalácia, migrácia, integrácie, správa, doplnky k bežiacemu DSpace.",
-    },
     uk: {
       title: "Ціни на DSpace",
       description:
         "Скільки коштує репозитарій DSpace? Натисніть на приклад або позначте послуги й побачите суму: встановлення, міграція, інтеграції, супровід, доповнення до робочого DSpace.",
-    },
-    lv: {
-      title: "DSpace cenas",
-      description:
-        "Cik maksā DSpace repozitorijs? Noklikšķiniet uz piemēra vai atzīmējiet pakalpojumus un redziet summu: instalēšana, migrācija, integrācijas, uzturēšana, papildinājumi strādājošam DSpace.",
-    },
-    es: {
-      title: "Precios de DSpace",
-      description:
-        "¿Cuánto cuesta un repositorio DSpace? Haga clic en un ejemplo o marque los servicios y vea el total: instalación, migración, integraciones, mantenimiento, complementos para un DSpace en marcha.",
-    },
-    pt: {
-      title: "Preços do DSpace",
-      description:
-        "Quanto custa um repositório DSpace? Clique num exemplo ou assinale os serviços e veja o total: instalação, migração, integrações, manutenção, complementos para um DSpace a funcionar.",
     },
   },
   wymagania: {
@@ -159,35 +109,10 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "Quel serveur pour un dépôt DSpace 10 ? Configuration minimale et recommandée : processeur, RAM, disque, sauvegardes, logiciels et accès.",
     },
-    cs: {
-      title: "DSpace: požadavky na server",
-      description:
-        "Jaký server potřebuje repozitář DSpace 10? Minimum a doporučená varianta: procesor, RAM, disk, zálohy, software a přístupy.",
-    },
-    sk: {
-      title: "DSpace: požiadavky na server",
-      description:
-        "Aký server potrebuje repozitár DSpace 10? Minimum a odporúčaný variant: procesor, RAM, disk, zálohy, softvér a prístupy.",
-    },
     uk: {
       title: "DSpace: вимоги до сервера",
       description:
         "Який сервер потрібен для репозитарію DSpace 10? Мінімум і рекомендований варіант: процесор, RAM, диск, резервні копії, програмне забезпечення й доступи.",
-    },
-    lv: {
-      title: "DSpace servera prasības",
-      description:
-        "Kāds serveris vajadzīgs DSpace 10 repozitorijam? Minimums un ieteicamais variants: procesors, RAM, disks, rezerves kopijas, programmatūra un piekļuve.",
-    },
-    es: {
-      title: "DSpace: requisitos del servidor",
-      description:
-        "¿Qué servidor necesita un repositorio DSpace 10? Mínimo y recomendado: procesador, RAM, disco, copias de seguridad, software y accesos.",
-    },
-    pt: {
-      title: "DSpace: requisitos do servidor",
-      description:
-        "Que servidor precisa um repositório DSpace 10? Mínimo e recomendado: processador, RAM, disco, cópias de segurança, software e acessos.",
     },
   },
   kwestionariusz: {
@@ -211,35 +136,10 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "Quelques questions avant un projet de dépôt DSpace : système actuel, nombre de notices, périmètre, serveur, calendrier et financement.",
     },
-    cs: {
-      title: "DSpace: dotazník k zavedení",
-      description:
-        "Několik otázek před zavedením repozitáře DSpace: současný systém, počet záznamů, rozsah, server, termín a financování.",
-    },
-    sk: {
-      title: "DSpace: dotazník k zavedeniu",
-      description:
-        "Niekoľko otázok pred zavedením repozitára DSpace: súčasný systém, počet záznamov, rozsah, server, termín a financovanie.",
-    },
     uk: {
       title: "DSpace: анкета впровадження",
       description:
         "Кілька запитань перед впровадженням репозитарію DSpace: поточна система, кількість записів, обсяг, сервер, строки й фінансування.",
-    },
-    lv: {
-      title: "DSpace ieviešanas anketa",
-      description:
-        "Daži jautājumi pirms DSpace repozitorija ieviešanas: pašreizējā sistēma, ierakstu skaits, apjoms, serveris, termiņš un finansējums.",
-    },
-    es: {
-      title: "DSpace: cuestionario de implantación",
-      description:
-        "Unas preguntas antes de implantar un repositorio DSpace: sistema actual, número de ítems, alcance, servidor, plazos y financiación.",
-    },
-    pt: {
-      title: "DSpace: questionário de implementação",
-      description:
-        "Algumas perguntas antes de implementar um repositório DSpace: sistema atual, número de itens, âmbito, servidor, prazos e financiamento.",
     },
   },
   prywatnosc: {
@@ -273,35 +173,10 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       description:
         "dspace-iplweb : le plus simple pour lancer un DSpace 10 prêt à l'emploi, compatible avec DSpace standard, éditeur d'apparence et IA inclus. Et des serveurs MCP.",
     },
-    cs: {
-      title: "Ke stažení: kompletní DSpace 10 a open-source nástroje",
-      description:
-        "dspace-iplweb: nejsnazší cesta k hotovému DSpace 10, kompatibilnímu se standardním DSpace, s návrhářem vzhledu a AI. Start ve 3 krocích. Plus servery MCP.",
-    },
-    sk: {
-      title: "Na stiahnutie: kompletný DSpace 10 a open-source nástroje",
-      description:
-        "dspace-iplweb: najľahšia cesta k hotovému DSpace 10, kompatibilnému so štandardným DSpace, s návrhárom vzhľadu a AI. Štart v 3 krokoch. Plus servery MCP.",
-    },
     uk: {
       title: "Завантажити: повний DSpace 10 та інструменти з відкритим кодом",
       description:
         "dspace-iplweb: найпростіший спосіб запустити готовий DSpace 10, сумісний зі стандартним, з конструктором вигляду й ШІ. Запуск у три кроки. Плюс сервери MCP.",
-    },
-    lv: {
-      title: "Lejupielāde: pilnīgs DSpace 10 un atvērtā koda rīki",
-      description:
-        "dspace-iplweb: vienkāršākais veids, kā palaist gatavu DSpace 10, saderīgu ar standarta DSpace, ar izskata veidotāju un MI komplektā. Trīs soļi. Un MCP serveri.",
-    },
-    es: {
-      title: "Descargar: DSpace 10 completo y herramientas de código abierto",
-      description:
-        "dspace-iplweb: la forma más sencilla de poner en marcha DSpace 10, compatible con el DSpace estándar, con diseñador de apariencia e IA. Tres pasos para empezar.",
-    },
-    pt: {
-      title: "Transferir: DSpace 10 completo e ferramentas de código aberto",
-      description:
-        "dspace-iplweb: a forma mais simples de pôr a funcionar o DSpace 10, compatível com o DSpace padrão, com editor de aparência e IA. Três passos para começar.",
     },
   },
   problemy: {
@@ -324,11 +199,6 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       title: "Problèmes connus de DSpace et solutions",
       description:
         "Google Scholar et DSpace 7–10, failles de sécurité, changement d'adresse du dépôt, limitation du trafic, mémoire insuffisante à la compilation. Symptômes, causes, solutions.",
-    },
-    es: {
-      title: "Problemas conocidos de DSpace y soluciones",
-      description:
-        "Google Scholar y DSpace 7–10, vulnerabilidades, cambio de dirección del repositorio, limitación de tráfico, falta de memoria al compilar. Síntomas, causas y soluciones.",
     },
   },
   przetargi: {
