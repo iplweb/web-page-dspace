@@ -187,6 +187,18 @@ export default function CennikPage() {
               {t.examplesTitle}
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Not a calculator selection: the calculator always adds the installation or its review. */}
+              <BookingLink
+                labels={{ title: t.book, close: t.close, language: googleLanguage(language) }}
+                className="flex flex-col rounded-card border border-rule bg-card p-5 text-left transition-colors duration-200 hover:border-cobalt"
+              >
+                <span className="font-medium text-ink">{t.consultTitle}</span>
+                <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{t.consultText}</span>
+                <span className="mt-4 font-display text-2xl font-semibold text-cobalt tabular-nums">
+                  {fill(t.perHour, { x: money(convert(TRAINING_RATE, currency)) })}
+                </span>
+                <span className="text-sm text-ink-muted">{t.book}</span>
+              </BookingLink>
               {EXAMPLES.map((example, index) => (
                 <button
                   key={t.examples[index].title}

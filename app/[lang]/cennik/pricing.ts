@@ -30,6 +30,7 @@ export const OPTIONS = [
   { id: "mcp", price: 2_000, start: "existing" },
   { id: "dbn", price: 3_000 },
   { id: "speed", price: 15_000, start: "existing" },
+  { id: "bots", price: 4_000 },
   { id: "wcag", price: 25_000 },
   { id: "m365", price: 5_000 },
   { id: "orcid", price: 3_000 },
@@ -229,8 +230,11 @@ const ADD_ONS: Selection = { ...MINIMAL, start: "existing", options: ["mcp", "db
 // The dspace-plain interface in front of a running DSpace.
 const FASTER: Selection = { ...MINIMAL, start: "existing", options: ["speed"] }
 
+// Protection against bots for a running DSpace.
+const BOTS: Selection = { ...MINIMAL, start: "existing", options: ["bots"] }
+
 /** Examples above the calculator, in the order of `examples` in content.ts. */
-export const EXAMPLES: Selection[] = [ADD_ONS, FASTER, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
+export const EXAMPLES: Selection[] = [BOTS, ADD_ONS, FASTER, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
 
 // Our free DSpace tools, in the order of the /pobierz page: the anchor of each one there and the
 // key of its name in translations (nav, else experience).
