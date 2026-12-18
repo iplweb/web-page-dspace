@@ -8,31 +8,37 @@ import { googleLanguage, useLanguage } from "@/lib/language-context"
 import { COMPANY, CONTENT, fill } from "./content"
 import { ExitPopup } from "./exit-popup"
 import { absoluteUrl } from "@/lib/i18n"
+import { translations } from "@/lib/translations"
 import {
-  BASE_PRICE,
   CARE,
-  CURRENCIES,
   CURRENCY_CODES,
   DISCOUNTS,
-  DOWNLOADS,
+  PRODUCTS,
+  EXAMPLES,
   MIGRATIONS,
   MINIMAL,
   OPTIONS,
   PREPAID_DISCOUNT_PERCENT,
-  START_TIER,
+  STARTS,
   TRAINING_MAX,
   TRAINING_RATE,
+  CARE_EXISTING_MARKUP_PERCENT,
+  DOI_PROVIDERS,
+  basePrice,
   calculate,
+  careMonthly,
   convert,
   defaultCurrency,
+  estimateHeading,
   estimateLines,
   estimateText,
   formatter,
   migrationRange,
+  offered,
   rateNote,
-  tiers,
   type Currency,
   type Selection,
+  type StartId,
 } from "./pricing"
 
 const EMAIL = "m+dspace@iplweb.pl"
@@ -69,41 +75,27 @@ function Row({
 }
 
 export default function CennikPage() {
-  const { language: siteLanguage } = useLanguage()
+  const { language: siteLanguage, href } = useLanguage()
   const language = siteLanguage in CONTENT ? siteLanguage : "en"
   const t = CONTENT[language]
 
   // The choice holds for one language; changing the language brings back its default currency.
   const [pickedCurrency, setPickedCurrency] = useState<{ language: string; currency: Currency } | null>(null)
   const currency = pickedCurrency?.language === language ? pickedCurrency.currency : defaultCurrency(language)
-  const { sliderStep, sliderMax } = CURRENCIES[currency]
   const { money, range } = formatter(language, currency)
 
-  // The slider keeps its position only within one currency.
-  const [picked, setPicked] = useState<{ currency: Currency; budget: number } | null>(null)
   const [selection, setSelection] = useState<Selection>(MINIMAL)
   const [copyStatus, setCopyStatus] = useState<"" | "copied" | "copyFailed">("")
   // The visitor changed something and has not copied or e-mailed the result yet.
   const [unsaved, setUnsaved] = useState(false)
   const calculatorRef = useRef<HTMLElement>(null)
 
-  const thresholds = tiers(currency)
-  // Round up to the slider step so that the thumb lands inside the tier.
-  const snap = (amount: number) => Math.ceil(amount / sliderStep) * sliderStep
-  const budget = picked?.currency === currency ? picked.budget : snap(thresholds[START_TIER].from)
-  const setBudget = (value: number) => setPicked({ currency, budget: value })
-
-  const tierIndex = thresholds.findLastIndex(({ from }) => budget >= from)
-  const tier = t.tiers[tierIndex]
-  const tierSelection = thresholds[tierIndex].selection
-  const tierLabel = (index: number) =>
-    index === 0
-      ? money(0)
-      : index === 1
-        ? fill(t.below, { x: money(thresholds[2].from) })
-        : fill(t.from, { x: money(thresholds[index].from) })
-
   const sum = calculate(selection, currency)
+  // Product names as the "Download" menu and /pobierz give them; English when missing.
+  const productName = (key: string): string => {
+    const site = translations[language as keyof typeof translations] ?? translations.en
+    return site.nav[key] ?? site.experience[key] ?? translations.en.nav[key] ?? translations.en.experience[key]
+  }
   const text = estimateText(selection, t, language, currency)
   const note = rateNote(t, language, currency)
   const bookButton = (className: string) => (
@@ -118,12 +110,26 @@ export default function CennikPage() {
     setCopyStatus("")
   }
 
+  // Ticking one DOI provider unticks the other.
   const toggle = (id: Selection["options"][number]) =>
     change({
       options: selection.options.includes(id)
         ? selection.options.filter((other) => other !== id)
-        : [...selection.options, id],
+        : [
+            ...selection.options.filter((other) => !(DOI_PROVIDERS.includes(id) && DOI_PROVIDERS.includes(other))),
+            id,
+          ],
     })
+
+  // Another starting point drops the migration and the add-ons it does not offer.
+  const setStart = (start: StartId) =>
+    start !== selection.start &&
+    change({
+      start,
+      migration: "none",
+      options: selection.options.filter((id) => offered(OPTIONS.find((option) => option.id === id)!, start)),
+    })
+  const existing = selection.start === "existing"
 
   const setTraining = (value: number) =>
     change({ trainingHours: Math.min(TRAINING_MAX, Math.max(0, Math.round(value) || 0)) })
@@ -182,78 +188,76 @@ export default function CennikPage() {
             </fieldset>
           </header>
 
-          <section aria-label={t.budgetLabel} className="mt-10">
-            <p className="font-display text-5xl font-semibold text-cobalt tabular-nums">
-              {money(budget)}
-              {budget === sliderMax && "+"}
-              <span className="ml-3 text-base font-normal text-ink-muted">{t.firstYear}</span>
-            </p>
-            <input
-              type="range"
-              min={0}
-              max={sliderMax}
-              step={sliderStep}
-              value={budget}
-              onChange={(event) => setBudget(Number(event.target.value))}
-              aria-label={t.budgetLabel}
-              aria-valuetext={money(budget)}
-              className="mt-4 h-10 w-full cursor-pointer accent-cobalt"
-            />
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {thresholds.map(({ from }, index) => (
+          <section aria-labelledby="przyklady" className="mt-12">
+            <h2 id="przyklady" className="text-2xl font-semibold text-ink sm:text-3xl">
+              {t.examplesTitle}
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Not a calculator selection: the calculator always adds the installation or its review. */}
+              <BookingLink
+                labels={{ title: t.book, close: t.close, language: googleLanguage(language) }}
+                className="flex flex-col rounded-card border border-rule bg-card p-5 text-left transition-colors duration-200 hover:border-cobalt"
+              >
+                <span className="font-medium text-ink">{t.consultTitle}</span>
+                <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{t.consultText}</span>
+                <span className="mt-4 font-display text-2xl font-semibold text-cobalt tabular-nums">
+                  {fill(t.perHour, { x: money(convert(TRAINING_RATE, currency)) })}
+                </span>
+                <span className="text-sm text-ink-muted">{t.book}</span>
+              </BookingLink>
+              {EXAMPLES.map((example, index) => (
                 <button
-                  key={index}
+                  key={t.examples[index].title}
                   type="button"
-                  aria-pressed={index === tierIndex}
-                  onClick={() => setBudget(snap(from))}
-                  className={`${index === tierIndex ? "btn-cobalt" : "btn-hairline"} min-h-11 px-2 py-2 text-sm tabular-nums`}
+                  onClick={() => {
+                    change(example)
+                    calculatorRef.current?.scrollIntoView()
+                  }}
+                  className="flex flex-col rounded-card border border-rule bg-card p-5 text-left transition-colors duration-200 hover:border-cobalt"
                 >
-                  {tierLabel(index)}
+                  <span className="font-medium text-ink">{t.examples[index].title}</span>
+                  <span className="mt-2 text-sm leading-relaxed text-ink-muted">{t.examples[index].body}</span>
+                  {/* What the amount stands for: the migration it counts and, for the big sets, the options. */}
+                  {example.migration !== "none" && example.migration !== "upgrade" && (
+                    <span className="mt-2 text-sm text-ink-2">
+                      {t.migrationTitle}: {t.migrations[example.migration][0]} ({t.migrations[example.migration][1]})
+                    </span>
+                  )}
+                  {example.options.length >= 3 && (
+                    <span className="mt-2 text-sm text-ink-2">
+                      {t.includes}:{" "}
+                      {OPTIONS.filter((option) => example.options.includes(option.id))
+                        .map((option) => (option.price === 0 ? `${t.options[option.id][0]} (${t.bppNote})` : t.options[option.id][0]))
+                        .join(", ")}
+                    </span>
+                  )}
+                  <span className="flex-1" />
+                  <span className="mt-4 font-display text-2xl font-semibold text-cobalt tabular-nums">
+                    {range(calculate(example, currency).firstYear)}
+                  </span>
+                  <span className="text-sm text-ink-muted">{t.firstYear}</span>
                 </button>
               ))}
             </div>
-          </section>
-
-          <p role="status" className="sr-only">
-            {tier.title}
-          </p>
-
-          <section className="mt-8 rounded-card border border-rule bg-card p-6 sm:p-8 md:min-h-[21rem]">
-            <h2 className="text-2xl font-semibold text-ink text-balance sm:text-3xl">{tier.title}</h2>
-            <p className="mt-4 max-w-[65ch] leading-relaxed text-ink-2">{tier.body}</p>
-            <ul className="mt-5 space-y-2">
-              {tier.points.map((point) => (
-                <li key={point} className="flex gap-3 text-ink-2">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-cobalt" aria-hidden />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-            {tierIndex === 0 && (
-              <ul className="mt-5 space-y-1">
-                {DOWNLOADS.map((link) => (
-                  <li key={link.href} className="text-ink-2">
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="link-quiet font-mono text-sm">
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="mt-6 flex flex-wrap gap-3">
-              {tierSelection && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (tierSelection) change(tierSelection)
-                    calculatorRef.current?.scrollIntoView()
-                  }}
-                  className="btn-cobalt px-6 py-3 text-sm"
-                >
-                  {t.load}
-                </button>
-              )}
-              {bookButton(`${tierSelection ? "btn-hairline" : "btn-cobalt"} px-6 py-3 text-sm`)}
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="font-semibold text-ink">{t.freeTitle}</h3>
+                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink-2">{t.freeText}</p>
+                <ul className="mt-2 space-y-1">
+                  {PRODUCTS.map((product) => (
+                    <li key={product.id}>
+                      <a href={`${href("/pobierz")}#${product.id}`} className="link-quiet text-sm">
+                        {productName(product.name)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-ink">{t.largeTitle}</h3>
+                <p className="mt-2 mb-4 max-w-[65ch] text-sm leading-relaxed text-ink-2">{t.largeText}</p>
+                {bookButton("btn-hairline px-4 py-2 text-sm")}
+              </div>
             </div>
           </section>
 
@@ -263,16 +267,36 @@ export default function CennikPage() {
               {t.calcLead}
             </p>
 
+            <fieldset className="mt-8 min-w-0">
+              <legend className="font-display text-xl font-semibold text-ink">{t.startTitle}</legend>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {STARTS.map((start) => (
+                  <button
+                    key={start}
+                    type="button"
+                    aria-pressed={start === selection.start}
+                    onClick={() => setStart(start)}
+                    className={`${start === selection.start ? "btn-cobalt border border-transparent" : "btn-hairline"} flex-col !items-start !justify-start px-5 py-4 text-left !whitespace-normal`}
+                  >
+                    <span className="block font-medium">{t.starts[start][0]}</span>
+                    <span className="mt-1 block text-sm font-normal">{t.starts[start][1]}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
             <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
               <div className="min-w-0 space-y-12">
                 <div>
                   <h3 className="flex flex-wrap items-baseline justify-between gap-x-6 text-xl font-semibold text-ink">
-                    {t.baseTitle}
-                    <span className="text-base font-medium tabular-nums">{money(convert(BASE_PRICE, currency))}</span>
+                    {existing ? t.reviewTitle : t.baseTitle}
+                    <span className="text-base font-medium tabular-nums">
+                      {money(convert(basePrice(selection.start), currency))}
+                    </span>
                   </h3>
-                  <p className="mt-1 text-sm text-ink-muted">{t.baseNote}</p>
+                  <p className="mt-1 text-sm text-ink-muted">{existing ? t.reviewNote : t.baseNote}</p>
                   <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-                    {t.basePoints.map((point) => (
+                    {(existing ? t.reviewPoints : t.basePoints).map((point) => (
                       <li key={point} className="flex gap-2 text-sm leading-relaxed text-ink-2">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden />
                         {point}
@@ -282,17 +306,19 @@ export default function CennikPage() {
                 </div>
 
                 <fieldset className="min-w-0">
-                  <legend className="font-display text-xl font-semibold text-ink">{t.migrationTitle}</legend>
+                  <legend className="font-display text-xl font-semibold text-ink">
+                    {existing ? t.upgradeTitle : t.migrationTitle}
+                  </legend>
                   <div className="mt-3 border-t border-rule">
-                    {MIGRATIONS.map((migration) => (
+                    {MIGRATIONS.filter((migration) => offered(migration, selection.start)).map((migration) => (
                       <Row
                         key={migration.id}
                         type="radio"
                         name="migration"
                         checked={selection.migration === migration.id}
                         onChange={() => change({ migration: migration.id })}
-                        title={t.migrations[migration.id][0]}
-                        text={t.migrations[migration.id][1]}
+                        title={(existing && migration.id === "none" ? t.noUpgrade : t.migrations[migration.id])[0]}
+                        text={(existing && migration.id === "none" ? t.noUpgrade : t.migrations[migration.id])[1]}
                         price={range(migrationRange(migration.id, currency))}
                       />
                     ))}
@@ -302,7 +328,7 @@ export default function CennikPage() {
                 <fieldset className="min-w-0">
                   <legend className="font-display text-xl font-semibold text-ink">{t.servicesTitle}</legend>
                   <div className="mt-3 border-t border-rule">
-                    {OPTIONS.map((option) => (
+                    {OPTIONS.filter((option) => offered(option, selection.start)).map((option) => (
                       <Row
                         key={option.id}
                         type="checkbox"
@@ -364,13 +390,13 @@ export default function CennikPage() {
                         type="radio"
                         name="care"
                         checked={selection.care === care.id}
-                        onChange={() => change({ care: care.id })}
+                        onChange={() => change({ care: care.id, prepaid: care.id !== "none" && selection.prepaid })}
                         title={t.care[care.id][0]}
                         text={t.care[care.id][1]}
                         price={
                           care.monthly === 0
                             ? money(0)
-                            : fill(t.perMonth, { x: money(convert(care.monthly, currency)) })
+                            : fill(t.perMonth, { x: money(convert(careMonthly(care.id, selection.start), currency)) })
                         }
                       />
                     ))}
@@ -504,7 +530,7 @@ export default function CennikPage() {
           <section className="mt-20 border-t border-rule pt-16">
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{t.conditionsTitle}</h2>
             <ul className="mt-6 max-w-[75ch] space-y-3">
-              {t.conditions.map((condition) => (
+              {t.conditions.map((template) => fill(template, { n: CARE_EXISTING_MARKUP_PERCENT })).map((condition) => (
                 <li key={condition} className="leading-relaxed text-ink-2">
                   {condition}
                 </li>
@@ -525,7 +551,9 @@ export default function CennikPage() {
       </main>
       {/* What "Save as PDF" prints: the estimate alone, dated, with the seller and the disclaimers. */}
       <div lang={language} className="hidden p-8 text-sm text-black print:block">
-        <h1 className="text-2xl font-semibold">DSpace 10: {t.estimate}</h1>
+        <h1 className="text-2xl font-semibold">
+          {estimateHeading(selection)}: {t.estimate}
+        </h1>
         <p className="mt-1">
           {t.printedOn}: {new Date().toLocaleDateString(language)} · {COMPANY}
         </p>

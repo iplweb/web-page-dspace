@@ -1,25 +1,41 @@
-// Single source of truth for prices (in PLN) and for the calculator. The budget slider
-// thresholds are computed from the same prices, so the two parts of the page cannot disagree.
+// Single source of truth for prices (in PLN) and for the calculator. The amounts of the examples
+// are computed from the same prices, so the two parts of the page cannot disagree.
 // All texts live in content.ts.
 
 import { fill, type Content } from "./content"
 import { absoluteUrl } from "@/lib/i18n"
 
-export const BASE_PRICE = 25_000
+// Starting point of the calculator: a new repository, or add-ons to a DSpace that already runs.
+export const STARTS = ["new", "existing"] as const
+export type StartId = (typeof STARTS)[number]
 
+// What the calculator always includes: the installation, or for a running DSpace its review.
+export const BASE_PRICE = 25_000
+export const REVIEW_PRICE = 1_500
+export const basePrice = (start: StartId) => (start === "existing" ? REVIEW_PRICE : BASE_PRICE)
+
+// `start` limits an entry to one starting point; without it the entry is offered for both.
 export const MIGRATIONS = [
   { id: "none", min: 0, max: 0 },
-  { id: "omeka", min: 7_000, max: 7_000 },
-  { id: "dspace", min: 5_000, max: 15_000 },
-  { id: "export", min: 15_000, max: 25_000 },
-  { id: "hard", min: 25_000, max: 35_000 },
+  { id: "omeka", min: 7_000, max: 7_000, start: "new" },
+  { id: "dspace", min: 5_000, max: 15_000, start: "new" },
+  { id: "export", min: 15_000, max: 25_000, start: "new" },
+  { id: "hard", min: 25_000, max: 35_000, start: "new" },
+  { id: "upgrade", min: 5_000, max: 15_000, start: "existing" },
 ] as const
 
+// The add-ons marked "existing" are part of the basic installation of a new repository.
+// Downloads to Excel need our backend, so they are not offered for a running DSpace.
 export const OPTIONS = [
+  { id: "mcp", price: 2_000, start: "existing" },
+  { id: "dbn", price: 3_000, needsDspace10: true },
+  { id: "speed", price: 15_000, start: "existing" },
   { id: "wcag", price: 25_000 },
   { id: "m365", price: 5_000 },
   { id: "orcid", price: 3_000 },
   { id: "doi", price: 7_000 },
+  // DOI through Crossref instead of DataCite: the calculator lets only one of them be ticked.
+  { id: "crossref", price: 7_000, needsDspace10: true },
   { id: "openaire", price: 5_000 },
   { id: "stats", price: 6_000 },
   { id: "bpp", price: 0 },
@@ -30,6 +46,14 @@ export const CARE = [
   { id: "basic", monthly: 1_200 },
   { id: "extended", monthly: 2_400 },
 ] as const
+
+// Support for an installation set up by someone else costs this much more.
+export const CARE_EXISTING_MARKUP_PERCENT = 10
+/** Monthly price of support in PLN for the starting point. */
+export const careMonthly = (id: CareId, start: StartId) => {
+  const { monthly } = byId(CARE, id)
+  return start === "existing" ? Math.round((monthly * (100 + CARE_EXISTING_MARKUP_PERCENT)) / 100) : monthly
+}
 
 export const TRAINING_RATE = 400
 export const TRAINING_MAX = 40
@@ -44,6 +68,12 @@ export const DISCOUNTS: { percent: number; orMore?: boolean }[] = [
   { percent: 15, orMore: true },
 ]
 
+/** DOI providers: one repository uses one of them. */
+export const DOI_PROVIDERS: OptionId[] = ["doi", "crossref"]
+
+/** Whether a migration or an add-on is offered for the given starting point. */
+export const offered = (item: object, start: StartId) => !("start" in item) || item.start === start
+
 export type MigrationId = (typeof MIGRATIONS)[number]["id"]
 export type OptionId = (typeof OPTIONS)[number]["id"]
 export type CareId = (typeof CARE)[number]["id"]
@@ -51,9 +81,9 @@ export type CareId = (typeof CARE)[number]["id"]
 // National Bank of Poland, table 231/A/NBP/2026. Update the rates and the date together.
 export const RATE_DATE = "2026-11-27"
 export const CURRENCIES = {
-  PLN: { rate: 1, sliderStep: 1_000, sliderMax: 150_000, large: 140_000 },
-  EUR: { rate: 4.4673, sliderStep: 250, sliderMax: 34_000, large: 31_500 },
-  USD: { rate: 4.0754, sliderStep: 250, sliderMax: 37_000, large: 34_500 },
+  PLN: { rate: 1 },
+  EUR: { rate: 4.4673 },
+  USD: { rate: 4.0754 },
 } as const
 export type Currency = keyof typeof CURRENCIES
 export const CURRENCY_CODES = Object.keys(CURRENCIES) as Currency[]
@@ -70,6 +100,7 @@ export const convert = (pln: number, currency: Currency) =>
   currency === "PLN" ? pln : Math.round(pln / CURRENCIES[currency].rate / 10) * 10
 
 export type Selection = {
+  start: StartId
   migration: MigrationId
   options: OptionId[]
   trainingHours: number
@@ -112,13 +143,13 @@ export const migrationRange = (id: MigrationId, currency: Currency): Range => {
 
 export function calculate(selection: Selection, currency: Currency) {
   const migration = migrationRange(selection.migration, currency)
-  const monthly = convert(byId(CARE, selection.care).monthly, currency)
-  const options = OPTIONS.filter(({ id }) => selection.options.includes(id)).map(({ id, price }) => ({
+  const monthly = convert(careMonthly(selection.care, selection.start), currency)
+  const options = OPTIONS.filter((option) => selection.options.includes(option.id) && offered(option, selection.start)).map(({ id, price }) => ({
     id,
     price: convert(price, currency),
   }))
   const training = selection.trainingHours * convert(TRAINING_RATE, currency)
-  const fixed = convert(BASE_PRICE, currency) + training + options.reduce((sum, { price }) => sum + price, 0)
+  const fixed = convert(basePrice(selection.start), currency) + training + options.reduce((sum, { price }) => sum + price, 0)
   const oneOff: Range = { min: fixed + migration.min, max: fixed + migration.max }
   const yearly = careYearly(monthly, selection.prepaid)
   const firstYear: Range = { min: oneOff.min + yearly, max: oneOff.max + yearly }
@@ -129,13 +160,22 @@ export function calculate(selection: Selection, currency: Currency) {
 export function estimateLines(selection: Selection, t: Content, language: string, currency: Currency) {
   const { migration, options, training, monthly, yearly } = calculate(selection, currency)
   const { money, range } = formatter(language, currency)
-  const lines = [{ label: t.baseTitle, value: money(convert(BASE_PRICE, currency)) }]
+  const existing = selection.start === "existing"
+  const lines = [
+    { label: existing ? t.reviewTitle : t.baseTitle, value: money(convert(basePrice(selection.start), currency)) },
+  ]
   if (selection.migration !== "none")
-    lines.push({ label: `${t.migrationTitle}: ${t.migrations[selection.migration][0]}`, value: range(migration) })
+    lines.push({
+      label: existing ? t.migrations[selection.migration][0] : `${t.migrationTitle}: ${t.migrations[selection.migration][0]}`,
+      value: range(migration),
+    })
+  // A running DSpace that is not upgraded may be older than DSpace 10.
+  const needsNote = (id: OptionId) =>
+    existing && selection.migration !== "upgrade" && OPTIONS.some((option) => option.id === id && "needsDspace10" in option)
   for (const { id, price } of options)
     lines.push(
       price > 0
-        ? { label: t.options[id][0], value: money(price) }
+        ? { label: needsNote(id) ? `${t.options[id][0]} (${t.needsDspace10})` : t.options[id][0], value: money(price) }
         : { label: `${t.options[id][0]} (${t.bppNote})`, value: t.free },
     )
   if (training > 0)
@@ -157,12 +197,14 @@ export function rateNote(t: Content, language: string, currency: Currency) {
   })
 }
 
+export const estimateHeading = (selection: Selection) => (selection.start === "existing" ? "DSpace" : "DSpace 10")
+
 export function estimateText(selection: Selection, t: Content, language: string, currency: Currency) {
   const { oneOff, yearly, firstYear } = calculate(selection, currency)
   const { money, range } = formatter(language, currency)
   const note = rateNote(t, language, currency)
   return [
-    `DSpace 10: ${t.estimate}`,
+    `${estimateHeading(selection)}: ${t.estimate}`,
     "",
     ...estimateLines(selection, t, language, currency).map(({ label, value }) => `- ${label}: ${value}`),
     "",
@@ -178,31 +220,36 @@ export function estimateText(selection: Selection, t: Content, language: string,
   ].join("\n")
 }
 
-// Initial state of the calculator and of the budget slider: the basic installation only.
-export const MINIMAL: Selection = { migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
+// Initial state of the calculator: the basic installation only.
+export const MINIMAL: Selection = { start: "new", migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
 const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }
-const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "omeka" }
+// LoCloud Collections no longer runs, so the examples count a system with a data export.
+const WITH_MIGRATION: Selection = { ...WITH_CARE, migration: "export" }
 // Example scope: a university moving its repository, with all the integrations.
 const EXAMPLE: Selection = { ...WITH_MIGRATION, options: ["m365", "orcid", "doi", "openaire", "bpp"] }
-const FULL: Selection = { ...EXAMPLE, options: OPTIONS.map(({ id }) => id), care: "extended" }
-
-// Same order as `tiers` in content.ts.
-const TIER_SELECTIONS = [MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
-export const START_TIER = 2 + TIER_SELECTIONS.indexOf(MINIMAL)
-
-/** Lowest budget of every tier, with the calculator selection it stands for. */
-export function tiers(currency: Currency): { from: number; selection?: Selection }[] {
-  const { sliderStep, large } = CURRENCIES[currency]
-  return [
-    { from: 0 },
-    { from: sliderStep },
-    ...TIER_SELECTIONS.map((selection) => ({ from: calculate(selection, currency).firstYear.min, selection })),
-    { from: large },
-  ]
+const FULL: Selection = {
+  ...EXAMPLE,
+  options: OPTIONS.filter((option) => offered(option, "new") && option.id !== "crossref").map(({ id }) => id),
+  care: "extended",
 }
+// Add-ons to a running DSpace: AI assistant and National Library descriptors.
+const ADD_ONS: Selection = { ...MINIMAL, start: "existing", options: ["mcp", "dbn"] }
 
-export const DOWNLOADS = [
-  { href: "https://github.com/mpasternak/dspace-installer", name: "dspace-installer" },
-  { href: "https://github.com/mpasternak/dspace-mcp", name: "dspace-mcp" },
-  { href: "https://github.com/mpasternak/dspace-mcp-write", name: "dspace-mcp-write" },
+// The dspace-plain interface in front of a running DSpace.
+const FASTER: Selection = { ...MINIMAL, start: "existing", options: ["speed"] }
+
+// A running DSpace 7, 8 or 9 upgraded to DSpace 10.
+const UPGRADE: Selection = { ...MINIMAL, start: "existing", migration: "upgrade" }
+
+/** Examples above the calculator, in the order of `examples` in content.ts. */
+export const EXAMPLES: Selection[] = [UPGRADE, ADD_ONS, FASTER, MINIMAL, WITH_CARE, WITH_MIGRATION, EXAMPLE, FULL]
+
+// Our free DSpace tools, in the order of the /pobierz page: the anchor of each one there and the
+// key of its name in translations (nav, else experience).
+export const PRODUCTS = [
+  { id: "dspace-iplweb", name: "toolDspace" },
+  { id: "dspace-plain-frontend", name: "plainTitle" },
+  { id: "dspace-dbn", name: "toolDbn" },
+  { id: "dspace-mcp", name: "toolMcp" },
+  { id: "dspace-skills", name: "toolSkills" },
 ]

@@ -85,52 +85,52 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
     pl: {
       title: "Cennik wdrożenia DSpace",
       description:
-        "Ile kosztuje repozytorium DSpace? Przesuń suwak budżetu albo zaznacz usługi i zobacz sumę: instalacja, migracja, integracje, opieka.",
+        "Ile kosztuje repozytorium DSpace? Kliknij przykład albo zaznacz usługi i zobacz sumę: instalacja, migracja, integracje, opieka, dodatki do działającego DSpace.",
     },
     en: {
       title: "DSpace pricing",
       description:
-        "What does a DSpace repository cost? Move the budget slider or tick the services and see the total: installation, migration, integrations, support.",
+        "What does a DSpace repository cost? Click an example or tick the services and see the total: installation, migration, integrations, support, add-ons for a running DSpace.",
     },
     de: {
       title: "DSpace: Preise",
       description:
-        "Was kostet ein DSpace-Repositorium? Budget-Regler verschieben oder Leistungen wählen und die Summe sehen: Installation, Migration, Integrationen, Betreuung.",
+        "Was kostet ein DSpace-Repositorium? Beispiel anklicken oder Leistungen wählen und die Summe sehen: Installation, Migration, Integrationen, Betreuung, Erweiterungen für ein laufendes DSpace.",
     },
     fr: {
       title: "Tarifs DSpace",
       description:
-        "Combien coûte un dépôt DSpace ? Déplacez le curseur du budget ou cochez les services pour voir le total : installation, migration, intégrations, maintenance.",
+        "Combien coûte un dépôt DSpace ? Cliquez sur un exemple ou cochez les services pour voir le total : installation, migration, intégrations, maintenance, modules pour un DSpace en service.",
     },
     cs: {
       title: "Ceník DSpace",
       description:
-        "Kolik stojí repozitář DSpace? Posuňte posuvník rozpočtu nebo zaškrtněte služby a uvidíte součet: instalace, migrace, integrace, správa.",
+        "Kolik stojí repozitář DSpace? Klikněte na příklad nebo zaškrtněte služby a uvidíte součet: instalace, migrace, integrace, správa, doplňky k běžícímu DSpace.",
     },
     sk: {
       title: "Cenník DSpace",
       description:
-        "Koľko stojí repozitár DSpace? Posuňte posuvník rozpočtu alebo zaškrtnite služby a uvidíte súčet: inštalácia, migrácia, integrácie, správa.",
+        "Koľko stojí repozitár DSpace? Kliknite na príklad alebo zaškrtnite služby a uvidíte súčet: inštalácia, migrácia, integrácie, správa, doplnky k bežiacemu DSpace.",
     },
     uk: {
       title: "Ціни на DSpace",
       description:
-        "Скільки коштує репозитарій DSpace? Пересуньте повзунок бюджету або позначте послуги й побачите суму: встановлення, міграція, інтеграції, супровід.",
+        "Скільки коштує репозитарій DSpace? Натисніть на приклад або позначте послуги й побачите суму: встановлення, міграція, інтеграції, супровід, доповнення до робочого DSpace.",
     },
     lv: {
       title: "DSpace cenas",
       description:
-        "Cik maksā DSpace repozitorijs? Pārvietojiet budžeta slīdni vai atzīmējiet pakalpojumus un redziet summu: instalēšana, migrācija, integrācijas, uzturēšana.",
+        "Cik maksā DSpace repozitorijs? Noklikšķiniet uz piemēra vai atzīmējiet pakalpojumus un redziet summu: instalēšana, migrācija, integrācijas, uzturēšana, papildinājumi strādājošam DSpace.",
     },
     es: {
       title: "Precios de DSpace",
       description:
-        "¿Cuánto cuesta un repositorio DSpace? Mueva el control del presupuesto o marque los servicios y vea el total: instalación, migración, integraciones, mantenimiento.",
+        "¿Cuánto cuesta un repositorio DSpace? Haga clic en un ejemplo o marque los servicios y vea el total: instalación, migración, integraciones, mantenimiento, complementos para un DSpace en marcha.",
     },
     pt: {
       title: "Preços do DSpace",
       description:
-        "Quanto custa um repositório DSpace? Mova o cursor do orçamento ou assinale os serviços e veja o total: instalação, migração, integrações, manutenção.",
+        "Quanto custa um repositório DSpace? Clique num exemplo ou assinale os serviços e veja o total: instalação, migração, integrações, manutenção, complementos para um DSpace a funcionar.",
     },
   },
   wymagania: {
