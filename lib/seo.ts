@@ -3,7 +3,7 @@
 import type { Metadata } from "next"
 import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, type Language } from "./i18n"
 
-export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz"
+export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "scholar" | "scholarRecord"
 
 export const PAGE_PATH: Record<PageId, string> = {
   home: "/",
@@ -13,6 +13,8 @@ export const PAGE_PATH: Record<PageId, string> = {
   prywatnosc: "/prywatnosc",
   przetargi: "/przetargi",
   pobierz: "/pobierz",
+  scholar: "/google-scholar",
+  scholarRecord: "/google-scholar/rekord",
 }
 
 // The tenders page is about Polish public procurement and exists in Polish only.
@@ -24,6 +26,8 @@ export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   prywatnosc: LANGUAGES,
   przetargi: ["pl"],
   pobierz: LANGUAGES,
+  scholar: ["pl"],
+  scholarRecord: ["pl"],
 }
 
 type Meta = { title: string; description: string }
@@ -304,6 +308,20 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
       title: "DSpace w przetargu i we wniosku grantowym",
       description:
         "Wzór opisu przedmiotu zamówienia na repozytorium DSpace do uzupełnienia, pułapki w kryteriach, szacowanie wartości zamówienia i gotowe fragmenty do wniosków.",
+    },
+  },
+  scholar: {
+    pl: {
+      title: "Test repozytorium DSpace: widoczność w Google Scholar",
+      description:
+        "Wpisz adres repozytorium DSpace i sprawdź robots.txt, mapę strony, znaczniki citation_*, dostęp do PDF-ów i bezpieczeństwo wersji. Raport z tym, co poprawić, żeby Google Scholar widział publikacje.",
+    },
+  },
+  scholarRecord: {
+    pl: {
+      title: "Test strony rekordu DSpace w Google Scholar",
+      description:
+        "Wklej adres jednej publikacji w repozytorium DSpace: sprawdzimy wszystkie znaczniki citation_*, pliki PDF i opis bibliograficzny. Raport z tym, co poprawić, żeby Google Scholar poprawnie ją pokazał.",
     },
   },
 }
