@@ -25,10 +25,10 @@ export const MIGRATIONS = [
 ] as const
 
 // The add-ons marked "existing" are part of the basic installation of a new repository.
+// Downloads to Excel need our backend, so they are not offered for a running DSpace.
 export const OPTIONS = [
   { id: "mcp", price: 2_000, start: "existing" },
-  { id: "dbn", price: 3_000, start: "existing" },
-  { id: "downloads", price: 3_000, start: "existing" },
+  { id: "dbn", price: 3_000 },
   { id: "speed", price: 15_000, start: "existing" },
   { id: "wcag", price: 25_000 },
   { id: "m365", price: 5_000 },
@@ -44,6 +44,14 @@ export const CARE = [
   { id: "basic", monthly: 1_200 },
   { id: "extended", monthly: 2_400 },
 ] as const
+
+// Support for an installation set up by someone else costs this much more.
+export const CARE_EXISTING_MARKUP_PERCENT = 10
+/** Monthly price of support in PLN for the starting point. */
+export const careMonthly = (id: CareId, start: StartId) => {
+  const { monthly } = byId(CARE, id)
+  return start === "existing" ? Math.round((monthly * (100 + CARE_EXISTING_MARKUP_PERCENT)) / 100) : monthly
+}
 
 export const TRAINING_RATE = 400
 export const TRAINING_MAX = 40
@@ -130,7 +138,7 @@ export const migrationRange = (id: MigrationId, currency: Currency): Range => {
 
 export function calculate(selection: Selection, currency: Currency) {
   const migration = migrationRange(selection.migration, currency)
-  const monthly = convert(byId(CARE, selection.care).monthly, currency)
+  const monthly = convert(careMonthly(selection.care, selection.start), currency)
   const options = OPTIONS.filter((option) => selection.options.includes(option.id) && offered(option, selection.start)).map(({ id, price }) => ({
     id,
     price: convert(price, currency),

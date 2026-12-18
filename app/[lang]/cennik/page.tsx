@@ -21,8 +21,10 @@ import {
   STARTS,
   TRAINING_MAX,
   TRAINING_RATE,
+  CARE_EXISTING_MARKUP_PERCENT,
   basePrice,
   calculate,
+  careMonthly,
   convert,
   defaultCurrency,
   estimateHeading,
@@ -355,7 +357,7 @@ export default function CennikPage() {
                         price={
                           care.monthly === 0
                             ? money(0)
-                            : fill(t.perMonth, { x: money(convert(care.monthly, currency)) })
+                            : fill(t.perMonth, { x: money(convert(careMonthly(care.id, selection.start), currency)) })
                         }
                       />
                     ))}
@@ -489,7 +491,7 @@ export default function CennikPage() {
           <section className="mt-20 border-t border-rule pt-16">
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{t.conditionsTitle}</h2>
             <ul className="mt-6 max-w-[75ch] space-y-3">
-              {t.conditions.map((condition) => (
+              {t.conditions.map((template) => fill(template, { n: CARE_EXISTING_MARKUP_PERCENT })).map((condition) => (
                 <li key={condition} className="leading-relaxed text-ink-2">
                   {condition}
                 </li>

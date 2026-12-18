@@ -158,8 +158,7 @@ const pl: Content = {
   options: {
     mcp: ["Asystent AI (serwer MCP)", "asystent AI, np. Claude albo ChatGPT, wyszukuje i cytuje publiczne dane repozytorium; subskrypcja usługi AI po stronie uczelni"],
     dbn: ["Deskryptory Biblioteki Narodowej", "pole na deskryptory DBN w formularzu, podpowiedzi z całego słownika (ok. 103 tys. haseł), także bez polskich znaków; wymaga DSpace 10"],
-    downloads: ["Pobrania plików za dowolny okres, do Excela", "okres, zbiór lub kolekcja do wyboru, lista plików z liczbą pobrań bez robotów wyszukiwarek, plik XLSX lub CSV"],
-    speed: ["Przyspieszenie interfejsu", "pomiar szybkości stron przed i po (PageSpeed, Core Web Vitals), poprawki interfejsu i konfiguracji serwera, raport z wynikami"],
+    speed: ["Szybszy interfejs: dspace-plain", "lekki interfejs renderowany na serwerze, kilkukrotnie szybszy od Angulara, na tych samych danych i adresach, bez zmian w samym DSpace; pomiar szybkości przed i po (PageSpeed, Core Web Vitals)"],
     wcag: ["Dostępność cyfrowa: audyt i dostosowanie do WCAG 2.1 AA", "testy automatyczne i ręczne, usunięcie niezgodności w interfejsie, ponowny test, pomoc przy deklaracji dostępności; nie obejmuje publikowanych plików (np. PDF)"],
     m365: ["Logowanie kontem Microsoft 365", "Entra ID (OpenID Connect), konto zakłada się przy pierwszym logowaniu; uprawnienia z grup Microsoft 365 wyceniamy osobno"],
     orcid: ["ORCID", "pole autora podpowiada osoby z rejestru ORCID"],
@@ -220,7 +219,7 @@ const pl: Content = {
     "Opłaty dla innych firm ponosi uczelnia: prefiks Handle, członkostwo w DataCite, subskrypcja usługi AI, ewentualna licencja widżetu ułatwień dostępu.",
     "Standardowo: 3 miesiące gwarancji od odbioru, płatność 14 dni po odbiorze.",
     "Cenę migracji potwierdzamy po obejrzeniu próbki danych, np. 100 rekordów z plikami.",
-    "Działający DSpace: potrzebny jest dostęp do serwera, tak jak przy wdrożeniu. Przed zmianami robimy kopię zapasową.",
+    "Działający DSpace: potrzebny jest dostęp do serwera, tak jak przy wdrożeniu. Przed zmianami robimy kopię zapasową. Opieka nad instalacją postawioną przez kogoś innego jest o {n}% droższa.",
   ],
 
   legalTitle: "Zastrzeżenia prawne: to nie jest oferta",
@@ -303,8 +302,7 @@ const en: Content = {
   options: {
     mcp: ["AI assistant (MCP server)", "an AI assistant such as Claude or ChatGPT searches and quotes the public repository data; your institution pays for the AI subscription"],
     dbn: ["National Library of Poland descriptors", "a field for DBN subject descriptors in the submission form, suggestions from the whole vocabulary (about 103,000 terms), also typed without Polish characters; requires DSpace 10"],
-    downloads: ["File downloads for any period, to Excel", "choose the period, community or collection, get every file with its download count, search engine bots excluded, as XLSX or CSV"],
-    speed: ["Faster user interface", "page speed measured before and after (PageSpeed, Core Web Vitals), interface and server configuration fixes, report with the results"],
+    speed: ["Faster interface: dspace-plain", "a light interface rendered on the server, several times faster than Angular, on the same data and addresses, with no change to DSpace itself; page speed measured before and after (PageSpeed, Core Web Vitals)"],
     wcag: ["Accessibility: audit and remediation to meet WCAG 2.1 AA", "automated and manual tests, interface fixes, retest, help with the accessibility statement; published files (e.g. PDF) not included"],
     m365: ["Microsoft 365 sign-in", "Entra ID (OpenID Connect), account created at first sign-in; permissions from Microsoft 365 groups quoted separately"],
     orcid: ["ORCID", "the author field suggests people from the ORCID registry"],
@@ -365,7 +363,7 @@ const en: Content = {
     "Third-party fees are paid by you: Handle prefix, DataCite membership, AI subscription, accessibility widget licence if needed.",
     "Standard terms: 3-month warranty from acceptance, payment 14 days after acceptance.",
     "The migration price is confirmed after we see a data sample, e.g. 100 records with files.",
-    "Running DSpace: we need server access, as for a new installation. We make a backup before any change.",
+    "Running DSpace: we need server access, as for a new installation. We make a backup before any change. Support for an installation set up by someone else costs {n}% more.",
   ],
 
   legalTitle: "Legal notice: this is not an offer",
@@ -448,8 +446,7 @@ const de: Content = {
   options: {
     mcp: ["KI-Assistent (MCP-Server)", "ein KI-Assistent wie Claude oder ChatGPT durchsucht und zitiert die öffentlichen Daten des Repositoriums; das KI-Abonnement trägt Ihre Einrichtung"],
     dbn: ["Deskriptoren der Polnischen Nationalbibliothek", "ein Feld für DBN-Schlagwörter im Einreichungsformular, Vorschläge aus dem ganzen Vokabular (rund 103.000 Begriffe), auch ohne polnische Sonderzeichen; erfordert DSpace 10"],
-    downloads: ["Datei-Downloads für beliebige Zeiträume, nach Excel", "Zeitraum, Bereich oder Sammlung wählen, alle Dateien mit Downloadzahl ohne Suchmaschinen-Bots, als XLSX oder CSV"],
-    speed: ["Schnellere Benutzeroberfläche", "Messung der Ladezeiten vorher und nachher (PageSpeed, Core Web Vitals), Korrekturen an Oberfläche und Serverkonfiguration, Bericht mit den Ergebnissen"],
+    speed: ["Schnellere Oberfläche: dspace-plain", "eine leichte, auf dem Server gerenderte Oberfläche, um ein Mehrfaches schneller als Angular, mit denselben Daten und Adressen, ohne Änderungen an DSpace selbst; Messung der Ladezeiten vorher und nachher (PageSpeed, Core Web Vitals)"],
     wcag: ["Barrierefreiheit: Audit und Anpassung an WCAG 2.1 AA", "automatische und manuelle Tests, Behebung von Barrieren in der Benutzeroberfläche, Nachtest, Hilfe bei der Erklärung zur Barrierefreiheit; ohne veröffentlichte Dateien (z. B. PDF)"],
     m365: ["Anmeldung mit Microsoft 365", "Entra ID (OpenID Connect), Konto entsteht bei der ersten Anmeldung; die Vergabe von Berechtigungen anhand von Microsoft-365-Gruppen wird separat angeboten und kalkuliert"],
     orcid: ["ORCID", "das Autorenfeld schlägt Personen aus dem ORCID-Register vor"],
@@ -510,7 +507,7 @@ const de: Content = {
     "Gebühren Dritter tragen Sie: Handle-Präfix, DataCite-Mitgliedschaft, KI-Abonnement, ggf. Lizenz des Widgets.",
     "Standard: 3 Monate Garantie ab Abnahme, Zahlung 14 Tage nach Abnahme.",
     "Den Migrationspreis bestätigen wir anhand einer Datenprobe, z. B. 100 Datensätze mit Dateien.",
-    "Laufendes DSpace: Wir brauchen Serverzugang wie bei einer Neuinstallation. Vor jeder Änderung erstellen wir eine Datensicherung.",
+    "Laufendes DSpace: Wir brauchen Serverzugang wie bei einer Neuinstallation. Vor jeder Änderung erstellen wir eine Datensicherung. Die Betreuung einer Installation, die jemand anders aufgesetzt hat, kostet {n}% mehr.",
   ],
 
   legalTitle: "Rechtlicher Hinweis: Dies ist kein Angebot",
@@ -581,8 +578,7 @@ const fr: Content = {
   options: {
     mcp: ["Assistant IA (serveur MCP)", "un assistant IA comme Claude ou ChatGPT recherche et cite les données publiques du dépôt ; l'abonnement IA est à la charge de votre établissement"],
     dbn: ["Descripteurs de la Bibliothèque nationale de Pologne", "un champ pour les descripteurs DBN dans le formulaire de dépôt, suggestions issues de tout le vocabulaire (environ 103 000 termes), même sans caractères polonais ; nécessite DSpace 10"],
-    downloads: ["Téléchargements de fichiers sur toute période, vers Excel", "période, communauté ou collection au choix, tous les fichiers avec leur nombre de téléchargements hors robots des moteurs de recherche, en XLSX ou CSV"],
-    speed: ["Interface plus rapide", "mesure de la vitesse des pages avant et après (PageSpeed, Core Web Vitals), corrections de l'interface et de la configuration du serveur, rapport des résultats"],
+    speed: ["Interface plus rapide : dspace-plain", "une interface légère rendue sur le serveur, plusieurs fois plus rapide qu'Angular, sur les mêmes données et adresses, sans modifier DSpace lui-même ; mesure de la vitesse des pages avant et après (PageSpeed, Core Web Vitals)"],
     wcag: ["Accessibilité : audit et mise en conformité avec les WCAG 2.1, niveau AA", "tests automatiques et manuels, corrections de l'interface, nouveau test, aide à la déclaration d'accessibilité ; hors fichiers publiés (p. ex. PDF)"],
     m365: ["Connexion Microsoft 365", "Entra ID (OpenID Connect), compte créé à la première connexion ; droits issus des groupes Microsoft 365 sur devis"],
     orcid: ["ORCID", "le champ auteur propose des personnes du registre ORCID"],
@@ -637,7 +633,7 @@ const fr: Content = {
   orMore: "{n} % ou plus",
   discountsNote: "Les remises sur la maintenance ne se cumulent pas ; la plus élevée s'applique. La remise sur les intégrations peut être cumulée avec l'une d'elles. Les remises valent pour les nouveaux contrats et le prix convenu, hors migration, audit WCAG et formation. Le calculateur ne tient compte que de la remise pour paiement d'avance.",
   conditionsTitle: "Bon à savoir",
-  conditions: ["Installation de base : en général 4 à 6 semaines après la commande, l'accès au serveur et l'accord sur la structure des collections. Migration : 2 à 4 semaines après réception de toutes les données.", "De votre côté : un serveur Linux (minimum 2 vCPU et 8 Go de RAM, conseillé 4 vCPU et 16 Go, détails sur dspace.iplweb.pl/fr/wymagania), un domaine, l'accès aux données actuelles.", "Les frais de tiers sont à votre charge : préfixe Handle, adhésion DataCite, abonnement IA, licence éventuelle du widget.", "En standard : garantie de 3 mois dès la réception, paiement à 14 jours à compter de la réception.", "Le prix de la migration est confirmé sur un échantillon, p. ex. 100 notices avec fichiers.", "DSpace en service : il nous faut un accès au serveur, comme pour une installation. Nous faisons une sauvegarde avant toute modification."],
+  conditions: ["Installation de base : en général 4 à 6 semaines après la commande, l'accès au serveur et l'accord sur la structure des collections. Migration : 2 à 4 semaines après réception de toutes les données.", "De votre côté : un serveur Linux (minimum 2 vCPU et 8 Go de RAM, conseillé 4 vCPU et 16 Go, détails sur dspace.iplweb.pl/fr/wymagania), un domaine, l'accès aux données actuelles.", "Les frais de tiers sont à votre charge : préfixe Handle, adhésion DataCite, abonnement IA, licence éventuelle du widget.", "En standard : garantie de 3 mois dès la réception, paiement à 14 jours à compter de la réception.", "Le prix de la migration est confirmé sur un échantillon, p. ex. 100 notices avec fichiers.", "DSpace en service : il nous faut un accès au serveur, comme pour une installation. Nous faisons une sauvegarde avant toute modification. La maintenance d'une installation réalisée par quelqu'un d'autre coûte {n} % de plus."],
 
   legalTitle: "Mentions légales : ceci n'est pas une offre",
   legalShort: "Ceci n'est pas une offre. L'estimation est indicative et sans engagement (art. 66 § 1 et art. 71 du Code civil polonais).",
@@ -700,8 +696,7 @@ const cs: Content = {
   options: {
     mcp: ["Asistent AI (server MCP)", "asistent AI, např. Claude nebo ChatGPT, vyhledává a cituje veřejná data repozitáře; předplatné služby AI hradí vaše instituce"],
     dbn: ["Deskriptory Polské národní knihovny", "pole pro deskriptory DBN ve formuláři, návrhy z celého slovníku (asi 103 tisíc hesel), i bez polských znaků; vyžaduje DSpace 10"],
-    downloads: ["Stažení souborů za libovolné období, do Excelu", "období, komunita nebo kolekce podle výběru, seznam souborů s počtem stažení bez robotů vyhledávačů, soubor XLSX nebo CSV"],
-    speed: ["Rychlejší rozhraní", "měření rychlosti stránek před a po (PageSpeed, Core Web Vitals), úpravy rozhraní a konfigurace serveru, zpráva s výsledky"],
+    speed: ["Rychlejší rozhraní: dspace-plain", "lehké rozhraní vykreslované na serveru, několikrát rychlejší než Angular, na stejných datech a adresách, bez změn v samotném DSpace; měření rychlosti stránek před a po (PageSpeed, Core Web Vitals)"],
     wcag: ["Přístupnost: audit a úprava podle WCAG 2.1 AA", "automatické a ruční testy, opravy rozhraní, opakovaný test, pomoc s prohlášením o přístupnosti; bez publikovaných souborů (např. PDF)"],
     m365: ["Přihlášení účtem Microsoft 365", "Entra ID (OpenID Connect), účet vznikne při prvním přihlášení; práva ze skupin Microsoft 365 oceňujeme zvlášť"],
     orcid: ["ORCID", "pole autora nabízí osoby z registru ORCID"],
@@ -756,7 +751,7 @@ const cs: Content = {
   orMore: "{n} % nebo více",
   discountsNote: "Slevy na péči nelze sčítat, platí nejvyšší. Slevu na integrace lze spojit s jednou z nich. Slevy platí pro nové smlouvy a dohodnutou cenu, ne pro migraci, audit WCAG a školení. Kalkulačka zahrnuje jen slevu za platbu předem.",
   conditionsTitle: "Dobré vědět",
-  conditions: ["Základní instalace: obvykle 4–6 týdnů od objednávky, zpřístupnění serveru a dohody o struktuře kolekcí. Migrace: 2–4 týdny od převzetí všech dat.", "Na vaší straně: linuxový server (minimum 2 vCPU a 8 GB RAM, doporučeno 4 vCPU a 16 GB, podrobnosti na dspace.iplweb.pl/cs/wymagania), doména, přístup k současným datům.", "Poplatky třetím stranám hradíte vy: prefix Handle, členství v DataCite, předplatné AI, případná licence widgetu.", "Standardně: záruka 3 měsíce od převzetí, platba do 14 dnů po převzetí.", "Cenu migrace potvrdíme podle vzorku dat, např. 100 záznamů se soubory.", "Běžící DSpace: potřebujeme přístup k serveru jako při instalaci. Před změnami děláme zálohu."],
+  conditions: ["Základní instalace: obvykle 4–6 týdnů od objednávky, zpřístupnění serveru a dohody o struktuře kolekcí. Migrace: 2–4 týdny od převzetí všech dat.", "Na vaší straně: linuxový server (minimum 2 vCPU a 8 GB RAM, doporučeno 4 vCPU a 16 GB, podrobnosti na dspace.iplweb.pl/cs/wymagania), doména, přístup k současným datům.", "Poplatky třetím stranám hradíte vy: prefix Handle, členství v DataCite, předplatné AI, případná licence widgetu.", "Standardně: záruka 3 měsíce od převzetí, platba do 14 dnů po převzetí.", "Cenu migrace potvrdíme podle vzorku dat, např. 100 záznamů se soubory.", "Běžící DSpace: potřebujeme přístup k serveru jako při instalaci. Před změnami děláme zálohu. Péče o instalaci, kterou postavil někdo jiný, je o {n} % dražší."],
 
   legalTitle: "Právní upozornění: toto není nabídka",
   legalShort: "Toto není nabídka. Odhad je orientační a nezávazný (čl. 66 § 1 a čl. 71 polského občanského zákoníku).",
@@ -819,8 +814,7 @@ const sk: Content = {
   options: {
     mcp: ["Asistent AI (server MCP)", "asistent AI, napr. Claude alebo ChatGPT, vyhľadáva a cituje verejné dáta repozitára; predplatné služby AI hradí vaša inštitúcia"],
     dbn: ["Deskriptory Poľskej národnej knižnice", "pole na deskriptory DBN vo formulári, návrhy z celého slovníka (asi 103 tisíc hesiel), aj bez poľských znakov; vyžaduje DSpace 10"],
-    downloads: ["Stiahnutia súborov za ľubovoľné obdobie, do Excelu", "obdobie, komunita alebo kolekcia podľa výberu, zoznam súborov s počtom stiahnutí bez robotov vyhľadávačov, súbor XLSX alebo CSV"],
-    speed: ["Rýchlejšie rozhranie", "meranie rýchlosti stránok pred a po (PageSpeed, Core Web Vitals), úpravy rozhrania a konfigurácie servera, správa s výsledkami"],
+    speed: ["Rýchlejšie rozhranie: dspace-plain", "ľahké rozhranie vykresľované na serveri, niekoľkokrát rýchlejšie než Angular, na rovnakých dátach a adresách, bez zmien v samotnom DSpace; meranie rýchlosti stránok pred a po (PageSpeed, Core Web Vitals)"],
     wcag: ["Prístupnosť: audit a úprava podľa WCAG 2.1 AA", "automatické a ručné testy, opravy rozhrania, opakovaný test, pomoc s vyhlásením o prístupnosti; bez publikovaných súborov (napr. PDF)"],
     m365: ["Prihlásenie účtom Microsoft 365", "Entra ID (OpenID Connect), účet vznikne pri prvom prihlásení; práva zo skupín Microsoft 365 oceňujeme osobitne"],
     orcid: ["ORCID", "pole autora ponúka osoby z registra ORCID"],
@@ -875,7 +869,7 @@ const sk: Content = {
   orMore: "{n} % alebo viac",
   discountsNote: "Zľavy na starostlivosť nemožno sčítať, platí najvyššia. Zľavu na integrácie možno spojiť s jednou z nich. Zľavy platia pre nové zmluvy a dohodnutú cenu, nie pre migráciu, audit WCAG a školenia. Kalkulačka zahŕňa len zľavu za platbu vopred.",
   conditionsTitle: "Dobré vedieť",
-  conditions: ["Základná inštalácia: zvyčajne 4–6 týždňov od objednávky, sprístupnenia servera a dohody o štruktúre kolekcií. Migrácia: 2–4 týždne od prevzatia všetkých dát.", "Na vašej strane: linuxový server (minimum 2 vCPU a 8 GB RAM, odporúčané 4 vCPU a 16 GB, podrobnosti na dspace.iplweb.pl/sk/wymagania), doména, prístup k súčasným dátam.", "Poplatky tretím stranám hradíte vy: prefix Handle, členstvo v DataCite, predplatné AI, prípadná licencia widgetu.", "Štandardne: záruka 3 mesiace od prevzatia, platba do 14 dní po prevzatí.", "Cenu migrácie potvrdíme podľa vzorky dát, napr. 100 záznamov so súbormi.", "Bežiaci DSpace: potrebujeme prístup k serveru ako pri inštalácii. Pred zmenami robíme zálohu."],
+  conditions: ["Základná inštalácia: zvyčajne 4–6 týždňov od objednávky, sprístupnenia servera a dohody o štruktúre kolekcií. Migrácia: 2–4 týždne od prevzatia všetkých dát.", "Na vašej strane: linuxový server (minimum 2 vCPU a 8 GB RAM, odporúčané 4 vCPU a 16 GB, podrobnosti na dspace.iplweb.pl/sk/wymagania), doména, prístup k súčasným dátam.", "Poplatky tretím stranám hradíte vy: prefix Handle, členstvo v DataCite, predplatné AI, prípadná licencia widgetu.", "Štandardne: záruka 3 mesiace od prevzatia, platba do 14 dní po prevzatí.", "Cenu migrácie potvrdíme podľa vzorky dát, napr. 100 záznamov so súbormi.", "Bežiaci DSpace: potrebujeme prístup k serveru ako pri inštalácii. Pred zmenami robíme zálohu. Starostlivosť o inštaláciu, ktorú postavil niekto iný, je o {n} % drahšia."],
 
   legalTitle: "Právne upozornenie: toto nie je ponuka",
   legalShort: "Toto nie je ponuka. Odhad je orientačný a nezáväzný (čl. 66 § 1 a čl. 71 poľského občianskeho zákonníka).",
@@ -938,8 +932,7 @@ const uk: Content = {
   options: {
     mcp: ["AI-асистент (сервер MCP)", "AI-асистент, наприклад Claude або ChatGPT, шукає та цитує публічні дані репозитарію; передплату AI-сервісу оплачує ваша установа"],
     dbn: ["Дескриптори Національної бібліотеки Польщі", "поле для дескрипторів DBN у формі подання, підказки з усього словника (близько 103 тис. термінів), також без польських літер; потрібен DSpace 10"],
-    downloads: ["Завантаження файлів за будь-який період, в Excel", "період, спільнота або колекція на вибір, перелік файлів із кількістю завантажень без пошукових роботів, файл XLSX або CSV"],
-    speed: ["Швидший інтерфейс", "вимірювання швидкості сторінок до і після (PageSpeed, Core Web Vitals), виправлення інтерфейсу й конфігурації сервера, звіт із результатами"],
+    speed: ["Швидший інтерфейс: dspace-plain", "легкий інтерфейс, що рендериться на сервері, у кілька разів швидший за Angular, на тих самих даних і адресах, без змін у самому DSpace; вимірювання швидкості сторінок до і після (PageSpeed, Core Web Vitals)"],
     wcag: ["Доступність: аудит і приведення у відповідність до WCAG 2.1, рівень AA", "автоматичні та ручні тести, виправлення інтерфейсу, повторний тест, допомога з декларацією доступності; без опублікованих файлів (напр. PDF)"],
     m365: ["Вхід через Microsoft 365", "Entra ID (OpenID Connect), обліковий запис створюється під час першого входу; права з груп Microsoft 365 оцінюємо окремо"],
     orcid: ["ORCID", "поле автора пропонує осіб із реєстру ORCID"],
@@ -994,7 +987,7 @@ const uk: Content = {
   orMore: "{n} % або більше",
   discountsNote: "Знижки на супровід не підсумовуються, діє найбільша. Знижку на інтеграції можна поєднати з однією з них. Знижки діють для нових договорів і узгодженої ціни, крім міграції, аудиту WCAG і навчання. Калькулятор враховує лише знижку за передоплату.",
   conditionsTitle: "Варто знати",
-  conditions: ["Базове встановлення: зазвичай 4–6 тижнів від замовлення, надання доступу до сервера та узгодження структури колекцій. Міграція: 2–4 тижні від отримання всіх даних.", "З вашого боку: сервер з Linux (мінімум 2 vCPU і 8 ГБ RAM, рекомендовано 4 vCPU і 16 ГБ, докладніше на dspace.iplweb.pl/uk/wymagania), домен, доступ до наявних даних.", "Платежі третім сторонам сплачуєте ви: префікс Handle, членство в DataCite, підписка на ШІ, за потреби ліцензія віджета.", "Стандартно: гарантія 3 місяці від приймання, оплата протягом 14 днів після приймання.", "Ціну міграції підтверджуємо за зразком даних, напр. 100 записів із файлами.", "Робочий DSpace: потрібен доступ до сервера, як і для встановлення. Перед змінами ми робимо резервну копію."],
+  conditions: ["Базове встановлення: зазвичай 4–6 тижнів від замовлення, надання доступу до сервера та узгодження структури колекцій. Міграція: 2–4 тижні від отримання всіх даних.", "З вашого боку: сервер з Linux (мінімум 2 vCPU і 8 ГБ RAM, рекомендовано 4 vCPU і 16 ГБ, докладніше на dspace.iplweb.pl/uk/wymagania), домен, доступ до наявних даних.", "Платежі третім сторонам сплачуєте ви: префікс Handle, членство в DataCite, підписка на ШІ, за потреби ліцензія віджета.", "Стандартно: гарантія 3 місяці від приймання, оплата протягом 14 днів після приймання.", "Ціну міграції підтверджуємо за зразком даних, напр. 100 записів із файлами.", "Робочий DSpace: потрібен доступ до сервера, як і для встановлення. Перед змінами ми робимо резервну копію. Супровід установки, яку зробив хтось інший, коштує на {n}% більше."],
 
   legalTitle: "Правове застереження: це не оферта",
   legalShort: "Це не оферта. Розрахунок орієнтовний і не створює зобов'язань (ст. 66 § 1 і ст. 71 Цивільного кодексу Польщі).",
@@ -1057,8 +1050,7 @@ const lv: Content = {
   options: {
     mcp: ["MI asistents (MCP serveris)", "MI asistents, piemēram, Claude vai ChatGPT, meklē un citē repozitorija publiskos datus; MI pakalpojuma abonementu apmaksā jūsu iestāde"],
     dbn: ["Polijas Nacionālās bibliotēkas deskriptori", "lauks DBN deskriptoriem iesniegšanas formā, ieteikumi no visas vārdnīcas (ap 103 tūkst. terminu), arī bez poļu burtiem; nepieciešams DSpace 10"],
-    downloads: ["Failu lejupielādes par jebkuru periodu, uz Excel", "periods, kopiena vai kolekcija pēc izvēles, visu failu saraksts ar lejupielāžu skaitu bez meklētājprogrammu robotiem, XLSX vai CSV fails"],
-    speed: ["Ātrāka saskarne", "lapu ātruma mērījumi pirms un pēc (PageSpeed, Core Web Vitals), saskarnes un servera konfigurācijas labojumi, ziņojums ar rezultātiem"],
+    speed: ["Ātrāka saskarne: dspace-plain", "viegla saskarne, ko renderē serverī, vairākkārt ātrāka par Angular, ar tiem pašiem datiem un adresēm, bez izmaiņām pašā DSpace; lapu ātruma mērījumi pirms un pēc (PageSpeed, Core Web Vitals)"],
     wcag: ["Piekļūstamība: audits un pielāgošana WCAG 2.1 AA līmeņa prasībām", "automātiski un manuāli testi, saskarnes labojumi, atkārtots tests, palīdzība ar piekļūstamības paziņojumu; bez publicētajiem failiem (piem., PDF)"],
     m365: ["Pieteikšanās ar Microsoft 365", "Entra ID (OpenID Connect), konts tiek izveidots pirmajā pieteikšanās reizē; Microsoft 365 grupās balstītu piekļuves tiesību iestatīšanai sagatavojam atsevišķu tāmi"],
     orcid: ["ORCID", "autora lauks piedāvā personas no ORCID reģistra"],
@@ -1113,7 +1105,7 @@ const lv: Content = {
   orMore: "{n} % vai vairāk",
   discountsNote: "Uzturēšanas atlaides nesummējas, piemēro lielāko. Integrāciju atlaidi var apvienot ar vienu no tām. Atlaides attiecas uz jauniem līgumiem un saskaņoto cenu, izņemot migrāciju, WCAG auditu un apmācību. Kalkulators ietver tikai priekšapmaksas atlaidi.",
   conditionsTitle: "Noderīgi zināt",
-  conditions: ["Pamata instalācija: parasti 4–6 nedēļas pēc pasūtījuma saņemšanas, piekļuves nodrošināšanas serverim un vienošanās par kolekciju struktūru. Migrācija: 2–4 nedēļas no visu datu saņemšanas.", "Jūsu pusē: Linux serveris (minimums 2 vCPU un 8 GB RAM, ieteicams 4 vCPU un 16 GB, sīkāk dspace.iplweb.pl/lv/wymagania), domēns, piekļuve esošajiem datiem.", "Trešo pušu maksas sedzat jūs: Handle prefikss, DataCite dalība, MI abonements, logrīka licence, ja vajadzīga.", "Standarta noteikumi: 3 mēnešu garantija no pieņemšanas, apmaksa 14 dienu laikā pēc pieņemšanas.", "Migrācijas cenu apstiprinām pēc datu parauga, piem., 100 ierakstiem ar failiem.", "Strādājošs DSpace: nepieciešama piekļuve serverim, tāpat kā instalācijai. Pirms izmaiņām veidojam rezerves kopiju."],
+  conditions: ["Pamata instalācija: parasti 4–6 nedēļas pēc pasūtījuma saņemšanas, piekļuves nodrošināšanas serverim un vienošanās par kolekciju struktūru. Migrācija: 2–4 nedēļas no visu datu saņemšanas.", "Jūsu pusē: Linux serveris (minimums 2 vCPU un 8 GB RAM, ieteicams 4 vCPU un 16 GB, sīkāk dspace.iplweb.pl/lv/wymagania), domēns, piekļuve esošajiem datiem.", "Trešo pušu maksas sedzat jūs: Handle prefikss, DataCite dalība, MI abonements, logrīka licence, ja vajadzīga.", "Standarta noteikumi: 3 mēnešu garantija no pieņemšanas, apmaksa 14 dienu laikā pēc pieņemšanas.", "Migrācijas cenu apstiprinām pēc datu parauga, piem., 100 ierakstiem ar failiem.", "Strādājošs DSpace: nepieciešama piekļuve serverim, tāpat kā instalācijai. Pirms izmaiņām veidojam rezerves kopiju. Citu uzstādītas instalācijas uzturēšana maksā par {n}% vairāk."],
 
   legalTitle: "Juridiska atruna: šis nav piedāvājums",
   legalShort: "Šis nav piedāvājums. Tāme ir orientējoša un nesaistoša (sk. Polijas Civilkodeksa 66. panta 1. paragrāfu un 71. pantu).",
@@ -1176,8 +1168,7 @@ const es: Content = {
   options: {
     mcp: ["Asistente de IA (servidor MCP)", "un asistente de IA como Claude o ChatGPT busca y cita los datos públicos del repositorio; la suscripción de IA corre a cargo de su institución"],
     dbn: ["Descriptores de la Biblioteca Nacional de Polonia", "un campo para descriptores DBN en el formulario de envío, sugerencias de todo el vocabulario (unos 103 000 términos), también sin caracteres polacos; requiere DSpace 10"],
-    downloads: ["Descargas de archivos de cualquier periodo, a Excel", "periodo, comunidad o colección a elegir, todos los archivos con su número de descargas sin robots de buscadores, en XLSX o CSV"],
-    speed: ["Interfaz más rápida", "medición de la velocidad de las páginas antes y después (PageSpeed, Core Web Vitals), ajustes de la interfaz y de la configuración del servidor, informe con los resultados"],
+    speed: ["Interfaz más rápida: dspace-plain", "una interfaz ligera generada en el servidor, varias veces más rápida que Angular, con los mismos datos y direcciones, sin cambios en el propio DSpace; medición de la velocidad de las páginas antes y después (PageSpeed, Core Web Vitals)"],
     wcag: ["Accesibilidad: auditoría y adaptación a WCAG 2.1 AA", "pruebas automáticas y manuales, correcciones de la interfaz, nueva prueba, ayuda con la declaración de accesibilidad; no incluye archivos publicados (p. ej. PDF)"],
     m365: ["Inicio de sesión con Microsoft 365", "Entra ID (OpenID Connect), la cuenta se crea al iniciar sesión por primera vez; la asignación de permisos a partir de los grupos de Microsoft 365 se presupuesta por separado"],
     orcid: ["ORCID", "el campo de autor sugiere personas del registro ORCID"],
@@ -1232,7 +1223,7 @@ const es: Content = {
   orMore: "{n} % o más",
   discountsNote: "Los descuentos de mantenimiento no se acumulan; se aplica el mayor. El de integraciones puede combinarse con uno de ellos. Se aplican a contratos nuevos y al precio acordado, sin incluir migración, auditoría WCAG ni formación. La calculadora solo incluye el descuento por pago adelantado.",
   conditionsTitle: "Conviene saber",
-  conditions: ["Instalación básica: normalmente 4–6 semanas a partir de la recepción del pedido, la habilitación del acceso al servidor y el acuerdo sobre la estructura de las colecciones. Migración: 2–4 semanas desde la recepción de todos los datos.", "Por su parte: servidor Linux (mínimo 2 vCPU y 8 GB de RAM, recomendado 4 vCPU y 16 GB, detalles en dspace.iplweb.pl/es/wymagania), dominio, acceso a los datos actuales.", "Los costes de terceros corren por su cuenta: prefijo Handle, afiliación a DataCite, suscripción de IA, licencia del widget si procede.", "Condiciones estándar: 3 meses de garantía desde la aceptación, pago a 14 días de la aceptación.", "El precio de la migración se confirma con una muestra, p. ej. 100 registros con archivos.", "DSpace en marcha: necesitamos acceso al servidor, como para una instalación. Hacemos una copia de seguridad antes de cualquier cambio."],
+  conditions: ["Instalación básica: normalmente 4–6 semanas a partir de la recepción del pedido, la habilitación del acceso al servidor y el acuerdo sobre la estructura de las colecciones. Migración: 2–4 semanas desde la recepción de todos los datos.", "Por su parte: servidor Linux (mínimo 2 vCPU y 8 GB de RAM, recomendado 4 vCPU y 16 GB, detalles en dspace.iplweb.pl/es/wymagania), dominio, acceso a los datos actuales.", "Los costes de terceros corren por su cuenta: prefijo Handle, afiliación a DataCite, suscripción de IA, licencia del widget si procede.", "Condiciones estándar: 3 meses de garantía desde la aceptación, pago a 14 días de la aceptación.", "El precio de la migración se confirma con una muestra, p. ej. 100 registros con archivos.", "DSpace en marcha: necesitamos acceso al servidor, como para una instalación. Hacemos una copia de seguridad antes de cualquier cambio. El mantenimiento de una instalación hecha por otra persona cuesta un {n} % más."],
 
   legalTitle: "Aviso legal: esto no es una oferta",
   legalShort: "Esto no es una oferta. La estimación es orientativa y no vinculante (art. 66 § 1 y art. 71 del Código Civil polaco).",
@@ -1295,8 +1286,7 @@ const pt: Content = {
   options: {
     mcp: ["Assistente de IA (servidor MCP)", "um assistente de IA como o Claude ou o ChatGPT pesquisa e cita os dados públicos do repositório; a subscrição de IA fica a cargo da sua instituição"],
     dbn: ["Descritores da Biblioteca Nacional da Polónia", "um campo para descritores DBN no formulário de depósito, sugestões de todo o vocabulário (cerca de 103 000 termos), também sem caracteres polacos; requer o DSpace 10"],
-    downloads: ["Transferências de ficheiros de qualquer período, para Excel", "período, comunidade ou coleção à escolha, todos os ficheiros com o número de transferências sem robôs de motores de busca, em XLSX ou CSV"],
-    speed: ["Interface mais rápida", "medição da velocidade das páginas antes e depois (PageSpeed, Core Web Vitals), correções da interface e da configuração do servidor, relatório com os resultados"],
+    speed: ["Interface mais rápida: dspace-plain", "uma interface leve gerada no servidor, várias vezes mais rápida do que o Angular, com os mesmos dados e endereços, sem alterações no próprio DSpace; medição da velocidade das páginas antes e depois (PageSpeed, Core Web Vitals)"],
     wcag: ["Acessibilidade: auditoria e adaptação às WCAG 2.1 AA", "testes automáticos e manuais, correções da interface, novo teste, ajuda com a declaração de acessibilidade; não inclui ficheiros publicados (p. ex. PDF)"],
     m365: ["Início de sessão com Microsoft 365", "Entra ID (OpenID Connect), conta criada no primeiro início de sessão; a atribuição de permissões com base em grupos do Microsoft 365 é orçamentada separadamente"],
     orcid: ["ORCID", "o campo de autor sugere pessoas do registo ORCID"],
@@ -1351,7 +1341,7 @@ const pt: Content = {
   orMore: "{n} % ou mais",
   discountsNote: "Os descontos de manutenção não são acumuláveis; aplica-se o maior. O das integrações pode ser combinado com um deles. Aplicam-se a novos contratos e ao preço acordado, exceto migração, auditoria WCAG e formação. A calculadora inclui apenas o desconto por pagamento antecipado.",
   conditionsTitle: "Informações úteis",
-  conditions: ["Instalação básica: normalmente 4–6 semanas após a receção da encomenda, a disponibilização do acesso ao servidor e o acordo sobre a estrutura das coleções. Migração: 2–4 semanas após a receção de todos os dados.", "Do seu lado: servidor Linux (mínimo 2 vCPU e 8 GB de RAM, recomendado 4 vCPU e 16 GB, detalhes em dspace.iplweb.pl/pt/wymagania), domínio, acesso aos dados atuais.", "Os custos de terceiros ficam a seu cargo: prefixo Handle, adesão à DataCite, subscrição de IA, licença do widget se necessária.", "Condições habituais: 3 meses de garantia após a aceitação, pagamento a 14 dias da aceitação.", "O preço da migração é confirmado com uma amostra, p. ex. 100 registos com ficheiros.", "DSpace a funcionar: precisamos de acesso ao servidor, como numa instalação. Fazemos uma cópia de segurança antes de qualquer alteração."],
+  conditions: ["Instalação básica: normalmente 4–6 semanas após a receção da encomenda, a disponibilização do acesso ao servidor e o acordo sobre a estrutura das coleções. Migração: 2–4 semanas após a receção de todos os dados.", "Do seu lado: servidor Linux (mínimo 2 vCPU e 8 GB de RAM, recomendado 4 vCPU e 16 GB, detalhes em dspace.iplweb.pl/pt/wymagania), domínio, acesso aos dados atuais.", "Os custos de terceiros ficam a seu cargo: prefixo Handle, adesão à DataCite, subscrição de IA, licença do widget se necessária.", "Condições habituais: 3 meses de garantia após a aceitação, pagamento a 14 dias da aceitação.", "O preço da migração é confirmado com uma amostra, p. ex. 100 registos com ficheiros.", "DSpace a funcionar: precisamos de acesso ao servidor, como numa instalação. Fazemos uma cópia de segurança antes de qualquer alteração. A manutenção de uma instalação feita por outra pessoa custa mais {n} %."],
 
   legalTitle: "Aviso legal: isto não é uma proposta contratual",
   legalShort: "Isto não é uma proposta contratual. A estimativa é indicativa e não vinculativa (art. 66 § 1 e art. 71 do Código Civil polaco).",
