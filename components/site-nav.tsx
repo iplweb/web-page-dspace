@@ -17,40 +17,37 @@ import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking
 // One item may span several adjacent sections (e.g. "Reports & profiles").
 // `languages`: show the item only in these site languages. `name`: a fixed
 // label (a project name) instead of a translation; `hash`: an anchor on the page.
-type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[] }
+// `section`: a translation key; a group's items are shown under section headings.
+type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[]; section?: string }
 type NavGroup = { key: string; items: NavItem[] }
 
 const GROUPS: NavGroup[] = [
   {
-    key: "groupDeployment",
+    // What we do and what it costs, each part under its own heading.
+    key: "groupOffer",
     items: [
-      { key: "services", ids: ["services"] },
-      { key: "timeline", ids: ["timeline"] },
-      { key: "pricing", path: "/cennik" },
-      { key: "requirements", path: "/wymagania" },
-      { key: "questionnaire", path: "/kwestionariusz" },
+      { key: "services", ids: ["services"], section: "groupDeployment" },
+      { key: "timeline", ids: ["timeline"], section: "groupDeployment" },
+      { key: "requirements", path: "/wymagania", section: "groupDeployment" },
       // The tenders page is Polish only: it is about Polish public procurement.
-      { key: "tenders", path: "/przetargi", languages: ["pl"] },
+      { key: "tenders", path: "/przetargi", languages: ["pl"], section: "groupDeployment" },
+      { key: "pricing", path: "/cennik", section: "sectionPricing" },
+      { key: "questionnaire", path: "/kwestionariusz", section: "sectionPricing" },
     ],
   },
   {
-    key: "groupAi",
+    // Checks of a repository and the AI tools.
+    key: "groupTools",
     items: [
-      { key: "connectAi", ids: ["ai-connection"] },
-      { key: "reports", ids: ["reports", "researcher-profile"] },
-      { key: "dataCompletion", ids: ["data-completion"] },
+      { key: "scholarCheck", path: "/google-scholar", languages: ["pl"], section: "sectionCheck" },
+      { key: "scholarRecordCheck", path: "/google-scholar/rekord", languages: ["pl"], section: "sectionCheck" },
+      { key: "connectAi", ids: ["ai-connection"], section: "groupAi" },
+      { key: "reports", ids: ["reports", "researcher-profile"], section: "groupAi" },
+      { key: "dataCompletion", ids: ["data-completion"], section: "groupAi" },
     ],
   },
   {
-    key: "groupAbout",
-    items: [
-      { key: "caseStudies", ids: ["case-studies"] },
-      { key: "bio", ids: ["about"] },
-      { key: "contact", ids: ["contact"] },
-    ],
-  },
-  {
-    // The tools by name; each opens its description on /pobierz (/download).
+    // What can be downloaded; each opens its description on /pobierz, /download…
     key: "download",
     items: [
       { key: "toolDspace", path: "/pobierz" },
@@ -62,8 +59,15 @@ const GROUPS: NavGroup[] = [
       { key: "toolDbn", path: "/pobierz", hash: "dspace-dbn" },
     ],
   },
+  {
+    key: "groupAbout",
+    items: [
+      { key: "caseStudies", ids: ["case-studies"] },
+      { key: "bio", ids: ["about"] },
+      { key: "contact", ids: ["contact"] },
+    ],
+  },
 ]
-
 
 // Home-page sections in document order, for the scroll spy.
 const SECTION_IDS = [
@@ -183,6 +187,22 @@ export function SiteNav() {
     item.path ? pathname === item.path && !item.hash : isHome && (item.ids ?? []).includes(activeId)
   const isGroupActive = (group: NavGroup) => group.items.some(isItemActive)
 
+  // Items of a group, with a small heading wherever the section changes.
+  const withSections = (items: NavItem[], render: (item: NavItem) => React.ReactNode) =>
+    items.flatMap((item, index) => [
+      ...(item.section && item.section !== items[index - 1]?.section
+        ? [
+            <p
+              key={`section-${item.section}`}
+              className={`px-4 pb-1 text-xs font-medium tracking-wide text-ink-muted uppercase lg:px-4 ${index ? "mt-2 border-t border-rule pt-3" : "pt-1"}`}
+            >
+              {label(item.section)}
+            </p>,
+          ]
+        : []),
+      render(item),
+    ])
+
   const renderItem = (item: NavItem, className: (active: boolean) => string) => {
     const active = isItemActive(item)
     if (item.path) {
@@ -252,7 +272,7 @@ export function SiteNav() {
                     id={`nav-${group.key}`}
                     className="absolute top-full left-0 mt-2 flex min-w-56 flex-col rounded-card border border-rule bg-paper py-2 shadow-lg"
                   >
-                    {visible(group.items).map((item) =>
+                    {withSections(visible(group.items), (item) =>
                       renderItem(
                         item,
                         (itemActive) =>
@@ -302,7 +322,7 @@ export function SiteNav() {
                 <p className="px-3 pt-2 pb-1 text-xs font-medium tracking-wide text-ink-muted uppercase">
                   {label(group.key)}
                 </p>
-                {visible(group.items).map((item) =>
+                {withSections(visible(group.items), (item) =>
                   renderItem(
                     item,
                     (itemActive) =>

@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, FileText, Pause, Play } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { ArrowRight, Check, FileText, Pause, Play, ShieldCheck } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { showcaseContent, type ShowcaseContent } from "@/components/showcase-content"
+import { AUTOSTART_KEY } from "@/lib/scholar/autostart"
 
 // One clock drives the banner: `elapsed` ms on the active slide. It moves the
 // progress bar, picks the screenshot inside the slide, and moves on to
@@ -15,12 +17,13 @@ const SHOT_SECONDS = 3.5
 const AI_SECONDS = 12
 const TICK_MS = 100
 
-type Key = "ai" | "design" | "reports"
-const KEYS: Key[] = ["ai", "reports", "design"]
+type Key = "test" | "ai" | "design" | "reports"
 
 export function ShowcaseBanner() {
   const { language, href } = useLanguage()
   const c = showcaseContent[language] ?? showcaseContent.en
+  const test = language === "pl" ? c.test : undefined
+  const KEYS: Key[] = test ? ["test", "ai", "reports", "design"] : ["ai", "reports", "design"]
   const [active, setActive] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [stopped, setStopped] = useState(false)
@@ -37,6 +40,7 @@ export function ShowcaseBanner() {
   const running = !reduced && !stopped
   // Seconds of each item inside a slide.
   const items: Record<Key, number[]> = {
+    test: [AI_SECONDS],
     ai: [AI_SECONDS],
     reports: [AI_SECONDS],
     design: c.design.shots.map(() => SHOT_SECONDS),
@@ -68,9 +72,10 @@ export function ShowcaseBanner() {
 
   useEffect(() => {
     if (elapsed >= duration) go((active + 1) % KEYS.length)
-  }, [elapsed, duration, active])
+  }, [elapsed, duration, active, KEYS.length])
 
   const ctaHref: Record<Key, string> = {
+    test: "/google-scholar",
     ai: href("/pobierz") + "#dspace-iplweb",
     design: href("/pobierz") + "#dspace-iplweb",
     reports: "#reports",
@@ -86,7 +91,7 @@ export function ShowcaseBanner() {
           {/* All slides share one grid cell, so the banner keeps the tallest height. */}
           <div className="grid">
             {KEYS.map((key, i) => {
-              const s = c[key]
+              const s = key === "test" ? test! : c[key]
               const on = i === active
               return (
                 <div
@@ -115,6 +120,7 @@ export function ShowcaseBanner() {
                     </Link>
                   </div>
                   <div className="lg:col-span-7">
+                    {key === "test" && test && <TestVisual c={test} onFocus={() => setStopped(true)} />}
                     {key === "ai" && <AiVisual c={c.ai} />}
                     {key === "reports" && <ReportsVisual c={c.reports} />}
                     {key === "design" && <DesignVisual shots={c.design.shots} current={on ? sub : 0} onPick={pick} />}
@@ -151,7 +157,7 @@ export function ShowcaseBanner() {
                         on ? "text-white" : "text-[var(--color-graphite-muted)] group-hover:text-white"
                       }`}
                     >
-                      {c[key].label}
+                      {key === "test" ? test!.label : c[key].label}
                     </span>
                   </button>
                 )
@@ -199,6 +205,58 @@ function Dots({
         </button>
       ))}
     </span>
+  )
+}
+
+// The repository test right in the banner: the address goes to /google-scholar,
+// which starts the test at once. Typing stops the rotation.
+function TestVisual({ c, onFocus }: { c: NonNullable<ShowcaseContent["test"]>; onFocus: () => void }) {
+  const router = useRouter()
+  const [url, setUrl] = useState("")
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const value = url.trim()
+    // Lets /google-scholar start the test at once (only for our own form).
+    if (value) window.sessionStorage.setItem(AUTOSTART_KEY, value)
+    router.push(value ? `/google-scholar?url=${encodeURIComponent(value)}` : "/google-scholar")
+  }
+  return (
+    <form
+      onSubmit={submit}
+      className="rounded-[var(--radius-card)] border border-white/10 p-6 sm:p-8"
+      style={{ background: "var(--color-graphite-deep)" }}
+    >
+      <label htmlFor="showcase-repo-url" className="flex items-center gap-2 text-sm font-medium text-white">
+        <ShieldCheck className="h-4 w-4 text-[var(--color-accent-on-dark)]" aria-hidden="true" />
+        {c.formLabel}
+      </label>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+        <input
+          id="showcase-repo-url"
+          type="text"
+          inputMode="url"
+          autoComplete="url"
+          placeholder={c.placeholder}
+          value={url}
+          onFocus={onFocus}
+          onChange={(event) => setUrl(event.target.value)}
+          className="min-w-0 flex-1 rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white placeholder:text-[var(--color-graphite-muted)]"
+        />
+        <button type="submit" className="btn-cobalt px-5 py-2.5 text-sm">
+          {c.button}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+      <ul className="mt-6 space-y-3">
+        {c.points.map((pt) => (
+          <li key={pt} className="flex items-start gap-2.5 text-sm text-[var(--color-graphite-ink)]">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-on-dark)]" aria-hidden="true" />
+            {pt}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-5 text-xs text-[var(--color-graphite-muted)]">{c.note}</p>
+    </form>
   )
 }
 

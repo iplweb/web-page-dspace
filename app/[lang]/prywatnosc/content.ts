@@ -1,6 +1,7 @@
 // Privacy policy. Polish is the binding version; English serves every other
 // site language. Keep it in step with what the site really loads (app/layout.tsx,
-// components/booking-link.tsx) and with the notice in app/kwestionariusz/content.ts.
+// components/booking-link.tsx), with the notice in app/kwestionariusz/content.ts
+// and with the Google Scholar check record (src/log.ts in iplweb/dspace-scholar-check).
 
 export type PrivacyContent = {
   title: string
@@ -12,7 +13,7 @@ const CONTROLLER = "IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-2
 
 const pl: PrivacyContent = {
   title: "Polityka prywatności",
-  updated: "Stan na 5 grudnia 2026 r.",
+  updated: "Stan na 18 grudnia 2026 r.",
   sections: [
     {
       title: "Administrator",
@@ -53,6 +54,15 @@ const pl: PrivacyContent = {
       ],
     },
     {
+      title: "Test widoczności w Google Scholar",
+      paragraphs: [
+        "Każde sprawdzenie repozytorium na stronie /google-scholar zapisujemy. Zapis obejmuje: wpisany adres repozytorium, adres IP, z którego przyszło zapytanie, informację o przeglądarce (User-Agent), czas oraz wynik testu (czy pod adresem działa DSpace, jego wersję i podsumowanie błędów). Zapisujemy także próby odrzucone, np. po przekroczeniu limitu.",
+        "Liczba testów z jednego adresu IP jest ograniczona: do 6 w ciągu 10 minut, do 20 na dobę i do 10 różnych repozytoriów na dobę.",
+        "Robimy to, żeby chronić narzędzie przed nadużyciami, m.in. przed wykorzystaniem go do wysyłania zapytań do cudzych serwerów, oraz żeby wiedzieć, które repozytoria sprawdzano, i móc zaproponować instytucji pomoc w poprawkach (art. 6 ust. 1 lit. f RODO).",
+        "Test wykonuje nasz serwer w centrum danych DigitalOcean we Frankfurcie (DigitalOcean LLC, USA; dane pozostają w UE, a DigitalOcean przetwarza je w naszym imieniu, na podstawie standardowych klauzul umownych). Strona przekazuje mu adres repozytorium, Twój adres IP i rodzaj przeglądarki; serwer wysyła do wskazanego repozytorium kilkanaście zwykłych zapytań HTTP, przedstawiając się jako IPLWeb-ScholarCheck, i tam też zapisuje wynik. Zapisy przechowujemy przez 12 miesięcy, potem je usuwamy.",
+      ],
+    },
+    {
       title: "Dane zapisane w przeglądarce",
       paragraphs: [
         "Strona zapisuje w pamięci Twojej przeglądarki (localStorage) szkic kwestionariusza wdrożeniowego (usuwany po 30 dniach) i wartości wpisane we wzór opisu przedmiotu zamówienia. Te dane nie są wysyłane do nas ani nikomu innemu. Możesz je usunąć przyciskiem „Wyczyść formularz” albo w ustawieniach przeglądarki.",
@@ -70,7 +80,7 @@ const pl: PrivacyContent = {
 
 const en: PrivacyContent = {
   title: "Privacy policy",
-  updated: "As of 5 December 2026. The Polish version is binding.",
+  updated: "As of 18 December 2026. The Polish version is binding.",
   sections: [
     {
       title: "Controller",
@@ -108,6 +118,15 @@ const en: PrivacyContent = {
       paragraphs: [
         "Messages you e-mail us, including the implementation questionnaire, go to a mailbox run by Google (Google Workspace). We use them to reply and prepare an offer (Art. 6(1)(b) GDPR) and to keep in touch with your institution (Art. 6(1)(f) GDPR).",
         "If no contract follows, we delete the correspondence after 12 months. If it does, we keep it for the term of the contract and the period required by law, e.g. tax law.",
+      ],
+    },
+    {
+      title: "Google Scholar visibility check",
+      paragraphs: [
+        "We record every repository check run at /google-scholar: the repository address you typed, the IP address the request came from, your browser type (User-Agent), the time and the result of the check (whether DSpace runs at the address, its version and a summary of the problems found). Refused attempts, e.g. over the limit, are recorded too.",
+        "The number of checks from one IP address is limited: up to 6 in 10 minutes, 20 a day and 10 different repositories a day.",
+        "We do this to protect the tool from abuse, such as using it to send requests to other people's servers, and to know which repositories were checked so that we can offer the institution help with fixes (Art. 6(1)(f) GDPR).",
+        "The check runs on our server in the DigitalOcean data centre in Frankfurt (DigitalOcean LLC, USA; the data stays in the EU, and DigitalOcean processes it on our behalf under standard contractual clauses). The site passes it the repository address, your IP address and browser type; the server sends a dozen or so ordinary HTTP requests to the repository, identifying itself as IPLWeb-ScholarCheck, and keeps the record there. We keep the records for 12 months and then delete them.",
       ],
     },
     {

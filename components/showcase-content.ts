@@ -1,5 +1,6 @@
-// Home page banner "The repository of the future": three rotating slides
-// (AI deposits works, AI builds reports, appearance designer).
+// Home page banner "The repository of the future": rotating slides
+// (in Polish first the repository test, then AI deposits works, AI builds
+// reports, appearance designer). The test is Polish only, like its page.
 // A language without content here shows English.
 
 export type Slide = {
@@ -13,6 +14,13 @@ export type ShowcaseContent = {
   region: string
   pause: string
   play: string
+  test?: Slide & {
+    formLabel: string
+    placeholder: string
+    button: string
+    points: string[]
+    note: string
+  }
   ai: Slide & {
     prompt: string
     file: string
@@ -45,6 +53,22 @@ const pl: ShowcaseContent = {
   region: "Repozytorium przyszłości",
   pause: "Zatrzymaj przewijanie",
   play: "Wznów przewijanie",
+  test: {
+    label: "Test repozytorium",
+    title: "Czy Google Scholar widzi Twoje publikacje?",
+    text: "Wpisz adres repozytorium DSpace, a w minutę sprawdzimy to, z czego korzysta robot Google Scholar, i to, czy Twoja wersja DSpace ma znane luki bezpieczeństwa. Dostaniesz raport z listą poprawek i odnośnikami do dokumentacji Google.",
+    cta: "Więcej o teście",
+    formLabel: "Adres repozytorium",
+    placeholder: "https://repozytorium.uczelnia.pl",
+    button: "Przetestuj",
+    points: [
+      "widoczność w wyszukiwarce: robots.txt i mapa strony",
+      "znaczniki citation_* na stronach rekordów",
+      "dostęp do plików PDF",
+      "poprawki bezpieczeństwa: znane podatności Twojej wersji",
+    ],
+    note: "Bezpłatnie, bez rejestracji. Test ma charakter informacyjny.",
+  },
   ai: {
     label: "AI: wprowadzanie prac",
     title: "AI doda pracę za Ciebie",
