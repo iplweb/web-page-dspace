@@ -42,7 +42,10 @@ export type Content = {
 export const DOCS_URL = "https://iplweb.github.io/dspace-iplweb/"
 export const GITHUB_URL = "https://github.com/iplweb/dspace-iplweb"
 
-const CLONE = "git clone --branch v0.3.0 https://github.com/iplweb/dspace-iplweb.git\ncd dspace-iplweb"
+// The release tag in the clone command is filled in when the page is rendered
+// (latest release on GitHub, see lib/dspace-iplweb-release.ts).
+export const TAG_PLACEHOLDER = "{tag}"
+const CLONE = `git clone --branch ${TAG_PLACEHOLDER} https://github.com/iplweb/dspace-iplweb.git\ncd dspace-iplweb`
 
 const shot = (name: string, caption: string, width = 1600, height = 950): Shot => ({
   src: `/images/dspace-iplweb/${name}.webp`,
