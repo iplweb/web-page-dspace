@@ -123,27 +123,27 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
     pl: {
       title: "Kwestionariusz wdrożeniowy DSpace",
       description:
-        "Kilka pytań przed wdrożeniem repozytorium DSpace: obecny system, liczba pozycji, zakres, serwer, termin i finansowanie. Odpowiedzi wysyłasz e-mailem.",
+        "Kilka pytań przed wdrożeniem DSpace w uczelni, muzeum, archiwum lub bibliotece: obecny system, zbiory, zakres, utrzymanie, termin i budżet. Odpowiedzi wysyłasz e-mailem.",
     },
     en: {
       title: "DSpace implementation questionnaire",
       description:
-        "A few questions before a DSpace repository project: current system, number of items, scope, server, timing and funding. You send the answers by e-mail.",
+        "A few questions before a DSpace project at a university, museum, archive or library: current system, collections, scope, upkeep, timing and budget. You send the answers by e-mail.",
     },
     de: {
       title: "DSpace: Fragebogen zur Einführung",
       description:
-        "Einige Fragen vor der Einführung eines DSpace-Repositoriums: aktuelles System, Anzahl der Einträge, Umfang, Server, Termin und Finanzierung.",
+        "Einige Fragen vor der Einführung von DSpace in Hochschule, Museum, Archiv oder Bibliothek: aktuelles System, Bestände, Umfang, Betrieb, Termin und Budget.",
     },
     fr: {
       title: "DSpace : questionnaire de mise en place",
       description:
-        "Quelques questions avant un projet de dépôt DSpace : système actuel, nombre de notices, périmètre, serveur, calendrier et financement.",
+        "Quelques questions avant un projet DSpace en université, musée, archives ou bibliothèque : système actuel, collections, périmètre, maintenance, calendrier et budget.",
     },
     uk: {
       title: "DSpace: анкета впровадження",
       description:
-        "Кілька запитань перед впровадженням репозитарію DSpace: поточна система, кількість записів, обсяг, сервер, строки й фінансування.",
+        "Кілька запитань перед впровадженням DSpace в університеті, музеї, архіві чи бібліотеці: поточна система, фонди, обсяг робіт, обслуговування, строки й бюджет.",
     },
   },
   prywatnosc: {

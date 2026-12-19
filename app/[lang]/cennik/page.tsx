@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Check } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
@@ -24,6 +24,7 @@ import {
   TRAINING_RATE,
   CARE_EXISTING_MARKUP_PERCENT,
   DOI_PROVIDERS,
+  selectionFromQuery,
   basePrice,
   calculate,
   careMonthly,
@@ -89,6 +90,14 @@ export default function CennikPage() {
   // The visitor changed something and has not copied or e-mailed the result yet.
   const [unsaved, setUnsaved] = useState(false)
   const calculatorRef = useRef<HTMLElement>(null)
+
+  // A scope passed in the address, e.g. from the implementation questionnaire.
+  useEffect(() => {
+    const passed = selectionFromQuery(new URLSearchParams(window.location.search))
+    if (!passed) return
+    setSelection(passed)
+    calculatorRef.current?.scrollIntoView()
+  }, [])
 
   const sum = calculate(selection, currency)
   // Product names as the "Download" menu and /pobierz give them; English when missing.
