@@ -220,6 +220,33 @@ export function estimateText(selection: Selection, t: Content, language: string,
   ].join("\n")
 }
 
+// The calculator's state in a URL query, so another page (the implementation questionnaire)
+// can open it with a scope already filled in: /cennik?start=new&migration=export&options=orcid,doi
+// &training=8&care=basic#kalkulator. Unknown values are dropped, so a stale or edited link
+// cannot break the page.
+export function selectionToQuery(selection: Selection) {
+  const query = new URLSearchParams({ start: selection.start, migration: selection.migration })
+  if (selection.options.length > 0) query.set("options", selection.options.join(","))
+  if (selection.trainingHours > 0) query.set("training", String(selection.trainingHours))
+  if (selection.care !== "none") query.set("care", selection.care)
+  if (selection.prepaid) query.set("prepaid", "1")
+  return query.toString()
+}
+
+export function selectionFromQuery(query: URLSearchParams): Selection | null {
+  const start = STARTS.find((id) => id === query.get("start"))
+  if (!start) return null
+  const migration = MIGRATIONS.find((item) => item.id === query.get("migration") && offered(item, start))?.id ?? "none"
+  const wanted = (query.get("options") ?? "").split(",")
+  const options = OPTIONS.filter((option) => wanted.includes(option.id) && offered(option, start)).map(({ id }) => id)
+  // One DOI provider only: DataCite wins when both come.
+  const doi = options.includes("doi") ? options.filter((id) => id !== "crossref") : options
+  const hours = Number.parseInt(query.get("training") ?? "0", 10)
+  const trainingHours = Number.isFinite(hours) ? Math.min(Math.max(hours, 0), TRAINING_MAX) : 0
+  const care = CARE.find((item) => item.id === query.get("care"))?.id ?? "none"
+  return { start, migration, options: doi, trainingHours, care, prepaid: query.get("prepaid") === "1" }
+}
+
 // Initial state of the calculator: the basic installation only.
 export const MINIMAL: Selection = { start: "new", migration: "none", options: [], trainingHours: 0, care: "none", prepaid: false }
 const WITH_CARE: Selection = { ...MINIMAL, care: "basic" }

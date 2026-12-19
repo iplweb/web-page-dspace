@@ -68,6 +68,21 @@ Defined in `tsconfig.json`:
 - **CSS variables**: Defined in globals.css for theming
 - **Component styling**: Tailwind utility classes with `cn()` helper from `/lib/utils.ts`
 
+## Offer and estimate stay in sync (always)
+
+The pricing page with its calculator (`/cennik`, prices in `app/[lang]/cennik/pricing.ts`) and the
+implementation questionnaire (`/kwestionariusz`, `app/[lang]/kwestionariusz/`) describe the same
+offer. **Always change them together**:
+
+- A new, renamed or removed calculator item (add-on, migration, care level) needs a matching question
+  or answer in the questionnaire (`schema.ts`, `content.ts`), and the other way round.
+- `app/[lang]/kwestionariusz/calculator-link.ts` maps questionnaire answers to the calculator's scope
+  (the "Open the calculator" button at the budget question passes it in the URL, read by
+  `selectionFromQuery` in `pricing.ts`). Update the map with every such change; its ids are typed
+  from `pricing.ts`, so a renamed calculator id breaks the build.
+- An answer that the calculator cannot price yet (today: POL-on/PBN data) is listed at the top of
+  `calculator-link.ts`.
+
 ## Build Configuration
 
 **Important**: The project has **relaxed build constraints** in `next.config.mjs`:
