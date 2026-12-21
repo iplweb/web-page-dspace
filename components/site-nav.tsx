@@ -18,11 +18,11 @@ import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking
 // `languages`: show the item only in these site languages. `name`: a fixed
 // label (a project name) instead of a translation; `hash`: an anchor on the page.
 // `section`: a translation key; a group's items are shown under section headings.
-type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[]; section?: string }
-type NavGroup = { key: string; items: NavItem[] }
+export type NavItem = { key: string; ids?: string[]; path?: string; hash?: string; name?: string; languages?: string[]; section?: string }
+export type NavGroup = { key: string; items: NavItem[] }
 
 // What we sell, the free tools to try, the downloads, then about me.
-const GROUPS: NavGroup[] = [
+export const GROUPS: NavGroup[] = [
   {
     // What we do and what it costs, each part under its own heading.
     key: "groupOffer",
@@ -33,6 +33,7 @@ const GROUPS: NavGroup[] = [
       // The tenders page is Polish only: it is about Polish public procurement.
       { key: "tenders", path: "/przetargi", languages: ["pl"], section: "groupDeployment" },
       { key: "pricing", path: "/cennik", section: "sectionPricing" },
+      { key: "calculator", path: "/cennik", hash: "kalkulator", section: "sectionPricing" },
       { key: "questionnaire", path: "/kwestionariusz", section: "sectionPricing" },
     ],
   },
@@ -221,10 +222,22 @@ export function SiteNav() {
         </Link>
       )
     }
+    // A real link (/#services), so search engines see the sections too; on
+    // the home page a plain click scrolls smoothly instead.
+    const ids = item.ids ?? []
     return (
-      <button key={item.key} type="button" onClick={() => handleSectionClick(item.ids ?? [])} className={className(active)}>
+      <a
+        key={item.key}
+        href={`${href("/")}#${ids[0]}`}
+        onClick={(event) => {
+          if (!isPlainClick(event)) return
+          event.preventDefault()
+          handleSectionClick(ids)
+        }}
+        className={className(active)}
+      >
         {label(item.key)}
-      </button>
+      </a>
     )
   }
 
@@ -270,11 +283,12 @@ export function SiteNav() {
                     className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
                   />
                 </button>
-                {open && (
-                  <div
-                    id={`nav-${group.key}`}
-                    className="absolute top-full left-0 mt-2 flex min-w-56 flex-col rounded-card border border-rule bg-paper py-2 shadow-lg"
-                  >
+                {/* Always rendered, only hidden when closed: the links stay in
+                    the HTML, so search engines find every page from any page. */}
+                <div
+                  id={`nav-${group.key}`}
+                  className={`absolute top-full left-0 mt-2 min-w-56 flex-col rounded-card border border-rule bg-paper py-2 shadow-lg ${open ? "flex" : "hidden"}`}
+                >
                     {withSections(visible(group.items), (item) =>
                       renderItem(
                         item,
@@ -284,8 +298,7 @@ export function SiteNav() {
                           }`,
                       ),
                     )}
-                  </div>
-                )}
+                </div>
               </div>
             )
           })}

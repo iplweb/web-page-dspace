@@ -2,6 +2,7 @@
 
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
+import { OnThisPage } from "@/components/on-this-page"
 import { useLanguage } from "@/lib/language-context"
 import { CONTENT } from "./content"
 
@@ -29,9 +30,17 @@ export default function WymaganiaPage() {
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-ink-2">{t.lead}</p>
             <p className="mt-3 leading-relaxed text-ink-2">{t.install}</p>
+            <OnThisPage
+              items={[
+                ["serwer", `${t.head[1]} / ${t.head[2]}`],
+                ["pamiec", t.memoryTitle],
+                ["oprogramowanie", t.softwareTitle],
+                ["siec", t.networkTitle],
+              ]}
+            />
           </header>
 
-          <section className="mt-12">
+          <section id="serwer" className="mt-12 scroll-mt-24">
             <table className="w-full max-w-4xl border-collapse text-left">
               <thead>
                 <tr className="border-y border-rule text-sm text-ink-muted">
@@ -62,7 +71,7 @@ export default function WymaganiaPage() {
             <p className="mt-3 max-w-[75ch] leading-relaxed text-ink-2">{t.bigger}</p>
           </section>
 
-          <section className={sectionClass}>
+          <section id="pamiec" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.memoryTitle}</h2>
             <p className="mt-4 max-w-[75ch] leading-relaxed text-ink-2">{t.memoryLead}</p>
             <dl className="mt-6 max-w-2xl">
@@ -75,7 +84,7 @@ export default function WymaganiaPage() {
             </dl>
           </section>
 
-          <section className={sectionClass}>
+          <section id="oprogramowanie" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.softwareTitle}</h2>
             <p className="mt-4 max-w-[75ch] leading-relaxed text-ink-2">{t.softwareLead}</p>
             <dl className="mt-6 flex flex-wrap gap-3">
@@ -88,7 +97,7 @@ export default function WymaganiaPage() {
             </dl>
           </section>
 
-          <section className={sectionClass}>
+          <section id="siec" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.networkTitle}</h2>
             <ul className="mt-6 max-w-[75ch] list-disc space-y-3 pl-5 marker:text-cobalt">
               {t.network.map((item) => (

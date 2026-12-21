@@ -1,7 +1,7 @@
 // Page titles and descriptions for search results, per language, and the
 // metadata (canonical, hreflang alternates, Open Graph) built from them.
 import type { Metadata } from "next"
-import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, type Language } from "./i18n"
+import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, SITE_NAME, type Language } from "./i18n"
 
 export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "problemy" | "scholar" | "scholarRecord"
 
@@ -228,17 +228,17 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
   },
 }
 
-const meta = (page: PageId, language: Language): Meta => META[page][language] ?? META[page].en ?? META[page].pl!
+export const pageMeta = (page: PageId, language: Language): Meta => META[page][language] ?? META[page].en ?? META[page].pl!
 
 export function pageMetadata(page: PageId, language: Language): Metadata {
-  const { title, description } = meta(page, language)
+  const { title, description } = pageMeta(page, language)
   const path = PAGE_PATH[page]
   const languages = PAGE_LANGUAGES[page]
   const url = absoluteUrl(language, path)
   const image = `/og?${new URLSearchParams({ title, subtitle: description.split(/(?<=[.?!])\s/)[0] })}`
   return {
     // The home page title stands alone; others get the site name from the template.
-    title: page === "home" ? { absolute: `${title} | IPL` } : title,
+    title: page === "home" ? { absolute: `${title} | IPLweb` } : title,
     description,
     alternates: {
       canonical: url,
@@ -252,7 +252,7 @@ export function pageMetadata(page: PageId, language: Language): Metadata {
     },
     openGraph: {
       type: "website",
-      siteName: "DSpace · IPL",
+      siteName: SITE_NAME[language],
       title,
       description,
       url,

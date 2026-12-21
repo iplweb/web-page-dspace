@@ -560,9 +560,10 @@ export default function CennikPage() {
       </main>
       {/* What "Save as PDF" prints: the estimate alone, dated, with the seller and the disclaimers. */}
       <div lang={language} className="hidden p-8 text-sm text-black print:block">
-        <h1 className="text-2xl font-semibold">
+        {/* A paragraph, not a second h1: only the printout shows it. */}
+        <p className="text-2xl font-semibold">
           {estimateHeading(selection)}: {t.estimate}
-        </h1>
+        </p>
         <p className="mt-1">
           {t.printedOn}: {new Date().toLocaleDateString(language)} · {COMPANY}
         </p>
