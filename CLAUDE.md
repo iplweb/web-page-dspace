@@ -100,10 +100,16 @@ Two analytics systems are configured:
 
 ## SEO Configuration
 
-- **Metadata**: Comprehensive metadata in `/app/layout.tsx` including OpenGraph, Twitter cards, robots directives
-- **Structured data**: JSON-LD schema for ProfessionalService
-- **Sitemap**: Static reference in `/public/robots.txt` pointing to `https://dspace.iplweb.pl/sitemap.xml`
-- **Important**: Google verification code placeholder needs replacement (line 92 in layout.tsx)
+- **Metadata**: titles and descriptions per page and language in `lib/seo.ts` (canonical, hreflang, Open Graph).
+- **Structured data**: `lib/structured-data.ts` builds one JSON-LD `@graph` per page (Organization +
+  ProfessionalService, Person, WebSite with the site name `SITE_NAME` from `lib/i18n.ts`, WebPage,
+  BreadcrumbList), rendered by `components/structured-data.tsx` in each page's layout. Page-specific nodes
+  come from the layouts: prices from `pricing.ts` as an OfferCatalog (`/cennik`), known issues as FAQPage
+  (`/problemy`), dspace-iplweb as SoftwareApplication (`/pobierz`), the Scholar checks as WebApplication.
+  A new page needs a `PageId` in `lib/seo.ts`, a breadcrumb label in `CRUMB` and `<StructuredData>` in its layout.
+- **Links for crawlers**: the menu's dropdowns are always in the HTML (hidden when closed) and the footer
+  lists every menu item, so every page links to every other. Keep new pages in `GROUPS` (`site-nav.tsx`).
+- **Sitemap**: `app/sitemap.ts`, from `PAGE_PATH`/`PAGE_LANGUAGES`.
 
 ## Deployment Notes
 

@@ -7,6 +7,17 @@ export type Language = (typeof LANGUAGES)[number]
 export const DEFAULT_LANGUAGE: Language = "pl"
 export const SITE_URL = "https://dspace.iplweb.pl"
 
+// The site's name in search results (Google reads it from WebSite on the home
+// page). The brand alone ("IPLweb") says nothing to someone who searched for
+// DSpace, so the name says what the site is about.
+export const SITE_NAME: Record<"pl" | "en" | "de" | "fr" | "uk", string> = {
+  pl: "Repozytoria DSpace · IPLweb",
+  en: "DSpace repositories · IPLweb",
+  de: "DSpace-Repositorien · IPLweb",
+  fr: "Dépôts DSpace · IPLweb",
+  uk: "Репозитарії DSpace · IPLweb",
+}
+
 // Set when the visitor picks a language, so the root URLs stop redirecting them.
 export const LANGUAGE_COOKIE = "lang"
 

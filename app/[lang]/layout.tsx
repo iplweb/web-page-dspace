@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import Script from "next/script"
 
 import "../globals.css"
-import { absoluteUrl, isLanguage, LANGUAGES, SITE_URL } from "@/lib/i18n"
+import { isLanguage, LANGUAGES, SITE_URL } from "@/lib/i18n"
 import { LanguageProvider } from "@/lib/language-context"
 import { SiteNav } from "@/components/site-nav"
 import { Analytics } from "@vercel/analytics/react"
@@ -13,7 +13,7 @@ import { geist, inter, jetbrainsMono } from "@/lib/fonts"
 
 const BASE_METADATA: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "DSpace · IPL", template: "%s | IPL" },
+  title: { default: "DSpace · IPLweb", template: "%s | IPLweb" },
   authors: [{ name: "Michał Pasternak" }],
   creator: "Michał Pasternak",
   publisher: "IPL Michał Pasternak",
@@ -37,43 +37,6 @@ export default async function RootLayout({ children, params }: Props) {
   if (!isLanguage(lang)) notFound()
   return (
     <html lang={lang} className={`${inter.variable} ${geist.variable} ${jetbrainsMono.variable} antialiased`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "DSpace Services",
-              description: "Expert DSpace consulting and development services",
-              url: absoluteUrl(lang, "/"),
-              logo: "https://dspace.iplweb.pl/images/design-mode/ipl_only_ipl_logo_ifirma_male.png",
-              founder: {
-                "@type": "Person",
-                name: "Michal Pasternak",
-                jobTitle: "DSpace Consultant & Developer",
-                url: "https://dspace.iplweb.pl",
-                sameAs: ["https://github.com/mpasternak", "https://iplweb.pl"],
-              },
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Dominów 115M-2",
-                postalCode: "20-388",
-                addressCountry: "PL",
-              },
-              areaServed: "Worldwide",
-              serviceType: [
-                "DSpace Consulting",
-                "DSpace Development",
-                "Repository Migration",
-                "Custom Plugin Development",
-                "DSpace Training",
-              ],
-              knowsAbout: ["DSpace", "Digital Repositories", "Institutional Repositories", "Open Source Software"],
-            }),
-          }}
-        />
-      </head>
       <body>
         <Script
           defer

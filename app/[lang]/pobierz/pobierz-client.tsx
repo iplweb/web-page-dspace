@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Check, Copy } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Footer } from "@/components/footer"
+import { OnThisPage } from "@/components/on-this-page"
 import { OpenSourceProjects } from "@/components/open-source-projects"
 import { useLanguage } from "@/lib/language-context"
 import { CONTENT, DOCS_URL, GITHUB_URL, SECURITY, TAG_PLACEHOLDER } from "./content"
@@ -69,6 +70,16 @@ export function PobierzClient({ releaseTag }: { releaseTag: string }) {
               {t.h1}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-ink-2">{t.lead}</p>
+            <OnThisPage
+              items={[
+                ["dspace-iplweb", "dspace-iplweb"],
+                ["funkcje", t.featuresTitle],
+                ["instalacja", t.stepsTitle],
+                ["zrzuty-ekranu", t.galleryTitle],
+                ["wdrozenie", t.helpTitle],
+                ["projekty", t.othersTitle],
+              ]}
+            />
           </header>
 
           <section id="dspace-iplweb" className="mt-14 scroll-mt-24">
@@ -131,7 +142,7 @@ export function PobierzClient({ releaseTag }: { releaseTag: string }) {
             </div>
           </section>
 
-          <section className={sectionClass}>
+          <section id="funkcje" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.featuresTitle}</h2>
             <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {t.features.map((feature) => (
@@ -143,7 +154,7 @@ export function PobierzClient({ releaseTag }: { releaseTag: string }) {
             </dl>
           </section>
 
-          <section className={sectionClass}>
+          <section id="instalacja" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.stepsTitle}</h2>
             <ol className="mt-8 space-y-4">
               {t.steps.map((step, index) => (
@@ -168,7 +179,7 @@ export function PobierzClient({ releaseTag }: { releaseTag: string }) {
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section id="zrzuty-ekranu" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.galleryTitle}</h2>
             <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {gallery.map((image, index) => (
@@ -191,7 +202,7 @@ export function PobierzClient({ releaseTag }: { releaseTag: string }) {
             <div className="mt-10">{projectLinks}</div>
           </section>
 
-          <section className={sectionClass}>
+          <section id="wdrozenie" className={`${sectionClass} scroll-mt-24`}>
             <div className="rounded-card border border-rule bg-card p-6 sm:p-8">
               <h2 className={h2Class}>{t.helpTitle}</h2>
               <p className="mt-4 mb-6 max-w-[75ch] leading-relaxed text-ink-2">{t.helpText}</p>
@@ -204,7 +215,7 @@ export function PobierzClient({ releaseTag }: { releaseTag: string }) {
             </div>
           </section>
 
-          <section className={sectionClass}>
+          <section id="projekty" className={`${sectionClass} scroll-mt-24`}>
             <h2 className={h2Class}>{t.othersTitle}</h2>
             <p className="mt-4 mb-10 max-w-[75ch] leading-relaxed text-ink-2">{t.othersLead}</p>
             <OpenSourceProjects />

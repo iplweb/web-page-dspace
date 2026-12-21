@@ -1,7 +1,7 @@
 export const translations: Record<string, any> = {
   en: {
     hero: {
-      title: "Professional DSpace Services",
+      title: "DSpace implementation, migration and support",
       subtitle:
         "Expert consulting and development for your DSpace digital repository. From ancient version upgrades to custom plugins and optimization.",
       cta: "Get in Touch",
@@ -10,6 +10,9 @@ export const translations: Record<string, any> = {
       learnMore: "Learn More",
     },
     nav: {
+      calculator: "Price calculator",
+      siteMap: "Site map",
+      onThisPage: "On this page",
       pricing: "Pricing",
       requirements: "Requirements",
       groupOffer: "Offer",
@@ -226,7 +229,7 @@ export const translations: Record<string, any> = {
   },
   pl: {
     hero: {
-      title: "Profesjonalne Usługi DSpace",
+      title: "Wdrożenia, migracje i opieka nad repozytoriami DSpace",
       subtitle:
         "Eksperckie doradztwo i rozwój dla Twojego repozytorium cyfrowego DSpace. Od aktualizacji starych wersji po niestandardowe wtyczki i optymalizację.",
       cta: "Skontaktuj się",
@@ -235,6 +238,9 @@ export const translations: Record<string, any> = {
       learnMore: "Dowiedz się więcej",
     },
     nav: {
+      calculator: "Kalkulator ceny",
+      siteMap: "Mapa strony",
+      onThisPage: "Na tej stronie",
       pricing: "Cennik",
       requirements: "Wymagania",
       groupOffer: "Oferta",
@@ -452,7 +458,7 @@ export const translations: Record<string, any> = {
   },
   de: {
     hero: {
-      title: "Professionelle DSpace-Dienste",
+      title: "DSpace: Einführung, Migration und Betreuung",
       subtitle:
         "Expertenberatung und -entwicklung für Ihr digitales DSpace-Repository. Von alten Versions-Upgrades bis zu benutzerdefinierten Plugins und Optimierung.",
       cta: "Kontakt aufnehmen",
@@ -461,6 +467,9 @@ export const translations: Record<string, any> = {
       learnMore: "Mehr erfahren",
     },
     nav: {
+      calculator: "Preisrechner",
+      siteMap: "Seitenübersicht",
+      onThisPage: "Auf dieser Seite",
       pricing: "Preise",
       requirements: "Anforderungen",
       groupOffer: "Angebot",
@@ -679,7 +688,7 @@ export const translations: Record<string, any> = {
   },
   fr: {
     hero: {
-      title: "Services Professionnels DSpace",
+      title: "Mise en place, migration et maintenance de DSpace",
       subtitle:
         "Conseil et développement experts pour votre dépôt numérique DSpace. Des mises à niveau de versions anciennes aux plugins personnalisés et à l'optimisation.",
       cta: "Nous contacter",
@@ -688,6 +697,9 @@ export const translations: Record<string, any> = {
       learnMore: "En savoir plus",
     },
     nav: {
+      calculator: "Calculateur de prix",
+      siteMap: "Plan du site",
+      onThisPage: "Sur cette page",
       pricing: "Tarifs",
       requirements: "Prérequis",
       groupOffer: "Offre",
@@ -906,7 +918,7 @@ export const translations: Record<string, any> = {
   },
   uk: {
     hero: {
-      title: "Професійні послуги DSpace",
+      title: "Впровадження, міграція та супровід DSpace",
       subtitle:
         "Експертні консультації та розробка для вашого цифрового репозиторію DSpace. Від оновлення старих версій до власних плагінів та оптимізації.",
       cta: "Зв'язатися",
@@ -915,6 +927,9 @@ export const translations: Record<string, any> = {
       learnMore: "Дізнатися більше",
     },
     nav: {
+      calculator: "Калькулятор вартості",
+      siteMap: "Карта сайту",
+      onThisPage: "На цій сторінці",
       pricing: "Ціни",
       requirements: "Вимоги",
       groupOffer: "Пропозиція",

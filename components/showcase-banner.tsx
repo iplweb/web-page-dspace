@@ -107,12 +107,14 @@ export function ShowcaseBanner() {
                 >
                   <div className="lg:col-span-5">
                     <p className="label-mono text-[var(--color-accent-on-dark)]">{s.label}</p>
-                    <h2
+                    {/* Not a heading: the banner comes before the page's h1, and
+                        each slide has its own section with an h2 further down. */}
+                    <p
                       className="mt-4 font-semibold text-balance text-white"
                       style={{ fontSize: "var(--text-display-s)", lineHeight: 1.1 }}
                     >
                       {s.title}
-                    </h2>
+                    </p>
                     <p className="mt-5 max-w-[52ch] leading-relaxed text-[var(--color-graphite-muted)]">{s.text}</p>
                     <Link href={ctaHref[key]} className="btn-cobalt mt-8 px-5 py-2.5 text-sm">
                       {s.cta}

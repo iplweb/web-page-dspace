@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { isLanguage } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
+import { StructuredData } from "@/components/structured-data"
 
 type Props = { params: Promise<{ lang: string }>; children: React.ReactNode }
 
@@ -9,6 +10,13 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
   return isLanguage(lang) ? pageMetadata("wymagania", lang) : {}
 }
 
-export default function WymaganiaLayout({ children }: Pick<Props, "children">) {
-  return children
+export default async function WymaganiaLayout({ params, children }: Props) {
+  const { lang } = await params
+  if (!isLanguage(lang)) return children
+  return (
+    <>
+      {children}
+      <StructuredData page="wymagania" language={lang} />
+    </>
+  )
 }
