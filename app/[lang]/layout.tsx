@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Script from "next/script"
 
 import "../globals.css"
 import { isLanguage, LANGUAGES, SITE_URL } from "@/lib/i18n"
@@ -38,12 +37,6 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={lang} className={`${inter.variable} ${geist.variable} ${jetbrainsMono.variable} antialiased`}>
       <body>
-        <Script
-          defer
-          data-domain="dspace.iplweb.pl"
-          src="https://plausible.io/js/script.hash.outbound-links.js"
-          strategy="afterInteractive"
-        />
         <LanguageProvider language={lang}>
           <SiteNav />
           {children}

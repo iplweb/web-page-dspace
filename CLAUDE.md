@@ -12,7 +12,7 @@ This is a Next.js 14 website showcasing DSpace consulting and development servic
 - Tailwind CSS v4
 - shadcn/ui components (New York style)
 - React Hook Form with Zod validation
-- Vercel Analytics & Plausible Analytics
+- Vercel Analytics
 
 ## Common Commands
 
@@ -94,9 +94,7 @@ This means TypeScript and ESLint errors won't block builds, but you should still
 
 ## Analytics
 
-Two analytics systems are configured:
-1. **Vercel Analytics**: Imported in `/app/layout.tsx`
-2. **Plausible**: Script loaded for domain `dspace.iplweb.pl`
+**Vercel Analytics**, imported in `/app/[lang]/layout.tsx`.
 
 ## SEO Configuration
 

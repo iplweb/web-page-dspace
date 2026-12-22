@@ -13,7 +13,7 @@ const CONTROLLER = "IPL Michał Pasternak, 20-388 Dominów 115M-2, NIP 946-228-2
 
 const pl: PrivacyContent = {
   title: "Polityka prywatności",
-  updated: "Stan na 18 grudnia 2026 r.",
+  updated: "Stan na 22 grudnia 2026 r.",
   sections: [
     {
       title: "Administrator",
@@ -30,7 +30,7 @@ const pl: PrivacyContent = {
     {
       title: "Statystyki odwiedzin",
       paragraphs: [
-        "Liczymy odwiedziny narzędziem Plausible Analytics (Plausible Insights OÜ, Estonia, serwery w UE) oraz Vercel Web Analytics (Vercel Inc., USA). Oba działają bez ciasteczek i pokazują nam tylko zbiorcze dane: które strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
+        "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
         "Podstawą jest nasz prawnie uzasadniony interes, czyli wiedza, które treści są przydatne (art. 6 ust. 1 lit. f RODO).",
       ],
     },
@@ -80,7 +80,7 @@ const pl: PrivacyContent = {
 
 const en: PrivacyContent = {
   title: "Privacy policy",
-  updated: "As of 18 December 2026. The Polish version is binding.",
+  updated: "As of 22 December 2026. The Polish version is binding.",
   sections: [
     {
       title: "Controller",
@@ -97,7 +97,7 @@ const en: PrivacyContent = {
     {
       title: "Visit statistics",
       paragraphs: [
-        "We count visits with Plausible Analytics (Plausible Insights OÜ, Estonia, servers in the EU) and Vercel Web Analytics (Vercel Inc., USA). Both work without cookies and show us aggregate data only: which pages are read, where visitors come from, their country and device. We do not link this data to individuals.",
+        "We count visits with Vercel Web Analytics (Vercel Inc., USA). It works without cookies and shows us aggregate data only: which pages are read, where visitors come from, their country and device. We do not link this data to individuals.",
         "The legal basis is our legitimate interest in knowing which content is useful (Art. 6(1)(f) GDPR).",
       ],
     },
