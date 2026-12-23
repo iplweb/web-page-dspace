@@ -72,6 +72,7 @@ const pl: Content = {
     { label: "aktualności", doc: "news/" },
     { label: "pobrania plików za okres (Excel)", doc: "statistics-downloads/" },
     { label: "sztuczna inteligencja (MCP)", doc: "mcp/" },
+    { label: "logowanie dwuskładnikowe", doc: "two-factor/" },
     { label: "konfigurator w przeglądarce", doc: "configurator/" },
     { label: "HTTPS, kopie zapasowe, zadania okresowe", doc: "operations/" },
     { label: "przejęcie istniejącego DSpace", doc: "adopt/" },
@@ -99,6 +100,10 @@ const pl: Content = {
     {
       title: "Pobrania plików za dowolny okres, do Excela",
       text: "Standardowy DSpace pokazuje pobrania plików tylko jednej pozycji i tylko łącznie, od początku działania repozytorium, bez eksportu. Tu administrator wybiera dowolny okres (np. rok), całe repozytorium, zbiór albo kolekcję i dostaje listę wszystkich plików z liczbą pobrań, bez robotów wyszukiwarek, do pobrania jako XLSX lub CSV. W obu interfejsach.",
+    },
+    {
+      title: "Logowanie dwuskładnikowe",
+      text: "Samo hasło nie wystarczy: przy logowaniu trzeba jeszcze podać kod z aplikacji uwierzytelniającej w telefonie (np. Google Authenticator, Microsoft Authenticator) albo dotknąć klucza bezpieczeństwa (np. YubiKey, FIDO2). Każdy użytkownik włącza je sam w swoim profilu, a kody zapasowe pomagają po zgubieniu telefonu. W obu interfejsach.",
     },
     {
       title: "Projektant wyglądu",
@@ -201,6 +206,7 @@ const en: Content = {
     { label: "news", doc: "news/" },
     { label: "file downloads per period (Excel)", doc: "statistics-downloads/" },
     { label: "artificial intelligence (MCP)", doc: "mcp/" },
+    { label: "two-factor login", doc: "two-factor/" },
     { label: "configurator in the browser", doc: "configurator/" },
     { label: "HTTPS, backups, scheduled tasks", doc: "operations/" },
     { label: "takeover of an existing DSpace", doc: "adopt/" },
@@ -228,6 +234,10 @@ const en: Content = {
     {
       title: "File downloads for any period, to Excel",
       text: "Standard DSpace shows the file downloads of one item at a time, and only in total since the repository started, with no export. Here an administrator picks any period (a year, say), the whole repository, a community or a collection, and gets every file with its downloads, without search engine robots, ready to download as XLSX or CSV. In both interfaces.",
+    },
+    {
+      title: "Two-factor login",
+      text: "A password alone is not enough: logging in also takes a code from an authenticator app on the phone (such as Google Authenticator or Microsoft Authenticator) or a touch of a security key (such as a YubiKey, FIDO2). Users turn it on themselves in their profile, and recovery codes help when a phone is lost. In both interfaces.",
     },
     {
       title: "Appearance designer",
@@ -329,6 +339,7 @@ const de: Content = {
     { label: "Neuigkeiten", doc: "news/" },
     { label: "Datei-Downloads pro Zeitraum (Excel)", doc: "statistics-downloads/" },
     { label: "künstliche Intelligenz (MCP)", doc: "mcp/" },
+    { label: "Zwei-Faktor-Anmeldung", doc: "two-factor/" },
     { label: "Konfigurator im Browser", doc: "configurator/" },
     { label: "HTTPS, Backups, geplante Aufgaben", doc: "operations/" },
     { label: "Übernahme eines bestehenden DSpace", doc: "adopt/" },
@@ -342,6 +353,7 @@ const de: Content = {
   features: [
     { title: "Schnelle Oberfläche oder Angular", text: "Wählbar im Konfigurator: die schlanke Oberfläche dspace-plain (Standard; serverseitig gerenderte Seiten, um ein Mehrfaches schneller) oder das Standard-Angular. Jederzeit umschaltbar, mit denselben Daten." },
     { title: "Datei-Downloads für jeden Zeitraum, nach Excel", text: "Standard-DSpace zeigt die Downloads der Dateien nur eines Eintrags und nur insgesamt seit dem Start des Repositoriums, ohne Export. Hier wählt ein Administrator einen beliebigen Zeitraum (z. B. ein Jahr), das ganze Repositorium, eine Community oder eine Sammlung und erhält alle Dateien mit ihren Downloads, ohne Suchmaschinen-Bots, als XLSX oder CSV. In beiden Oberflächen." },
+    { title: "Zwei-Faktor-Anmeldung", text: "Das Passwort allein genügt nicht: Zur Anmeldung gehört auch ein Code aus einer Authenticator-App auf dem Smartphone (z. B. Google Authenticator, Microsoft Authenticator) oder die Berührung eines Sicherheitsschlüssels (z. B. YubiKey, FIDO2). Benutzer schalten sie selbst in ihrem Profil ein, und Wiederherstellungscodes helfen, wenn das Smartphone verloren geht. In beiden Oberflächen." },
     { title: "Design-Editor", text: "16 fertige Designs (Hochschule, Museum, Zeitschrift, digitale Bibliothek und weitere), Seitenlayout und Farben getrennt wählbar, Vorschau auf Desktop, Tablet und Smartphone, Änderungsverlauf. Veröffentlicht mit einem Klick." },
     { title: "Heller und dunkler Modus", text: "Ein Umschalter im Seitenkopf für Besucher. Jede Farbpalette besteht die WCAG AA-Kontrastprüfungen in beiden Modi." },
     { title: "Schnellsuche", text: "Die Taste / oder die Lupe auf jeder Seite; Ergebnisse erscheinen schon beim Tippen, gruppiert nach Publikationen, Autoren, Sammlungen und Themen." },
@@ -404,6 +416,7 @@ const fr: Content = {
     { label: "actualités", doc: "news/" },
     { label: "téléchargements par période (Excel)", doc: "statistics-downloads/" },
     { label: "intelligence artificielle (MCP)", doc: "mcp/" },
+    { label: "connexion à deux facteurs", doc: "two-factor/" },
     { label: "configurateur dans le navigateur", doc: "configurator/" },
     { label: "HTTPS, sauvegardes, tâches planifiées", doc: "operations/" },
     { label: "reprise d'un DSpace existant", doc: "adopt/" },
@@ -417,6 +430,7 @@ const fr: Content = {
   features: [
     { title: "Interface rapide ou Angular", text: "Au choix dans le configurateur : l’interface légère dspace-plain (par défaut ; pages rendues côté serveur, plusieurs fois plus rapide) ou l’Angular standard. Changement possible à tout moment, sur les mêmes données." },
     { title: "Téléchargements de fichiers sur toute période, vers Excel", text: "DSpace standard montre les téléchargements des fichiers d’un seul document à la fois, et seulement au total depuis l’ouverture du dépôt, sans export. Ici, un administrateur choisit n’importe quelle période (une année, par exemple), tout le dépôt, une communauté ou une collection, et obtient tous les fichiers avec leurs téléchargements, sans les robots des moteurs de recherche, en XLSX ou CSV. Dans les deux interfaces." },
+    { title: "Connexion à deux facteurs", text: "Le mot de passe seul ne suffit pas : pour se connecter, il faut aussi saisir un code d'une application d'authentification sur le téléphone (par exemple Google Authenticator ou Microsoft Authenticator) ou toucher une clé de sécurité (par exemple YubiKey, FIDO2). Chaque utilisateur l'active lui-même dans son profil, et des codes de secours servent en cas de perte du téléphone. Dans les deux interfaces." },
     { title: "Éditeur d'apparence", text: "16 apparences prêtes à l'emploi (université, musée, revue, bibliothèque numérique et autres), mise en page et couleurs choisies séparément, aperçu sur ordinateur, tablette et téléphone, historique des modifications. Publication en un clic." },
     { title: "Mode clair et sombre", text: "Un bouton dans l'en-tête pour les visiteurs. Chaque palette réussit les contrôles de contraste WCAG AA dans les deux modes." },
     { title: "Recherche rapide", text: "La touche / ou la loupe sur n'importe quelle page ; les résultats s'affichent pendant la saisie, regroupés en publications, auteurs, collections et sujets." },
@@ -479,6 +493,7 @@ const uk: Content = {
     { label: "новини", doc: "news/" },
     { label: "завантаження файлів за період (Excel)", doc: "statistics-downloads/" },
     { label: "штучний інтелект (MCP)", doc: "mcp/" },
+    { label: "двофакторний вхід", doc: "two-factor/" },
     { label: "конфігуратор у браузері", doc: "configurator/" },
     { label: "HTTPS, резервні копії, планові завдання", doc: "operations/" },
     { label: "перенесення наявного DSpace", doc: "adopt/" },
@@ -492,6 +507,7 @@ const uk: Content = {
   features: [
     { title: "Швидкий інтерфейс або Angular", text: "Вибір у конфігураторі: легкий інтерфейс dspace-plain (типовий; сторінки рендеряться на сервері, у кілька разів швидший) або стандартний Angular. Перемкнути можна будь-коли, на тих самих даних." },
     { title: "Завантаження файлів за будь-який період, до Excel", text: "Стандартний DSpace показує завантаження файлів лише одного запису й лише загалом від початку роботи репозитарію, без експорту. Тут адміністратор обирає будь-який період (наприклад, рік), увесь репозитарій, спільноту або колекцію й отримує всі файли з кількістю завантажень, без пошукових роботів, у форматі XLSX або CSV. В обох інтерфейсах." },
+    { title: "Двофакторний вхід", text: "Самого пароля недостатньо: під час входу потрібно ще ввести код із застосунку автентифікації в телефоні (наприклад, Google Authenticator або Microsoft Authenticator) чи торкнутися ключа безпеки (наприклад, YubiKey, FIDO2). Кожен користувач вмикає його сам у своєму профілі, а резервні коди допоможуть, якщо телефон загублено. В обох інтерфейсах." },
     { title: "Конструктор вигляду", text: "16 готових варіантів оформлення (університет, музей, журнал, цифрова бібліотека та інші), окремо макет сторінки й кольори, попередній перегляд на комп'ютері, планшеті й телефоні, історія змін. Публікація одним кліком." },
     { title: "Світлий і темний режим", text: "Перемикач у шапці сторінки для відвідувачів. Кожна палітра проходить перевірку контрасту WCAG AA в обох режимах." },
     { title: "Швидкий пошук", text: "Клавіша / або лупа на будь-якій сторінці; результати з'являються під час введення, згруповані за публікаціями, авторами, колекціями й темами." },
