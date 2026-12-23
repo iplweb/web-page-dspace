@@ -134,10 +134,11 @@ export const OPZ: OpzBlock[] = [
     title: "Dostępność, bezpieczeństwo, dane osobowe",
     items: [
       { text: "Interfejs zgodny z WCAG 2.1 na poziomie AA, zgodnie z ustawą z 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklarację dostępności publikuje Zamawiający, Wykonawca dostarcza informacje potrzebne do jej przygotowania." },
-      { text: "Połączenia szyfrowane (HTTPS). Aktualizacje bezpieczeństwa wszystkich komponentów przez cały okres utrzymania." },
+      { text: "Oprogramowanie bezpieczne, w wersji objętej poprawkami bezpieczeństwa. Połączenia szyfrowane (HTTPS). Aktualizacje bezpieczeństwa wszystkich komponentów przez cały okres utrzymania." },
       { text: "Kopie zapasowe bazy danych i plików wykonywane {backups}, przechowywane poza serwerem repozytorium, z co najmniej jednym udokumentowanym testem odtworzenia." },
       { text: "Role i uprawnienia użytkowników." },
-      { text: "Logowanie kontem instytucji (np. Microsoft Entra ID, SAML lub OpenID Connect).", when: "sso" },
+      { text: "Logowanie dwuskładnikowe: oprócz hasła kod z aplikacji uwierzytelniającej (TOTP, np. Google Authenticator, Microsoft Authenticator lub równoważna) albo klucz bezpieczeństwa (FIDO2/WebAuthn). Drugi składnik sprawdza serwer, także przy logowaniu przez interfejs programistyczny (REST API)." },
+      { text: "Logowanie kontem instytucji (np. Microsoft Entra ID, SAML lub OpenID Connect). Przy tym logowaniu drugi składnik może zapewniać system logowania Zamawiającego.", when: "sso" },
       { text: "Przetwarzanie danych osobowych zgodnie z RODO. Umowa powierzenia przetwarzania (art. 28 RODO), jeśli Wykonawca przetwarza dane osobowe w imieniu Zamawiającego." },
     ],
   },
@@ -228,7 +229,7 @@ export type Fragment = { title: string; text: string }
 export const FRAGMENTS: Fragment[] = [
   {
     title: "Opis rozwiązania",
-    text: "Repozytorium zostanie zbudowane na otwartym oprogramowaniu do repozytoriów instytucjonalnych (np. DSpace, z którego według projektu DSpace korzysta ponad 2000 instytucji). Oprogramowanie jest bezpłatne i rozwijane przez społeczność uczelni i bibliotek. Repozytorium udostępni publikacje i dane z trwałymi identyfikatorami, opisami w standardzie Dublin Core i interfejsem dostosowanym do WCAG 2.1 AA [jeśli audyt dostępności jest w zakresie projektu].",
+    text: "Repozytorium zostanie zbudowane na otwartym oprogramowaniu do repozytoriów instytucjonalnych (np. DSpace, z którego według projektu DSpace korzysta ponad 2000 instytucji). Oprogramowanie jest bezpłatne i rozwijane przez społeczność uczelni i bibliotek. Repozytorium udostępni publikacje i dane z trwałymi identyfikatorami, opisami w standardzie Dublin Core i interfejsem dostosowanym do WCAG 2.1 AA [jeśli audyt dostępności jest w zakresie projektu]. Konta użytkowników będzie chronić logowanie dwuskładnikowe: kodem z aplikacji uwierzytelniającej albo kluczem bezpieczeństwa.",
   },
   {
     title: "Otwarta nauka i zasady FAIR",
@@ -244,6 +245,6 @@ export const FRAGMENTS: Fragment[] = [
   },
   {
     title: "Ryzyka i ich ograniczenie",
-    text: "Utrata danych: regularne kopie zapasowe przechowywane poza serwerem i okresowy test odtworzenia. Uzależnienie od dostawcy: otwarte oprogramowanie, przekazanie konfiguracji i kodu zmian. Opóźnienie migracji: próbka danych analizowana przed rozpoczęciem prac, raport z liczbą rekordów przed i po migracji. Niska liczba depozytów: szkolenia dla autorów i redaktorów, prosty formularz zgłoszeniowy.",
+    text: "Utrata danych: regularne kopie zapasowe przechowywane poza serwerem i okresowy test odtworzenia. Przejęcie konta: logowanie dwuskładnikowe (aplikacja uwierzytelniająca albo klucz bezpieczeństwa) i bieżące aktualizacje bezpieczeństwa. Uzależnienie od dostawcy: otwarte oprogramowanie, przekazanie konfiguracji i kodu zmian. Opóźnienie migracji: próbka danych analizowana przed rozpoczęciem prac, raport z liczbą rekordów przed i po migracji. Niska liczba depozytów: szkolenia dla autorów i redaktorów, prosty formularz zgłoszeniowy.",
   },
 ]
