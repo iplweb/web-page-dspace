@@ -270,7 +270,7 @@ export default function CennikPage() {
             </div>
           </section>
 
-          <section ref={calculatorRef} id="kalkulator" className="mt-20 scroll-mt-24 border-t border-rule pt-16">
+          <section ref={calculatorRef} id="kalkulator" data-event-used="Kalkulator: użyty" className="mt-20 scroll-mt-24 border-t border-rule pt-16">
             <h2 className="text-3xl font-semibold text-ink sm:text-4xl">{t.calcTitle}</h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-2">
               {t.calcLead}
@@ -454,16 +454,18 @@ export default function CennikPage() {
                   <div className="mt-6 flex flex-col gap-3">
                     <a
                       href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(text)}`}
+                      data-event="Kalkulator: e-mail"
                       onClick={() => setUnsaved(false)}
                       className="btn-cobalt px-4 py-3 text-sm"
                     >
                       {t.email}
                     </a>
-                    <button type="button" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
+                    <button type="button" data-event="Kalkulator: kopia" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
                       {t.copy}
                     </button>
                     <button
                       type="button"
+                      data-event="Kalkulator: PDF"
                       onClick={() => {
                         setUnsaved(false)
                         window.print()
@@ -610,12 +612,13 @@ export default function CennikPage() {
           {/* No recipient: the visitor sends it to themselves or to a colleague. */}
           <a
             href={`mailto:?subject=${encodeURIComponent(`DSpace: ${t.estimate}`)}&body=${encodeURIComponent(text)}`}
+            data-event="Kalkulator: e-mail"
             onClick={() => setUnsaved(false)}
             className="btn-cobalt px-4 py-3 text-sm"
           >
             {t.email}
           </a>
-          <button type="button" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
+          <button type="button" data-event="Kalkulator: kopia" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
             {t.copy}
           </button>
         </div>
