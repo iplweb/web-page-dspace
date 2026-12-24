@@ -5,6 +5,7 @@ import Link from "next/link"
 import { AlertTriangle, CheckCircle2, Info, Loader2, ShieldAlert, XCircle } from "lucide-react"
 import { Footer } from "@/components/footer"
 import { BookingLink } from "@/components/booking-link"
+import { trackEvent } from "@/components/site-events"
 import type { CheckEvent, CheckMode, Status, Step, Verdict } from "@/lib/scholar/types"
 import { AUTOSTART_KEY } from "@/lib/scholar/autostart"
 
@@ -142,6 +143,8 @@ export function ScholarCheck({ mode }: { mode: CheckMode }) {
     setChecked(url.trim())
     setProgress("Uruchamiam test…")
     setRunning(true)
+    // Which of the two tests, never the tested address.
+    trackEvent("Google Scholar: test", { rodzaj: mode })
     try {
       const response = await fetch("/api/scholar-check", {
         method: "POST",
@@ -405,7 +408,7 @@ export function ScholarCheck({ mode }: { mode: CheckMode }) {
                   Wynik ma charakter wyłącznie informacyjny i może zawierać błędy. Nie jest audytem bezpieczeństwa ani gwarancją widoczności w Google Scholar.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <button type="button" onClick={copy} className="btn-hairline px-4 py-2.5 text-sm">
+                  <button type="button" data-event="Google Scholar: kopia raportu" onClick={copy} className="btn-hairline px-4 py-2.5 text-sm">
                     {copied ? "Skopiowano raport" : "Kopiuj raport"}
                   </button>
                   <BookingLink className="btn-cobalt px-4 py-2.5 text-sm">Porozmawiajmy o poprawkach</BookingLink>

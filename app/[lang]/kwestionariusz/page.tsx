@@ -4,6 +4,7 @@ import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { Footer } from "@/components/footer"
 import { useLanguage } from "@/lib/language-context"
+import { trackEvent, trackOnce } from "@/components/site-events"
 import { QUESTIONNAIRE, type QuestionnaireContent } from "./content"
 import {
   EXCLUSIVE_OPTIONS,
@@ -164,6 +165,8 @@ export default function KwestionariuszPage() {
   const [forward, setForward] = useState(true)
 
   const goTo = (index: number) => {
+    // Only the number of the step reached, never the answers.
+    if (index > step) trackOnce("Kwestionariusz: krok", { krok: index + 1 })
     moved.current = true
     setForward(index >= step)
     setStep(Math.min(Math.max(index, 0), LAST))
@@ -207,6 +210,7 @@ export default function KwestionariuszPage() {
       goTo(step + 1)
       return
     }
+    trackEvent("Kwestionariusz: e-mail")
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`
   }
 
@@ -498,10 +502,10 @@ export default function KwestionariuszPage() {
                     <button type="submit" className="btn-cobalt px-4 py-3 text-sm">
                       {t.send}
                     </button>
-                    <button type="button" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
+                    <button type="button" data-event="Kwestionariusz: kopia" onClick={copy} className="btn-hairline px-4 py-3 text-sm">
                       {t.copy}
                     </button>
-                    <button type="button" onClick={download} className="btn-hairline px-4 py-3 text-sm">
+                    <button type="button" data-event="Kwestionariusz: pobranie" onClick={download} className="btn-hairline px-4 py-3 text-sm">
                       {t.download}
                     </button>
                   </>

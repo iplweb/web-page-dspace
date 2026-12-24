@@ -126,3 +126,11 @@ When adding content that needs translation:
 2. Add corresponding translations to ALL language objects (pl, en, de, fr, uk)
 3. Use the `useLanguage()` hook in components: `const { language } = useLanguage()`
 4. Access via: `translations[language].section.key`
+
+## Custom events (Vercel Web Analytics)
+
+`components/site-events.tsx` (identical copies in web-page-bpp, web-page-iplweb, web-page-dspace and
+web-page-ai) counts clicks on booking, e-mail, phone, file and GitHub links on every page by itself.
+For a new tool or form add `data-event="Name"` to a button or `data-event-used="Name"` to its
+container; use `trackEvent` only where there is no click to catch. Never send what the visitor typed
+or chose. Results: Vercel, project, Analytics, panel "Events".

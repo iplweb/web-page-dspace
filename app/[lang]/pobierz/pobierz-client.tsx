@@ -25,6 +25,7 @@ function CopyCode({ code, copy, copied }: { code: string; copy: string; copied: 
       </pre>
       <button
         type="button"
+        data-event="Instalacja: kopia polecenia"
         onClick={onCopy}
         className="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-[var(--radius-btn)] border border-white/25 bg-ink px-2.5 py-1.5 text-xs font-medium text-paper transition-colors duration-200 hover:bg-white/10"
       >

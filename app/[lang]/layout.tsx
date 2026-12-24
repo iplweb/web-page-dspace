@@ -7,6 +7,7 @@ import { isLanguage, LANGUAGES, SITE_URL } from "@/lib/i18n"
 import { LanguageProvider } from "@/lib/language-context"
 import { SiteNav } from "@/components/site-nav"
 import { Analytics } from "@vercel/analytics/react"
+import { SiteEvents } from "@/components/site-events"
 
 import { geist, inter, jetbrainsMono } from "@/lib/fonts"
 
@@ -41,6 +42,7 @@ export default async function RootLayout({ children, params }: Props) {
           <SiteNav />
           {children}
           <Analytics />
+          <SiteEvents />
         </LanguageProvider>
       </body>
     </html>
