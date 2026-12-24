@@ -2,15 +2,17 @@
 
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
+import Link from "next/link"
 import { Reveal } from "./scroll-animation"
 
 export function ServicesSection() {
   const { language } = useLanguage()
   const t = translations[language] ?? translations.en
 
-  const services = [
-    t.services.support,
-    t.services.upgrade,
+  // `path`: a page about the service; those pages are in Polish only.
+  const services: { title: string; description: string; path?: string }[] = [
+    { ...t.services.support, path: "/wsparcie" },
+    { ...t.services.upgrade, path: "/aktualizacja-dspace" },
     t.services.translation,
     t.services.customization,
     t.services.plugins,
@@ -36,7 +38,15 @@ export function ServicesSection() {
                 key={index}
                 className="grid gap-2 border-b border-rule py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8"
               >
-                <dt className="font-display text-lg font-medium text-ink">{service.title}</dt>
+                <dt className="font-display text-lg font-medium text-ink">
+                  {service.path && language === "pl" ? (
+                    <Link href={service.path} className="underline decoration-rule-2 underline-offset-4 hover:text-cobalt">
+                      {service.title}
+                    </Link>
+                  ) : (
+                    service.title
+                  )}
+                </dt>
                 <dd className="max-w-[65ch] leading-relaxed text-ink-2">{service.description}</dd>
               </div>
             ))}

@@ -105,6 +105,10 @@ This means TypeScript and ESLint errors won't block builds, but you should still
   come from the layouts: prices from `pricing.ts` as an OfferCatalog (`/cennik`), known issues as FAQPage
   (`/problemy`), dspace-iplweb as SoftwareApplication (`/pobierz`), the Scholar checks as WebApplication.
   A new page needs a `PageId` in `lib/seo.ts`, a breadcrumb label in `CRUMB` and `<StructuredData>` in its layout.
+- **Service pages** (`/wsparcie`, `/aktualizacja-dspace`, `/repozytorium-danych-badawczych`): Polish only, one
+  `content.ts` each, rendered by `components/topic-page.tsx`. Prices come from `pricing.ts`; the plan table on
+  `/wsparcie` repeats the care plans of `cennik/content.ts`, so change them together. The version tables
+  (supported DSpace lines, DSpace-CRIS) need an update after each DSpace release.
 - **Links for crawlers**: the menu's dropdowns are always in the HTML (hidden when closed) and the footer
   lists every menu item, so every page links to every other. Keep new pages in `GROUPS` (`site-nav.tsx`).
 - **Sitemap**: `app/sitemap.ts`, from `PAGE_PATH`/`PAGE_LANGUAGES`.
