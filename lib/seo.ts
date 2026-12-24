@@ -40,9 +40,9 @@ type Meta = { title: string; description: string }
 const META: Record<PageId, Partial<Record<Language, Meta>>> = {
   home: {
     pl: {
-      title: "Wdrożenia i opieka nad repozytoriami DSpace",
+      title: "Wsparcie DSpace: wdrożenia, migracje, aktualizacje",
       description:
-        "Instalacja DSpace 10, migracja ze starszych wersji i innych systemów, wygląd uczelni, WCAG, integracje i stała opieka nad repozytorium. Michał Pasternak, IPL.",
+        "Wsparcie techniczne DSpace dla uczelni i bibliotek: wdrożenie repozytorium, aktualizacja do DSpace 10, migracja danych, utrzymanie, integracje, WCAG i szkolenia.",
     },
     en: {
       title: "DSpace implementation, migration and support",
@@ -67,9 +67,9 @@ const META: Record<PageId, Partial<Record<Language, Meta>>> = {
   },
   cennik: {
     pl: {
-      title: "Cennik wdrożenia DSpace",
+      title: "Cennik DSpace: wdrożenie, migracja, wsparcie",
       description:
-        "Ile kosztuje repozytorium DSpace? Kliknij przykład albo zaznacz usługi i zobacz sumę: instalacja, migracja, integracje, opieka, dodatki do działającego DSpace.",
+        "Ile kosztuje repozytorium DSpace? Kliknij przykład albo zaznacz usługi i zobacz sumę: instalacja, migracja, integracje, wsparcie techniczne, dodatki do działającego DSpace.",
     },
     en: {
       title: "DSpace pricing",
