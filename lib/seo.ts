@@ -3,7 +3,7 @@
 import type { Metadata } from "next"
 import { absoluteUrl, HREFLANG, LANGUAGES, OG_LOCALE, SITE_NAME, type Language } from "./i18n"
 
-export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "problemy" | "scholar" | "scholarRecord"
+export type PageId = "home" | "cennik" | "wymagania" | "kwestionariusz" | "prywatnosc" | "przetargi" | "pobierz" | "problemy" | "scholar" | "scholarRecord" | "wsparcie" | "aktualizacja" | "daneBadawcze"
 
 export const PAGE_PATH: Record<PageId, string> = {
   home: "/",
@@ -16,6 +16,9 @@ export const PAGE_PATH: Record<PageId, string> = {
   problemy: "/problemy",
   scholar: "/google-scholar",
   scholarRecord: "/google-scholar/rekord",
+  wsparcie: "/wsparcie",
+  aktualizacja: "/aktualizacja-dspace",
+  daneBadawcze: "/repozytorium-danych-badawczych",
 }
 
 // The tenders page is about Polish public procurement and exists in Polish only.
@@ -33,11 +36,36 @@ export const PAGE_LANGUAGES: Record<PageId, readonly Language[]> = {
   problemy: ISSUES_LANGUAGES,
   scholar: ["pl"],
   scholarRecord: ["pl"],
+  // Service pages worded after Polish tenders (components/topic-page.tsx).
+  wsparcie: ["pl"],
+  aktualizacja: ["pl"],
+  daneBadawcze: ["pl"],
 }
 
 type Meta = { title: string; description: string }
 
 const META: Record<PageId, Partial<Record<Language, Meta>>> = {
+  wsparcie: {
+    pl: {
+      title: "Wsparcie techniczne DSpace: utrzymanie i serwis",
+      description:
+        "Wsparcie techniczne DSpace dla uczelni i bibliotek: aktualizacje bezpieczeństwa, kopie zapasowe, usuwanie awarii. Także dla repozytorium wdrożonego przez inną firmę.",
+    },
+  },
+  aktualizacja: {
+    pl: {
+      title: "Aktualizacja DSpace 5, 6 i 7 do DSpace 10",
+      description:
+        "DSpace 7 i starsze nie dostają już poprawek bezpieczeństwa. Jak wygląda aktualizacja do DSpace 10: dane, wygląd, statystyki, stare linki, przebieg i cena.",
+    },
+  },
+  daneBadawcze: {
+    pl: {
+      title: "Repozytorium danych badawczych: DSpace i DSpace-CRIS",
+      description:
+        "Wdrożenie repozytorium danych badawczych na uczelni: DOI, licencje, embargo, OpenAIRE. Czym różni się DSpace od DSpace-CRIS i co wybrać.",
+    },
+  },
   home: {
     pl: {
       title: "Wsparcie DSpace: wdrożenia, migracje, aktualizacje",

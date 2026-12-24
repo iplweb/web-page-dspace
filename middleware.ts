@@ -9,7 +9,7 @@ import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE, LOCAL_PATHS, localePath,
 // Crawlers are never redirected, so they index the Polish root pages as they
 // are and find the other versions through hreflang links.
 // Keep in step with PAGE_LANGUAGES in lib/seo.ts.
-const POLISH_ONLY = ["/przetargi", "/google-scholar"]
+const POLISH_ONLY = ["/przetargi", "/google-scholar", "/wsparcie", "/aktualizacja-dspace", "/repozytorium-danych-badawczych"]
 // Removed pages → the anchor on the projects list they redirect to.
 // /turbo described dspace-turbo-frontend, which is now only listed there.
 const RETIRED: [string, string][] = [["/turbo", "dspace-turbo-frontend"]]

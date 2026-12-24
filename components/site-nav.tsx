@@ -28,6 +28,10 @@ export const GROUPS: NavGroup[] = [
     key: "groupOffer",
     items: [
       { key: "services", ids: ["services"], section: "groupDeployment" },
+      // Service pages, Polish only (PAGE_LANGUAGES in lib/seo.ts).
+      { key: "support", path: "/wsparcie", languages: ["pl"], section: "groupDeployment" },
+      { key: "upgrade", path: "/aktualizacja-dspace", languages: ["pl"], section: "groupDeployment" },
+      { key: "researchData", path: "/repozytorium-danych-badawczych", languages: ["pl"], section: "groupDeployment" },
       { key: "timeline", ids: ["timeline"], section: "groupDeployment" },
       { key: "requirements", path: "/wymagania", section: "groupDeployment" },
       // The tenders page is Polish only: it is about Polish public procurement.

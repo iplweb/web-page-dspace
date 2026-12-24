@@ -26,6 +26,7 @@ const SERVICES: Record<Language, string[]> = {
     "Integracje: ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365, BPP",
     "Podłączenie repozytorium do sztucznej inteligencji (MCP)",
     "Wsparcie techniczne i utrzymanie DSpace",
+    "Repozytorium danych badawczych (DSpace, DSpace-CRIS)",
     "Szkolenia z DSpace",
   ],
   en: [
@@ -169,6 +170,9 @@ const CRUMB: Partial<Record<PageId, (t: any) => string>> = {
   problemy: (t) => t.nav.knownIssues,
   scholar: (t) => t.nav.scholarCheck,
   scholarRecord: (t) => t.nav.scholarRecordCheck,
+  wsparcie: (t) => t.nav.support,
+  aktualizacja: (t) => t.nav.upgrade,
+  daneBadawcze: (t) => t.nav.researchData,
 }
 
 // Pages below another page (not the home page) in the trail.
