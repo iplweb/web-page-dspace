@@ -25,7 +25,7 @@ const SERVICES: Record<Language, string[]> = {
     "Dostępność cyfrowa (WCAG 2.1)",
     "Integracje: ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365, BPP",
     "Podłączenie repozytorium do sztucznej inteligencji (MCP)",
-    "Stała opieka nad repozytorium",
+    "Wsparcie techniczne i utrzymanie DSpace",
     "Szkolenia z DSpace",
   ],
   en: [
@@ -36,7 +36,7 @@ const SERVICES: Record<Language, string[]> = {
     "Digital accessibility (WCAG 2.1)",
     "Integrations: ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365",
     "Connecting the repository to AI (MCP)",
-    "Ongoing repository support",
+    "DSpace technical support and maintenance",
     "DSpace training",
   ],
   de: [
@@ -47,7 +47,7 @@ const SERVICES: Record<Language, string[]> = {
     "Digitale Barrierefreiheit (WCAG 2.1)",
     "Integrationen: ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365",
     "Anbindung des Repositoriums an KI (MCP)",
-    "Laufende Betreuung des Repositoriums",
+    "Technischer Support und Betreuung für DSpace",
     "DSpace-Schulungen",
   ],
   fr: [
@@ -58,7 +58,7 @@ const SERVICES: Record<Language, string[]> = {
     "Accessibilité numérique (WCAG 2.1)",
     "Intégrations : ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365",
     "Connexion du dépôt à l'IA (MCP)",
-    "Maintenance continue du dépôt",
+    "Support technique et maintenance de DSpace",
     "Formations DSpace",
   ],
   uk: [
@@ -69,7 +69,7 @@ const SERVICES: Record<Language, string[]> = {
     "Цифрова доступність (WCAG 2.1)",
     "Інтеграції: ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365",
     "Підключення репозитарію до ШІ (MCP)",
-    "Постійний супровід репозитарію",
+    "Технічна підтримка та супровід DSpace",
     "Навчання DSpace",
   ],
 }

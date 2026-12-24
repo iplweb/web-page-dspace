@@ -9,6 +9,7 @@ export function ServicesSection() {
   const t = translations[language] ?? translations.en
 
   const services = [
+    t.services.support,
     t.services.upgrade,
     t.services.translation,
     t.services.customization,

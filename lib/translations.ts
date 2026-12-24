@@ -50,6 +50,11 @@ export const translations: Record<string, any> = {
     services: {
       title: "Services",
       subtitle: "Comprehensive DSpace solutions tailored to your needs",
+      support: {
+        title: "DSpace technical support",
+        description:
+          "Security updates, encrypted backups, disaster recovery and help when something stops working. Also for a DSpace installed by someone else. Response within 5 working days, or 1 working day in the extended plan.",
+      },
       upgrade: {
         title: "Version Upgrades",
         description:
@@ -229,9 +234,9 @@ export const translations: Record<string, any> = {
   },
   pl: {
     hero: {
-      title: "Wdrożenia, migracje i opieka nad repozytoriami DSpace",
+      title: "Wsparcie techniczne, wdrożenia i migracje DSpace",
       subtitle:
-        "Eksperckie doradztwo i rozwój dla Twojego repozytorium cyfrowego DSpace. Od aktualizacji starych wersji po niestandardowe wtyczki i optymalizację.",
+        "Uruchamiam repozytoria DSpace dla uczelni i bibliotek, aktualizuję stare wersje do DSpace 10 i utrzymuję działające instalacje, także postawione przez kogoś innego.",
       cta: "Skontaktuj się",
       scheduleMeeting: "Umów spotkanie",
       connectAi: "Podłącz do AI",
@@ -277,11 +282,16 @@ export const translations: Record<string, any> = {
     },
     services: {
       title: "Usługi",
-      subtitle: "Kompleksowe rozwiązania DSpace dostosowane do Twoich potrzeb",
-      upgrade: {
-        title: "Aktualizacje Wersji",
+      subtitle: "Wsparcie, wdrożenie i rozwój repozytorium DSpace, w całości albo w wybranym zakresie",
+      support: {
+        title: "Wsparcie techniczne DSpace",
         description:
-          "Zaktualizuj swoją instalację DSpace z wersji tak starych jak 3.x do najnowszego wydania z minimalnym przestojem.",
+          "Serwis i utrzymanie repozytorium: aktualizacje bezpieczeństwa, szyfrowane kopie zapasowe, odtworzenie po awarii i pomoc, gdy coś przestanie działać. Także dla DSpace postawionego przez kogoś innego. Reakcja do 5 dni roboczych, a w opiece rozszerzonej do 1 dnia roboczego.",
+      },
+      upgrade: {
+        title: "Aktualizacja i migracja",
+        description:
+          "Aktualizacja DSpace z wersji tak starych jak 3.x do DSpace 10 z minimalnym przestojem oraz migracja danych do DSpace z innych systemów.",
       },
       translation: {
         title: "Tłumaczenia",
@@ -293,9 +303,9 @@ export const translations: Record<string, any> = {
         description: "Zmień wygląd i styl stron DSpace, aby pasowały do brandingu i wymagań Twojej instytucji.",
       },
       plugins: {
-        title: "Instalacja Wtyczek",
+        title: "Rozbudowa i integracje",
         description:
-          "Zainstaluj i skonfiguruj dodatkowe wtyczki, takie jak narzędzia cytowania, statystyki i niestandardowe przepływy pracy.",
+          "Rozbudowa DSpace o nowe funkcje: eksport cytowań, statystyki, własne ścieżki akceptacji. Integracja z ORCID, DOI (DataCite, Crossref), OpenAIRE, Microsoft 365 i BPP.",
       },
       optimization: {
         title: "Optymalizacja Serwera",
@@ -506,6 +516,11 @@ export const translations: Record<string, any> = {
     services: {
       title: "Dienstleistungen",
       subtitle: "Umfassende DSpace-Lösungen, die auf Ihre Bedürfnisse zugeschnitten sind",
+      support: {
+        title: "Technischer Support für DSpace",
+        description:
+          "Sicherheitsupdates, verschlüsselte Backups, Wiederherstellung nach Ausfällen und Hilfe, wenn etwas nicht mehr funktioniert. Auch für ein DSpace, das jemand anderes eingerichtet hat. Reaktion innerhalb von 5 Werktagen, bei erweiterter Betreuung innerhalb eines Werktags.",
+      },
       upgrade: {
         title: "Versions-Upgrades",
         description:
@@ -736,6 +751,11 @@ export const translations: Record<string, any> = {
     services: {
       title: "Services",
       subtitle: "Solutions DSpace complètes adaptées à vos besoins",
+      support: {
+        title: "Support technique DSpace",
+        description:
+          "Mises à jour de sécurité, sauvegardes chiffrées, reprise après incident et aide en cas de panne. Aussi pour un DSpace installé par un autre prestataire. Réponse sous 5 jours ouvrés, ou 1 jour ouvré avec la formule étendue.",
+      },
       upgrade: {
         title: "Mises à niveau de version",
         description:
@@ -965,6 +985,11 @@ export const translations: Record<string, any> = {
     services: {
       title: "Послуги",
       subtitle: "Комплексні рішення DSpace, адаптовані до ваших потреб",
+      support: {
+        title: "Технічна підтримка DSpace",
+        description:
+          "Оновлення безпеки, зашифровані резервні копії, відновлення після збоїв і допомога, коли щось перестає працювати. Також для DSpace, встановленого кимось іншим. Реакція до 5 робочих днів, у розширеному супроводі до 1 робочого дня.",
+      },
       upgrade: {
         title: "Оновлення версій",
         description:

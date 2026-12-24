@@ -29,7 +29,7 @@ const pl: TimelineContent = {
     { title: "Migracja danych", time: "2–4 tygodnie", we: "Przeniesienie rekordów, plików i kolekcji z zachowaniem ograniczeń dostępu, raport z liczbami przed i po.", you: "Eksport danych ze starego systemu, decyzje o przypisaniu pól." },
     { title: "Testy i szkolenia", time: "1–2 tygodnie", we: "Szkolenie redaktorów i administratorów, dokumentacja, poprawki po testach.", you: "Testy na własnych przykładach i lista uwag." },
     { title: "Uruchomienie i odbiór", time: "1 dzień", we: "Przełączenie na docelowy adres, zgłoszenie do Google Scholar, OpenAIRE i OpenDOAR.", you: "Zmiana DNS, protokół odbioru." },
-    { title: "Gwarancja i opieka", time: "3 miesiące, potem wg umowy", we: "Poprawki w ramach gwarancji, potem aktualizacje, kopie zapasowe i pomoc.", you: "Zgłaszanie uwag i potrzeb." },
+    { title: "Gwarancja i wsparcie", time: "3 miesiące, potem wg umowy", we: "Poprawki w ramach gwarancji, potem aktualizacje, kopie zapasowe i pomoc.", you: "Zgłaszanie uwag i potrzeb." },
   ],
   optional: "tylko przy migracji",
   total: "Sama instalacja trwa 4–6 tygodni od udostępnienia serwera i uzgodnienia struktury zbiorów. Od pierwszej rozmowy do uruchomienia mijają zwykle 2–3 miesiące, bo dochodzą zamówienie, testy i szkolenia. Migracja dodaje 2–4 tygodnie od otrzymania kompletu danych.",
